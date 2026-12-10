@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Nutzungsbedingungen">
+  <section class="section"><div class="wrap narrow prose">
+    <p class="note">Stand: 10.12.2026 · Testphase. Diese Fassung wird noch rechtlich geprüft.</p>
+    <h1>Nutzungsbedingungen für Reisende</h1>
+    <h2>1. Was {site.name} ist</h2>
+    <p>{site.name} wird von der {site.betreiber.firma} betrieben. Wir zeigen Angebote von Reiseanbietern und leiten Anfragen an sie weiter. Wir sind kein Reiseveranstalter und kein Reisevermittler im Sinne der §§ 651a ff. BGB: Wir verkaufen keine Reisen, nehmen keine Zahlungen für Reisen an und werden nicht Vertragspartner.</p>
+    <h2>2. Vertrag mit dem Anbieter</h2>
+    <p>Ein Reisevertrag kommt ausschließlich zwischen dir und dem Anbieter zustande, zu dessen Bedingungen. Der Anbieter ist für die Reise, ihre Durchführung, die Insolvenzabsicherung und die gesetzlichen Informationspflichten verantwortlich.</p>
+    <h2>3. Kosten</h2>
+    <p>Die Nutzung von {site.name} ist für Reisende kostenlos. Anbieter zahlen uns bei einer Buchung eine Provision; das verändert den Preis für dich nicht.</p>
+    <h2>4. Angaben in den Inseraten</h2>
+    <p>Die Inhalte der Inserate stammen von den Anbietern. Wir prüfen sie vor der Veröffentlichung auf Plausibilität, können aber nicht für ihre Richtigkeit garantieren. Verbindlich sind die Angaben, die dir der Anbieter bei der Buchung bestätigt.</p>
+    <h2>5. Reihenfolge und eigene Angebote</h2>
+    <p>Angebote werden nach Reisedatum sortiert. Gekaufte Platzierungen gibt es nicht. Angebote, die von der {site.betreiber.firma} selbst stammen, sind als „Eigenes Angebot“ gekennzeichnet.</p>
+    <h2>6. Haftung</h2>
+    <p>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit. Im Übrigen haften wir nur für die Verletzung wesentlicher Pflichten und begrenzt auf den vorhersehbaren Schaden.</p>
+  </div></section>
+</Base>

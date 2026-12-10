@@ -1,0 +1,142 @@
+---
+import { site } from '../data/site';
+interface Props { title?: string; description?: string; bild?: string }
+const { title, description = site.claim, bild } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} – ${site.claim}`;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/reisen/', label: 'Reisen finden' },
+  { href: '/so-funktionierts/', label: "So funktioniert's" },
+  { href: '/fuer-anbieter/', label: 'Für Anbieter' },
+];
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  {bild && <meta property="og:image" content={`/img/${bild}.jpg`} />}
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%231f5c5a'/><path d='M9 20c3-7 11-7 14 0' stroke='%23f7f3ec' stroke-width='2.4' fill='none'/></svg>" />
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span>{site.name}</a>
+      <nav aria-label="Hauptmenü">
+        {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main id="inhalt"><slot /></main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div>
+        <p class="logo foot-logo"><span class="logo-mark" aria-hidden="true"></span>{site.name}</p>
+        <p class="muted">Ein Verzeichnis spiritueller Reisen auf Deutsch. Wir vermitteln nur – Veranstalter jeder Reise ist der jeweilige Anbieter.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/reisen/">Alle Reisen</a>
+        <a href="/fuer-anbieter/">Angebot eintragen</a>
+        <a href="/so-funktionierts/">So funktioniert's</a>
+      </div>
+      <div class="foot-links">
+        <a href="/impressum/">Impressum</a>
+        <a href="/datenschutz/">Datenschutz</a>
+        <a href="/nutzungsbedingungen/">Nutzungsbedingungen</a>
+        <a href="/partnerbedingungen/">Partnerbedingungen</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #f7f3ec; --paper: #fffdf9; --ink: #2b2622; --muted: #6b625a; --line: #e4dccf;
+    --teal: #1f5c5a; --teal-d: #164543; --gold: #b8863b; --soft: #efe7da;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --r: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); }
+  img { max-width: 100%; display: block; }
+  a { color: var(--teal); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 .5em; }
+  h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+  h3 { font-size: 1.2rem; }
+  p { margin: 0 0 1em; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  .narrow { max-width: 760px; }
+  .muted { color: var(--muted); }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 10; }
+
+  .top { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  .top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .logo-mark { width: 26px; height: 26px; border-radius: 50%; background: var(--teal); box-shadow: inset 0 -9px 0 var(--gold); }
+  .top nav { display: flex; gap: 22px; flex-wrap: wrap; }
+  .top nav a { color: var(--ink); text-decoration: none; font-size: .95rem; padding: 4px 0; border-bottom: 2px solid transparent; }
+  .top nav a:hover, .top nav a[aria-current] { border-color: var(--gold); }
+  @media (max-width: 620px) {
+    .top { position: static; }
+    .top-in { min-height: 0; padding-block: 10px 0; row-gap: 4px; }
+    .top nav { gap: 16px; flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 6px; }
+    .top nav a { font-size: .9rem; white-space: nowrap; }
+  }
+
+  .btn { display: inline-block; background: var(--teal); color: #fff; border: 0; border-radius: 999px; padding: 12px 24px; font: 600 1rem var(--sans); text-decoration: none; cursor: pointer; }
+  .btn:hover { background: var(--teal-d); }
+  .btn.ghost { background: transparent; color: var(--teal); border: 1.5px solid var(--teal); }
+  .btn.light { background: #fff; color: var(--teal-d); }
+
+  .section { padding: 64px 0; }
+  .section.alt { background: var(--paper); border-block: 1px solid var(--line); }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; color: var(--gold); font-weight: 700; margin-bottom: .6em; }
+
+  .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(43,38,34,.09); }
+  .card img { aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+  .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card h3 { margin: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .88rem; color: var(--muted); }
+  .price { margin-top: auto; font-weight: 600; }
+  .price small { font-weight: 400; color: var(--muted); }
+  .tag { display: inline-block; font-size: .75rem; background: var(--soft); color: var(--ink); padding: 3px 10px; border-radius: 999px; }
+  .tag.own { background: #f3e6cf; }
+
+  .form { display: grid; gap: 14px; }
+  .form label { display: grid; gap: 4px; font-size: .92rem; font-weight: 600; }
+  .form input, .form select, .form textarea { font: 400 1rem var(--sans); padding: 10px 12px; border: 1px solid #cfc5b5; border-radius: 10px; background: #fff; color: var(--ink); width: 100%; }
+  .form textarea { min-height: 110px; resize: vertical; }
+  .form .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+  .form .check input { width: auto; margin-top: 5px; }
+  .form .row { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 620px) { .form .row { grid-template-columns: 1fr; } }
+  .hp { position: absolute; left: -5000px; }
+  .note { background: var(--soft); border-left: 4px solid var(--gold); padding: 14px 18px; border-radius: 8px; font-size: .95rem; }
+  .ok { background: #e3efe9; border-left-color: var(--teal); }
+
+  .prose h2 { margin-top: 1.6em; font-size: 1.4rem; }
+  .prose h3 { margin-top: 1.3em; }
+  .prose li { margin-bottom: .4em; }
+
+  .foot { background: #2b2622; color: #e9e2d6; padding: 48px 0; margin-top: 40px; }
+  .foot a { color: #e9e2d6; text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+  .foot .muted { color: #b9ae9f; font-size: .92rem; max-width: 380px; }
+  .foot-in { display: grid; gap: 32px; grid-template-columns: 2fr 1fr 1fr; }
+  .foot-logo { color: #fff; }
+  .foot-links { display: grid; gap: 8px; align-content: start; font-size: .95rem; }
+  @media (max-width: 760px) { .foot-in { grid-template-columns: 1fr; } }
+</style>

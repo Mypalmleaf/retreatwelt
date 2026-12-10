@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+.claude/
+NOTIZEN-intern.md
+.DS_Store

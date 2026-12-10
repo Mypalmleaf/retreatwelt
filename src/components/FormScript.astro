@@ -1,0 +1,37 @@
+---
+// Verschickt Formulare mit data-endpoint per POST (JSON) an den n8n-Webhook.
+// Ohne Endpoint: Testmodus – nichts wird gesendet.
+---
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-endpoint]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('.form-status')!;
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (data.website) return; // Honeypot: Bot
+      delete data.website;
+      const endpoint = form.dataset.endpoint;
+      status.hidden = false;
+      if (!endpoint) {
+        status.className = 'form-status note';
+        status.textContent = 'Testmodus: Das Portal ist noch nicht live, deine Angaben wurden nicht verschickt.';
+        console.info('Formular (Testmodus)', data);
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, seite: location.pathname }) });
+        if (!res.ok) throw new Error(String(res.status));
+        form.querySelectorAll('input:not([type=hidden]):not([type=checkbox]), textarea').forEach((el) => ((el as HTMLInputElement).value = ''));
+        status.className = 'form-status note ok';
+        status.textContent = form.dataset.ok || 'Danke! Wir haben deine Nachricht erhalten.';
+      } catch {
+        status.className = 'form-status note';
+        status.textContent = 'Das hat leider nicht geklappt. Bitte versuch es später noch einmal oder schreib uns eine E-Mail.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+</script>

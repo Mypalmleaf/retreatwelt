@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const p = site.provision;
+---
+<Base title="Partnerbedingungen">
+  <section class="section"><div class="wrap narrow prose">
+    <p class="note">Stand: 10.12.2026 · Testphase. Diese Fassung wird noch rechtlich geprüft.</p>
+    <h1>Partnerbedingungen für Anbieter</h1>
+    <h2>1. Vertragspartner und Leistung</h2>
+    <p>Vertragspartner ist die {site.betreiber.firma}, {site.betreiber.strasse}, {site.betreiber.ort} („wir“). Wir veröffentlichen dein Angebot auf {site.name} und leiten Anfragen von Interessierten an dich weiter. Mit dem Einreichen eines Angebots und unserer Freigabe kommt dieser Vertrag zustande.</p>
+    <h2>2. Deine Pflichten als Anbieter</h2>
+    <ul>
+      <li>Du bist Veranstalter deiner Reisen und erfüllst alle gesetzlichen Pflichten, insbesondere bei Pauschalreisen die Insolvenzabsicherung und die vorvertraglichen Informationen.</li>
+      <li>Deine Angaben (Termine, Preise, Leistungen, Bedingungen) sind richtig und aktuell. Änderungen teilst du uns umgehend mit.</li>
+      <li>Du hast die Rechte an allen Texten und Fotos und erlaubst uns, sie für dein Inserat und für die Bewerbung von {site.name} zu nutzen und zu übersetzen.</li>
+      <li>Keine Heilversprechen und keine irreführenden Angaben.</li>
+      <li>Der Preis auf {site.name} ist nicht höher als auf deiner eigenen Website.</li>
+    </ul>
+    <h2>3. Provision</h2>
+    <ul>
+      <li>Für jede Buchung, die auf eine Anfrage über {site.name} zurückgeht, zahlst du {p} % des gezahlten Reisepreises (ohne Flüge, die du nicht selbst verkaufst), zuzüglich gesetzlicher Umsatzsteuer.</li>
+      <li>Als „über {site.name}“ gilt eine Buchung, wenn die Person innerhalb von 12 Monaten nach ihrer Anfrage bei dir bucht.</li>
+      <li>Wir fragen nach jeder Anfrage nach, ob gebucht wurde. Du meldest Buchungen wahrheitsgemäß.</li>
+      <li>Die Provision wird mit Reisebeginn fällig. Wir stellen sie monatlich in Rechnung, zahlbar innerhalb von 14 Tagen.</li>
+      <li>Wird eine Reise storniert, ist die Provision nur auf den Betrag fällig, den du behältst.</li>
+    </ul>
+    <h2>4. Veröffentlichung und Reihenfolge</h2>
+    <p>Wir prüfen jedes Angebot vor der Veröffentlichung und können Angebote ablehnen, die nicht zu {site.name} passen. Angebote werden nach Reisedatum sortiert; bezahlte Platzierungen gibt es nicht. Die {site.betreiber.firma} veröffentlicht auch eigene Reisen; diese werden nach denselben Regeln sortiert und als „Eigenes Angebot“ gekennzeichnet.</p>
+    <h2>5. Laufzeit und Kündigung</h2>
+    <p>Der Vertrag läuft unbefristet. Du kannst jederzeit kündigen; dein Angebot wird dann innerhalb von 7 Tagen entfernt. Wir können mit 30 Tagen Frist kündigen und teilen dir den Grund mit. Bei schweren Verstößen (z. B. falsche Angaben, verschwiegene Buchungen) können wir dein Angebot sofort entfernen. Provisionen für bereits vermittelte Buchungen bleiben fällig.</p>
+    <h2>6. Beschwerden</h2>
+    <p>Beschwerden kannst du jederzeit per E-Mail an {site.betreiber.email} richten. Wir antworten innerhalb von 14 Tagen.</p>
+    <h2>7. Haftung</h2>
+    <p>Wir schulden keine bestimmte Zahl von Anfragen oder Buchungen. Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, im Übrigen nur für die Verletzung wesentlicher Pflichten und begrenzt auf den vorhersehbaren Schaden. Du stellst uns von Ansprüchen Dritter frei, die auf deinen Angaben oder deinen Reisen beruhen.</p>
+    <h2>8. Schluss</h2>
+    <p>Es gilt deutsches Recht. Gerichtsstand ist, soweit zulässig, Ludwigsburg. Änderungen dieser Bedingungen kündigen wir mindestens 15 Tage vorher an.</p>
+  </div></section>
+</Base>

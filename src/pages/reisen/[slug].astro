@@ -1,0 +1,115 @@
+---
+import Base from '../../layouts/Base.astro';
+import FormScript from '../../components/FormScript.astro';
+import { reisen, type Reise, euro, datum, preisAb } from '../../data/reisen';
+import { site } from '../../data/site';
+export function getStaticPaths() {
+  return reisen.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+}
+const { r } = Astro.props as { r: Reise };
+---
+<Base title={r.titel} description={r.kurz} bild={r.bilder[0]}>
+  <section class="wrap head">
+    <p class="crumbs"><a href="/reisen/">Reisen</a> › {r.ziel} › {r.region}</p>
+    <h1>{r.titel}</h1>
+    <div class="meta">
+      <span>{r.dauerTage} Tage</span>{r.gruppeMax && <span>max. {r.gruppeMax} Personen</span>}<span>{r.sprachen.join(', ')}</span><span>Anbieter: {r.anbieter.name}</span>
+    </div>
+  </section>
+
+  <section class="wrap gallery">
+    {r.bilder.slice(0, 5).map((b, i) => <img src={`/img/${b}.jpg`} alt="" loading={i ? 'lazy' : 'eager'} />)}
+  </section>
+
+  <section class="wrap layout">
+    <div class="main">
+      {r.anbieter.eigenesAngebot && (
+        <p class="note">Transparenz: Diese Reise ist ein Angebot von {r.anbieter.name}, das wie {site.name} von der {site.betreiber.firma} betrieben wird.</p>
+      )}
+      <p class="lead">{r.kurz}</p>
+      {r.hinweis && <p class="note">{r.hinweis}</p>}
+      {r.beschreibung.map((p) => <p>{p}</p>)}
+
+      <h2>Reiseverlauf</h2>
+      <ol class="days">
+        {r.verlauf.map((t) => <li><span class="d">{t.tag}</span><strong>{t.titel}</strong><span>{t.text}</span></li>)}
+      </ol>
+
+      <div class="two">
+        <div><h2>Inklusive</h2><ul class="yes">{r.inklusive.map((x) => <li>{x}</li>)}</ul></div>
+        <div><h2>Nicht inklusive</h2><ul class="no">{r.exklusive.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+
+      <h2>Termine und Preise</h2>
+      <table class="dates">
+        <thead><tr><th>Termin</th><th>Doppelzimmer p. P.</th><th>Einzelzimmer</th></tr></thead>
+        <tbody>{r.termine.map((t) => <tr><td>{datum(t.von)} – {datum(t.bis)}</td><td>{euro(t.preisDZ)}</td><td>{t.preisEZ ? euro(t.preisEZ) : '–'}</td></tr>)}</tbody>
+      </table>
+
+      <h2>Buchung und Storno</h2>
+      <ul>{r.bedingungen.map((b) => <li>{b}</li>)}</ul>
+      <p class="muted small">Es gelten die Reisebedingungen des Veranstalters. {site.name} vermittelt nur den Kontakt und ist nicht Vertragspartner der Reise.</p>
+
+      <h2>Über den Anbieter</h2>
+      <p>{r.anbieter.ueber}</p>
+    </div>
+
+    <aside class="side" id="anfrage">
+      <div class="box">
+        <p class="price">ab <strong>{euro(preisAb(r))}</strong> <span class="muted">p. P.</span></p>
+        <h2>Unverbindlich anfragen</h2>
+        <p class="muted small">Deine Anfrage geht direkt an {r.anbieter.name}. Du bekommst in der Regel innerhalb von 2 Werktagen eine Antwort.</p>
+        <form class="form" data-endpoint={site.endpoints.anfrage} data-ok={`Danke! Deine Anfrage ist bei ${r.anbieter.name}. Du bekommst gleich eine Bestätigung per E-Mail.`}>
+          <input type="hidden" name="reise" value={r.slug} />
+          <input type="hidden" name="anbieter" value={r.anbieter.name} />
+          <label>Termin<select name="termin">{r.termine.map((t) => <option value={t.von}>{datum(t.von)} – {datum(t.bis)}</option>)}</select></label>
+          <div class="row">
+            <label>Personen<select name="personen"><option>1</option><option>2</option><option>3</option><option>4+</option></select></label>
+            <label>Zimmer<select name="zimmer"><option>Doppelzimmer</option><option>Einzelzimmer</option><option>Noch offen</option></select></label>
+          </div>
+          <label>Dein Name<input name="name" required autocomplete="name" /></label>
+          <label>E-Mail<input type="email" name="email" required autocomplete="email" /></label>
+          <label>Telefon (optional)<input type="tel" name="telefon" autocomplete="tel" /></label>
+          <label>Deine Fragen oder Wünsche<textarea name="nachricht" placeholder="Was möchtest du wissen?"></textarea></label>
+          <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+          <label class="check"><input type="checkbox" name="datenschutz" required /> <span>Ich bin einverstanden, dass meine Angaben an den Anbieter weitergegeben werden, um meine Anfrage zu beantworten (<a href="/datenschutz/">Datenschutz</a>).</span></label>
+          <button class="btn" type="submit">Anfrage senden</button>
+          <p class="form-status" hidden></p>
+        </form>
+      </div>
+    </aside>
+  </section>
+  <FormScript />
+</Base>
+
+<style>
+  .head { padding-top: 36px; }
+  .crumbs { font-size: .88rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: .95rem; }
+  .gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 200px 200px; gap: 8px; margin-top: 24px; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+  .gallery img:first-child { grid-row: span 2; }
+  @media (max-width: 760px) { .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 120px 120px; } .gallery img:first-child { grid-column: span 2; grid-row: auto; } .gallery img:nth-child(n+6) { display: none; } }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; padding-block: 36px 24px; }
+  @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
+  .main h2 { margin-top: 1.6em; font-size: 1.5rem; }
+  .lead { font-size: 1.15rem; }
+  .small { font-size: .88rem; }
+  .days { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+  .days li { display: grid; gap: 2px; padding: 0 0 18px 20px; position: relative; }
+  .days li::before { content: ''; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
+  .days .d { font-size: .82rem; color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 620px) { .two { grid-template-columns: 1fr; } }
+  .yes, .no { padding-left: 0; list-style: none; }
+  .yes li::before { content: '✓  '; color: var(--teal); font-weight: 700; }
+  .no li::before { content: '–  '; color: var(--muted); }
+  .dates { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: 10px; overflow: hidden; }
+  .dates th, .dates td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .dates th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+  .side .box { position: sticky; top: 84px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; box-shadow: 0 8px 28px rgba(43,38,34,.06); }
+  .side h2 { font-size: 1.3rem; margin-top: .3em; }
+  .price { font-size: 1.1rem; margin: 0; }
+  .price strong { font-size: 1.6rem; font-family: var(--serif); }
+</style>

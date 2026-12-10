@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const b = site.betreiber;
+---
+<Base title="Impressum">
+  <section class="section"><div class="wrap narrow prose">
+    <h1>Impressum</h1>
+    <p>Angaben gemäß § 5 DDG</p>
+    <p>{b.firma}<br />{b.strasse}<br />{b.ort}<br />{b.land}</p>
+    <p>Vertreten durch: {b.vertreten}</p>
+    <p>Registereintrag: {b.register}{b.ustid && <><br />Umsatzsteuer-ID: {b.ustid}</>}</p>
+    <p>E-Mail: <a href={`mailto:${b.email}`}>{b.email}</a></p>
+    <h2>Hinweis zur Vermittlung</h2>
+    <p>{site.name} ist ein Verzeichnis und vermittelt Kontakte zu Reiseanbietern. Veranstalter und Vertragspartner jeder Reise ist der jeweils genannte Anbieter. Für die Durchführung der Reisen, ihre Inhalte und Bedingungen ist allein der Anbieter verantwortlich.</p>
+    <h2>Verbraucherstreitbeilegung</h2>
+    <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+  </div></section>
+</Base>

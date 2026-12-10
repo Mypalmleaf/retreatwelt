@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { reisen } from '../data/reisen';
+import { site, arten } from '../data/site';
+---
+<Base bild="01-temples26009">
+  <section class="hero">
+    <img class="hero-bg" src="/img/01-temples26009.jpg" alt="" />
+    <div class="wrap hero-in">
+      <p class="eyebrow light">Pilgerreisen · Retreats · Auszeiten</p>
+      <h1>Reisen, die nach innen führen.</h1>
+      <p class="lead">Spirituelle Reisen und Retreats von ausgewählten Anbietern – auf Deutsch begleitet, ehrlich beschrieben und direkt beim Veranstalter anfragbar.</p>
+      <form class="search" action="/reisen/" method="get">
+        <label><span>Art der Reise</span>
+          <select name="art"><option value="">Alle Arten</option>{arten.map((a) => <option>{a}</option>)}</select>
+        </label>
+        <label><span>Wohin?</span>
+          <select name="ziel"><option value="">Alle Ziele</option>{[...new Set(reisen.map((r) => r.ziel))].map((z) => <option>{z}</option>)}</select>
+        </label>
+        <button class="btn" type="submit">Reisen finden</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Aktuelle Reisen</p>
+      <h2>Als Nächstes unterwegs</h2>
+      <div class="grid" style="margin-top:24px">{reisen.slice(0, 6).map((r) => <Card r={r} />)}</div>
+      <p style="margin-top:28px"><a class="btn ghost" href="/reisen/">Alle Reisen ansehen</a></p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <p class="eyebrow">Warum {site.name}</p>
+      <h2>Weniger suchen, besser wählen</h2>
+      <div class="usp">
+        <div><h3>Alles auf Deutsch</h3><p class="muted">Jede Reise wird auf Deutsch begleitet. Du verstehst, was im Tempel, auf der Matte und im Kreis passiert.</p></div>
+        <div><h3>Ausgewählte Anbieter</h3><p class="muted">Wir prüfen jedes Angebot, bevor es online geht: echte Termine, klare Preise, nachvollziehbare Leistungen.</p></div>
+        <div><h3>Direkt beim Veranstalter</h3><p class="muted">Du fragst unverbindlich an und klärst alles direkt mit dem Anbieter. Für dich kostet unsere Vermittlung nichts.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap provider">
+      <div>
+        <p class="eyebrow">Für Anbieter</p>
+        <h2>Du leitest Reisen oder Retreats auf Deutsch?</h2>
+        <p>Trag dein Angebot kostenlos ein. Keine Grundgebühr, keine Laufzeit – nur {site.provision} % Provision, wenn über uns tatsächlich gebucht wird.</p>
+        <a class="btn" href="/fuer-anbieter/">Angebot eintragen</a>
+      </div>
+      <img src="/img/16-web009.jpg" alt="" loading="lazy" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; color: #fff; min-height: 560px; display: flex; align-items: flex-end; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,30,30,.15) 0%, rgba(20,24,24,.72) 75%); }
+  .hero-in { position: relative; z-index: 1; padding-block: 120px 56px; width: 100%; }
+  .hero h1 { max-width: 14ch; }
+  .lead { font-size: 1.15rem; max-width: 56ch; opacity: .95; }
+  .eyebrow.light { color: #f0d6a8; }
+  .search { margin-top: 28px; background: rgba(255,253,249,.97); color: var(--ink); border-radius: 18px; padding: 16px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; max-width: 760px; }
+  .search label { display: grid; gap: 4px; font-size: .8rem; font-weight: 600; color: var(--muted); }
+  .search select { font: 1rem var(--sans); padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  @media (max-width: 640px) { .search { grid-template-columns: 1fr; } }
+  .usp { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 24px; }
+  .provider { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+  .provider img { border-radius: var(--r); aspect-ratio: 4/3; object-fit: cover; }
+  @media (max-width: 760px) { .provider { grid-template-columns: 1fr; } }
+</style>

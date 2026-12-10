@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import FormScript from '../components/FormScript.astro';
+import { site, arten } from '../data/site';
+const beispiel = 2000;
+---
+<Base title="Für Anbieter: Angebot eintragen" description={`Trag deine spirituelle Reise oder dein Retreat kostenlos ein. Keine Grundgebühr – nur ${site.provision} % Provision bei Buchung.`}>
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="eyebrow">Für Anbieter</p>
+      <h1>Mehr Gäste für deine Reisen – ohne Grundgebühr</h1>
+      <p class="lead">{site.name} ist das Verzeichnis für spirituelle Reisen und Retreats, die auf Deutsch begleitet werden. Du trägst dein Angebot kostenlos ein und zahlst nur, wenn über uns jemand bucht.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="facts">
+        <div><p class="big">0 €</p><p>Grundgebühr, Einrichtung oder Laufzeit</p></div>
+        <div><p class="big">{site.provision} %</p><p>Provision vom Reisepreis – nur bei einer Buchung über uns</p></div>
+        <div><p class="big">100 %</p><p>der Zahlung geht direkt an dich. Wir rechnen die Provision nach der Reise ab.</p></div>
+      </div>
+      <p class="muted center">Beispiel: Ein Gast bucht über uns eine Reise für {beispiel.toLocaleString('de-DE')} €. Du zahlst {(beispiel * site.provision / 100).toLocaleString('de-DE')} € Provision. Große internationale Portale nehmen meist 15 % und mehr.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>So läuft es</h2>
+      <ol class="steps">
+        <li><strong>Angebot einreichen.</strong> Über das Formular unten – mit Beschreibung, Terminen, Preisen und ein paar Fotos.</li>
+        <li><strong>Wir prüfen und veröffentlichen.</strong> Innerhalb weniger Tage. Wenn etwas fehlt, melden wir uns.</li>
+        <li><strong>Anfragen kommen direkt zu dir.</strong> Interessierte schreiben dir über dein Inserat. Du antwortest und buchst wie gewohnt.</li>
+        <li><strong>Provision nach der Reise.</strong> Wir fragen kurz nach, ob gebucht wurde, und schicken dir danach eine Rechnung.</li>
+      </ol>
+      <h2>Wer passt zu uns?</h2>
+      <ul>
+        <li>Du leitest Pilgerreisen, Yoga-, Meditations-, Ayurveda- oder Naturretreats – in Deutschland oder weltweit.</li>
+        <li>Deine Reisen werden auf Deutsch begleitet.</li>
+        <li>Du hast feste Termine, klare Preise und bist als Veranstalter rechtlich abgesichert (z. B. Sicherungsschein bei Pauschalreisen).</li>
+        <li>Keine Heilversprechen. Wir veröffentlichen nur Angebote, die ehrlich beschreiben, was passiert.</li>
+      </ul>
+      <p class="muted">Die genauen Regeln stehen in den <a href="/partnerbedingungen/">Partnerbedingungen</a>.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="eintragen">
+    <div class="wrap narrow">
+      <h2>Angebot einreichen</h2>
+      <p class="muted">Dauert etwa 10 Minuten. Fotos und längere Texte kannst du auch als Link schicken (z. B. zu deiner Website oder einem Ordner).</p>
+      <form class="form" data-endpoint={site.endpoints.anbieter} data-ok="Danke! Wir sehen uns dein Angebot an und melden uns innerhalb weniger Tage.">
+        <h3>Über dich</h3>
+        <div class="row">
+          <label>Name des Anbieters / der Firma<input name="firma" required /></label>
+          <label>Ansprechperson<input name="name" required autocomplete="name" /></label>
+        </div>
+        <div class="row">
+          <label>E-Mail<input type="email" name="email" required autocomplete="email" /></label>
+          <label>Telefon<input type="tel" name="telefon" autocomplete="tel" /></label>
+        </div>
+        <div class="row">
+          <label>Website<input type="url" name="web" placeholder="https://" /></label>
+          <label>Rechtsform / Veranstalter laut Impressum<input name="rechtsform" placeholder="z. B. Einzelunternehmen, GmbH" /></label>
+        </div>
+
+        <h3>Deine Reise</h3>
+        <label>Titel der Reise<input name="titel" required /></label>
+        <div class="row">
+          <label>Art<select name="art" required><option value="">Bitte wählen</option>{arten.map((a) => <option>{a}</option>)}<option>Sonstiges</option></select></label>
+          <label>Land und Region<input name="ziel" required placeholder="z. B. Indien, Kerala" /></label>
+        </div>
+        <div class="row">
+          <label>Termine<input name="termine" required placeholder="z. B. 12.–19.04.2027, 04.–11.10.2027" /></label>
+          <label>Preis pro Person<input name="preis" required placeholder="z. B. 1.450 € im DZ, 1.650 € im EZ" /></label>
+        </div>
+        <label>Beschreibung<textarea name="beschreibung" required placeholder="Was erleben die Gäste? Wie sieht ein typischer Tag aus? Was ist inklusive?"></textarea></label>
+        <label>Link zu Fotos und weiteren Infos<input type="url" name="fotos" placeholder="https://" /></label>
+        <label class="check"><input type="checkbox" name="sicherung" /> <span>Für Pauschalreisen habe ich eine Insolvenzabsicherung (Sicherungsschein).</span></label>
+        <label class="check"><input type="checkbox" name="rechte" required /> <span>Ich habe die Rechte an den Texten und Fotos, die ich einreiche.</span></label>
+        <label class="check"><input type="checkbox" name="bedingungen" required /> <span>Ich akzeptiere die <a href="/partnerbedingungen/">Partnerbedingungen</a> mit {site.provision} % Provision auf Buchungen, die über {site.name} zustande kommen, und die <a href="/datenschutz/">Datenschutzhinweise</a>.</span></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <button class="btn" type="submit">Angebot einreichen</button>
+        <p class="form-status" hidden></p>
+      </form>
+    </div>
+  </section>
+  <FormScript />
+</Base>
+
+<style>
+  .lead { font-size: 1.15rem; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
+  .big { font-family: var(--serif); font-size: 2.6rem; color: var(--teal); margin: 0; }
+  .center { text-align: center; margin-top: 24px; }
+  @media (max-width: 700px) { .facts { grid-template-columns: 1fr; } }
+  .steps li { margin-bottom: .8em; }
+  .form h3 { margin: 12px 0 0; }
+</style>

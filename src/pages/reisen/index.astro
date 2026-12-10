@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import { reisen, monate } from '../../data/reisen';
+import { arten } from '../../data/site';
+const ziele = [...new Set(reisen.map((r) => r.ziel))].sort();
+const alleMonate = [...new Set(reisen.flatMap(monate))].sort();
+const mName = (m: string) => new Date(m + '-15').toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+---
+<Base title="Spirituelle Reisen finden" description="Alle spirituellen Reisen und Retreats auf Deutsch: Pilgerreisen, Yoga, Meditation, Ayurveda und mehr.">
+  <section class="section">
+    <div class="wrap">
+      <h1>Spirituelle Reisen finden</h1>
+      <p class="muted">Alle Angebote sind auf Deutsch begleitet. Du fragst direkt beim Anbieter an – kostenlos und unverbindlich.</p>
+      <form class="filters" id="filter" aria-label="Reisen filtern">
+        <label>Art<select name="art"><option value="">Alle</option>{arten.map((a) => <option>{a}</option>)}</select></label>
+        <label>Ziel<select name="ziel"><option value="">Alle</option>{ziele.map((z) => <option>{z}</option>)}</select></label>
+        <label>Monat<select name="monat"><option value="">Alle</option>{alleMonate.map((m) => <option value={m}>{mName(m)}</option>)}</select></label>
+        <label>Preis bis<select name="preis"><option value="">Egal</option><option value="1000">1.000 €</option><option value="2000">2.000 €</option><option value="3000">3.000 €</option><option value="5000">5.000 €</option></select></label>
+      </form>
+      <p class="muted count" id="count" aria-live="polite"></p>
+      <div class="grid" id="liste">{reisen.map((r) => <Card r={r} />)}</div>
+      <div class="note" id="leer" hidden>Für diese Auswahl gibt es gerade keine Reise. Probier einen anderen Filter – es kommen laufend neue Angebote dazu.</div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('filter') as HTMLFormElement;
+  const cards = [...document.querySelectorAll<HTMLElement>('#liste .card')];
+  const count = document.getElementById('count')!;
+  const leer = document.getElementById('leer')!;
+  const params = new URLSearchParams(location.search);
+  for (const [k, v] of params) { const el = form.elements.namedItem(k) as HTMLSelectElement | null; if (el) el.value = v; }
+  function apply() {
+    const f = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    let n = 0;
+    for (const c of cards) {
+      const d = c.dataset;
+      const show = (!f.art || d.arten!.split('|').includes(f.art)) && (!f.ziel || d.ziel === f.ziel)
+        && (!f.monat || d.monate!.split('|').includes(f.monat)) && (!f.preis || Number(d.preis) <= Number(f.preis));
+      c.hidden = !show; if (show) n++;
+    }
+    count.textContent = n === 1 ? '1 Reise' : `${n} Reisen`;
+    leer.hidden = n > 0;
+    const q = new URLSearchParams(Object.entries(f).filter(([, v]) => v));
+    history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
+  }
+  form.addEventListener('change', apply);
+  apply();
+</script>
+
+<style>
+  .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0 8px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
+  .filters label { display: grid; gap: 4px; font-size: .8rem; font-weight: 600; color: var(--muted); }
+  .filters select { font: 1rem var(--sans); padding: 9px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  @media (max-width: 720px) { .filters { grid-template-columns: 1fr 1fr; } }
+  .count { margin: 12px 0 18px; font-size: .92rem; }
+  .card[hidden] { display: none; }
+</style>

@@ -1,0 +1,23 @@
+---
+import { type Reise, preisAb, euro, monate } from '../data/reisen';
+interface Props { r: Reise }
+const { r } = Astro.props;
+const naechster = r.termine[0];
+const monat = new Date(naechster.von + 'T12:00:00').toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+---
+<a class="card" href={`/reisen/${r.slug}/`}
+   data-arten={r.arten.join('|')} data-ziel={r.ziel} data-monate={monate(r).join('|')} data-preis={preisAb(r)} data-dauer={r.dauerTage}>
+  <img src={`/img/${r.bilder[0]}.jpg`} alt="" loading="lazy" width="800" height="600" />
+  <div class="card-body">
+    <div class="meta">
+      {r.arten.slice(0, 2).map((a) => <span class="tag">{a}</span>)}
+      {r.anbieter.eigenesAngebot && <span class="tag own" title="Angebot des Portalbetreibers">Eigenes Angebot</span>}
+    </div>
+    <h3>{r.titel}</h3>
+    <div class="meta">
+      <span>{r.ziel} · {r.region}</span><span>{r.dauerTage} Tage</span><span>ab {monat}</span>
+    </div>
+    <p class="muted" style="margin:0;font-size:.95rem">{r.kurz.length > 150 ? r.kurz.slice(0, 147).replace(/\s\S*$/, '') + ' …' : r.kurz}</p>
+    <p class="price">ab {euro(preisAb(r))} <small>p. P. im Doppelzimmer</small></p>
+  </div>
+</a>
