@@ -7,10 +7,12 @@ interface Props {
   loading?: 'lazy' | 'eager'; fetchpriority?: 'high' | 'low' | 'auto'; class?: string;
 }
 const { name, alt, sizes = '100vw', loading = 'lazy', fetchpriority, class: cls, ...rest } = Astro.props;
-const [w, h] = (masse as Record<string, [number, number]>)[name] ?? [1600, 900];
-const klein = Math.min(800, w);
-const srcset = w > 800 ? `/img/${name}-800.webp ${klein}w, /img/${name}.webp ${w}w` : `/img/${name}.webp ${w}w`;
+// Bild noch nicht mit scripts/bilder.mjs verarbeitet? Dann das Original-JPG ausliefern (kein kaputtes Bild).
+const bekannt = (masse as Record<string, [number, number]>)[name];
+const [w, h] = bekannt ?? [1600, 900];
+const srcset = !bekannt ? undefined : w > 800 ? `/img/${name}-800.webp 800w, /img/${name}.webp ${w}w` : `/img/${name}.webp ${w}w`;
+const src = !bekannt ? `/img/${name}.jpg` : `/img/${name}${w > 800 ? '-800' : ''}.webp`;
 ---
-<img src={`/img/${name}${w > 800 ? '-800' : ''}.webp`} srcset={srcset} sizes={sizes} alt={alt}
+<img src={src} srcset={srcset} sizes={sizes} alt={alt}
   width={w} height={h} loading={loading} decoding={loading === 'eager' ? 'auto' : 'async'}
   fetchpriority={fetchpriority} class={cls} {...rest} />
