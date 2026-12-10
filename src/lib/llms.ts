@@ -11,13 +11,13 @@ export const ratgeber = () =>
 
 export const kopf = () => `# ${site.name}
 
-> ${site.name} (${site.domain}) ist ein deutschsprachiges Verzeichnis spiritueller Reisen und Retreats: Pilgerreisen, Ayurveda, Meditation und Stille, Yoga. Jede Reise steht mit festen Terminen, klaren Preisen, Leistungen und der Begleitsprache auf der Seite. Reisende fragen kostenlos und unverbindlich direkt beim Veranstalter an. ${site.name} vermittelt nur den Kontakt; Vertragspartner ist der jeweilige Veranstalter. Bei eigenen, als „Eigenes Angebot“ gekennzeichneten Reisen ist die ${site.betreiber.firma} Veranstalterin, angeboten werden sie von MyPalmLeaf; die ${site.betreiber.firma} betreibt auch ${site.name}.
+> ${site.name} (${site.domain}) ist ein deutschsprachiges Verzeichnis spiritueller Reisen und Retreats: Pilgerreisen, Ayurveda, Meditation und Stille, Yoga. Jede Reise steht mit festen Terminen, klaren Preisen, Leistungen und der Begleitsprache auf der Seite. Reisende fragen kostenlos und unverbindlich direkt beim Veranstalter an. ${site.name} vermittelt nur den Kontakt; Vertragspartner ist der jeweilige Veranstalter. Bei eigenen, als „Eigenes Angebot“ gekennzeichneten Reisen (Marke MyPalmLeaf) ist die ${site.veranstalterEigen.firma}, ${site.veranstalterEigen.ort}, ${site.veranstalterEigen.land}, Veranstalterin. Hinter MyPalmLeaf und ${site.name} steht Stephan Oesterreicher.
 
 Betreiber: ${site.betreiber.firma}, ${site.betreiber.strasse}, ${site.betreiber.ort}, ${site.betreiber.land}. Geschäftsführer: Stephan Oesterreicher. Kontakt: ${site.betreiber.email}. Stand: ${new Date().toISOString().slice(0, 10)}.
 Grundsätze: keine Heilversprechen, Begleitsprache bei jeder Reise angegeben, Reihenfolge nach Reisedatum (keine gekaufte Platzierung), Anbieter zahlen ${site.provision} % Provision nur bei Buchung; für Reisende ist die Vermittlung kostenlos.`;
 
 const reiseZeile = (r: Reise) =>
-  `- [${r.titel}](${B}/reisen/${r.slug}/): ${r.dauerTage} Tage, ${r.region} (${r.ziel}), ab ${euro(preisAb(r))} p. P., Termine ${r.termine.map((t) => `${datum(t.von)}–${datum(t.bis)}`).join(', ')}, Begleitsprache ${r.sprachen.join('/')}${r.gruppeMax ? `, max. ${r.gruppeMax} Personen` : ''}, Veranstalter ${r.anbieter.eigenesAngebot ? `${site.betreiber.firma}, Angebot von ${r.anbieter.name}` : r.anbieter.name}.`;
+  `- [${r.titel}](${B}/reisen/${r.slug}/): ${r.dauerTage} Tage, ${r.region} (${r.ziel}), ab ${euro(preisAb(r))} p. P., Termine ${r.termine.map((t) => `${datum(t.von)}–${datum(t.bis)}`).join(', ')}, Begleitsprache ${r.sprachen.join('/')}${r.gruppeMax ? `, max. ${r.gruppeMax} Personen` : ''}, Veranstalter ${r.anbieter.eigenesAngebot ? `${site.veranstalterEigen.firma} (Tallinn), Marke ${r.anbieter.name}` : r.anbieter.name}.`;
 
 export function kurzfassung() {
   return `${kopf()}

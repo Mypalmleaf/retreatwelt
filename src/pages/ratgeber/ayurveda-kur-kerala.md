@@ -52,7 +52,7 @@ quellen:
 ---
 Kerala wirbt für sich als „Home of Ayurveda“, als Heimat des Ayurveda. Wer dort eine Ayurveda-Kur macht, sucht meist mehr als eine Massage im Hotel: ein paar Wochen Ruhe, einen festen Rhythmus, ärztliche Begleitung und die klassische ayurvedische Ausleitungskur Panchakarma. Damit aus diesem Wunsch eine gute Erfahrung wird, helfen ein paar klare Antworten. Was passiert bei Panchakarma? Wie lange solltest du bleiben? Was kostet das, wann fährst du am besten, und woran erkennst du ein Zentrum, dem du vertrauen kannst?
 
-Vorab ein offenes Wort: Retreatwelt wird von der Svaha UG betrieben, die selbst eine Ayurveda-Kur in Kerala veranstaltet. Wir nennen sie unten als eines von mehreren Preisbeispielen und sagen offen, was wir für unser eigenes Angebot nicht geprüft haben.
+Vorab ein offenes Wort: Hinter Retreatwelt und MyPalmLeaf steht Stephan Oesterreicher, und unter der Marke MyPalmLeaf gibt es selbst eine Ayurveda-Kur in Kerala (Veranstalter: Conscious Innovation Lab OÜ, Tallinn). Wir nennen sie unten als eines von mehreren Preisbeispielen und sagen offen, was wir für unser eigenes Angebot nicht geprüft haben.
 
 ## Eine Panchakarma-Kur hat drei Phasen: Vorbereitung, Ausleitung, Nachsorge
 
@@ -70,7 +70,7 @@ Eine Panchakarma-Kur dauert laut Techniker Krankenkasse meist mehrere Wochen. Da
 
 Anbieter in Kerala sehen das ähnlich. In der Beschreibung des Kurhauses Kalari Rasayana beim Reiseanbieter sonnenklar.TV heißt es, du solltest dir für eine erfolgreiche Kur mindestens 14 Tage Zeit nehmen, und bietet manche Programme erst ab 21 Nächten an. Das Somatheeram verkauft sein Kurpaket über einen deutschen Veranstalter mit 13 Nächten. Ein Wochenende im Spa ist etwas anderes, auch wenn dort ebenfalls von Ayurveda die Rede ist.
 
-Rechne außerdem die Anreisetage zur Kurdauer dazu. Beim Retreat der Svaha UG zum Beispiel ist der erste Tag zum Ankommen da, die Anwendungen beginnen am zweiten.
+Rechne außerdem die Anreisetage zur Kurdauer dazu. Beim Retreat von MyPalmLeaf zum Beispiel ist der erste Tag zum Ankommen da, die Anwendungen beginnen am zweiten.
 
 ## So sieht ein typischer Kurtag aus
 
@@ -82,7 +82,7 @@ Die Tage verlaufen in den meisten Zentren ruhig und wiederholen sich. Das ist ge
 - **Essen:** vegetarische ayurvedische Vollpension, in manchen Häusern nach einem individuellen Ernährungsplan.
 - **Viel Ruhe:** Ausflüge sind während der Kur in manchen Häusern bewusst nicht vorgesehen.
 
-Beim Retreat am See bei Trivandrum, das die Svaha UG veranstaltet, sieht das so aus: Am zweiten Tag stellt der Ayurveda-Arzt nach einer Pulsdiagnose das persönliche Panchakarma-Programm zusammen. Danach gibt es täglich ein Arztgespräch, in der zweiten Hälfte kommen Yoga und Pranayama dazu. Ob das Programm zu dir passt, klärt der Ayurveda-Arzt vor Ort. Ob das Zentrum eine aktuelle Klassifizierung von Kerala Tourism hat, haben wir für diesen Artikel nicht geprüft.
+Beim Retreat am See bei Trivandrum, das MyPalmLeaf anbietet, sieht das so aus: Am zweiten Tag stellt der Ayurveda-Arzt nach einer Pulsdiagnose das persönliche Panchakarma-Programm zusammen. Danach gibt es täglich ein Arztgespräch, in der zweiten Hälfte kommen Yoga und Pranayama dazu. Ob das Programm zu dir passt, klärt der Ayurveda-Arzt vor Ort. Ob das Zentrum eine aktuelle Klassifizierung von Kerala Tourism hat, haben wir für diesen Artikel nicht geprüft.
 
 ## Was kostet eine Ayurveda-Kur in Kerala? Ab etwa 1.755 bis ab 7.490 Euro ohne Flug
 
@@ -92,9 +92,9 @@ Die Preise reichen weit auseinander. Entscheidend sind Dauer, Zimmer, Saison und
 |---|---|---|---|---|
 | Somatheeram Ayurveda Resort bei Kovalam, über einen deutschen Veranstalter | 13 Nächte | ab 1.755 € (Mai bis September 2027) bis ab 2.145 € (Dezember 2026 bis März 2027) im Doppelzimmer, Einzelzimmer ab 2.080 bis ab 2.730 € (Standardzimmer) | Transfers, ayurvedische Vollpension, Arzt, Anwendungen und Medizin nach Verordnung, Yoga und Meditation | 135–165 € |
 | Kalari Rasayana bei Paravur, über einen deutschen Reiseanbieter | 14 Nächte, Februar/März 2027 | ab 7.490 € | Angebot „Hotel“; was genau im Preis steckt, nennt der Anbieter dort nicht. Laut Hausbeschreibung: Bio-Vollpension, Arztgespräche, täglich 2–3 Stunden Anwendungen, Transfer | ab 535 € |
-| Ayurveda-Retreat am See bei Trivandrum (Veranstalter Svaha UG) | 15 Nächte (14 im Zentrum, 1 im Ashram), 30.01.–14.02.2027 | 4.500 €, gleich im Einzel- und Doppelzimmer | Unterkunft, alle Mahlzeiten, Panchakarma-Programm, Arztgespräche, Transfers, eine Nacht im Amritapuri-Ashram | 300 € |
+| Ayurveda-Retreat am See bei Trivandrum (MyPalmLeaf, Veranstalter Conscious Innovation Lab OÜ) | 15 Nächte (14 im Zentrum, 1 im Ashram), 30.01.–14.02.2027 | 4.500 €, gleich im Einzel- und Doppelzimmer | Unterkunft, alle Mahlzeiten, Panchakarma-Programm, Arztgespräche, Transfers, eine Nacht im Amritapuri-Ashram | 300 € |
 
-Dazu kommen Flug, Visum, eine Auslandskrankenversicherung und Trinkgelder. Bei Kalari Rasayana kostet eine deutsche Übersetzung im Arztgespräch extra, laut Anbieter etwa 100 US-Dollar pro Gespräch. Die Begleitung beim Retreat der Svaha UG ist auf Englisch.
+Dazu kommen Flug, Visum, eine Auslandskrankenversicherung und Trinkgelder. Bei Kalari Rasayana kostet eine deutsche Übersetzung im Arztgespräch extra, laut Anbieter etwa 100 US-Dollar pro Gespräch. Die Begleitung beim Retreat von MyPalmLeaf ist auf Englisch.
 
 Zwei Dinge fallen auf. Erstens macht die Saison viel aus: Im Somatheeram ist die Zeit von Mai bis September im Doppelzimmer rund 390 Euro günstiger als Dezember bis März. Zweitens steckt im Preis pro Nacht sehr Unterschiedliches, von der Gruppengröße bis zur Ausstattung. Wie du Angebote fair vergleichst, liest du im Ratgeber [Was kostet ein Retreat?](/ratgeber/retreat-kosten/).
 
@@ -134,10 +134,10 @@ Und noch etwas gehört zur Ehrlichkeit: Die wissenschaftliche Grundlage ist dün
 
 ## Vor der Abreise: Gesundheit klären und das richtige Visum wählen
 
-**Sprich zuerst mit deiner Ärztin oder deinem Arzt.** Ayurveda ersetzt keine ärztliche Behandlung. Das NCCIH rät ausdrücklich, ayurvedische Behandlungen nicht als Grund zu nehmen, einen Arztbesuch aufzuschieben, und bei bestehenden Erkrankungen vorher mit dem behandelnden Arzt zu sprechen. Die Gesundheitsbehörde von Victoria ergänzt: Setz verordnete Medikamente nicht ohne Rücksprache ab und erzähl deiner Ärztin oder deinem Arzt von der ayurvedischen Behandlung. Für das Retreat der Svaha UG gilt zum Beispiel: In der Schwangerschaft und bei akuten Erkrankungen wird es nicht empfohlen.
+**Sprich zuerst mit deiner Ärztin oder deinem Arzt.** Ayurveda ersetzt keine ärztliche Behandlung. Das NCCIH rät ausdrücklich, ayurvedische Behandlungen nicht als Grund zu nehmen, einen Arztbesuch aufzuschieben, und bei bestehenden Erkrankungen vorher mit dem behandelnden Arzt zu sprechen. Die Gesundheitsbehörde von Victoria ergänzt: Setz verordnete Medikamente nicht ohne Rücksprache ab und erzähl deiner Ärztin oder deinem Arzt von der ayurvedischen Behandlung. Für das Retreat von MyPalmLeaf gilt zum Beispiel: In der Schwangerschaft und bei akuten Erkrankungen wird es nicht empfohlen.
 
 **Visum:** Das offizielle e-Visa-Portal Indiens führt ein e-Medical-Visum für Ayush-Zwecke, also für Behandlungen nach den indischen Medizinsystemen wie Ayurveda. Dafür brauchst du unter anderem ein Schreiben der Klinik auf ihrem Briefkopf mit dem (voraussichtlichen) Aufnahmedatum. Kläre vor dem Antrag mit deinem Zentrum, welche Visumart zu deinem Aufenthalt passt, und beantrage es nur über die offizielle Seite. Alles zu Antrag, Fristen und Gebühren steht im Ratgeber [Pilgerreise nach Indien](/ratgeber/pilgerreise-indien/).
 
 ## Eine begleitete Ayurveda-Kur am See
 
-Wenn du nicht allein suchen möchtest: Im Januar und Februar 2027 veranstaltet die Svaha UG (Angebot von MyPalmLeaf) eine Reise für eine kleine Gruppe von höchstens acht Gästen ins Sarvaram Ayurveda Centre bei Trivandrum, ein rund 100 Jahre altes Kerala-Haus an einem See. Zum Programm gehören ein eigener Ayurveda-Arzt, ein persönliches Panchakarma-Programm und zum Abschluss eine Nacht im Amritapuri-Ashram von Amma. Alle Leistungen und Termine findest du beim [Ayurveda-Retreat in Kerala](/reisen/ayurveda-retreat-kerala-panchakarma/).
+Wenn du nicht allein suchen möchtest: Im Januar und Februar 2027 veranstaltet die Conscious Innovation Lab OÜ aus Tallinn unter der Marke MyPalmLeaf eine Reise für eine kleine Gruppe von höchstens acht Gästen ins Sarvaram Ayurveda Centre bei Trivandrum, ein rund 100 Jahre altes Kerala-Haus an einem See. Zum Programm gehören ein eigener Ayurveda-Arzt, ein persönliches Panchakarma-Programm und zum Abschluss eine Nacht im Amritapuri-Ashram von Amma. Alle Leistungen und Termine findest du beim [Ayurveda-Retreat in Kerala](/reisen/ayurveda-retreat-kerala-panchakarma/).
