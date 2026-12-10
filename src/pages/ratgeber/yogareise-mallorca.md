@@ -3,6 +3,7 @@ layout: ../../layouts/Ratgeber.astro
 title: "Yogareise nach Mallorca: beste Reisezeit, Regionen, Kosten und worauf du achten solltest"
 description: "Yogareise nach Mallorca: Klimadaten für jeden Monat, die passenden Regionen, echte Preise für eine Yogawoche und worauf du vor der Buchung achten solltest."
 datum: "2026-12-10"
+geaendert: "2026-12-10"
 lesezeit: 7
 reihenfolge: 6
 reisenArt: "Yoga-Retreat"
@@ -15,6 +16,23 @@ quellen:
   - "yogaroom+ Caroline Wirth: Yoga Retreat Mallorca 2027 – https://yogaroom.carolinewirth.de/yoga-retreat-mallorca-2027"
   - "Mallorca Magazin: Der Balearen-Regierung kommen Zweifel an ihrem Plan, die Ökosteuer zu erhöhen (06.02.2026) – https://www.mallorcamagazin.com/nachrichten/politik/2026/02/06/148171/der-balearen-regierung-kommen-zweifel-ihrem-plan-die-okosteuer-erhohen.html"
   - "Bundesministerium der Justiz: § 651t BGB (Vorauszahlungen bei Pauschalreisen) – https://www.gesetze-im-internet.de/bgb/__651t.html"
+kurz:
+  - "Frühling und Herbst sind die angenehmste Zeit für Yoga auf Mallorca. Im Mai liegen die Höchstwerte am Flughafen Palma im Mittel bei <strong>23,7 °C</strong>."
+  - "Eine Yogawoche mit sieben Nächten, Unterkunft, Programm und Verpflegung kostet etwa <strong>1.400 bis 2.000 Euro</strong> pro Person, ohne Flug (Stand Dezember 2026)."
+  - "Im Juli und August liegen die Höchstwerte im Mittel bei <strong>über 31 °C</strong>. Yoga im Freien geht dann eher früh am Morgen und spät am Abend."
+  - "Kläre vor der Buchung, welche Mahlzeiten und ob Transfer und Übernachtungssteuer (Ecotasa) im Preis enthalten sind."
+  - "Mit einem Pass oder Ausweis aus Deutschland, Österreich oder der Schweiz brauchst du <strong>kein Visum</strong>."
+faq:
+  - frage: "Wie viele Yogaeinheiten hat eine Yogawoche auf Mallorca?"
+    antwort: "Bei mehreren Angeboten im Artikel sind es zwei Einheiten am Tag, eine am Morgen und eine am Nachmittag oder frühen Abend. Auf einer der Fincas dauern sie jeweils etwa anderthalb Stunden."
+  - frage: "Was ist die Ecotasa auf Mallorca?"
+    antwort: "Eine Übernachtungssteuer der Balearen. Ihre Höhe hängt von Unterkunft und Saison ab. Frag, ob sie im Preis enthalten ist oder vor Ort dazukommt."
+  - frage: "In welchem Monat regnet es auf Mallorca am meisten?"
+    antwort: "Laut den Mittelwerten des spanischen Wetterdienstes AEMET ist der Oktober der regenreichste Monat, mit 62 mm am Flughafen Palma. September und Oktober sind noch warm, bringen aber mehr Regen als das Frühjahr."
+  - frage: "Wie weit ist es von einer Finca in der Inselmitte zum Flughafen?"
+    antwort: "Von Montuïri sind es laut den Anbietern etwa 30 Minuten mit dem Auto zum Flughafen und ähnlich weit zum Strand."
+  - frage: "Was passiert, wenn ich eine Yogawoche storniere?"
+    antwort: "Das regelt jedes Angebot anders, die Stornoregeln unterscheiden sich erheblich. Lies sie vor der Buchung genau. Eine Reiserücktrittsversicherung kann sinnvoll sein."
 ---
 Morgens Yoga auf der Terrasse einer Finca, mittags ein Ausflug ans Meer, abends Stille. Mallorca ist ein naheliegendes Ziel für eine Yogareise: kurzer Flug, viel Sonne, und es gibt zahlreiche Angebote auf Fincas. Gleichzeitig unterscheiden sich die Angebote stark, beim Preis genauso wie bei dem, was du dafür bekommst.
 

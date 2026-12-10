@@ -89,10 +89,9 @@ function veranstalter(r: Reise) {
 
 export function reiseLd(r: Reise) {
   const url = abs(`/reisen/${r.slug}/`);
-  const heute = new Date().toISOString().slice(0, 10);
+  // Keine availability: Die Reisen sind nur auf Anfrage, „InStock“ wäre irreführend.
   const angebot = (preis: number, name: string, von: string) => ({
     '@type': 'Offer', name, price: preis, priceCurrency: 'EUR', url: `${url}#anfrage`,
-    availability: von < heute ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
     validThrough: von, eligibleRegion: ['DE', 'AT', 'CH'], seller: veranstalter(r),
   });
   const preise = r.termine.flatMap((t) => [t.preisDZ, t.preisEZ ?? t.preisDZ]);

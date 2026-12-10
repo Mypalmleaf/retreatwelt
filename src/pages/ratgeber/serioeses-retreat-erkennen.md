@@ -3,6 +3,7 @@ layout: ../../layouts/Ratgeber.astro
 title: "Seriöses Retreat erkennen: 10 Prüffragen vor der Buchung"
 description: "Seriöses Retreat erkennen: 10 Prüffragen zu Veranstalter, Sicherungsschein, Anzahlung, Storno, Heilversprechen, Leitung und versteckten Kosten."
 datum: "2026-12-10"
+geaendert: "2026-12-10"
 lesezeit: 8
 reihenfolge: 0
 reisenArt: "Pilgerreise"
@@ -19,6 +20,23 @@ quellen:
   - "vzbv: BGH-Urteil vom 09.12.2014, X ZR 85/12, Anzahlung von 20 Prozent – https://www.vzbv.de/urteile/anzahlung-von-20-prozent-auf-den-reisepreis"
   - "BDYoga: Ausbildung Yogalehrer/in BDY/EYU – https://www.yoga.de/yoga-lehrausbildungen/yogalehrer-bdy-eyu/"
   - "Yoga Alliance: 200-Hour Standards – https://www.yogaalliance.org/content/200-hour-standards"
+kurz:
+  - "<strong>Erst Sicherungsschein, dann Überweisung:</strong> Bei einer Pauschalreise darf der Veranstalter vor Reiseende nur kassieren, wenn dein Geld abgesichert ist (§ 651t BGB)."
+  - "Laut BGH sind in Geschäftsbedingungen mehr als <strong>20 Prozent</strong> direkt nach der Buchung nur in begründeten Ausnahmefällen zulässig, der Rest frühestens 30 Tage vor Reisebeginn."
+  - "Ein Retreat kann rechtlich eine Pauschalreise sein, auch wenn das Wort nirgends steht. Dann stehen dir Formblatt, Insolvenzabsicherung und Sicherungsschein zu."
+  - "Bei online gebuchten Pauschalreisen gibt es <strong>kein 14-tägiges Widerrufsrecht</strong>. Zurücktreten kannst du vor Reisebeginn trotzdem jederzeit, gegen eine angemessene Entschädigung."
+  - "Seriöse Anbieter nennen Vertragspartner, Gruppengröße, Leitung und Preisbestandteile klar und beschreiben, was ihr tut, nicht, was es mit Sicherheit bewirkt."
+faq:
+  - frage: "Was muss im Impressum eines Retreat-Anbieters stehen?"
+    antwort: "Nach § 5 Digitale-Dienste-Gesetz unter anderem Name und Anschrift, bei Firmen auch Rechtsform und vertretungsberechtigte Person, eine E-Mail-Adresse sowie gegebenenfalls Registernummer und Umsatzsteuer-ID. Gibt es nur ein Kontaktformular und eine Handynummer, ist das ein deutliches Warnsignal."
+  - frage: "Was passiert, wenn der Veranstalter das Retreat absagt?"
+    antwort: "Wegen zu weniger Anmeldungen darf er nur absagen, wenn das im Vertrag steht: bei Reisen über sechs Tage spätestens 20 Tage vor Beginn, bei zwei bis sechs Tagen spätestens sieben Tage vorher. Zahlungen muss er dann spätestens innerhalb von 14 Tagen zurückerstatten."
+  - frage: "Kann ich ein Retreat kostenlos stornieren?"
+    antwort: "Bei einer Pauschalreise kannst du vor Reisebeginn jederzeit zurücktreten. Der Veranstalter darf dann eine angemessene Entschädigung verlangen, oft gestaffelt nach Zeitpunkt. Keine Entschädigung darf er bei unvermeidbaren, außergewöhnlichen Umständen am Reiseziel verlangen, die die Reise erheblich beeinträchtigen."
+  - frage: "Welche Ausbildung sollte eine Yogalehrerin haben?"
+    antwort: "Die Spanne reicht von 200-Stunden-Grundausbildungen nach Standards der Yoga Alliance bis zur vierjährigen Ausbildung zur Yogalehrerin BDY/EYU. Frag, wo sie gelernt hat und wie oft sie solche Gruppen schon begleitet hat."
+  - frage: "Wie groß sollte eine Retreat-Gruppe sein?"
+    antwort: "Eine feste Regel gibt es nicht. Manche Anbieter von Pilgerreisen, Visionssuchen oder Yogawochen nennen eine Obergrenze von zwölf Personen. Frag nach der maximalen Teilnehmerzahl und nach der Zahl der Begleitpersonen."
 ---
 Ein Retreat buchst du selten nebenbei. Du gibst Geld, Urlaubstage und oft auch ein Stück Vertrauen, weil du dich auf etwas Inneres einlassen willst. Umso wichtiger ist, dass das Drumherum solide ist. Die gute Nachricht: Ob ein Angebot seriös ist, erkennst du an wenigen, sachlichen Punkten. Dafür brauchst du kein Bauchgefühl, nur die richtigen Fragen.
 

@@ -3,6 +3,7 @@ layout: ../../layouts/Ratgeber.astro
 title: "Navagraha: die neun Planetentempel bei Kumbakonam – Bedeutung, Reihenfolge, Tipps"
 description: "Navagraha-Tempel bei Kumbakonam: welcher Tempel zu welchem Planeten gehört, wo sie liegen, wie du die Reihenfolge planst und was du wissen solltest."
 datum: "2026-12-10"
+geaendert: "2026-12-10"
 lesezeit: 7
 bild: "05-temples26030"
 bildAlt: "Tempel in Tamil Nadu"
@@ -18,6 +19,23 @@ quellen:
   - "Deccan Chronicle, Ban on Mobile Phones in Temples Comes Into Effect (01.09.2026) – https://www.deccanchronicle.com/amp/southern-states/tamil-nadu/ban-on-mobile-phones-in-temples-come-into-effect-rs-5-deposit-fee-at-designated-entrance-counters-1983931"
   - "LawBeat, Non-Hindus Displaying Religious Markers Cannot Enter Even Premises Of Agamic Temples In TN – https://lawbeat.in/amp/news-updates/non-hindus-displaying-religious-markers-cannot-enter-even-premises-of-agamic-temples-in-tn-madras-high-court-1647634"
   - "India Meteorological Department, Nordost-Monsun Tamil Nadu (Bericht 2022) – https://mausam.imd.gov.in/chennai/mcdata/ne_monsoon_2022.pdf"
+kurz:
+  - "Die neun Navagraha-Tempel rund um Kumbakonam sind je einem der neun „Planeten“ zugeordnet: Sonne, Mond, Mars, Merkur, Jupiter, Venus, Saturn, Rahu und Ketu."
+  - "Alle neun an einem Tag sind möglich, aber anstrengend. Angenehmer sind <strong>drei bis vier Tage</strong>."
+  - "Eine allgemein verbindliche Reihenfolge gibt es nicht. Plan nach der Geografie; wer mit der Sonne beginnen möchte, startet in Suryanar Kovil."
+  - "Kumbakonam eignet sich als Basis für mehrere Nächte. Die nächsten Flughäfen sind Trichy und Chennai, Trichy ist näher."
+  - "Du musst nicht an Astrologie glauben: Die Tempel sind alte, lebendige Orte des Gebets mit einer ganz eigenen Atmosphäre."
+faq:
+  - frage: "Was sind Rahu und Ketu?"
+    antwort: "Keine Himmelskörper, sondern die beiden Mondknoten, also die Punkte, an denen sich die Bahnen von Sonne und Mond am Himmel kreuzen. In der indischen Überlieferung gelten sie dennoch als eigene Kräfte."
+  - frage: "Welcher Navagraha-Tempel gehört zum Saturn?"
+    antwort: "Der Dharbaranyeswarar-Tempel in Thirunallar, etwa 5 km von Karaikal. Samstag ist der Tag des Saturn. Dann kommen besonders viele Gläubige, plan also mehr Zeit ein."
+  - frage: "Wann haben die Navagraha-Tempel geöffnet?"
+    antwort: "Viele öffnen früh morgens, schließen mittags für einige Stunden und öffnen am späten Nachmittag wieder. Ein Beispiel aus Kumbakonam: 6 bis 12.30 Uhr und 16 bis 21 Uhr. Die Zeiten unterscheiden sich von Tempel zu Tempel und an Festtagen."
+  - frage: "Was ist eine Archana?"
+    antwort: "Ein Priester rezitiert die Namen der Gottheit und bringt deine Gaben dar, oft auch mit deinem Namen."
+  - frage: "Wofür ist Vaitheeswaran Koil bekannt?"
+    antwort: "Hier, am Tempel des Mars, wird Shiva als Vaidyanathar verehrt, als göttlicher Arzt. Der Ort ist außerdem bekannt für die Palmblattlesung, die in Tamil Nadu eine lange Tradition hat."
 ---
 Rund um die alte Tempelstadt Kumbakonam in Tamil Nadu liegen neun Tempel, von denen jeder einem der neun „Planeten“ der indischen Tradition zugeordnet ist. Zusammen heißen sie Navagraha-Tempel, von Sanskrit *nava* (neun) und *graha* (Planet, wörtlich etwa „der Ergreifende“). Seit Jahrhunderten pilgern Menschen aus ganz Indien zu allen neun. In diesem Ratgeber erfährst du, was die Navagraha in der Tradition bedeuten, welcher Tempel zu welchem Planeten gehört, wie du die Besuche sinnvoll ordnest und was du vor Ort beachten solltest.
 
