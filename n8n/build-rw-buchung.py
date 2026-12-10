@@ -73,9 +73,11 @@ const idem = s(b.idempotenz, 80).replace(/[^A-Za-z0-9-]/g, '');
 if (idem.length < 6) return nein('idempotenz');
 const jetzt = new Date();
 const nr = 'RW-' + jetzt.toISOString().slice(2, 10).replace(/-/g, '') + '-' + idem.replace(/-/g, '').slice(0, 6).toUpperCase();
-const eur = (n) => n.toLocaleString('de-DE') + ' €';
+// n8n-Task-Runner: kein URLSearchParams, evtl. keine Locale-Daten – darum von Hand.
+const eur = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
 const dt = (iso) => iso.split('-').reverse().join('.');
-const f = new URLSearchParams();
+const teile = [];
+const f = { set: (k, v) => teile.push(encodeURIComponent(k) + '=' + encodeURIComponent(String(v))) };
 f.set('mode', 'payment');
 f.set('locale', 'de');
 f.set('customer_email', email);
@@ -92,7 +94,7 @@ f.set('success_url', `${origin}/buchung/danke/?nr=${nr}&bezahlt=1&session_id={CH
 f.set('cancel_url', `${origin}/reisen/${reise.slug}/buchen/?termin=${t.von}&p=${p}&zimmer=${zimmer}&abgebrochen=1`);
 const idemKey = ['rw', idem, reise.slug, t.von, p, zimmer, encodeURIComponent(email)].join('_').slice(0, 250);
 return [{ json: {
-  ok: true, nr, idemKey, stripeForm: f.toString(),
+  ok: true, nr, idemKey, stripeForm: teile.join('&'),
   buchung: { buchungsnr: nr, zeit: jetzt.toISOString(), status: 'offen', reise: reise.slug, titel: reise.titel, anbieter: reise.anbieter, test: !!reise.test,
     termin: t.von, bis: t.bis, personen: p, zimmer, reisende, gesamtpreis: gesamt, gebuehr, rest, provisionProzent: P.provisionProzent,
     kontakt: { vorname, nachname, email, telefon: s(b.telefon, 40), strasse: s(b.strasse, 120), plz: s(b.plz, 12), ort: s(b.ort, 80), land: s(b.land, 40) },
