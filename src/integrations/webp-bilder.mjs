@@ -28,9 +28,15 @@ export default function webpBilder() {
             n++;
             // Kleine Darstellung oder ausdrücklich die 800er-Fassung: nur die kleine WebP-Datei.
             if (m[1].endsWith('-800') || (breite && breite <= 800) || echt <= 800) return tag.replace(m[0], ` src="/img/${klein}"`);
-            const sizes = /\ssizes=/.test(tag) ? '' : ` sizes="${breite >= 1600 ? '100vw' : `(max-width: 800px) 100vw, ${breite}px`}"`;
+            // Ohne width-Angabe (z. B. Galerie, Breite kommt aus CSS) nie "0px" schreiben: Browser setzen das Bild dann auf
+            // 0 px Eigenbreite und malen nichts (Fehler 10.12.2026, leere Fotogalerie auf allen Reiseseiten am Desktop).
+            const desktop = breite >= 1600 ? '100vw' : breite > 0 ? `${breite}px` : '50vw';
+            const sizes = /\ssizes=/.test(tag) ? '' : ` sizes="${desktop === '100vw' ? '100vw' : `(max-width: 800px) 100vw, ${desktop}`}"`;
             return tag.replace(m[0], ` src="/img/${klein}" srcset="/img/${klein} 800w, /img/${gross} ${echt}w"${sizes}`);
           });
+          // Wächter: ein sizes-Wert mit 0px macht Bilder unsichtbar → Build abbrechen statt still kaputt ausliefern.
+          const kaputt = neu.match(/\ssizes="[^"]*\b0px[^"]*"/);
+          if (kaputt) throw new Error(`webp-bilder: unsichtbares Bild (sizes mit 0px) in ${datei}: ${kaputt[0]}`);
           if (neu !== alt) writeFileSync(datei, neu);
         }
         logger.info(`${n} Bilder auf WebP umgestellt`);
