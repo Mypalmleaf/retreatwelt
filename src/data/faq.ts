@@ -32,7 +32,7 @@ export function reiseFaq(r: Reise): Frage[] {
   f.push({
     frage: 'Wer veranstaltet die Reise?',
     antwort: r.anbieter.eigenesAngebot
-      ? `Veranstalterin ist die ${site.betreiber.firma} mit ihrer Marke ${r.anbieter.name}. Die ${site.betreiber.firma} betreibt auch ${site.name}; deshalb ist die Reise als „Eigenes Angebot“ gekennzeichnet.`
+      ? `Veranstalterin ist die ${site.betreiber.firma}; angeboten wird die Reise von ${r.anbieter.name}. Die ${site.betreiber.firma} betreibt auch ${site.name}; deshalb ist die Reise als „Eigenes Angebot“ gekennzeichnet.`
       : `Veranstalter ist ${r.anbieter.name}. ${site.name} stellt nur den Kontakt her und ist nicht Vertragspartner der Reise.`,
   });
   f.push({

@@ -16,7 +16,7 @@ export const themen: Thema[] = [
       'Du fragst kostenlos und unverbindlich direkt beim Veranstalter an. Er ist dein Vertragspartner; wir stellen nur den Kontakt her.',
     ],
     filter: { art: 'Pilgerreise' },
-    ratgeber: ['pilgerreise-indien', 'fuenf-elemente-tempel-suedindien', 'navagraha-tempel-kumbakonam', 'tiruvannamalai-arunachala', 'serioeses-retreat-erkennen'],
+    ratgeber: ['pilgerreise-indien', 'fuenf-elemente-tempel-suedindien', 'navagraha-tempel-kumbakonam', 'tiruvannamalai-arunachala', 'palmblattbibliothek-indien-besuchen', 'serioeses-retreat-erkennen'],
   },
   {
     slug: 'indien',
@@ -28,6 +28,6 @@ export const themen: Thema[] = [
       'Hier findest du begleitete Reisen nach Indien, vor allem zu den großen Tempeln Südindiens, und ein Ayurveda-Retreat in Kerala. Bei jeder Reise steht, in welcher Sprache sie begleitet wird. Du fragst kostenlos und unverbindlich direkt beim Veranstalter an.',
     ],
     filter: { ziel: 'Indien' },
-    ratgeber: ['pilgerreise-indien', 'fuenf-elemente-tempel-suedindien', 'navagraha-tempel-kumbakonam', 'tiruvannamalai-arunachala'],
+    ratgeber: ['pilgerreise-indien', 'ayurveda-kur-kerala', 'palmblattbibliothek-indien-besuchen', 'fuenf-elemente-tempel-suedindien', 'navagraha-tempel-kumbakonam', 'tiruvannamalai-arunachala'],
   },
 ];

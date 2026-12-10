@@ -53,7 +53,7 @@ const termineText = r.termine.map((t) => `${datum(t.von)} – ${datum(t.bis)}`).
           <div><dt>Wo</dt><dd>{r.region}, {r.ziel}</dd></div>
           {r.gruppeMax && <div><dt>Gruppe</dt><dd>höchstens {r.gruppeMax} Personen</dd></div>}
           <div><dt>Begleitsprache</dt><dd>{sprachText}</dd></div>
-          <div><dt>Veranstalter</dt><dd>{r.anbieter.eigenesAngebot ? `${site.betreiber.firma}, Marke ${r.anbieter.name}` : r.anbieter.name}</dd></div>
+          <div><dt>Veranstalter</dt><dd>{r.anbieter.eigenesAngebot ? `${site.betreiber.firma}, Angebot von ${r.anbieter.name}` : r.anbieter.name}</dd></div>
           <div><dt>Anfrage</dt><dd>kostenlos und unverbindlich</dd></div>
         </dl>
       </section>
