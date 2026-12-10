@@ -1,11 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { brotkrumen, SITE_ID } from '../../lib/seo';
 const seiten = Object.values(import.meta.glob('./*.md', { eager: true })) as any[];
 const liste = seiten
   .map((s) => ({ url: s.url, ...s.frontmatter }))
   .sort((a, b) => (a.reihenfolge ?? 99) - (b.reihenfolge ?? 99));
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Ratgeber: spirituelle Reisen und Retreats', url: 'https://retreatwelt.de/ratgeber/', inLanguage: 'de-DE', isPartOf: { '@id': SITE_ID },
+  mainEntity: { '@type': 'ItemList', numberOfItems: liste.length, itemListElement: liste.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(a.url.endsWith('/') ? a.url : a.url + '/', 'https://retreatwelt.de').href, name: a.title })) },
+}, brotkrumen([{ name: 'Ratgeber', pfad: '/ratgeber/' }])];
 ---
-<Base title="Ratgeber: spirituelle Reisen und Retreats" description="Ehrliche Ratgeber zu Pilgerreisen, Schweigeretreats, Yogareisen und Visionssuche: was dich erwartet, was es kostet und woran du ein seriöses Angebot erkennst.">
+<Base jsonld={ld} title="Ratgeber: spirituelle Reisen und Retreats" description="Ehrliche Ratgeber zu Pilgerreisen, Schweigeretreats, Yogareisen und Visionssuche: was dich erwartet, was es kostet und woran du ein seriöses Angebot erkennst.">
   <section class="section"><div class="wrap narrow prose">
     <h1>Ratgeber</h1>
     <p class="lead">Was dich auf einer spirituellen Reise erwartet, was sie kostet und woran du ein seriöses Angebot erkennst. Ehrlich beschrieben, ohne Heilversprechen.</p>

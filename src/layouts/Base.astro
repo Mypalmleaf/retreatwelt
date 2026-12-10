@@ -1,9 +1,17 @@
 ---
 import { site } from '../data/site';
-interface Props { title?: string; description?: string; bild?: string }
-const { title, description = site.claim, bild } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : `${site.name} – ${site.claim}`;
+import masse from '../data/bildmasse.json';
+import { organisation, website } from '../lib/seo';
+// jsonld: strukturierte Daten der Seite (siehe src/lib/seo.ts). typ: og:type. noindex: Seite nicht in Suchmaschinen.
+interface Props { title?: string; description?: string; bild?: string; jsonld?: object[]; typ?: 'website' | 'article'; noindex?: boolean }
+const { title, description = site.claim, bild, jsonld = [], typ = 'website', noindex = false } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} – Spirituelle Reisen und Retreats, ehrlich beschrieben`;
 const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
+const ogBild = bild ? new URL(`/img/${bild}.jpg`, Astro.site).href : new URL('/logo.png', Astro.site).href;
+// Organisation und WebSite stehen auf der Startseite; andere Seiten verweisen per @id darauf.
+const alleLd = path === '/' ? [organisation(), website(), ...jsonld] : jsonld;
+const ogMasse = bild ? ((masse as Record<string, number[]>)[bild] ?? [1600, 900]) : [512, 512];
 const nav = [
   { href: '/reisen/', label: 'Reisen finden' },
   { href: '/ratgeber/', label: 'Ratgeber' },
@@ -19,10 +27,21 @@ const nav = [
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content={typ} />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:url" content={canonical} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
-  {bild && <meta property="og:image" content={new URL(`/img/${bild}.jpg`, Astro.site).href} />}
+  <meta property="og:image" content={ogBild} />
+  <meta property="og:image:width" content={String(ogMasse[0])} />
+  <meta property="og:image:height" content={String(ogMasse[1])} />
+  <meta name="twitter:card" content={bild ? 'summary_large_image' : 'summary'} />
+  <link rel="alternate" type="text/plain" title="Kurzinfo für KI-Assistenten" href="/llms.txt" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  {alleLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>

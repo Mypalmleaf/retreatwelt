@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+import { faqSeite, brotkrumen } from '../lib/seo';
 const faq = [
   ['Kostet mich die Anfrage etwas?', 'Nein. Für Reisende ist die Anfrage und die Vermittlung kostenlos. Du zahlst nur den Reisepreis an den Anbieter – genauso viel wie bei einer direkten Buchung.'],
   ['Bei wem buche ich?', `Direkt beim Anbieter. Er ist dein Vertragspartner und Veranstalter der Reise. ${site.name} stellt nur den Kontakt her.`],
@@ -9,8 +10,9 @@ const faq = [
   ['Wie verdient ihr Geld?', `Anbieter zahlen uns eine Provision von ${site.provision} %, wenn über uns eine Buchung zustande kommt. Das macht die Reise für dich nicht teurer.`],
   ['Was passiert mit meinen Daten?', 'Deine Anfrage geht an den Anbieter der Reise und in Kopie an uns, damit wir die Vermittlung nachvollziehen können. Mehr nicht. Details stehen in der Datenschutzerklärung.'],
 ];
+const ld = [faqSeite(faq.map(([frage, antwort]) => ({ frage, antwort }))), brotkrumen([{ name: "So funktioniert's", pfad: '/so-funktionierts/' }])];
 ---
-<Base title="So funktioniert's" description={`So funktioniert ${site.name}: Reise finden, unverbindlich anfragen, direkt beim Anbieter buchen.`}>
+<Base jsonld={ld} title="So funktioniert's" description={`So funktioniert ${site.name}: Reise finden, unverbindlich anfragen, direkt beim Anbieter buchen.`}>
   <section class="section">
     <div class="wrap narrow prose">
       <h1>So funktioniert's</h1>

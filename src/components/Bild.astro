@@ -1,0 +1,16 @@
+---
+// Responsives Bild: WebP in 800 und 1600 px (erzeugt mit scripts/bilder.mjs), echte Maße gegen Layout-Sprünge.
+// Ein <img> ohne <picture>-Hülle, damit vorhandene CSS-Selektoren (z. B. .gallery img:first-child) weiter greifen.
+import masse from '../data/bildmasse.json';
+interface Props {
+  name: string; alt: string; sizes?: string;
+  loading?: 'lazy' | 'eager'; fetchpriority?: 'high' | 'low' | 'auto'; class?: string;
+}
+const { name, alt, sizes = '100vw', loading = 'lazy', fetchpriority, class: cls, ...rest } = Astro.props;
+const [w, h] = (masse as Record<string, [number, number]>)[name] ?? [1600, 900];
+const klein = Math.min(800, w);
+const srcset = w > 800 ? `/img/${name}-800.webp ${klein}w, /img/${name}.webp ${w}w` : `/img/${name}.webp ${w}w`;
+---
+<img src={`/img/${name}${w > 800 ? '-800' : ''}.webp`} srcset={srcset} sizes={sizes} alt={alt}
+  width={w} height={h} loading={loading} decoding={loading === 'eager' ? 'auto' : 'async'}
+  fetchpriority={fetchpriority} class={cls} {...rest} />

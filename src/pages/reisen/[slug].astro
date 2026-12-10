@@ -3,14 +3,31 @@ import Base from '../../layouts/Base.astro';
 import FormScript from '../../components/FormScript.astro';
 import { reisen, type Reise, euro, datum, preisAb } from '../../data/reisen';
 import { site } from '../../data/site';
+import Bild from '../../components/Bild.astro';
+import { reiseFaq } from '../../data/faq';
+import { reiseRatgeber, standardRatgeber } from '../../data/verlinkung';
+import { reiseLd, brotkrumen, faqSeite, reiseBeschreibung } from '../../lib/seo';
 export function getStaticPaths() {
   return reisen.map((r) => ({ params: { slug: r.slug }, props: { r } }));
 }
 const { r } = Astro.props as { r: Reise };
+const faq = reiseFaq(r);
+const alleArtikel = Object.values(import.meta.glob('../ratgeber/*.md', { eager: true })) as any[];
+const artikel = (reiseRatgeber[r.slug] ?? standardRatgeber)
+  .map((s) => alleArtikel.find((a) => a.url?.replace(/\/$/, '').endsWith(`/ratgeber/${s}`)))
+  .filter(Boolean);
+const themaLink = r.arten.includes('Pilgerreise') ? { href: '/pilgerreisen/', name: 'Pilgerreisen' } : r.ziel === 'Indien' ? { href: '/indien/', name: 'Reisen nach Indien' } : null;
+const ld = [
+  reiseLd(r),
+  brotkrumen([{ name: 'Reisen', pfad: '/reisen/' }, ...(themaLink ? [{ name: themaLink.name, pfad: themaLink.href }] : []), { name: r.titel, pfad: `/reisen/${r.slug}/` }]),
+  faqSeite(faq),
+];
+const sprachText = r.sprachen.join(' und ');
+const termineText = r.termine.map((t) => `${datum(t.von)} – ${datum(t.bis)}`).join(' · ');
 ---
-<Base title={r.titel} description={r.kurz} bild={r.bilder[0]}>
+<Base title={r.titel} description={reiseBeschreibung(r)} bild={r.bilder[0]} jsonld={ld}>
   <section class="wrap head">
-    <p class="crumbs"><a href="/reisen/">Reisen</a> › {r.ziel} › {r.region}</p>
+    <p class="crumbs"><a href="/reisen/">Reisen</a> › {themaLink ? <a href={themaLink.href}>{r.ziel}</a> : r.ziel} › {r.region}</p>
     <h1>{r.titel}</h1>
     <div class="meta">
       <span>{r.dauerTage} Tage</span>{r.gruppeMax && <span>max. {r.gruppeMax} Personen</span>}<span>{r.sprachen.join(', ')}</span><span>Anbieter: {r.anbieter.name}</span>
@@ -18,7 +35,7 @@ const { r } = Astro.props as { r: Reise };
   </section>
 
   <section class="wrap gallery">
-    {r.bilder.slice(0, 5).map((b, i) => <img src={`/img/${b}.jpg`} alt={i === 0 ? `${r.titel} – ${r.region}` : `Eindruck ${i + 1} der Reise ${r.titel}`} loading="eager" fetchpriority={i === 0 ? 'high' : 'auto'} />)}
+    {r.bilder.slice(0, 5).map((b, i) => <Bild name={b} alt={i === 0 ? `${r.titel} – ${r.region}` : `Eindruck ${i + 1} der Reise ${r.titel}`} sizes={i === 0 ? '(max-width: 760px) 100vw, 60vw' : '(max-width: 760px) 50vw, 25vw'} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />)}
   </section>
 
   <section class="wrap layout">
@@ -27,6 +44,19 @@ const { r } = Astro.props as { r: Reise };
         <p class="note">Transparenz: Diese Reise ist ein Angebot von {r.anbieter.name}, das wie {site.name} von der {site.betreiber.firma} betrieben wird.</p>
       )}
       <p class="lead">{r.kurz}</p>
+      <section class="blick" aria-labelledby="blick-h">
+        <h2 id="blick-h">Auf einen Blick</h2>
+        <dl>
+          <div><dt>Preis</dt><dd>ab {euro(preisAb(r))} p. P.</dd></div>
+          <div><dt>Dauer</dt><dd>{r.dauerTage} Tage</dd></div>
+          <div><dt>{r.termine.length === 1 ? 'Termin' : 'Termine'}</dt><dd>{termineText}</dd></div>
+          <div><dt>Wo</dt><dd>{r.region}, {r.ziel}</dd></div>
+          {r.gruppeMax && <div><dt>Gruppe</dt><dd>höchstens {r.gruppeMax} Personen</dd></div>}
+          <div><dt>Begleitsprache</dt><dd>{sprachText}</dd></div>
+          <div><dt>Veranstalter</dt><dd>{r.anbieter.eigenesAngebot ? `${site.betreiber.firma}, Marke ${r.anbieter.name}` : r.anbieter.name}</dd></div>
+          <div><dt>Anfrage</dt><dd>kostenlos und unverbindlich</dd></div>
+        </dl>
+      </section>
       {r.hinweis && <p class="note">{r.hinweis}</p>}
       {r.beschreibung.map((p) => <p>{p}</p>)}
 
@@ -54,6 +84,19 @@ const { r } = Astro.props as { r: Reise };
 
       <h2>Über den Anbieter</h2>
       <p>{r.anbieter.ueber}</p>
+
+      <h2>Häufige Fragen</h2>
+      <div class="faq">{faq.map((f) => <details><summary>{f.frage}</summary><p>{f.antwort}</p></details>)}</div>
+
+      {artikel.length > 0 && (
+        <>
+          <h2>Gut vorbereitet reisen</h2>
+          <ul class="mehr">
+            {artikel.map((a) => <li><a href={a.url.endsWith('/') ? a.url : a.url + '/'}>{a.frontmatter.title}</a></li>)}
+            {themaLink && <li><a href={themaLink.href}>Alle {themaLink.name} im Überblick</a></li>}
+          </ul>
+        </>
+      )}
     </div>
 
     <aside class="side" id="anfrage">
@@ -114,4 +157,13 @@ const { r } = Astro.props as { r: Reise };
   .side h2 { font-size: 1.3rem; margin-top: .3em; }
   .price { font-size: 1.1rem; margin: 0; }
   .price strong { font-size: 1.6rem; font-family: var(--serif); }
+  .blick { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 20px; margin: 8px 0 20px; }
+  .blick h2 { font-size: 1.15rem; margin: 0 0 8px; }
+  .blick dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 20px; margin: 0; }
+  .blick dt { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .blick dd { margin: 0; font-weight: 600; }
+  .faq details { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 8px; }
+  .faq summary { font-weight: 600; cursor: pointer; }
+  .faq details p { margin: 8px 0 0; }
+  .mehr li { margin-bottom: .4em; }
 </style>

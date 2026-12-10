@@ -1,0 +1,139 @@
+// Strukturierte Daten (JSON-LD) für Google, Bing und KI-Assistenten.
+// Alles wird aus den vorhandenen Daten erzeugt – keine Angabe, die nicht auch sichtbar auf der Seite steht.
+import { site } from '../data/site';
+import { type Reise, preisAb } from '../data/reisen';
+
+export const BASIS = 'https://retreatwelt.de';
+export const ORG_ID = `${BASIS}/#organisation`;
+export const SITE_ID = `${BASIS}/#website`;
+export const STEPHAN_ID = `${BASIS}/ueber-uns/#stephan`;
+// Stand der Seiten ohne eigenes Datum (für sitemap lastmod). Bei inhaltlichen Änderungen hochsetzen.
+export const STAND = '2026-12-10';
+
+const abs = (pfad: string) => new URL(pfad, BASIS).href;
+export const bildUrl = (name: string) => abs(`/img/${name}.jpg`);
+
+export function organisation() {
+  const b = site.betreiber;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': ORG_ID,
+    name: site.name,
+    legalName: b.firma,
+    url: `${BASIS}/`,
+    logo: { '@type': 'ImageObject', url: abs('/logo.png'), width: 512, height: 512 },
+    description: 'Verzeichnis spiritueller Reisen und Retreats auf Deutsch: Pilgerreisen, Ayurveda, Meditation, Yoga. Retreatwelt vermittelt den Kontakt zum Veranstalter; bei eigenen Angeboten ist die Svaha UG Veranstalterin.',
+    email: b.email,
+    address: { '@type': 'PostalAddress', streetAddress: b.strasse, postalCode: b.ort.split(' ')[0], addressLocality: b.ort.split(' ').slice(1).join(' '), addressCountry: 'DE' },
+    founder: { '@id': STEPHAN_ID },
+    areaServed: ['DE', 'AT', 'CH'],
+    knowsLanguage: 'de',
+  };
+}
+
+export function website() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': SITE_ID,
+    name: site.name,
+    alternateName: site.domain,
+    url: `${BASIS}/`,
+    inLanguage: 'de-DE',
+    description: site.claim,
+    publisher: { '@id': ORG_ID },
+  };
+}
+
+export function stephan() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': STEPHAN_ID,
+    name: 'Stephan Oesterreicher',
+    jobTitle: 'Gründer',
+    image: abs('/img/stephan.jpg'),
+    url: abs('/ueber-uns/'),
+    worksFor: { '@id': ORG_ID },
+    sameAs: ['https://mypalmleaf.com/'],
+  };
+}
+
+export type Krume = { name: string; pfad: string };
+export function brotkrumen(krumen: Krume[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Startseite', pfad: '/' }, ...krumen].map((k, i) => ({
+      '@type': 'ListItem', position: i + 1, name: k.name, item: abs(k.pfad),
+    })),
+  };
+}
+
+export type Frage = { frage: string; antwort: string };
+export function faqSeite(fragen: Frage[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: fragen.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })),
+  };
+}
+
+// Veranstalter: bei eigenen Angeboten die Svaha UG (Marke des Anbieters), sonst der Anbieter selbst.
+function veranstalter(r: Reise) {
+  return r.anbieter.eigenesAngebot
+    ? { '@type': 'Organization', name: site.betreiber.firma, brand: { '@type': 'Brand', name: r.anbieter.name }, url: `${BASIS}/` }
+    : { '@type': 'Organization', name: r.anbieter.name, ...(r.anbieter.web ? { url: r.anbieter.web } : {}) };
+}
+
+export function reiseLd(r: Reise) {
+  const url = abs(`/reisen/${r.slug}/`);
+  const heute = new Date().toISOString().slice(0, 10);
+  const angebot = (preis: number, name: string, von: string) => ({
+    '@type': 'Offer', name, price: preis, priceCurrency: 'EUR', url: `${url}#anfrage`,
+    availability: von < heute ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
+    validThrough: von, eligibleRegion: ['DE', 'AT', 'CH'], seller: veranstalter(r),
+  });
+  const preise = r.termine.flatMap((t) => [t.preisDZ, t.preisEZ ?? t.preisDZ]);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TouristTrip',
+    '@id': `${url}#reise`,
+    name: r.titel,
+    description: `${r.kurz} Dauer: ${r.dauerTage} Tage. Begleitsprache: ${r.sprachen.join(', ')}.${r.gruppeMax ? ` Höchstens ${r.gruppeMax} Personen.` : ''}`,
+    url,
+    image: r.bilder.slice(0, 3).map(bildUrl),
+    touristType: r.arten,
+    provider: veranstalter(r),
+    itinerary: {
+      '@type': 'ItemList',
+      numberOfItems: r.verlauf.length,
+      itemListElement: r.verlauf.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: `${t.tag}: ${t.titel}`, description: t.text })),
+    },
+    offers: {
+      '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: Math.min(...preise), highPrice: Math.max(...preise),
+      offerCount: r.termine.length, url: `${url}#anfrage`,
+    },
+    subTrip: r.termine.map((t) => ({
+      '@type': 'Trip',
+      name: `${r.titel} (${t.von} bis ${t.bis})`,
+      departureTime: t.von,
+      arrivalTime: t.bis,
+      offers: t.preisEZ && t.preisEZ !== t.preisDZ
+        ? [angebot(t.preisDZ, 'Doppelzimmer, Preis pro Person', t.von), angebot(t.preisEZ, 'Einzelzimmer', t.von)]
+        : [angebot(t.preisDZ, 'Preis pro Person', t.von)],
+    })),
+  };
+}
+
+// Gesamtpreis-Spanne für die Kurzbeschreibung in Suchergebnissen
+export const preisText = (r: Reise) => `ab ${preisAb(r).toLocaleString('de-DE')} €`;
+
+// Meta-Description für Reiseseiten: harte Fakten zuerst (Dauer, Region, Preis), dann der Kurztext; max. ~160 Zeichen.
+export function reiseBeschreibung(r: Reise) {
+  const kopf = `${r.dauerTage} Tage ${r.region}, ${preisText(r)} p. P.${r.gruppeMax ? `, max. ${r.gruppeMax} Personen` : ''}. `;
+  const rest = 158 - kopf.length;
+  const kurz = r.kurz.length <= rest ? r.kurz : r.kurz.slice(0, rest - 2).replace(/\s\S*$/, '') + ' …';
+  return kopf + kurz;
+}

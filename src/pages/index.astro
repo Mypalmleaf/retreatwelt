@@ -3,10 +3,11 @@ import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import { reisen } from '../data/reisen';
 import { site, arten } from '../data/site';
+import Bild from '../components/Bild.astro';
 ---
 <Base bild="01-temples26009">
   <section class="hero">
-    <img class="hero-bg" src="/img/01-temples26009.jpg" alt="" />
+    <Bild class="hero-bg" name="01-temples26009" alt="" sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="wrap hero-in">
       <p class="eyebrow light">Pilgerreisen · Retreats · Auszeiten</p>
       <h1>Reisen, die nach innen führen.</h1>
@@ -52,7 +53,7 @@ import { site, arten } from '../data/site';
         <p>Trag dein Angebot kostenlos ein. Keine Grundgebühr, keine Laufzeit – nur {site.provision} % Provision, wenn über uns tatsächlich gebucht wird.</p>
         <a class="btn" href="/fuer-anbieter/">Angebot eintragen</a>
       </div>
-      <img src="/img/16-web009.jpg" alt="" loading="lazy" />
+      <Bild name="16-web009" alt="" sizes="(max-width: 760px) 100vw, 50vw" />
     </div>
   </section>
 </Base>
