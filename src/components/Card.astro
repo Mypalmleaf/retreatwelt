@@ -3,21 +3,25 @@ import { type Reise, preisAb, euro, monate, zeitraum, klein } from '../data/reis
 interface Props { r: Reise }
 const { r } = Astro.props;
 const naechster = r.termine[0];
+// „Keine Vorauszahlung“ nur, wo die Reisedaten es festlegen (Zahlung erst nach der Reise).
+const ohneVorkasse = r.buchung?.modus === 'buchen_ohne_vorkasse';
 ---
 <a class="card rcard" href={`/reisen/${r.slug}/`}
-   data-arten={r.arten.join('|')} data-ziel={r.ziel} data-monate={monate(r).join('|')} data-preis={preisAb(r)} data-dauer={r.dauerTage}>
+   data-arten={r.arten.join('|')} data-ziel={r.ziel} data-monate={monate(r).join('|')} data-preis={preisAb(r)} data-dauer={r.dauerTage} data-sprachen={r.sprachen.join('|')}>
   <div class="card-media">
     <img src={`/img/${klein(r.bilder[0])}.jpg`} alt={`${r.titel} – ${r.region}, ${r.ziel}`} loading="lazy" width="800" height="600" />
     <span class="chip">{r.arten[0]}</span>
+    {ohneVorkasse && <span class="chip badge">Keine Vorauszahlung</span>}
   </div>
   <div class="card-body">
     <p class="card-date">{zeitraum(naechster)}{r.termine.length > 1 && ' · weitere Termine'}</p>
     <h3>{r.titel}</h3>
     <p class="card-facts">{r.dauerTage} Tage · {r.region}, {r.ziel}{r.gruppeMax && ` · max. ${r.gruppeMax} Personen`}</p>
+    <p class="card-lang">Begleitung auf {r.sprachen.join(' und ')}</p>
     <p class="card-by">{r.anbieter.eigenesAngebot ? `Eigenes Angebot · ${r.anbieter.name}` : `Veranstalter: ${r.anbieter.name}`}</p>
   </div>
   <div class="card-foot">
-    <p class="card-price">ab {euro(preisAb(r))} <small>p. P. im DZ</small></p>
+    <p class="card-price">ab {euro(preisAb(r))} <small>p. P. im DZ, Gesamtpreis</small></p>
     <span class="link-arrow" aria-hidden="true">Ansehen</span>
   </div>
 </a>
@@ -32,6 +36,8 @@ const naechster = r.termine[0];
   .rcard { border: 0; }
   .rcard h3 { font-weight: 500; font-size: 1.35rem; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .card-facts { color: var(--ink-2); font-size: 1rem; }
+  .badge { left: auto; right: 12px; background: var(--teal); color: #fff; }
+  .card-lang { color: var(--teal); font-weight: 600; font-size: .95rem; }
   .card-by { color: var(--ink-2); font-size: var(--fs-small); }
   .card-foot { margin-top: auto; padding: 16px 22px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 6px; }
   .card-price { margin: 0; font: 600 1.35rem var(--serif); }

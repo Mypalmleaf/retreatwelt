@@ -38,6 +38,9 @@ import { veranstalterDerReise, veranstalterFuer } from '../../data/site';
 const vListe = veranstalterDerReise(r.termine);
 const veranstText = vListe.length === 1 ? vListe[0].kurz : r.termine.map((t) => `Termin ${new Date(t.von).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}: ${veranstalterFuer(t.von).kurz}`).join('; ');
 const veranstLang = vListe.length === 1 ? `${vListe[0].firma}, ${vListe[0].strasse}, ${vListe[0].ort}, ${vListe[0].land}` : r.termine.map((t) => { const v = veranstalterFuer(t.von); return `Termin ${new Date(t.von).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}: ${v.firma}, ${v.strasse}, ${v.ort}, ${v.land}`; }).join('; ');
+import { aufEinenBlick, passtZuDir } from '../../lib/steckbrief';
+const blick = aufEinenBlick(r);
+const passt = passtZuDir(r);
 ---
 <Base title={r.titel} description={reiseBeschreibung(r)} bild={r.bilder[0]} jsonld={ld}>
   <div class="top-block">
@@ -63,6 +66,10 @@ const veranstLang = vListe.length === 1 ? `${vListe[0].firma}, ${vListe[0].stras
 
   <section class="wrap layout">
     <div class="main">
+      <section class="blick" aria-labelledby="blick-h">
+        <h2 id="blick-h">Auf einen Blick</h2>
+        <dl>{blick.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </section>
       <p class="lead">{r.kurz}</p>
       {r.beschreibung.map((p) => <p>{p}</p>)}
 
@@ -75,6 +82,12 @@ const veranstLang = vListe.length === 1 ? `${vListe[0].firma}, ${vListe[0].stras
           </ul>
         </div>
       )}
+
+      <section class="passt" aria-labelledby="passt-h">
+        <h2 id="passt-h">Passt die Reise zu dir?</h2>
+        <ul class="yes">{passt.ja.map((x) => <li>{x}</li>)}</ul>
+        {passt.nein.length > 0 && <><p class="passt-nein">Eher nicht das Richtige, wenn …</p><ul class="no">{passt.nein.map((x) => <li>{x}</li>)}</ul></>}
+      </section>
 
       <h2>Reiseverlauf</h2>
       <ol class="days">
@@ -104,9 +117,23 @@ const veranstLang = vListe.length === 1 ? `${vListe[0].firma}, ${vListe[0].stras
         ? <p class="muted small">Veranstalter dieser Reise (Marke {r.anbieter.name}): {veranstLang}. Es gelten die Reisebedingungen des Veranstalters.</p>
         : <p class="muted small">Es gelten die Reisebedingungen des Veranstalters. {site.name} vermittelt nur den Kontakt und ist nicht Vertragspartner der Reise.</p>}
 
+      {r.leitung && r.leitung.length > 0 && <>
+        <h2>Deine Begleitung</h2>
+        {r.leitung.map((l) => (
+          <div class="host">
+            {l.foto && <img src={`/img/${l.foto}.jpg`} alt={l.fotoAlt ?? l.name} loading="lazy" width="160" height="160" />}
+            <div>
+              <p class="host-name"><strong>{l.name}</strong><br /><span class="muted">{l.rolle}</span></p>
+              <p>{l.bio}</p>
+              <p class="small muted">Sprachen: {l.sprachen.join(', ')}</p>
+            </div>
+          </div>
+        ))}
+      </>}
+
       <h2>Über den Anbieter</h2>
       <div class="host">
-        {r.anbieter.eigenesAngebot && <img src="/img/08-best091.jpg" alt="Stephan Oesterreicher, Reiseleiter" loading="lazy" width="160" height="160" />}
+        {r.anbieter.eigenesAngebot && !r.leitung && <img src="/img/08-best091.jpg" alt="Stephan Oesterreicher, Reiseleiter" loading="lazy" width="160" height="160" />}
         <p>{r.anbieter.ueber}</p>
       </div>
 
@@ -338,4 +365,13 @@ const veranstLang = vListe.length === 1 ? `${vListe[0].firma}, ${vListe[0].stras
   .faq summary { font-weight: 600; cursor: pointer; }
   .faq details p { margin: 8px 0 0; }
   .mehr li { margin-bottom: .4em; }
+  .blick { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 22px 8px; margin: 0 0 28px; }
+  .blick h2 { font-size: 1.2rem; margin: 0 0 10px; }
+  .blick dl { margin: 0; }
+  .blick dl > div { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .blick dt { font-weight: 600; color: var(--ink-2); }
+  .blick dd { margin: 0; }
+  @media (max-width: 480px) { .blick dl > div { grid-template-columns: 1fr; gap: 2px; } }
+  .passt-nein { font-weight: 600; margin: 14px 0 4px; }
+  .host-name { margin: 0 0 6px; }
 </style>

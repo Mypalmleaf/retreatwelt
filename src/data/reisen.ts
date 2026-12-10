@@ -4,6 +4,8 @@
 export type Termin = { von: string; bis: string; preisDZ: number; preisEZ?: number };
 export type Tag = { tag: string; titel: string; text: string };
 export type Anbieter = { name: string; ueber: string; eigenesAngebot: boolean; web?: string };
+// Wer die Gruppe begleitet (nur echte Angaben – kein Platzhalter).
+export type Leitung = { name: string; rolle: string; bio: string; sprachen: string[]; foto?: string; fotoAlt?: string };
 
 export type Reise = {
   slug: string;
@@ -26,6 +28,13 @@ export type Reise = {
   hinweis?: string;
   buchung?: Buchung; // fehlt = Anfrage
   nurVorschau?: boolean; // nur in Test-Builds (PUBLIC_BUCHUNG=1) sichtbar
+  // „Auf einen Blick“ und „Passt die Reise zu dir?“ – nur belegte Fakten aus Inserat/Anbieter.
+  essen?: string;
+  unterkunft?: string;
+  anforderung?: string;
+  passt?: string[];
+  nichtFuer?: string[];
+  leitung?: Leitung[];
 };
 
 // Buchungsmodus je Reise (Expertenrat 10.12.2026, 02-ux-booking.md):
@@ -49,6 +58,17 @@ const mpl: Anbieter = {
     'MyPalmLeaf bringt Menschen seit 2020 mit den spirituellen Traditionen Tamil Nadus zusammen – mit Kundinnen und Kunden in über 60 Ländern. Gründer Stephan Oesterreicher begleitet jede Gruppe persönlich, zusammen mit dem Team in Tamil Nadu.',
   eigenesAngebot: true,
 };
+
+const stephan: Leitung = {
+  name: 'Stephan Oesterreicher',
+  rolle: 'Gründer von MyPalmLeaf, begleitet die Gruppe persönlich',
+  bio: '2009 war Stephan zum ersten Mal in Südindien, in einer Bibliothek für Palmblattlesungen. Daraus ist MyPalmLeaf entstanden. Seit einigen Jahren begleitet er kleine Gruppen zu den alten Tempeln Tamil Nadus – zusammen mit dem Team vor Ort.',
+  sprachen: ['Deutsch', 'Englisch'],
+  foto: '08-best091',
+  fotoAlt: 'Stephan Oesterreicher, Reiseleiter',
+};
+const essenVeg = 'Vegetarisch, alle Mahlzeiten inklusive';
+const hotels = '4–5-Sterne-Hotels, Doppel- oder Einzelzimmer';
 
 const keineLesung =
   'Das ist eine begleitete Pilgerreise – Reisen, Tempel, Rituale. Eine Palmblattlesung ist nicht Teil der Reise und kann getrennt gebucht werden.';
@@ -151,6 +171,7 @@ export const alleReisen: Reise[] = [
     exklusive: exklusiv,
     termine: [{ von: '2027-01-18', bis: '2027-01-30', preisDZ: 3900, preisEZ: 4400 }],
     bedingungen: bedingungenMpl,
+    essen: essenVeg, unterkunft: hotels, anforderung: 'Viele Fahrten im klimatisierten Auto zwischen den Tempeln. Die 14 km um den Arunachala gehst du zu Fuß – oder fährst mit dem Auto.', leitung: [stephan],
     anbieter: mpl,
     hinweis: keineLesung,
     buchung: buchungMpl,
@@ -175,6 +196,7 @@ export const alleReisen: Reise[] = [
     exklusive: exklusiv,
     termine: [{ von: '2027-01-18', bis: '2027-01-25', preisDZ: 2200, preisEZ: 2500 }],
     bedingungen: bedingungenMpl,
+    essen: essenVeg, unterkunft: hotels, anforderung: 'Viele Fahrten im klimatisierten Auto zwischen den Tempeln. Die 14 km um den Arunachala gehst du zu Fuß – oder fährst mit dem Auto.', leitung: [stephan],
     anbieter: mpl,
     hinweis: keineLesung,
     buchung: buchungMpl,
@@ -199,6 +221,7 @@ export const alleReisen: Reise[] = [
     exklusive: exklusiv,
     termine: [{ von: '2027-01-24', bis: '2027-01-30', preisDZ: 2200, preisEZ: 2500 }],
     bedingungen: bedingungenMpl,
+    essen: essenVeg, unterkunft: hotels, anforderung: 'Viele Fahrten im klimatisierten Auto zwischen den neun Tempeln rund um Kumbakonam.', leitung: [stephan],
     anbieter: mpl,
     hinweis: keineLesung,
     buchung: buchungMpl,
@@ -239,6 +262,7 @@ export const alleReisen: Reise[] = [
     ],
     termine: [{ von: '2027-01-30', bis: '2027-02-14', preisDZ: 4500, preisEZ: 4500 }],
     bedingungen: bedingungenMplAnfrage,
+    essen: 'Vegetarische ayurvedische Küche, alle Mahlzeiten inklusive', unterkunft: '14 Nächte im Ayurveda-Zentrum am See, 1 Nacht im Amritapuri-Ashram', nichtFuer: ['In der Schwangerschaft und bei akuten Erkrankungen wird das Retreat nicht empfohlen. Sprich vorher mit deiner Ärztin oder deinem Arzt.'], leitung: [stephan],
     anbieter: mpl,
     hinweis:
       'Ayurveda ersetzt keine ärztliche Behandlung. Wenn du gesundheitliche Beschwerden hast, sprich bitte vor deiner Anfrage mit deiner Ärztin oder deinem Arzt. Ob das Programm zu dir passt, klärt der Ayurveda-Arzt vor Ort; in der Schwangerschaft und bei akuten Erkrankungen ist es nicht empfohlen. Der Preis ist im Einzel- und im Doppelzimmer gleich. Auf Wunsch kommt für eine Palmblattlesung ein Leser zu dir ins Zentrum, mit Übersetzung ins Deutsche oder Englische.',
@@ -282,6 +306,7 @@ export const alleReisen: Reise[] = [
       { von: '2027-02-20', bis: '2027-02-26', preisDZ: 2200, preisEZ: 2500 },
     ],
     bedingungen: bedingungenMplAnfrage,
+    essen: essenVeg, unterkunft: 'Hotels im Boutique-Stil, Doppel- oder Einzelzimmer', passt: ['Einen spirituellen Hintergrund brauchst du nicht – nur Offenheit.'], leitung: [stephan],
     anbieter: mpl,
     hinweis:
       'Die Lesung wird live ins Englische übersetzt, wenn möglich auch in deine Sprache; die Abschrift bekommst du in deiner Sprache. Selten wird ein Blatt in der ersten Sitzung nicht gefunden – dann sucht der Leser weiter.',
@@ -311,7 +336,11 @@ alleReisen.push({
   buchung: { modus: 'buchen_mit_gebuehr', restzahlungTageVorher: 30 },
   nurVorschau: true,
 });
-export const reisen: Reise[] = alleReisen.filter((r) => !r.nurVorschau || import.meta.env.PUBLIC_BUCHUNG === '1');
+// Reihenfolge überall = nächster Reisebeginn zuerst (so steht es in den Partnerbedingungen und auf „So arbeiten wir“).
+const ersterTermin = (r: Reise) => r.termine.map((t) => t.von).sort()[0];
+export const reisen: Reise[] = alleReisen
+  .filter((r) => !r.nurVorschau || import.meta.env.PUBLIC_BUCHUNG === '1')
+  .sort((a, b) => ersterTermin(a).localeCompare(ersterTermin(b)));
 
 export const preisAb = (r: Reise) => Math.min(...r.termine.map((t) => t.preisDZ));
 export const euro = (n: number) => n.toLocaleString('de-DE') + ' €';

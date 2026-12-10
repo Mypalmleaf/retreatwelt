@@ -1,0 +1,60 @@
+---
+// „Ist Retreatwelt seriös?“ – wer dahintersteht, wie wir prüfen, wie wir sortieren (§ 5b Abs. 2 UWG), wie wir Geld verdienen.
+// ENTWURF (Paket 2–9, Stephan „Ja, umsetzen“ 10.12.2026) – vor dem Livegang Stephans OK.
+import Base from '../layouts/Base.astro';
+import Orn from '../components/Orn.astro';
+import { site } from '../data/site';
+import { brotkrumen } from '../lib/seo';
+const b = site.betreiber, v1 = site.veranstalterEigen, v2 = site.veranstalterEigenNeu;
+const wechsel = site.wechselAb.split('-').reverse().join('.');
+const ld = [brotkrumen([{ name: 'So arbeiten wir', pfad: '/so-arbeiten-wir/' }])];
+---
+<Base title="Ist Retreatwelt seriös? So arbeiten wir" description="Wer hinter Retreatwelt steht, wie wir Angebote prüfen, wie die Reihenfolge entsteht und wie wir Geld verdienen – offen erklärt." jsonld={ld}>
+  <section class="section">
+    <div class="wrap narrow txt">
+      <p class="eyebrow">Ist Retreatwelt seriös?</p>
+      <h1>So arbeiten wir</h1>
+      <p class="lead">Du sollst wissen, mit wem du es zu tun hast. Deshalb steht hier alles, was du für eine gute Entscheidung brauchst – auch das, was nicht für uns spricht.</p>
+
+      <h2>Wer hinter Retreatwelt steht</h2>
+      <p>{site.name} betreibt die {b.firma}, {b.strasse}, {b.ort}. Geschäftsführer ist Stephan Oesterreicher, der auch MyPalmLeaf gegründet hat und selbst Gruppen auf Pilgerreisen in Südindien begleitet. <a href="/ueber-uns/">Mehr über Stephan</a> · <a href="/impressum/">Impressum</a></p>
+
+      <h2>Eigene Angebote sind gekennzeichnet</h2>
+      <p>Einige Reisen kommen von MyPalmLeaf, also von uns selbst. Sie tragen den Hinweis „Eigenes Angebot“. Veranstalter dieser Reisen ist bei Reisebeginn vor dem {wechsel} die {v1.firma} ({v1.ort}, {v1.land}), bei späteren Terminen die {v2.firma} ({v2.ort}). Bei jeder Reise steht, wer Veranstalter ist und damit dein Vertragspartner.</p>
+      <p>Bei allen anderen Angeboten ist der jeweilige Anbieter Veranstalter. {site.name} stellt den Kontakt her und ist nicht Vertragspartner der Reise.</p>
+
+      <h2>Wie wir Angebote prüfen</h2>
+      <p>Wir sehen uns jedes Angebot an, bevor es erscheint:</p>
+      <ul>
+        <li>Gibt es feste Termine und einen klaren Gesamtpreis?</li>
+        <li>Ist beschrieben, was inklusive ist – und was nicht?</li>
+        <li>Steht da, in welcher Sprache die Reise begleitet wird?</li>
+      </ul>
+      <p>Angebote mit Heilversprechen veröffentlichen wir nicht. Was wir nicht prüfen können, ist die Qualität vor Ort – deshalb sagen wir offen, was wir wissen und was nicht.</p>
+
+      <h2>Wie die Reihenfolge entsteht</h2>
+      <p>Die Reisen stehen nach dem nächsten Reisebeginn sortiert: Was zuerst losgeht, steht oben. Das ist das einzige Kriterium. Niemand kann sich eine bessere Platzierung kaufen, und eigene Angebote bekommen keinen Vorrang.</p>
+
+      <h2>Wie wir Geld verdienen</h2>
+      <p>Anbieter zahlen uns eine Provision von {site.provision} %, wenn über uns eine Buchung zustande kommt. Für dich wird die Reise dadurch nicht teurer: Der Preis bei uns ist nicht höher als auf der Website des Anbieters – dazu verpflichten sich alle Anbieter.</p>
+
+      <h2>Warum du bei uns nichts vorab zahlst</h2>
+      <p>Eine Anfrage über {site.name} ist kostenlos und unverbindlich – wir nehmen dafür kein Geld. Wer bei einer Pauschalreise schon vor der Reise Geld annimmt, muss es nach deutschem Recht gegen eine Pleite absichern. Bei Reisen mit dem Hinweis „Keine Vorauszahlung“ zahlst du deshalb erst nach der Reise. So trägst du kein Risiko, falls etwas schiefgeht.</p>
+      {site.buchungAktiv && <p>Manche Partnerreisen kannst du direkt online buchen. Dann zahlst du online nur eine Buchungsgebühr von {site.provision} % an uns; sie wird voll auf den Reisepreis angerechnet, den Rest zahlst du direkt an den Anbieter.</p>}
+
+      <h2>Bewertungen</h2>
+      <p>Wir zeigen im Moment keine Bewertungen. Erfundene oder gekaufte Stimmen gibt es bei uns nicht. Sobald wir echte Rückmeldungen von Teilnehmenden zeigen, steht hier, wie wir prüfen, dass sie wirklich von Reisenden stammen.</p>
+
+      <h2>Deine Daten</h2>
+      <p>Deine Anfrage geht an den Anbieter der Reise und in Kopie an uns, damit wir die Vermittlung nachvollziehen können. Wir verkaufen keine Daten. Details: <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+
+      <Orn />
+      <p>Fragen? Schreib uns: <a href={`mailto:${b.email}`}>{b.email}</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .txt h2 { margin-top: 1.8em; }
+  .txt ul { padding-left: 1.2em; }
+</style>

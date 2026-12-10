@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
+import FormScript from '../../components/FormScript.astro';
 import { reisen, monate } from '../../data/reisen';
 import { arten, site } from '../../data/site';
 import { brotkrumen, SITE_ID } from '../../lib/seo';
@@ -26,6 +27,8 @@ const mName = (m: string) => new Date(m + '-15').toLocaleDateString('de-DE', { m
         <label>Art<select name="art"><option value="">Alle</option>{arten.map((a) => <option>{a}</option>)}</select></label>
         <label>Ziel<select name="ziel"><option value="">Alle</option>{ziele.map((z) => <option>{z}</option>)}</select></label>
         <label>Monat<select name="monat"><option value="">Alle</option>{alleMonate.map((m) => <option value={m}>{mName(m)}</option>)}</select></label>
+        <label>Dauer<select name="dauer"><option value="">Egal</option><option value="1-7">bis 7 Tage</option><option value="8-14">8 bis 14 Tage</option><option value="15-99">15 Tage und mehr</option></select></label>
+        <label>Begleitung<select name="sprache"><option value="">Egal</option><option value="Deutsch">auf Deutsch</option><option value="Englisch">auf Englisch</option></select></label>
         <label>Preis bis<select name="preis"><option value="">Egal</option><option value="1000">1.000 €</option><option value="2000">2.000 €</option><option value="3000">3.000 €</option><option value="5000">5.000 €</option></select></label>
       </form>
       <p class="muted count" id="count" aria-live="polite"></p>
@@ -33,13 +36,34 @@ const mName = (m: string) => new Date(m + '-15').toLocaleDateString('de-DE', { m
         {reisen.map((r) => <Card r={r} />)}
         <div class="mehr">
           <h2>Nichts Passendes dabei?</h2>
-          <p>Schreib uns, was du suchst. Wir sagen dir ehrlich, ob es etwas Passendes gibt – auch wenn es nicht bei uns ist.</p>
-          <a class="btn secondary" href={`mailto:${site.betreiber.email}?subject=Ich%20suche%20eine%20Reise`}>E-Mail schreiben</a>
+          <p>Sag uns, was du suchst – Stephan schlägt dir persönlich passende Reisen vor, ehrlich, auch wenn es nicht bei uns ist.</p>
+          <a class="btn secondary" href="#empfehlung">Empfehlung bekommen</a>
         </div>
       </div>
+      <section class="empf" id="empfehlung" aria-labelledby="empf-h">
+        <h2 id="empf-h">Sag uns, was du suchst</h2>
+        <p class="muted">Wir schlagen dir passende Reisen vor – persönlich, per E-Mail, meist innerhalb von 2 Werktagen. Kostenlos und unverbindlich.</p>
+        <form class="form" data-formular="empfehlung" data-endpoint={site.endpoints.anfrage} data-mail={site.betreiber.email} data-subject="Ich suche eine Reise" data-ok="Danke! Wir melden uns mit Vorschlägen per E-Mail.">
+          <div class="row">
+            <label>Vorname<input name="vorname" autocomplete="given-name" required /></label>
+            <label>E-Mail-Adresse<input type="email" name="email" autocomplete="email" required /></label>
+          </div>
+          <label>Was für eine Reise suchst du?<textarea name="wunsch" maxlength="2000" required placeholder="Zum Beispiel: Ruhe und Meditation, gern in Indien, kleine Gruppe."></textarea></label>
+          <div class="row">
+            <label>Wann ungefähr?<input name="zeitraum" maxlength="200" placeholder="z. B. Frühjahr 2027" /></label>
+            <label>Budget pro Person<select name="budget"><option>offen</option><option>bis 1.000 €</option><option>1.000–2.000 €</option><option>2.000–3.000 €</option><option>3.000–5.000 €</option><option>über 5.000 €</option></select></label>
+          </div>
+          <label>Begleitsprache<select name="begleitsprache"><option>egal</option><option>Deutsch wichtig</option><option>Englisch ok</option></select></label>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+          <label class="check"><input type="checkbox" name="einwilligung" value="ja" required /> <span>Ich bin einverstanden, dass ihr meine Angaben nutzt, um mir passende Reisen per E-Mail vorzuschlagen. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>.</span></label>
+          <button class="btn" type="submit">Vorschläge anfordern</button>
+          <p class="form-status" hidden></p>
+        </form>
+      </section>
       <div class="note" id="leer" hidden>Für diese Auswahl gibt es gerade keine Reise. Probier einen anderen Filter – es kommen laufend neue Angebote dazu.</div>
     </div>
   </section>
+  <FormScript />
 </Base>
 
 <script>
@@ -55,7 +79,9 @@ const mName = (m: string) => new Date(m + '-15').toLocaleDateString('de-DE', { m
     for (const c of cards) {
       const d = c.dataset;
       const show = (!f.art || d.arten!.split('|').includes(f.art)) && (!f.ziel || d.ziel === f.ziel)
-        && (!f.monat || d.monate!.split('|').includes(f.monat)) && (!f.preis || Number(d.preis) <= Number(f.preis));
+        && (!f.monat || d.monate!.split('|').includes(f.monat)) && (!f.preis || Number(d.preis) <= Number(f.preis))
+        && (!f.dauer || (Number(d.dauer) >= Number(f.dauer.split('-')[0]) && Number(d.dauer) <= Number(f.dauer.split('-')[1])))
+        && (!f.sprache || d.sprachen!.split('|').includes(f.sprache));
       c.hidden = !show; if (show) n++;
     }
     count.textContent = n === 1 ? '1 Reise' : `${n} Reisen`;
@@ -68,9 +94,10 @@ const mName = (m: string) => new Date(m + '-15').toLocaleDateString('de-DE', { m
 </script>
 
 <style>
-  .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0 8px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
+  .filters { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 24px 0 8px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
   .filters label { display: grid; gap: 4px; font-size: .95rem; font-weight: 600; color: var(--muted); }
   .filters select { font: 1rem var(--sans); padding: 9px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  @media (max-width: 980px) { .filters { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 720px) { .filters { grid-template-columns: 1fr 1fr; } }
   .count { margin: 12px 0 18px; font-size: .92rem; }
   .card[hidden] { display: none; }
@@ -84,4 +111,7 @@ const mName = (m: string) => new Date(m + '-15').toLocaleDateString('de-DE', { m
   .filters { margin-top: 0; }
   .mehr { background: var(--sand); border-radius: var(--r); padding: 32px 28px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
   .mehr h2 { font-size: 1.5rem; }
+  .empf { max-width: 720px; margin: 56px auto 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 24px 26px; }
+  .empf h2 { margin-top: 0; }
+  .hp { position: absolute; left: -9999px; }
 </style>
