@@ -6,6 +6,7 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} – ${site.
 const path = Astro.url.pathname;
 const nav = [
   { href: '/reisen/', label: 'Reisen finden' },
+  { href: '/ratgeber/', label: 'Ratgeber' },
   { href: '/so-funktionierts/', label: "So funktioniert's" },
   { href: '/fuer-anbieter/', label: 'Für Anbieter' },
   { href: '/ueber-uns/', label: 'Über uns' },
@@ -45,6 +46,9 @@ const nav = [
       <div class="foot-links">
         <a href="/reisen/">Alle Reisen</a>
         <a href="/fuer-anbieter/">Angebot eintragen</a>
+        <a href="/pilgerreisen/">Pilgerreisen</a>
+        <a href="/indien/">Reisen nach Indien</a>
+        <a href="/ratgeber/">Ratgeber</a>
         <a href="/so-funktionierts/">So funktioniert's</a>
         <a href="/ueber-uns/">Wer steckt dahinter</a>
       </div>
@@ -56,6 +60,8 @@ const nav = [
       </div>
     </div>
   </footer>
+  <!-- Cloudflare Web Analytics: ohne Cookies, keine Profile -->
+  <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "757e03c4a4604ef6986dc71ff86bb3be"}'></script>
 </body>
 </html>
 

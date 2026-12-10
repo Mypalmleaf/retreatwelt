@@ -1,0 +1,52 @@
+---
+import Base from './Base.astro';
+import Card from '../components/Card.astro';
+import { reisen } from '../data/reisen';
+import { site } from '../data/site';
+const { frontmatter: f } = Astro.props;
+const passend = reisen.filter((r) =>
+  (f.reisenZiel && r.ziel === f.reisenZiel) || (f.reisenArt && r.arten.includes(f.reisenArt)));
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const datum = new Date(f.datum + 'T12:00:00');
+const datumText = datum.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: f.title, description: f.description,
+  datePublished: f.datum, dateModified: f.geaendert || f.datum, inLanguage: 'de-DE', mainEntityOfPage: url,
+  author: { '@type': 'Person', name: f.autor || 'Stephan Oesterreicher' },
+  publisher: { '@type': 'Organization', name: site.name, url: 'https://retreatwelt.de/' },
+  ...(f.bild ? { image: new URL(`/img/${f.bild}.jpg`, Astro.site).href } : {}),
+};
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Ratgeber', item: 'https://retreatwelt.de/ratgeber/' },
+  { '@type': 'ListItem', position: 2, name: f.title, item: url } ] };
+---
+<Base title={f.title} description={f.description} bild={f.bild}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <script type="application/ld+json" set:html={JSON.stringify(crumbs)} />
+  <article class="section"><div class="wrap narrow prose">
+    <p class="crumbs small muted"><a href="/ratgeber/">Ratgeber</a></p>
+    <h1>{f.title}</h1>
+    <p class="meta small muted">Von {f.autor || 'Stephan Oesterreicher'} · {datumText}{f.lesezeit && ` · ${f.lesezeit} Min. Lesezeit`}</p>
+    {f.bild && <img class="hero-img" src={`/img/${f.bild}.jpg`} alt={f.bildAlt || ''} width="1600" height="1067" loading="eager" />}
+    <slot />
+    {f.quellen?.length > 0 && (
+      <details class="quellen"><summary>Quellen</summary><ul>{f.quellen.map((q: string) => <li>{q}</li>)}</ul></details>
+    )}
+  </div></article>
+  {passend.length > 0 && (
+    <section class="section soft"><div class="wrap">
+      <h2>Passende Reisen</h2>
+      <div class="grid">{passend.map((r) => <Card r={r} />)}</div>
+    </div></section>
+  )}
+</Base>
+<style>
+  .hero-img { width: 100%; height: auto; border-radius: 12px; margin: 8px 0 20px; background: var(--soft); }
+  .meta { margin-top: -6px; }
+  .quellen { margin-top: 2.4em; font-size: .9rem; }
+  .quellen li { overflow-wrap: anywhere; }
+  .crumbs a { color: inherit; }
+  .prose :global(table) { display: block; overflow-x: auto; border-collapse: collapse; font-size: .92rem; margin: 1em 0; }
+  .prose :global(th), .prose :global(td) { border-bottom: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+  .soft { background: var(--paper); border-top: 1px solid var(--line); }
+</style>

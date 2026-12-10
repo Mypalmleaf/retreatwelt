@@ -1,0 +1,146 @@
+---
+layout: ../../layouts/Ratgeber.astro
+title: "Was kostet ein Retreat? Preise in Deutschland, Europa und Indien im Vergleich"
+description: "Was kostet ein Retreat? Echte Preisbeispiele für Deutschland, Mallorca, Alpen und Indien, Kosten pro Nacht im Vergleich und die Posten, die oft fehlen."
+datum: "2026-12-10"
+lesezeit: 7
+reihenfolge: 8
+quellen:
+  - "Vipassana-Meditation: Verhaltensregeln (Finanzierung über Spenden) – https://www.dhamma.org/de/about/code"
+  - "Benediktushof Holzkirchen: Kurs Sesshin 27DZ01 – https://www.benediktushof-holzkirchen.de/kategorie/kw/bereich/kursdetails/kurs/27DZ01/kursname/Sesshin"
+  - "Benediktushof Holzkirchen: Zimmer, Verpflegung, Preise – https://www.benediktushof-holzkirchen.de/zimmer-verpflegung/"
+  - "MBSR leben und lehren: MBSR-Schweigeretreat im Odenwald-Institut – https://www.mbsr-leben-lehren.de/mbsr-schweigeretreat"
+  - "Abtei Niederaltaich: Preise Gästehaus – https://www.abtei-niederaltaich.de/en/accommodation/prices"
+  - "Wildniswissen: Visionssuche in Witzenhausen 2027 – https://wildniswissen.de/wildniswissen/visionssuche-und-philosophy/visionssuche"
+  - "Son Manera Retreat Finca, Montuïri: Yoga Retreat Mallorca – https://www.sonmanera.com/yoga-retreat-mallorca"
+  - "Lento Explorations / Noah Frehmann: Mallorca Yoga Retreat 22.–29. Mai 2027 – https://www.noahfrehmann.com/mallorcaretreat"
+  - "Aliena Rickert: Soul Yoga Retreat Mallorca 2027 – https://aliena-rickert.de/mallorca-retreat-2027/"
+  - "Susanne Türtscher und Christoph Frick: Visionssuche 2027 im Großen Walsertal – https://susanne-tuertscher.at/Visionssuche"
+  - "Schwellenzeit: Visionssuche auf Kreta – https://www.schwellenzeit.de/visionssuche-kreta"
+  - "Sivananda Yoga Vedanta Centres India: Yoga Vacation, Preise – https://sivananda.org.in/yoga-vacation/"
+  - "Bewusst Reisen / ayurvedareisen.com: Ayurveda-Kur im Somatheeram Ayurveda Resort, Kerala – https://www.ayurvedareisen.com/asien/indien/ayurveda-mit-tradition/"
+  - "vzbv: BGH-Urteil vom 09.12.2014, X ZR 85/12, Anzahlung von 20 Prozent – https://www.vzbv.de/urteile/anzahlung-von-20-prozent-auf-den-reisepreis"
+  - "Bundesministerium der Justiz: § 651t BGB (Vorauszahlungen bei Pauschalreisen) – https://www.gesetze-im-internet.de/bgb/__651t.html"
+---
+„Was kostet so ein Retreat eigentlich?“ Die ehrliche Antwort: von einer freiwilligen Spende bis zu mehreren Tausend Euro. Der Preis hängt weniger davon ab, wie spirituell ein Angebot ist, sondern davon, was drinsteckt: Unterkunft, Verpflegung, Anreise, Begleitung, Gruppengröße. Wer das auseinandernimmt, kann Angebote viel besser vergleichen.
+
+Wir haben uns echte Angebote in Deutschland, im europäischen Ausland und in Indien angesehen. Alle Preise gelten pro Person und sind mit „etwa“ zu lesen, Stand Dezember 2026. Sie sind Beispiele, keine Marktübersicht.
+
+## Ein Retreatpreis besteht aus fünf Bausteinen
+
+Bevor du Zahlen vergleichst, lohnt ein Blick darauf, was überhaupt bezahlt wird:
+
+1. **Programm und Leitung:** Kursgebühr oder Seminarbeitrag. Manchmal auf Spendenbasis, manchmal nach Selbsteinschätzung.
+2. **Unterkunft:** vom Mehrbettzimmer bis zum Einzelzimmer mit eigenem Bad. Hier liegen oft die größten Unterschiede.
+3. **Verpflegung:** Vollpension, Halbpension oder nur Frühstück.
+4. **Anreise:** Bahn, Flug, Flughafentransfer, bei Fernreisen auch Visum.
+5. **Extras:** Ausflüge, Behandlungen, Eintritte, Trinkgelder, Übernachtungssteuern.
+
+Manche Angebote nennen einen „ab“-Preis, der nur einen Teil davon enthält. Deshalb sind die Beispiele unten so aufgeschlüsselt, wie die Anbieter sie angeben.
+
+## In Deutschland zahlst du für fünf Tage Stille etwa 660 bis 1.080 Euro
+
+In Deutschland rechnen manche Seminarhäuser Kursgebühr und Unterkunft getrennt ab. Für ein Retreat mit etwa fünf Nächten sieht das so aus:
+
+| Angebot | Kurs | Unterkunft und Verpflegung | Gesamt etwa |
+|---|---|---|---|
+| Vipassana, 10 Tage | keine Gebühr | über Spenden finanziert | freiwillige Spende |
+| Zen-Sesshin, Benediktushof Holzkirchen, 5 Nächte | 340 € | 63,50 bis 96,50 € pro Tag | 660–820 € |
+| MBSR-Schweigeretreat, Odenwald, 5 Nächte | 490 € | 489,50 bis 589,50 € | 980–1.080 € |
+| Klostergästehaus Niederaltaich, ohne Kurs | – | etwa 81 bis 91 € pro Tag mit drei Mahlzeiten | je nach Dauer |
+| Visionssuche Witzenhausen, 11 Tage | 1.200 € | 300 € Lebensmittel und Platz im eigenen Zelt | 1.500 € |
+
+Dazu kommt deine Anreise, die innerhalb Deutschlands meist überschaubar bleibt. Wenn du mehr darüber wissen willst, wie solche Tage ablaufen, lies unseren Ratgeber zum [Schweigeretreat in Deutschland](/ratgeber/schweigeretreat-deutschland/).
+
+## Eine Yogawoche im europäischen Ausland kostet etwa 1.400 bis 2.000 Euro plus Flug
+
+Bei den Beispielen im europäischen Ausland sind Unterkunft und Verpflegung meist im Paketpreis enthalten:
+
+| Angebot | Dauer | Preis | Nicht enthalten |
+|---|---|---|---|
+| Yoga auf einer Finca in Montuïri, Mallorca, Dezember 2026 | 7 Nächte | ab 1.590 € mit Vollpension und Transfer | Flug |
+| Yoga auf der Finca Sanau, Mallorca, Mai 2027 | 7 Nächte | 1.399 € (Dreibettzimmer, Frühbucherpreis bis 31.10.2026) bis 1.999 € (Einzelzimmer) | Flug, Transfer, ein Teil der Mahlzeiten |
+| Yoga in Montuïri, Mallorca, Juni 2027 | 7 Nächte | 1.800 bis 1.950 € im Doppelzimmer | Flug, Transfer |
+| Visionssuche im Großen Walsertal, Österreich, 2027 | 12 Tage | 1.860 € mit Unterkunft, Verpflegung und Transfer | Anreise |
+| Visionssuche auf Kreta, Termin 2026 (2027 wieder angeboten) | 15 Tage | 990 € Seminar plus 560 € vor Ort plus etwa 100 bis 200 € Verpflegung | Flug, laut Anbieter etwa 350 bis 600 € |
+
+Für eine Woche Yoga auf Mallorca kannst du also mit etwa 1.400 bis 2.000 Euro ohne Flug rechnen. Mehr dazu, auch zu Reisezeit und Regionen, steht in unserem Ratgeber zur [Yogareise nach Mallorca](/ratgeber/yogareise-mallorca/). Wie eine Visionssuche abläuft und worauf du dabei achten solltest, liest du im Beitrag zur [Visionssuche](/ratgeber/visionssuche/).
+
+## In Indien reicht die Spanne vom Ashram für 12 Dollar bis zur begleiteten Pilgerreise
+
+Indien ist das Land mit den größten Preisunterschieden. Vor Ort kann ein Aufenthalt sehr günstig sein, eine begleitete Gruppenreise kostet dagegen ähnlich viel wie in Europa oder mehr. Drei Beispiele:
+
+**Aufenthalt im Ashram.** Im Sivananda-Ashram in Neyyar Dam in Kerala kostet eine Nacht im sogenannten Yoga Vacation Programm für ausländische Gäste je nach Unterkunft etwa 12 US-Dollar (Zelt oder Schlafsaal) bis 23 US-Dollar (Zweibettzimmer mit Klimaanlage). Enthalten sind laut Ashram zwei vegetarische Mahlzeiten am Tag, zweimal täglich Asana-Unterricht, Meditation und Satsang. Über Weihnachten sind die Preise etwas höher. Du organisierst aber alles selbst, von Flug und Visum bis zur Anreise, und lebst nach den Regeln des Ashrams, mit Wecken um 5:30 Uhr.
+
+**Ayurveda-Kur in Kerala.** Ein deutscher Reiseveranstalter bietet eine 13-tägige Kur im Doppelzimmer ab etwa 1.755 Euro (Mai bis September 2027) bis 2.145 Euro (Dezember 2026 bis März 2027) an. Enthalten sind Flughafentransfers, Vollpension, ärztliche Konsultationen, Behandlungen, Yoga und Meditation. Nicht enthalten sind der Flug und das e-Visum: laut offizieller Gebührentabelle 25 US-Dollar bei Einreise von Juli bis März, 10 US-Dollar von April bis Juni (Stand Dezember 2026, plus Bankgebühr).
+
+**Begleitete Pilgerreise.** Die Pilgerreisen nach Südindien, die du derzeit auf retreatwelt.de findest, kosten für sieben oder acht Tage 2.200 Euro im Doppelzimmer und 2.500 Euro im Einzelzimmer, für dreizehn Tage 3.900 beziehungsweise 4.400 Euro. Enthalten sind Hotels der 4- bis 5-Sterne-Kategorie, eigene klimatisierte Autos mit Fahrern, alle Tempeleintritte, Rituale mit den Priestern und deutschsprachige Begleitung. Nicht enthalten sind internationale Flüge, Visum, Versicherung und Trinkgelder. Mehr zu dieser Art zu reisen im [Ratgeber zur Pilgerreise nach Indien](/ratgeber/pilgerreise-indien/).
+
+Bei allen Indien-Varianten kommt der Langstreckenflug dazu, dessen Preis stark von Saison, Abflughafen und Buchungszeitpunkt abhängt.
+
+## Pro Nacht gerechnet liegen die Angebote näher beieinander, als es scheint
+
+Rechnest du die Beispiele auf eine Nacht herunter, ohne Flug, ergibt sich ungefähr dieses Bild:
+
+| Art | Beispiel | Pro Nacht etwa |
+|---|---|---|
+| Ashram in Indien | Sivananda Neyyar Dam | 12–23 US-Dollar |
+| Kloster ohne Kurs | Niederaltaich | 81–91 € |
+| Zen-Sesshin in Deutschland | Benediktushof, 5 Nächte | 130–165 € |
+| Ayurveda-Kur in Kerala | 13 Nächte, Doppelzimmer | 135–165 € |
+| Achtsamkeitsretreat in Deutschland | Odenwald, 5 Nächte | 195–215 € |
+| Yogawoche auf Mallorca | 7 Nächte | 200–285 € |
+| Begleitete Pilgerreise in Südindien | 7 bzw. 12 Nächte, Doppelzimmer | 315–325 € |
+
+Das ist eine grobe Rechnung, keine Wertung. Ein Ashram und eine begleitete Pilgerreise sind sehr verschiedene Dinge. Bei der Pilgerreise bezahlst du vor allem Organisation, Fahrer, Hotels, Rituale und eine Begleitung, die dir die Orte erschließt. Im Ashram bekommst du ein einfaches Bett und einen festen Tagesrhythmus, um alles andere kümmerst du dich selbst.
+
+## Ein Rechenbeispiel zeigt, warum der Endpreis zählt
+
+Nimm die Zen-Sesshin am Benediktushof im Januar 2027. Die Ausschreibung nennt 340 Euro Kursgebühr. Das klingt günstig, ist aber nur ein Teil. Für fünf Nächte im Einzelzimmer mit Vollpension kommen nach der Preisliste 2027 noch 5 × 96,50 Euro dazu, also 482,50 Euro. Zusammen sind das 822,50 Euro, plus Anreise.
+
+Umgekehrt kann ein Paketpreis teurer wirken, als er ist. Bei der Winterwoche auf der Finca in Montuïri sind für ab 1.590 Euro Unterkunft, vegetarisch-vegane Vollpension, das Yogaprogramm und ein gemeinsamer Flughafentransfer enthalten. Musst du dort nur noch den Flug zahlen, ist der Abstand zu einem Retreat in Deutschland kleiner, als die beiden Zahlen nahelegen.
+
+Vergleiche deshalb immer den Preis, den du am Ende wirklich bezahlst: mit Unterkunft, allen Mahlzeiten, Anreise und den Extras, die du tatsächlich nutzen willst.
+
+## Mit diesen fünf Hebeln sparst du, ohne an der falschen Stelle zu sparen
+
+- **Doppel- statt Einzelzimmer:** Der Aufpreis für ein Einzelzimmer liegt in den Beispielen zwischen etwa 65 Euro (fünf Nächte im Seminarhaus) und knapp 600 Euro (13 Nächte Ayurveda-Kur).
+- **Nebensaison:** Bei der Ayurveda-Kur in Kerala macht der Unterschied zwischen Sommer und Winter rund 390 Euro aus.
+- **Frühbucherpreise:** Manche Anbieter geben Rabatt bis zu einem Stichtag.
+- **Nähe:** Ein Retreat in Deutschland spart Flug und Reisezeit.
+- **Spendenbasis:** Formate wie die Vipassana-Kurse finanzieren sich über freiwillige Spenden.
+
+Sparen solltest du dagegen nicht bei der Absicherung deines Geldes. Bei einer Pauschalreise darf ein Veranstalter vor Reiseende nur Geld verlangen, wenn eine Insolvenzabsicherung besteht und er dir Name und Kontaktdaten des Absicherers klar mitgeteilt hat. Was du vor der Buchung noch prüfen solltest, steht in unseren [10 Prüffragen vor der Buchung](/ratgeber/serioeses-retreat-erkennen/).
+
+## Frag immer nach diesen versteckten Kosten
+
+- Ist der Flughafentransfer enthalten?
+- Sind alle Mahlzeiten enthalten oder nur ein Teil?
+- Werden Unterkunft und Verpflegung getrennt vom Kurs abgerechnet?
+- Gibt es Kurtaxe oder Übernachtungssteuer vor Ort?
+- Kommen Visum, Eintritte, Ausflüge oder Behandlungen dazu?
+- Wird am Ende eine Spende für die Lehrenden erwartet?
+
+Wer diese Fragen klar beantwortet, macht dir das Vergleichen leicht. Aktuelle Angebote findest du unter [Reisen](/reisen/), weitere Beiträge im [Ratgeber](/ratgeber/).
+
+## Häufige Fragen
+
+### Was kostet ein Retreat in Deutschland?
+
+Für etwa fünf Nächte mit Kurs, Unterkunft und Verpflegung liegen die Beispiele in diesem Artikel bei rund 660 bis 1.080 Euro, ohne Anreise (Stand Dezember 2026). Vipassana-Kurse werden über freiwillige Spenden finanziert.
+
+### Was kostet eine Yogawoche auf Mallorca?
+
+Etwa 1.400 bis 2.000 Euro pro Person für sieben Nächte mit Unterkunft, Yoga und Verpflegung, ohne Flug.
+
+### Ist ein Retreat in Indien günstiger als in Europa?
+
+Das kommt auf die Art an. Ein selbst organisierter Ashram-Aufenthalt kostet vor Ort oft nur 12 bis 23 US-Dollar pro Nacht. Eine begleitete Gruppenreise mit Hotels, Fahrern und Programm liegt dagegen pro Nacht über einer Yogawoche auf Mallorca. Dazu kommt bei Indien immer der Langstreckenflug.
+
+### Warum werden Kurs und Unterkunft oft getrennt berechnet?
+
+Oft gehören Haus und Kurs nicht zusammen: Das Seminarhaus rechnet Zimmer und Verpflegung ab, die Lehrenden ihre Kursgebühr. Rechne deshalb immer beides zusammen, bevor du vergleichst.
+
+### Wie viel Anzahlung ist bei einem Retreat üblich?
+
+Bei Pauschalreisen sind nach der Rechtsprechung des Bundesgerichtshofs in Geschäftsbedingungen grundsätzlich bis zu 20 Prozent direkt nach der Buchung zulässig, mehr nur in begründeten Ausnahmefällen. Vorher muss dein Geld gegen eine Insolvenz des Veranstalters abgesichert sein.

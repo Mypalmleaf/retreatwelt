@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+const seiten = Object.values(import.meta.glob('./*.md', { eager: true })) as any[];
+const liste = seiten
+  .map((s) => ({ url: s.url, ...s.frontmatter }))
+  .sort((a, b) => (a.reihenfolge ?? 99) - (b.reihenfolge ?? 99));
+---
+<Base title="Ratgeber: spirituelle Reisen und Retreats" description="Ehrliche Ratgeber zu Pilgerreisen, Schweigeretreats, Yogareisen und Visionssuche: was dich erwartet, was es kostet und woran du ein seriöses Angebot erkennst.">
+  <section class="section"><div class="wrap narrow prose">
+    <h1>Ratgeber</h1>
+    <p class="lead">Was dich auf einer spirituellen Reise erwartet, was sie kostet und woran du ein seriöses Angebot erkennst. Ehrlich beschrieben, ohne Heilversprechen.</p>
+    <ul class="liste">
+      {liste.map((a) => <li><a href={a.url}><strong>{a.title}</strong></a><br /><span class="muted">{a.description}</span></li>)}
+    </ul>
+  </div></section>
+</Base>
+<style>
+  .liste { list-style: none; padding: 0; }
+  .liste li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+</style>

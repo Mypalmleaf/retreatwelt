@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { reisen } from '../data/reisen';
+import { themen, type Thema } from '../data/themen';
+export function getStaticPaths() {
+  return themen.map((t) => ({ params: { thema: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: Thema };
+const passend = reisen.filter((r) => (!t.filter.art || r.arten.includes(t.filter.art)) && (!t.filter.ziel || r.ziel === t.filter.ziel));
+const alle = Object.values(import.meta.glob('./ratgeber/*.md', { eager: true })) as any[];
+const artikel = t.ratgeber
+  .map((s) => alle.find((a) => a.url?.endsWith(`/ratgeber/${s}`) || a.url?.endsWith(`/ratgeber/${s}/`)))
+  .filter(Boolean);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: t.h1,
+  itemListElement: passend.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/reisen/${r.slug}/`, Astro.site).href, name: r.titel })),
+};
+---
+<Base title={t.titel} description={t.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <section class="section"><div class="wrap">
+    <div class="narrow prose">
+      <h1>{t.h1}</h1>
+      {t.intro.map((p) => <p>{p}</p>)}
+    </div>
+    <p class="muted count">{passend.length} {passend.length === 1 ? 'Reise' : 'Reisen'}</p>
+    <div class="grid">{passend.map((r) => <Card r={r} />)}</div>
+    <p class="muted" style="margin-top:20px">Neue Angebote kommen laufend dazu. <a href="/reisen/">Alle Reisen ansehen</a></p>
+  </div></section>
+  {artikel.length > 0 && (
+    <section class="section soft"><div class="wrap narrow prose">
+      <h2>Gut vorbereitet reisen</h2>
+      <ul class="liste">{artikel.map((a) => <li><a href={a.url}><strong>{a.frontmatter.title}</strong></a><br /><span class="muted">{a.frontmatter.description}</span></li>)}</ul>
+    </div></section>
+  )}
+</Base>
+<style>
+  .soft { background: var(--paper); border-top: 1px solid var(--line); }
+  .liste { list-style: none; padding: 0; }
+  .liste li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+</style>

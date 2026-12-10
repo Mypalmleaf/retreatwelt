@@ -1,0 +1,2 @@
+# Cloudflare Web Analytics beacon token: absichtlich öffentlich (steht in jedem HTML). Freigabe Stephan 10.12.2026.
+src/layouts/Base.astro:generic-api-key:64
