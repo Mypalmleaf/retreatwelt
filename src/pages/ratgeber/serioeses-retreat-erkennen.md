@@ -47,6 +47,8 @@ Wenn ja, steht dir einiges zu:
 - **Eine Insolvenzabsicherung.** Der Veranstalter muss sicherstellen, dass du dein Geld zurückbekommst, wenn er zahlungsunfähig wird (§ 651r BGB). Das geht über einen Reisesicherungsfonds oder, bei kleineren Veranstaltern mit weniger als 10 Millionen Euro Vorjahresumsatz, auch über eine Versicherung oder eine Bank.
 - **Einen Sicherungsschein als Nachweis.** Er belegt, dass du einen direkten Anspruch gegen den Absicherer hast (§ 651r Abs. 4 BGB).
 
+<figure class="fig"><img src="/img/atmo/serioes-ankommen.jpg" alt="Ankommen ohne böse Überraschung: Wer vorher die richtigen Fragen stellt, reist entspannter" loading="lazy" width="1600" height="1067" /><figcaption>Ankommen ohne böse Überraschung: Wer vorher die richtigen Fragen stellt, reist entspannter · Symbolbild (KI-generiert)</figcaption></figure>
+
 ## 3. Vor der Reise darf nur kassiert werden, wenn dein Geld abgesichert ist
 
 Das ist der wichtigste Punkt dieser Liste. Nach § 651t BGB darf ein Veranstalter bei einer Pauschalreise Zahlungen auf den Reisepreis vor dem Ende der Reise nur verlangen oder annehmen, wenn zwei Dinge erfüllt sind:
