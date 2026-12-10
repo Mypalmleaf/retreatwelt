@@ -14,7 +14,7 @@ const naechster = r.termine[0];
     <p class="card-date">{zeitraum(naechster)}{r.termine.length > 1 && ' · weitere Termine'}</p>
     <h3>{r.titel}</h3>
     <p class="card-facts">{r.dauerTage} Tage · {r.region}, {r.ziel}{r.gruppeMax && ` · max. ${r.gruppeMax} Personen`}</p>
-    <p class="card-by">Veranstalter: {r.anbieter.name}</p>
+    <p class="card-by">{r.anbieter.eigenesAngebot ? `Eigenes Angebot · ${r.anbieter.name}` : `Veranstalter: ${r.anbieter.name}`}</p>
   </div>
   <div class="card-foot">
     <p class="card-price">ab {euro(preisAb(r))} <small>p. P. im DZ</small></p>

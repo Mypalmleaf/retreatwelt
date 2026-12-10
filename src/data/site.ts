@@ -14,13 +14,14 @@ export const site = {
     ustid: '', // noch keine USt-IdNr. (Stand 10.12.2026)
     email: 'hallo@retreatwelt.de', // Porkbun-Weiterleitung → info@svaha-digital.de
   },
-  // Veranstalter der eigenen Reisen (Marke MyPalmLeaf), laut Impressum mypalmleaf.com, Stand 10.12.2026
+  // Veranstalter der eigenen Reisen (Marke MyPalmLeaf) bei Buchung über Retreatwelt.
+  // Stephan 10.12.2026: schon jetzt die Svaha UG (MyPalmLeaf wechselt am 01.01.2027 von der CIL OÜ zur Svaha).
   veranstalterEigen: {
-    firma: 'Conscious Innovation Lab OÜ',
-    strasse: 'Tööstuse tn 48',
-    ort: '10416 Tallinn',
-    land: 'Estland',
-    register: 'Estnisches Handelsregister (Äriregister), Reg.-Nr. 14825448',
+    firma: 'Svaha UG (haftungsbeschränkt)',
+    strasse: 'Im Bissinger Pfad 11',
+    ort: '71706 Markgröningen',
+    land: 'Deutschland',
+    register: 'Amtsgericht Stuttgart, HRB 808874',
   },
   // n8n-Webhook auf dem Svaha-Server (Workflow rwFormular). Leer = Mailprogramm-Ersatz.
   telefon: '', // TODO Stephan: Telefonnummer für Rückfragen (Expertenrat: Pflicht für Vertrauen)
