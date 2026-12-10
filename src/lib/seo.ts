@@ -85,7 +85,7 @@ export function faqSeite(fragen: Frage[]) {
 function veranstalter(r: Reise, von: string = r.termine[0].von) {
   return r.anbieter.eigenesAngebot
     ? (() => { const v = veranstalterFuer(von); return { '@type': 'Organization', name: v.firma, brand: { '@type': 'Brand', name: r.anbieter.name }, address: { '@type': 'PostalAddress', streetAddress: v.strasse, postalCode: v.ort.split(' ')[0], addressLocality: v.ort.split(' ').slice(1).join(' '), addressCountry: v.landCode }, url: `${BASIS}/` }; })()
-    : { '@type': 'Organization', name: r.anbieter.name, ...(r.anbieter.web ? { url: r.anbieter.web } : {}) };
+    : { '@type': 'Organization', name: r.anbieter.name, ...(r.anbieter.web ? { url: /^https?:\/\//.test(r.anbieter.web) ? r.anbieter.web : `https://${r.anbieter.web}` } : {}) };
 }
 
 export function reiseLd(r: Reise) {
