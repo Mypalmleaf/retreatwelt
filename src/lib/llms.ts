@@ -35,6 +35,7 @@ ${ratgeber().map((a) => `- [${a.fm.title}](${B}/ratgeber/${a.slug}/): ${a.fm.des
 ## Über Retreatwelt
 - [So funktioniert's](${B}/so-funktionierts/): Anfrage, Buchung beim Veranstalter, häufige Fragen
 - [Wer steckt dahinter](${B}/ueber-uns/): Stephan Oesterreicher, Gründer von MyPalmLeaf
+- [So arbeiten wir](${B}/so-arbeiten-wir/): Wer hinter Retreatwelt steht, wie Angebote geprüft werden, wie die Reihenfolge entsteht und wie Retreatwelt Geld verdient
 - [Für Anbieter](${B}/fuer-anbieter/): Angebot eintragen, ${site.provision} % Provision, keine Grundgebühr
 - [Impressum](${B}/impressum/)
 
