@@ -22,13 +22,14 @@ const nav = [
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   {bild && <meta property="og:image" content={new URL(`/img/${bild}.jpg`, Astro.site).href} />}
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%231f5c5a'/><path d='M9 20c3-7 11-7 14 0' stroke='%23f7f3ec' stroke-width='2.4' fill='none'/></svg>" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
   <header class="top">
     <div class="wrap top-in">
-      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span>{site.name}</a>
+      <a class="logo" href="/"><img class="logo-img" src="/logo-96.png" alt="" width="36" height="36" />{site.name}</a>
       <nav aria-label="Hauptmenü">
         {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
       </nav>
@@ -38,7 +39,7 @@ const nav = [
   <footer class="foot">
     <div class="wrap foot-in">
       <div>
-        <p class="logo foot-logo"><span class="logo-mark" aria-hidden="true"></span>{site.name}</p>
+        <p class="logo foot-logo"><img class="logo-img" src="/logo-96.png" alt="" width="36" height="36" />{site.name}</p>
         <p class="muted">Ein Verzeichnis spiritueller Reisen auf Deutsch. Wir vermitteln – Veranstalter jeder Reise ist der jeweilige Anbieter; bei eigenen Angeboten die Svaha UG.</p>
       </div>
       <div class="foot-links">
@@ -86,7 +87,8 @@ const nav = [
   .top { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
   .top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
   .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; color: var(--ink); text-decoration: none; }
-  .logo-mark { width: 26px; height: 26px; border-radius: 50%; background: var(--teal); box-shadow: inset 0 -9px 0 var(--gold); }
+  .logo-img { width: 36px; height: 36px; display: block; }
+  .foot-logo .logo-img { background: #f7f3ec; border-radius: 50%; padding: 3px; }
   .top nav { display: flex; gap: 22px; flex-wrap: wrap; }
   .top nav a { color: var(--ink); text-decoration: none; font-size: .95rem; padding: 4px 0; border-bottom: 2px solid transparent; }
   .top nav a:hover, .top nav a[aria-current] { border-color: var(--gold); }
