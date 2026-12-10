@@ -43,7 +43,8 @@ export const site = {
   // und Rechnungsablauf freigegeben hat.
   buchungAktiv: import.meta.env.PUBLIC_BUCHUNG === '1',
   endpoints: {
-    buchung: '', // leer = Testmodus: nichts wird gesendet
+    // leer = Testmodus: nichts wird gesendet. Test-Build mit Stripe-Testmodus: PUBLIC_BUCHUNG_ENDPOINT setzen.
+    buchung: import.meta.env.PUBLIC_BUCHUNG_ENDPOINT ?? '',
 
     anfrage: 'https://n8n.svaha-digital.de/webhook/retreatwelt-formular',
     anbieter: 'https://n8n.svaha-digital.de/webhook/retreatwelt-formular',

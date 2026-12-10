@@ -20,6 +20,7 @@ const zeile = {
   anfrage: 'Kostenlos und ohne Verpflichtung',
   buchen_ohne_vorkasse: 'Keine Anzahlung – du zahlst erst nach der Reise',
   buchen_und_bezahlen: `Anzahlung ${r.buchung?.anzahlungProzent ?? 20} %, Rest bis ${r.buchung?.restzahlungTageVorher ?? 30} Tage vor Reisebeginn`,
+  buchen_mit_gebuehr: `Jetzt nur ${site.provision} % online, den Rest direkt beim Anbieter`,
 }[modus];
 // SEO: strukturierte Daten, FAQ aus den Reisedaten, passende Ratgeber
 const faq = reiseFaq(r);
@@ -97,7 +98,7 @@ const veranstLang = vListe.length === 1 ? `${vListe[0].firma}, ${vListe[0].stras
 
       <h2>Buchung und Storno</h2>
       {buchbar
-        ? <ul><li>Du buchst online in zwei kurzen Schritten und bekommst sofort eine Bestätigung per E-Mail.</li>{modus === 'buchen_ohne_vorkasse' && <li>Keine Anzahlung: Du bekommst nach der Reise eine Rechnung.</li>}<li>Ein 14-tägiges Widerrufsrecht gibt es bei Pauschalreisen nicht. Du kannst aber jederzeit vor Reisebeginn zurücktreten – es gelten die Stornobedingungen des Veranstalters.</li>{r.bedingungen.filter((b) => !b.startsWith('Du fragst')).map((b) => <li>{b}</li>)}</ul>
+        ? <ul><li>Du buchst online in zwei kurzen Schritten und bekommst sofort eine Bestätigung per E-Mail.</li>{modus === 'buchen_ohne_vorkasse' && <li>Keine Anzahlung: Du bekommst nach der Reise eine Rechnung.</li>}{modus === 'buchen_mit_gebuehr' && <li>Online zahlst du nur die Buchungsgebühr von {site.provision} % des Reisepreises. Sie wird voll auf den Reisepreis angerechnet. Den Rest zahlst du direkt an {r.anbieter.name}{r.buchung?.restzahlungTageVorher ? `, spätestens ${r.buchung.restzahlungTageVorher} Tage vor Reisebeginn` : ''}. Bestätigt der Anbieter deine Buchung nicht innerhalb von 48 Stunden, bekommst du die Gebühr komplett zurück.</li>}<li>Ein 14-tägiges Widerrufsrecht gibt es bei Pauschalreisen nicht. Du kannst aber jederzeit vor Reisebeginn zurücktreten – es gelten die Stornobedingungen des Veranstalters.</li>{r.bedingungen.filter((b) => !b.startsWith('Du fragst')).map((b) => <li>{b}</li>)}</ul>
         : <ul>{r.bedingungen.map((b) => <li>{b}</li>)}</ul>}
       {r.anbieter.eigenesAngebot
         ? <p class="muted small">Veranstalter dieser Reise (Marke {r.anbieter.name}): {veranstLang}. Es gelten die Reisebedingungen des Veranstalters.</p>

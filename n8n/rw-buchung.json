@@ -1,0 +1,785 @@
+{
+ "id": "rwBuchung",
+ "name": "rw-buchung – Retreatwelt Online-Buchung mit Buchungsgebühr (STRIPE-TESTMODUS; Mails noch aus, Texte brauchen Stephans OK)",
+ "active": false,
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "retreatwelt-buchung",
+    "responseMode": "responseNode",
+    "options": {
+     "allowedOrigins": "https://retreatwelt.de,https://www.retreatwelt.de,http://localhost:4327"
+    }
+   },
+   "name": "Buchung (retreatwelt.de)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    300
+   ],
+   "webhookId": "b7e3c1d2-4a5f-4e8b-9c0d-1e2f3a4b5c6d"
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "c1",
+       "leftValue": "={{ $json.body && $json.body.aktion === 'bestaetigen' }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "name": "Bestätigen?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    220,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "url": "https://retreatwelt.de/buchung/preise.json",
+    "options": {
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     },
+     "timeout": 8000
+    }
+   },
+   "name": "Preisliste laden",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    460
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "// Alles Wichtige rechnet der Server selbst – aus der Preisliste auf retreatwelt.de, nicht aus dem Browser.\nconst w = $('Buchung (retreatwelt.de)').first().json;\nconst b = w.body || {}, h = w.headers || {};\nconst r = $json || {};\nconst P = (r.body && typeof r.body === 'object') ? r.body : {};\nconst nein = (grund) => [{ json: { ok: false, grund } }];\nconst s = (v, n = 200) => String(v ?? '').replace(/[\\u0000-\\u001f]/g, ' ').trim().slice(0, n);\nif (Number(r.statusCode) !== 200 || !Array.isArray(P.reisen) || !(P.provisionProzent > 0)) return nein('preisliste');\nif (b.formular !== 'buchung' || b.modus !== 'buchen_mit_gebuehr') return nein('modus');\nconst reise = P.reisen.find((x) => x.slug === b.reise);\nif (!reise) return nein('reise');\nconst t = reise.termine.find((x) => x.von === b.termin);\nif (!t) return nein('termin');\nconst p = parseInt(b.personen, 10);\nif (!(p >= 1 && p <= 4)) return nein('personen');\nconst zimmer = ['ez', 'dz', 'dz-teilen'].includes(b.zimmer) ? b.zimmer : 'dz';\nconst einzel = zimmer === 'ez' && t.preisEZ ? t.preisEZ : t.preisDZ;\nconst gesamt = einzel * p;\nconst gebuehr = Math.round(gesamt * P.provisionProzent / 100);\nconst rest = gesamt - gebuehr;\nconst email = s(b.email, 200);\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) return nein('email');\nconst vorname = s(b.vorname, 80), nachname = s(b.nachname, 80);\nif (!vorname || !nachname) return nein('name');\nconst reisende = [`${vorname} ${nachname}`];\nfor (let i = 2; i <= p; i++) reisende.push(`${s(b['vorname' + i], 80)} ${s(b['nachname' + i], 80)}`.trim());\nconst ORIGINS = ['https://retreatwelt.de', 'https://www.retreatwelt.de', 'http://localhost:4327'];\nconst origin = ORIGINS.includes(h.origin) ? h.origin : 'https://retreatwelt.de';\nconst idem = s(b.idempotenz, 80).replace(/[^A-Za-z0-9-]/g, '');\nif (idem.length < 6) return nein('idempotenz');\nconst jetzt = new Date();\nconst nr = 'RW-' + jetzt.toISOString().slice(2, 10).replace(/-/g, '') + '-' + idem.replace(/-/g, '').slice(0, 6).toUpperCase();\nconst eur = (n) => n.toLocaleString('de-DE') + ' €';\nconst dt = (iso) => iso.split('-').reverse().join('.');\nconst f = new URLSearchParams();\nf.set('mode', 'payment');\nf.set('locale', 'de');\nf.set('customer_email', email);\nf.set('client_reference_id', nr);\nf.set('line_items[0][quantity]', '1');\nf.set('line_items[0][price_data][currency]', 'eur');\nf.set('line_items[0][price_data][unit_amount]', String(gebuehr * 100));\nf.set('line_items[0][price_data][product_data][name]', `Buchungsgebühr ${P.provisionProzent} % – ${reise.titel}`);\nf.set('line_items[0][price_data][product_data][description]', `${dt(t.von)}–${dt(t.bis)}, ${p} ${p === 1 ? 'Person' : 'Personen'}. Wird auf den Reisepreis von ${eur(gesamt)} angerechnet; den Rest von ${eur(rest)} zahlst du direkt an ${reise.anbieter}.`);\nf.set('payment_intent_data[description]', `Retreatwelt ${nr} – Buchungsgebühr ${reise.titel}`);\nconst meta = { buchungsnr: nr, reise: reise.slug, termin: t.von, personen: String(p), zimmer, gesamtpreis: String(gesamt), gebuehr: String(gebuehr), rest: String(rest), anbieter: reise.anbieter, test: String(!!reise.test) };\nfor (const [k, v] of Object.entries(meta)) { f.set(`metadata[${k}]`, v); f.set(`payment_intent_data[metadata][${k}]`, v); }\nf.set('success_url', `${origin}/buchung/danke/?nr=${nr}&bezahlt=1&session_id={CHECKOUT_SESSION_ID}`);\nf.set('cancel_url', `${origin}/reisen/${reise.slug}/buchen/?termin=${t.von}&p=${p}&zimmer=${zimmer}&abgebrochen=1`);\nconst idemKey = ['rw', idem, reise.slug, t.von, p, zimmer, encodeURIComponent(email)].join('_').slice(0, 250);\nreturn [{ json: {\n  ok: true, nr, idemKey, stripeForm: f.toString(),\n  buchung: { buchungsnr: nr, zeit: jetzt.toISOString(), status: 'offen', reise: reise.slug, titel: reise.titel, anbieter: reise.anbieter, test: !!reise.test,\n    termin: t.von, bis: t.bis, personen: p, zimmer, reisende, gesamtpreis: gesamt, gebuehr, rest, provisionProzent: P.provisionProzent,\n    kontakt: { vorname, nachname, email, telefon: s(b.telefon, 40), strasse: s(b.strasse, 120), plz: s(b.plz, 12), ort: s(b.ort, 80), land: s(b.land, 40) },\n    nachricht: s(b.nachricht, 2000) },\n} }];"
+   },
+   "name": "Prüfen und rechnen",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    660,
+    460
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "c1",
+       "leftValue": "={{ $json.ok }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "name": "Gültig?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    880,
+    460
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.stripe.com/v1/checkout/sessions",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "options": {
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     },
+     "timeout": 12000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Idempotency-Key",
+       "value": "={{ $json.idemKey }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "contentType": "raw",
+    "rawContentType": "application/x-www-form-urlencoded",
+    "body": "={{ $json.stripeForm }}"
+   },
+   "name": "Stripe-Bezahlseite anlegen (Testmodus)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1100,
+    400
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "nvStripeTestRead",
+     "name": "nv-stripe-test-checkout-lesen"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "const r = $json || {};\nconst s = (r.body && typeof r.body === 'object') ? r.body : {};\nconst vorher = $('Prüfen und rechnen').first().json;\nconst ok = Number(r.statusCode) === 200 && s.object === 'checkout.session' && typeof s.url === 'string' && s.url.startsWith('https://checkout.stripe.com/');\nreturn [{ json: { ok, checkoutUrl: ok ? s.url : '', code: Number(r.statusCode || 0), stripeFehler: ok ? '' : String((s.error && (s.error.code || s.error.type)) || ''),\n  datei: { ...vorher.buchung, stripeSession: ok ? s.id : '' }, buchungsnr: vorher.nr } }];"
+   },
+   "name": "Ergebnis",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1320,
+    400
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "c1",
+       "leftValue": "={{ $json.ok }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "name": "Angelegt?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1540,
+    400
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "return [{ json: $json.datei }];"
+   },
+   "name": "Buchung für Datei",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1760,
+    340
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "toJson",
+    "mode": "each",
+    "options": {
+     "fileName": "=buchung-{{ $json.buchungsnr }}.json"
+    }
+   },
+   "name": "Als Datei (Buchung)",
+   "type": "n8n-nodes-base.convertToFile",
+   "typeVersion": 1.1,
+   "position": [
+    1980,
+    340
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "write",
+    "fileName": "=/home/node/.n8n-files/retreatwelt/{{ $binary.data.fileName }}",
+    "options": {}
+   },
+   "name": "Speichern (Buchung)",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    2200,
+    340
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify({ ok: true, buchungsnr: $('Ergebnis').first().json.buchungsnr, checkoutUrl: $('Ergebnis').first().json.checkoutUrl }) }}",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Cache-Control",
+        "value": "no-store"
+       }
+      ]
+     }
+    }
+   },
+   "name": "Antwort Bezahlseite",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    2420,
+    340
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify({ ok: false, grund: \"zahlung\", stripe: $json.stripeFehler, code: $json.code }) }}",
+    "options": {
+     "responseCode": 502,
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Cache-Control",
+        "value": "no-store"
+       }
+      ]
+     }
+    }
+   },
+   "name": "Antwort Stripe-Fehler",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1760,
+    520
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify({ ok: false, grund: $json.grund }) }}",
+    "options": {
+     "responseCode": 400,
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Cache-Control",
+        "value": "no-store"
+       }
+      ]
+     }
+    }
+   },
+   "name": "Antwort ungültig",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1100,
+    600
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $('Buchung (retreatwelt.de)').first().json.body || {};\nconst id = String(b.session_id || ''), nr = String(b.nr || '');\nconst ok = /^cs_(test|live)_[A-Za-z0-9]{10,250}$/.test(id) && /^RW-\\d{6}-[A-Z0-9]{4,8}$/.test(nr);\nreturn [{ json: { ok, id, nr } }];"
+   },
+   "name": "Sitzung prüfen",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    140
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "c1",
+       "leftValue": "={{ $json.ok }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "name": "Sitzung gültig?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    660,
+    140
+   ]
+  },
+  {
+   "parameters": {
+    "url": "=https://api.stripe.com/v1/checkout/sessions/{{ $json.id }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "options": {
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     },
+     "timeout": 12000
+    }
+   },
+   "name": "Bei Stripe nachfragen",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    880,
+    80
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "nvStripeTestRead",
+     "name": "nv-stripe-test-checkout-lesen"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "// Bezahlt nur, wenn Stripe es sagt – und die Sitzung zu genau dieser Buchungsnummer gehört.\nconst r = $json || {};\nconst s = (r.body && typeof r.body === 'object') ? r.body : {};\nconst nr = $('Sitzung prüfen').first().json.nr;\nconst m = s.metadata || {};\nconst bezahlt = Number(r.statusCode) === 200 && s.object === 'checkout.session' && s.status === 'complete' && s.payment_status === 'paid' && s.client_reference_id === nr && m.buchungsnr === nr;\nreturn [{ json: { bezahlt, datei: { buchungsnr: nr, zeit: new Date().toISOString(), status: bezahlt ? 'gebuehr_bezahlt' : 'nicht_bezahlt', stripeSession: s.id || '', betrag: (s.amount_total || 0) / 100, waehrung: s.currency || '', email: (s.customer_details && s.customer_details.email) || s.customer_email || '', test: s.livemode === false, metadata: m } } }];"
+   },
+   "name": "Bewerten",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1100,
+    80
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "c1",
+       "leftValue": "={{ $json.bezahlt }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "name": "Bezahlt?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1320,
+    80
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "return [{ json: $json.datei }];"
+   },
+   "name": "Zahlung für Datei",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1540,
+    20
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "toJson",
+    "mode": "each",
+    "options": {
+     "fileName": "=zahlung-{{ $json.buchungsnr }}.json"
+    }
+   },
+   "name": "Als Datei (Zahlung)",
+   "type": "n8n-nodes-base.convertToFile",
+   "typeVersion": 1.1,
+   "position": [
+    1760,
+    20
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "write",
+    "fileName": "=/home/node/.n8n-files/retreatwelt/{{ $binary.data.fileName }}",
+    "options": {}
+   },
+   "name": "Speichern (Zahlung)",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    1980,
+    20
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={\"ok\": true, \"bezahlt\": true}",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Cache-Control",
+        "value": "no-store"
+       }
+      ]
+     }
+    }
+   },
+   "name": "Antwort bezahlt",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    2200,
+    20
+   ]
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={\"ok\": true, \"bezahlt\": false}",
+    "options": {
+     "responseHeaders": {
+      "entries": [
+       {
+        "name": "Cache-Control",
+        "value": "no-store"
+       }
+      ]
+     }
+    }
+   },
+   "name": "Antwort nicht bezahlt",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1540,
+    180
+   ]
+  }
+ ],
+ "connections": {
+  "Buchung (retreatwelt.de)": {
+   "main": [
+    [
+     {
+      "node": "Bestätigen?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Bestätigen?": {
+   "main": [
+    [
+     {
+      "node": "Sitzung prüfen",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Preisliste laden",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Preisliste laden": {
+   "main": [
+    [
+     {
+      "node": "Prüfen und rechnen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Prüfen und rechnen": {
+   "main": [
+    [
+     {
+      "node": "Gültig?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Gültig?": {
+   "main": [
+    [
+     {
+      "node": "Stripe-Bezahlseite anlegen (Testmodus)",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Antwort ungültig",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Stripe-Bezahlseite anlegen (Testmodus)": {
+   "main": [
+    [
+     {
+      "node": "Ergebnis",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ergebnis": {
+   "main": [
+    [
+     {
+      "node": "Angelegt?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Angelegt?": {
+   "main": [
+    [
+     {
+      "node": "Buchung für Datei",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Antwort Stripe-Fehler",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Buchung für Datei": {
+   "main": [
+    [
+     {
+      "node": "Als Datei (Buchung)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Als Datei (Buchung)": {
+   "main": [
+    [
+     {
+      "node": "Speichern (Buchung)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Speichern (Buchung)": {
+   "main": [
+    [
+     {
+      "node": "Antwort Bezahlseite",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Sitzung prüfen": {
+   "main": [
+    [
+     {
+      "node": "Sitzung gültig?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Sitzung gültig?": {
+   "main": [
+    [
+     {
+      "node": "Bei Stripe nachfragen",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Antwort nicht bezahlt",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Bei Stripe nachfragen": {
+   "main": [
+    [
+     {
+      "node": "Bewerten",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Bewerten": {
+   "main": [
+    [
+     {
+      "node": "Bezahlt?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Bezahlt?": {
+   "main": [
+    [
+     {
+      "node": "Zahlung für Datei",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Antwort nicht bezahlt",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Zahlung für Datei": {
+   "main": [
+    [
+     {
+      "node": "Als Datei (Zahlung)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Als Datei (Zahlung)": {
+   "main": [
+    [
+     {
+      "node": "Speichern (Zahlung)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Speichern (Zahlung)": {
+   "main": [
+    [
+     {
+      "node": "Antwort bezahlt",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "pinData": {},
+ "settings": {
+  "executionOrder": "v1",
+  "saveDataSuccessExecution": "all",
+  "saveDataErrorExecution": "all",
+  "executionTimeout": 30
+ }
+}

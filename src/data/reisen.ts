@@ -25,12 +25,15 @@ export type Reise = {
   anbieter: Anbieter;
   hinweis?: string;
   buchung?: Buchung; // fehlt = Anfrage
+  nurVorschau?: boolean; // nur in Test-Builds (PUBLIC_BUCHUNG=1) sichtbar
 };
 
 // Buchungsmodus je Reise (Expertenrat 10.12.2026, 02-ux-booking.md):
 // anfrage = unverbindlich; buchen_ohne_vorkasse = verbindlich, Zahlung erst nach Reiseende;
 // buchen_und_bezahlen = nur Partner mit Sicherungsschein + Stripe Connect (Direct Charge).
-export type Buchungsmodus = 'anfrage' | 'buchen_ohne_vorkasse' | 'buchen_und_bezahlen';
+// buchen_mit_gebuehr = Partnerreisen (Stephan 10.12.): Gast zahlt online nur die Buchungsgebühr
+//   (= unsere Provision, wird auf den Reisepreis angerechnet) an die Svaha; den Rest direkt an den Anbieter.
+export type Buchungsmodus = 'anfrage' | 'buchen_ohne_vorkasse' | 'buchen_und_bezahlen' | 'buchen_mit_gebuehr';
 export type Buchung = {
   modus: Buchungsmodus;
   buchungsschluss?: string;
@@ -122,7 +125,7 @@ const chidambaramTage: Tag[] = [
   { tag: 'Tag 7', titel: 'Abreise', text: 'Ein ruhiger Morgen, Abschlusskreis und Transfer zum Flughafen Chennai.' },
 ];
 
-export const reisen: Reise[] = [
+export const alleReisen: Reise[] = [
   {
     slug: 'suedindien-5-elemente-und-navagraha',
     titel: 'Südindien-Pilgerreise: 5 Elemente-Tempel und 9 Planetentempel',
@@ -284,6 +287,31 @@ export const reisen: Reise[] = [
       'Die Lesung wird live ins Englische übersetzt, wenn möglich auch in deine Sprache; die Abschrift bekommst du in deiner Sprache. Selten wird ein Blatt in der ersten Sitzung nicht gefunden – dann sucht der Leser weiter.',
   },
 ];
+
+
+// Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
+alleReisen.push({
+  slug: 'testreise-stille-allgaeu',
+  titel: 'TESTREISE – Stille-Wochenende im Allgäu',
+  kurz: 'Nur für den Test der Online-Buchung. Diese Reise gibt es nicht.',
+  arten: ['Meditation & Stille'],
+  ziel: 'Deutschland',
+  region: 'Allgäu',
+  dauerTage: 3,
+  gruppeMax: 12,
+  sprachen: ['Deutsch'],
+  bilder: ['frei/allgaeu-morgen'],
+  beschreibung: ['Nur für den Test der Online-Buchung mit Buchungsgebühr. Diese Reise gibt es nicht.'],
+  verlauf: [{ tag: 'Tag 1–3', titel: 'Test', text: 'Testablauf.' }],
+  inklusive: ['2 Nächte im Einzel- oder Doppelzimmer', 'Vollpension, vegetarisch', 'Meditationsprogramm'],
+  exklusive: ['Anreise'],
+  termine: [{ von: '2027-03-12', bis: '2027-03-14', preisDZ: 390, preisEZ: 450 }],
+  bedingungen: ['Testangebot – nicht buchbar.'],
+  anbieter: { name: 'Testanbieter Stille-Haus', ueber: 'Testanbieter für die Vorschau.', eigenesAngebot: false },
+  buchung: { modus: 'buchen_mit_gebuehr', restzahlungTageVorher: 30 },
+  nurVorschau: true,
+});
+export const reisen: Reise[] = alleReisen.filter((r) => !r.nurVorschau || import.meta.env.PUBLIC_BUCHUNG === '1');
 
 export const preisAb = (r: Reise) => Math.min(...r.termine.map((t) => t.preisDZ));
 export const euro = (n: number) => n.toLocaleString('de-DE') + ' €';

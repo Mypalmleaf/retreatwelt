@@ -80,6 +80,12 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
         <h2>Zahlung</h2>
         {modus === 'buchen_ohne_vorkasse'
           ? <p><strong>Keine Anzahlung.</strong> Du bekommst nach der Reise eine Rechnung per E-Mail und zahlst sie innerhalb von 14 Tagen per Überweisung.</p>
+          : modus === 'buchen_mit_gebuehr'
+          ? <>
+              <div class="preis-tab"><span>Jetzt online: Buchungsgebühr ({site.provision} %)</span><strong class="p-geb"></strong></div>
+              <div class="preis-tab"><span>Später direkt an {r.anbieter.name}</span><span class="p-rest"></span></div>
+              <p class="small">Die Buchungsgebühr geht an {site.name} ({site.betreiber.firma}) und wird <strong>voll auf deinen Reisepreis angerechnet</strong> – die Reise wird dadurch nicht teurer. Den Rest zahlst du direkt an {r.anbieter.name}{r.buchung?.restzahlungTageVorher ? `, spätestens ${r.buchung.restzahlungTageVorher} Tage vor Reisebeginn` : ''}; wie, schreibt dir der Anbieter mit seiner Bestätigung. Bestätigt er deine Buchung nicht innerhalb von 48 Stunden, bekommst du die Gebühr komplett zurück. Du zahlst sicher über Stripe (Karte, Apple Pay, Google Pay und weitere).</p>
+            </>
           : <p>Anzahlung jetzt: <strong class="p-anz"></strong> ({r.buchung?.anzahlungProzent ?? 20} %). Den Rest zahlst du bis {r.buchung?.restzahlungTageVorher ?? 30} Tage vor Reisebeginn. Du zahlst sicher über Stripe (Karte, SEPA-Lastschrift, Apple Pay, Google Pay). {r.buchung?.sicherungsscheinUrl && <a href={r.buchung?.sicherungsscheinUrl}>Sicherungsschein ansehen</a>}</p>}
 
         <h2>Wenn du nicht reisen kannst</h2>
@@ -90,7 +96,7 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
       <label class="check"><input type="checkbox" name="agb" required /> <span>Ich habe das <a href="#" class="entwurf">Formblatt zur Pauschalreise</a> erhalten und akzeptiere die <a href="#" class="entwurf">Reisebedingungen</a> des Veranstalters.</span></label>
       <p class="fehler note" role="alert" hidden></p>
       <button class="btn block buchen-btn" type="submit">Zahlungspflichtig buchen</button>
-      <p class="center unter">{modus === 'buchen_ohne_vorkasse' ? 'Bezahlt wird erst nach der Reise.' : 'Danach kannst du die Anzahlung bezahlen.'}</p>
+      <p class="center unter">{modus === 'buchen_ohne_vorkasse' ? 'Bezahlt wird erst nach der Reise.' : modus === 'buchen_mit_gebuehr' ? 'Im nächsten Schritt zahlst du die Buchungsgebühr sicher über Stripe.' : 'Danach kannst du die Anzahlung bezahlen.'}</p>
       <p class="hint">Mit deiner Buchung gibst du ein verbindliches Angebot ab. Der Vertrag kommt mit der Buchungsbestätigung zustande, die du per E-Mail bekommst. Hinweise zum Datenschutz: <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
       <button type="button" class="linkbtn zurueck">← Zurück zu deinen Angaben</button>
     </form>
@@ -99,7 +105,7 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
   </section>
 </Base>
 
-<script define:vars={{ endpoint: site.endpoints.buchung, anzProzent: r.buchung?.anzahlungProzent ?? 20 }}>
+<script define:vars={{ endpoint: site.endpoints.buchung, anzProzent: r.buchung?.anzahlungProzent ?? 20, gebProzent: site.provision }}>
   const eur = (n) => n.toLocaleString('de-DE') + ' €';
   const dt = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
   const strip = document.querySelector('.strip');
@@ -116,6 +122,7 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
   strip.querySelector('.strip-sum').textContent = eur(sum);
 
   const key = 'rw-buchung-' + R.slug;
+  if (q.get('abgebrochen') === '1') { const n = document.createElement('p'); n.className = 'note'; n.textContent = 'Die Zahlung wurde abgebrochen – es ist nichts gebucht und nichts abgebucht. Du kannst es einfach noch einmal versuchen.'; strip.insertAdjacentElement('afterend', n); }
   const s1 = document.getElementById('s1'), s2 = document.getElementById('s2');
   // Mitreisende: nur Vor- und Nachname
   const mr = s1.querySelector('.mitreisende');
@@ -156,6 +163,10 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
     s2.querySelector('.p-zeile-sum').textContent = eur(sum);
     s2.querySelector('.p-sum').textContent = eur(sum);
     const anz = s2.querySelector('.p-anz'); if (anz) anz.textContent = eur(Math.round(sum * anzProzent / 100));
+    // Gebühr wie auf dem Server: kaufmännisch auf ganze Euro gerundet (der Server rechnet selbst nach)
+    const geb = Math.round(sum * gebProzent / 100);
+    const gEl = s2.querySelector('.p-geb'); if (gEl) { gEl.textContent = eur(geb); s2.querySelector('.p-rest').textContent = eur(sum - geb); }
+    if (R.modus === 'buchen_mit_gebuehr') s2.querySelector('.buchen-btn').textContent = `Buchen und ${eur(geb)} bezahlen`;
     s1.hidden = true; s2.hidden = false; window.scrollTo(0, 0); s2.querySelector('h1').focus?.();
   });
   document.querySelectorAll('.zurueck').forEach((b) => b.addEventListener('click', () => { s2.hidden = true; s1.hidden = false; window.scrollTo(0, 0); }));
@@ -181,10 +192,12 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
       }
       sessionStorage.setItem('rw-danke', JSON.stringify({ nr, vorname: daten.vorname, titel: R.titel, termin: `${dt(t.von)} – ${dt(t.bis)}`, personen: p, sum: eur(sum), modus: R.modus, checkoutUrl, anbieter: R.anbieter, test: !endpoint }));
       sessionStorage.removeItem(key);
+      // Buchungsgebühr: direkt weiter zur Stripe-Bezahlseite; zurück kommt der Gast auf /buchung/danke/
+      if (R.modus === 'buchen_mit_gebuehr' && checkoutUrl) { location.href = checkoutUrl; return; }
       location.href = '/buchung/danke/?nr=' + encodeURIComponent(nr);
     } catch {
       f.hidden = false; f.textContent = 'Das hat leider nicht geklappt – es wurde nichts gebucht. Bitte versuch es noch einmal oder schreib uns.';
-      btn.disabled = false; btn.textContent = 'Zahlungspflichtig buchen';
+      btn.disabled = false; btn.textContent = R.modus === 'buchen_mit_gebuehr' ? 'Buchen und bezahlen' : 'Zahlungspflichtig buchen';
     }
   });
 </script>

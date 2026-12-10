@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
+const endpoint = site.endpoints.buchung;
 ---
 <Base title="Danke für deine Buchung" noindex>
   <section class="wrap danke">
@@ -16,7 +17,12 @@ import { site } from '../../data/site';
       <a class="btn" id="d-pay" hidden>Anzahlung jetzt bezahlen</a>
     </div>
     <h2>So geht es weiter</h2>
-    <ol class="next">
+    <ol class="next" id="next-geb" hidden>
+      <li><strong>In wenigen Minuten:</strong> deine Buchungsübersicht und die Quittung für die Gebühr per E-Mail. Nichts da? Schau bitte im Spam-Ordner nach oder schreib uns.</li>
+      <li><strong>Innerhalb von 48 Stunden:</strong> Der Anbieter bestätigt deine Buchung und schreibt dir, wie und bis wann du den Rest bezahlst.</li>
+      <li><strong>Fragen zur Reise</strong> klärst du direkt mit dem Anbieter – bei allem anderen sind wir für dich da.</li>
+    </ol>
+    <ol class="next" id="next-std">
       <li><strong>In wenigen Minuten:</strong> deine Buchungsbestätigung per E-Mail. Nichts da? Schau bitte im Spam-Ordner nach oder schreib uns.</li>
       <li><strong>In den nächsten 2 Werktagen:</strong> Wir melden uns persönlich bei dir und beantworten deine Fragen.</li>
       <li><strong>Vor der Reise:</strong> Du bekommst ein kurzes Formular für die Reiseunterlagen und eine Anleitung zum Visum.</li>
@@ -26,18 +32,35 @@ import { site } from '../../data/site';
   </section>
 </Base>
 
-<script>
+<script define:vars={{ endpoint }}>
+  (async () => {
   const d = JSON.parse(sessionStorage.getItem('rw-danke') || 'null');
   const nr = new URLSearchParams(location.search).get('nr') || '';
-  document.getElementById('d-nr')!.textContent = nr;
+  document.getElementById('d-nr').textContent = nr;
   if (d && d.nr === nr) {
-    document.getElementById('d-h')!.textContent = `Danke, ${d.vorname} – deine Reise ist gebucht!`;
-    document.getElementById('d-reise')!.textContent = `${d.titel} · ${d.termin} · ${d.personen} ${d.personen === 1 ? 'Person' : 'Personen'} · ${d.sum}`;
-    const z = document.getElementById('d-zahlung')!;
-    if (d.modus === 'buchen_ohne_vorkasse') z.innerHTML = '<strong>Du zahlst erst nach der Reise.</strong> Die Rechnung kommt nach deiner Rückkehr per E-Mail.';
-    else if (d.checkoutUrl) { z.textContent = 'Letzter Schritt: Bitte bezahle die Anzahlung. Du kannst auch später bezahlen – der Link steht in deiner Bestätigungs-E-Mail.'; const b = document.getElementById('d-pay') as HTMLAnchorElement; b.href = d.checkoutUrl; b.hidden = false; }
-    document.getElementById('d-test')!.hidden = !d.test;
+    document.getElementById('d-h').textContent = `Danke, ${d.vorname} – deine Reise ist gebucht!`;
+    document.getElementById('d-reise').textContent = `${d.titel} · ${d.termin} · ${d.personen} ${d.personen === 1 ? 'Person' : 'Personen'} · ${d.sum}`;
+    const z = document.getElementById('d-zahlung');
+    if (d.modus === 'buchen_mit_gebuehr') {
+      document.getElementById('next-geb').hidden = false; document.getElementById('next-std').hidden = true;
+      const qs = new URLSearchParams(location.search);
+      let bezahlt = qs.get('bezahlt') === '1';
+      // Nicht der Adresse glauben: der Server fragt bei Stripe nach, ob wirklich bezahlt ist.
+      if (bezahlt && endpoint && qs.get('session_id')) {
+        z.textContent = 'Wir prüfen deine Zahlung …';
+        try { const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aktion: 'bestaetigen', nr, session_id: qs.get('session_id') }) }); const j = await r.json(); bezahlt = !!j.bezahlt; } catch { bezahlt = false; }
+      }
+      document.getElementById('d-h').textContent = bezahlt ? `Danke, ${d.vorname} – deine Buchung ist angekommen!` : `Danke, ${d.vorname} – deine Buchung ist gespeichert.`;
+      z.innerHTML = bezahlt
+        ? `<strong>Die Buchungsgebühr ist bezahlt.</strong> ${d.anbieter} bestätigt deine Buchung innerhalb von 48 Stunden und schreibt dir, wie du den Rest bezahlst. Ohne Bestätigung bekommst du die Gebühr komplett zurück.`
+        : '<strong>Die Buchungsgebühr ist noch nicht bezahlt.</strong> Erst mit der Zahlung ist deine Buchung verbindlich.';
+      if (!bezahlt && d.checkoutUrl) { const b = document.getElementById('d-pay'); b.textContent = 'Buchungsgebühr jetzt bezahlen'; b.href = d.checkoutUrl; b.hidden = false; }
+    }
+    else if (d.modus === 'buchen_ohne_vorkasse') z.innerHTML = '<strong>Du zahlst erst nach der Reise.</strong> Die Rechnung kommt nach deiner Rückkehr per E-Mail.';
+    else if (d.checkoutUrl) { z.textContent = 'Letzter Schritt: Bitte bezahle die Anzahlung. Du kannst auch später bezahlen – der Link steht in deiner Bestätigungs-E-Mail.'; const b = document.getElementById('d-pay'); b.href = d.checkoutUrl; b.hidden = false; }
+    document.getElementById('d-test').hidden = !d.test;
   }
+  })();
 </script>
 
 <style>
