@@ -3,7 +3,8 @@
 import sharp from 'sharp';
 import { readdirSync, existsSync } from 'node:fs';
 const dir = new URL('../public/img/', import.meta.url).pathname;
-const jpgs = readdirSync(dir).filter((f) => f.endsWith('.jpg') && !f.endsWith('-800.jpg'));
+// rekursiv, auch Unterordner wie img/atmo/; Name im Bild-Component dann z. B. "atmo/see"
+const jpgs = readdirSync(dir, { recursive: true }).map(String).filter((f) => f.endsWith('.jpg') && !f.endsWith('-800.jpg'));
 for (const f of jpgs) {
   const base = f.replace(/\.jpg$/, '');
   for (const [w, suffix] of [[800, '-800'], [1600, '']]) {
