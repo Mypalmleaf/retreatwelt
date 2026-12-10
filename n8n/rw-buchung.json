@@ -1,6 +1,6 @@
 {
  "id": "rwBuchung",
- "name": "rw-buchung – Retreatwelt Online-Buchung mit Buchungsgebühr (STRIPE-TESTMODUS; Mails noch aus, Texte brauchen Stephans OK)",
+ "name": "rw-buchung – Retreatwelt Online-Buchung mit Buchungsgebühr (STRIPE-TESTMODUS; Mails an, Testbuchungen nur an hallo@)",
  "active": false,
  "nodes": [
   {
@@ -77,7 +77,7 @@
   },
   {
    "parameters": {
-    "jsCode": "// Alles Wichtige rechnet der Server selbst – aus der Preisliste auf retreatwelt.de, nicht aus dem Browser.\nconst w = $('Buchung (retreatwelt.de)').first().json;\nconst b = w.body || {}, h = w.headers || {};\nconst r = $json || {};\nconst P = (r.body && typeof r.body === 'object') ? r.body : {};\nconst nein = (grund) => [{ json: { ok: false, grund } }];\nconst s = (v, n = 200) => String(v ?? '').replace(/[\\u0000-\\u001f]/g, ' ').trim().slice(0, n);\nif (Number(r.statusCode) !== 200 || !Array.isArray(P.reisen) || !(P.provisionProzent > 0)) return nein('preisliste');\nif (b.formular !== 'buchung' || b.modus !== 'buchen_mit_gebuehr') return nein('modus');\nconst reise = P.reisen.find((x) => x.slug === b.reise);\nif (!reise) return nein('reise');\nconst t = reise.termine.find((x) => x.von === b.termin);\nif (!t) return nein('termin');\nconst p = parseInt(b.personen, 10);\nif (!(p >= 1 && p <= 4)) return nein('personen');\nconst zimmer = ['ez', 'dz', 'dz-teilen'].includes(b.zimmer) ? b.zimmer : 'dz';\nconst einzel = zimmer === 'ez' && t.preisEZ ? t.preisEZ : t.preisDZ;\nconst gesamt = einzel * p;\nconst gebuehr = Math.round(gesamt * P.provisionProzent / 100);\nconst rest = gesamt - gebuehr;\nconst email = s(b.email, 200);\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) return nein('email');\nconst vorname = s(b.vorname, 80), nachname = s(b.nachname, 80);\nif (!vorname || !nachname) return nein('name');\nconst reisende = [`${vorname} ${nachname}`];\nfor (let i = 2; i <= p; i++) reisende.push(`${s(b['vorname' + i], 80)} ${s(b['nachname' + i], 80)}`.trim());\nconst ORIGINS = ['https://retreatwelt.de', 'https://www.retreatwelt.de', 'http://localhost:4327'];\nconst origin = ORIGINS.includes(h.origin) ? h.origin : 'https://retreatwelt.de';\nconst idem = s(b.idempotenz, 80).replace(/[^A-Za-z0-9-]/g, '');\nif (idem.length < 6) return nein('idempotenz');\nconst jetzt = new Date();\nconst nr = 'RW-' + jetzt.toISOString().slice(2, 10).replace(/-/g, '') + '-' + idem.replace(/-/g, '').slice(0, 6).toUpperCase();\n// n8n-Task-Runner: kein URLSearchParams, evtl. keine Locale-Daten – darum von Hand.\nconst eur = (n) => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.') + ' €';\nconst dt = (iso) => iso.split('-').reverse().join('.');\nconst teile = [];\nconst f = { set: (k, v) => teile.push(encodeURIComponent(k) + '=' + encodeURIComponent(String(v))) };\nf.set('mode', 'payment');\nf.set('locale', 'de');\nf.set('customer_email', email);\nf.set('client_reference_id', nr);\nf.set('line_items[0][quantity]', '1');\nf.set('line_items[0][price_data][currency]', 'eur');\nf.set('line_items[0][price_data][unit_amount]', String(gebuehr * 100));\nf.set('line_items[0][price_data][product_data][name]', `Buchungsgebühr ${P.provisionProzent} % – ${reise.titel}`);\nf.set('line_items[0][price_data][product_data][description]', `${dt(t.von)}–${dt(t.bis)}, ${p} ${p === 1 ? 'Person' : 'Personen'}. Wird auf den Reisepreis von ${eur(gesamt)} angerechnet; den Rest von ${eur(rest)} zahlst du direkt an ${reise.anbieter}.`);\nf.set('payment_intent_data[description]', `Retreatwelt ${nr} – Buchungsgebühr ${reise.titel}`);\nconst meta = { buchungsnr: nr, reise: reise.slug, termin: t.von, personen: String(p), zimmer, gesamtpreis: String(gesamt), gebuehr: String(gebuehr), rest: String(rest), anbieter: reise.anbieter, test: String(!!reise.test) };\nfor (const [k, v] of Object.entries(meta)) { f.set(`metadata[${k}]`, v); f.set(`payment_intent_data[metadata][${k}]`, v); }\nf.set('success_url', `${origin}/buchung/danke/?nr=${nr}&bezahlt=1&session_id={CHECKOUT_SESSION_ID}`);\nf.set('cancel_url', `${origin}/reisen/${reise.slug}/buchen/?termin=${t.von}&p=${p}&zimmer=${zimmer}&abgebrochen=1`);\nconst idemKey = ['rw', idem, reise.slug, t.von, p, zimmer, encodeURIComponent(email)].join('_').slice(0, 250);\nreturn [{ json: {\n  ok: true, nr, idemKey, stripeForm: teile.join('&'),\n  buchung: { buchungsnr: nr, zeit: jetzt.toISOString(), status: 'offen', reise: reise.slug, titel: reise.titel, anbieter: reise.anbieter, test: !!reise.test,\n    termin: t.von, bis: t.bis, personen: p, zimmer, reisende, gesamtpreis: gesamt, gebuehr, rest, provisionProzent: P.provisionProzent,\n    kontakt: { vorname, nachname, email, telefon: s(b.telefon, 40), strasse: s(b.strasse, 120), plz: s(b.plz, 12), ort: s(b.ort, 80), land: s(b.land, 40) },\n    nachricht: s(b.nachricht, 2000) },\n} }];"
+    "jsCode": "// Alles Wichtige rechnet der Server selbst – aus der Preisliste auf retreatwelt.de, nicht aus dem Browser.\nconst w = $('Buchung (retreatwelt.de)').first().json;\nconst b = w.body || {}, h = w.headers || {};\nconst r = $json || {};\nconst P = (r.body && typeof r.body === 'object') ? r.body : {};\nconst nein = (grund) => [{ json: { ok: false, grund } }];\nconst s = (v, n = 200) => String(v ?? '').replace(/[\\u0000-\\u001f]/g, ' ').trim().slice(0, n);\nif (Number(r.statusCode) !== 200 || !Array.isArray(P.reisen) || !(P.provisionProzent > 0)) return nein('preisliste');\nif (b.formular !== 'buchung' || b.modus !== 'buchen_mit_gebuehr') return nein('modus');\nconst reise = P.reisen.find((x) => x.slug === b.reise);\nif (!reise) return nein('reise');\nconst t = reise.termine.find((x) => x.von === b.termin);\nif (!t) return nein('termin');\nconst p = parseInt(b.personen, 10);\nif (!(p >= 1 && p <= 4)) return nein('personen');\nconst zimmer = ['ez', 'dz', 'dz-teilen'].includes(b.zimmer) ? b.zimmer : 'dz';\nconst einzel = zimmer === 'ez' && t.preisEZ ? t.preisEZ : t.preisDZ;\nconst gesamt = einzel * p;\nconst gebuehr = Math.round(gesamt * P.provisionProzent / 100);\nconst rest = gesamt - gebuehr;\nconst email = s(b.email, 200);\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) return nein('email');\nconst vorname = s(b.vorname, 80), nachname = s(b.nachname, 80);\nif (!vorname || !nachname) return nein('name');\nconst reisende = [`${vorname} ${nachname}`];\nfor (let i = 2; i <= p; i++) reisende.push(`${s(b['vorname' + i], 80)} ${s(b['nachname' + i], 80)}`.trim());\nconst ORIGINS = ['https://retreatwelt.de', 'https://www.retreatwelt.de', 'http://localhost:4327'];\nconst origin = ORIGINS.includes(h.origin) ? h.origin : 'https://retreatwelt.de';\nconst idem = s(b.idempotenz, 80).replace(/[^A-Za-z0-9-]/g, '');\nif (idem.length < 6) return nein('idempotenz');\nconst jetzt = new Date();\nconst nr = 'RW-' + jetzt.toISOString().slice(2, 10).replace(/-/g, '') + '-' + idem.replace(/-/g, '').slice(0, 6).toUpperCase();\n// n8n-Task-Runner: kein URLSearchParams, evtl. keine Locale-Daten – darum von Hand.\nconst eur = (n) => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.') + ' €';\nconst dt = (iso) => iso.split('-').reverse().join('.');\nconst teile = [];\nconst f = { set: (k, v) => teile.push(encodeURIComponent(k) + '=' + encodeURIComponent(String(v))) };\nf.set('mode', 'payment');\nf.set('locale', 'de');\nf.set('customer_email', email);\nf.set('client_reference_id', nr);\nf.set('line_items[0][quantity]', '1');\nf.set('line_items[0][price_data][currency]', 'eur');\nf.set('line_items[0][price_data][unit_amount]', String(gebuehr * 100));\nf.set('line_items[0][price_data][product_data][name]', `Buchungsgebühr ${P.provisionProzent} % – ${reise.titel}`);\nf.set('line_items[0][price_data][product_data][description]', `${dt(t.von)}–${dt(t.bis)}, ${p} ${p === 1 ? 'Person' : 'Personen'}. Wird auf den Reisepreis von ${eur(gesamt)} angerechnet; den Rest von ${eur(rest)} zahlst du direkt an ${reise.anbieter}.`);\nf.set('payment_intent_data[description]', `Retreatwelt ${nr} – Buchungsgebühr ${reise.titel}`);\nconst meta = { buchungsnr: nr, reise: reise.slug, termin: t.von, personen: String(p), zimmer, gesamtpreis: String(gesamt), gebuehr: String(gebuehr), rest: String(rest), anbieter: reise.anbieter, test: String(!!reise.test) };\nfor (const [k, v] of Object.entries(meta)) { f.set(`metadata[${k}]`, v); f.set(`payment_intent_data[metadata][${k}]`, v); }\nf.set('success_url', `${origin}/buchung/danke/?nr=${nr}&bezahlt=1&session_id={CHECKOUT_SESSION_ID}`);\nf.set('cancel_url', `${origin}/reisen/${reise.slug}/buchen/?termin=${t.von}&p=${p}&zimmer=${zimmer}&abgebrochen=1`);\nconst idemKey = ['rw', idem, reise.slug, t.von, p, zimmer, encodeURIComponent(email)].join('_').slice(0, 250);\nreturn [{ json: {\n  ok: true, nr, idemKey, stripeForm: teile.join('&'),\n  buchung: { buchungsnr: nr, zeit: jetzt.toISOString(), status: 'offen', reise: reise.slug, titel: reise.titel, anbieter: reise.anbieter, test: !!reise.test,\n    termin: t.von, bis: t.bis, personen: p, zimmer, reisende, gesamtpreis: gesamt, gebuehr, rest, provisionProzent: P.provisionProzent, restTage: reise.restzahlungTageVorher ?? null,\n    kontakt: { vorname, nachname, email, telefon: s(b.telefon, 40), strasse: s(b.strasse, 120), plz: s(b.plz, 12), ort: s(b.ort, 80), land: s(b.land, 40) },\n    nachricht: s(b.nachricht, 2000) },\n} }];"
    },
    "name": "Prüfen und rechnen",
    "type": "n8n-nodes-base.code",
@@ -501,8 +501,152 @@
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,
    "position": [
+    3300,
+    20
+   ]
+  },
+  {
+   "parameters": {
+    "fileSelector": "=/home/node/.n8n-files/retreatwelt/{buchung-{{ $('Sitzung prüfen').first().json.nr }},mails-{{ $('Sitzung prüfen').first().json.nr }},anbieter}.json",
+    "options": {}
+   },
+   "name": "Dateien lesen",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
     2200,
     20
+   ],
+   "alwaysOutputData": true,
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "operation": "fromJson",
+    "options": {}
+   },
+   "name": "Dateien auslesen",
+   "type": "n8n-nodes-base.extractFromFile",
+   "typeVersion": 1,
+   "position": [
+    2420,
+    20
+   ],
+   "alwaysOutputData": true,
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "jsCode": "// Baut die 3 freigegebenen Mails (Texte: Stephan 10.12.2026). Schickt nur, was noch nicht raus ist.\nconst INTERN = 'hallo@retreatwelt.de';\nconst nr = $('Sitzung prüfen').first().json.nr;\nconst zahlung = $('Bewerten').first().json.datei;\nlet buchung = null, schon = {}, anbieterListe = {};\n// Extract-from-File legt den Inhalt je nach Version unter .data ab.\nconst inhalt = (it) => { const j = (it && it.json) || {}; return (j.data && typeof j.data === 'object' && !Array.isArray(j.data)) ? j.data : j; };\nfor (const it of $input.all()) {\n  const j = inhalt(it);\n  if (j.buchungsnr === nr && j.kontakt) buchung = j;\n  else if (j.buchungsnr === nr && j.mails) schon = j.mails;\n  else if (j.anbieter && typeof j.anbieter === 'object') anbieterListe = j.anbieter;\n}\nif (!buchung) return [{ json: { senden: false, grund: 'buchung_fehlt', nr } }];\nconst B = buchung, K = B.kontakt;\nconst test = !!B.test || zahlung.test === true;\nconst eur = (n) => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.') + ' €';\nconst dt = (iso) => iso.split('-').reverse().join('.');\n// Berliner Zeit ohne Intl (MEZ/MESZ: letzter Sonntag im März/Oktober, 01:00 UTC).\nconst lastSun = (y, m) => { const d = new Date(Date.UTC(y, m + 1, 0)); d.setUTCDate(d.getUTCDate() - d.getUTCDay()); return d; };\nconst berlin = (d) => { const y = d.getUTCFullYear(); const a = lastSun(y, 2), b = lastSun(y, 9); a.setUTCHours(1); b.setUTCHours(1);\n  return new Date(d.getTime() + ((d >= a && d < b) ? 2 : 1) * 3600e3); };\nconst TAGE = ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.'];\nconst pad = (n) => String(n).padStart(2, '0');\nconst f = berlin(new Date(new Date(zahlung.zeit).getTime() + 48 * 3600e3));\nconst frist = `${TAGE[f.getUTCDay()]} ${pad(f.getUTCDate())}.${pad(f.getUTCMonth() + 1)}., ${pad(f.getUTCHours())}:${pad(f.getUTCMinutes())} Uhr`;\nconst p = B.personen;\nconst zimmer = { ez: p === 1 ? 'Einzelzimmer' : `${p} Einzelzimmer`, dz: p === 2 ? '1 Doppelzimmer' : 'Doppelzimmer', 'dz-teilen': 'Doppelzimmer teilen' }[B.zimmer] || 'Doppelzimmer';\nconst reisende = B.reisende.join(', ');\nconst restFrist = B.restTage ? `spätestens ${B.restTage} Tage vor Reisebeginn` : 'rechtzeitig vor Reisebeginn';\nconst A = anbieterListe[B.anbieter] || {};\nconst anbieterMail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(A.email || '') ? A.email : '';\nconst FUSS_GAST = '—\\nRetreatwelt ist ein Angebot der Svaha UG (haftungsbeschränkt), Im Bissinger Pfad 11, 71706 Markgröningen · Amtsgericht Stuttgart, HRB 808874 · hallo@retreatwelt.de';\nconst FUSS_ANB = '—\\nSvaha UG (haftungsbeschränkt), Im Bissinger Pfad 11, 71706 Markgröningen · Amtsgericht Stuttgart, HRB 808874';\nconst gast = {\n  key: 'gast', to: K.email,\n  subject: `Deine Buchung ${nr}: ${B.titel} – Gebühr ist angekommen`,\n  text: [`Hallo ${K.vorname},`, '', 'danke für deine Buchung! Hier hast du alles auf einen Blick:', '',\n    `Reise: ${B.titel}`, `Termin: ${dt(B.termin)} – ${dt(B.bis)}`, `Reisende: ${reisende}`, `Zimmer: ${zimmer}`,\n    `Veranstalter: ${B.anbieter}`, `Gesamtpreis: ${eur(B.gesamtpreis)}`, `Buchungsnummer: ${nr}`, '',\n    'So läuft die Zahlung',\n    `- ${eur(B.gebuehr)} Buchungsgebühr hast du eben bezahlt. Sie geht an Retreatwelt und wird voll auf deinen Reisepreis angerechnet.`,\n    `- ${eur(B.rest)} Rest zahlst du direkt an ${B.anbieter}, ${restFrist}.`, '',\n    'Wie es weitergeht',\n    `1. ${B.anbieter} bestätigt deine Buchung innerhalb von 48 Stunden, also bis ${frist}. Mit der Bestätigung bekommst du die Reisebedingungen und die Zahlungsdaten für den Rest.`,\n    `2. Kommt bis dahin keine Bestätigung, bekommst du die ${eur(B.gebuehr)} komplett zurück. Dafür musst du nichts tun.`, '',\n    'Den Zahlungsbeleg für die Gebühr bekommst du von Stripe in einer eigenen Mail.', '',\n    `Fragen zum Programm, zur Anreise oder zum Essen klärst du am besten direkt mit ${B.anbieter}. Bei allem anderen antworte einfach auf diese Mail.`, '',\n    'Ich wünsche dir eine schöne Vorfreude!', 'Stephan von Retreatwelt', '', FUSS_GAST].join('\\n'),\n};\nconst anbieter = {\n  key: 'anbieter', to: anbieterMail || INTERN,\n  subject: `${anbieterMail ? '' : '[ANBIETER-ADRESSE FEHLT – bitte weiterleiten] '}Neue Buchung ${nr} für ${B.titel} am ${dt(B.termin)}: bitte bis ${frist} bestätigen`,\n  text: [`Hallo ${A.kontakt || ''}`.trim() + ',', '', 'über Retreatwelt ist eine neue Buchung für deine Reise eingegangen.', '',\n    'Die Buchung', `Buchungsnummer: ${nr}`, `Reise: ${B.titel}`, `Termin: ${dt(B.termin)} – ${dt(B.bis)}`,\n    `Reisende (Namen wie im Ausweis): ${reisende}`, `Zimmer: ${zimmer}`, `Gesamtpreis: ${eur(B.gesamtpreis)}`, '',\n    'Kontakt des Gastes', `${K.vorname} ${K.nachname}`, [K.email, K.telefon].filter(Boolean).join(', '),\n    [K.strasse, [K.plz, K.ort].filter(Boolean).join(' '), K.land].filter(Boolean).join(', '), '',\n    `Nachricht des Gastes: ${B.nachricht || 'keine'}`, '',\n    'Das Geld',\n    `- ${eur(B.gebuehr)} (${B.provisionProzent} %) hat der Gast schon an Retreatwelt gezahlt. Das ist unsere Provision, und sie ist auf den Reisepreis angerechnet.`,\n    `- ${eur(B.rest)} zahlt der Gast direkt an dich, ${restFrist}.`, '',\n    `Bitte bis ${frist} (48 Stunden):`,\n    '1. Antworte kurz auf diese Mail mit „Bestätigt“. Ist der Platz nicht mehr frei, schreib „Nicht möglich“.',\n    '2. Schick dem Gast deine Buchungsbestätigung mit deinen Reisebedingungen und den Zahlungsdaten für den Rest. Wenn du vor Reiseende Geld annimmst, gehört der Sicherungsschein dazu.', '',\n    `Bekommen wir bis ${frist} keine Bestätigung, erstatten wir dem Gast die Gebühr, und die Buchung entfällt.`, '',\n    'Danke dir, und eine schöne Reise mit der Gruppe!', 'Stephan von Retreatwelt', '', FUSS_ANB].join('\\n'),\n};\nconst stripeLink = `https://dashboard.stripe.com/${test ? 'test/' : ''}search?query=${encodeURIComponent(nr)}`;\nconst intern = {\n  key: 'intern', to: INTERN,\n  subject: `[Buchung] ${nr} – ${eur(B.gebuehr)} bezahlt – ${B.anbieter} muss bis ${frist} bestätigen`,\n  text: [`Reise: ${B.titel}, ${dt(B.termin)} – ${dt(B.bis)}`,\n    `Anbieter: ${B.anbieter}; ${anbieterMail ? 'die Mail an ihn ist raus (' + anbieterMail + ')' : 'KEINE Mail-Adresse hinterlegt – die Anbieter-Mail ist an hallo@ gegangen, bitte weiterleiten'}`,\n    `Gast: ${K.vorname} ${K.nachname}, ${K.email}${K.telefon ? ', ' + K.telefon : ''}`,\n    `Reisende / Zimmer: ${reisende} / ${zimmer}`,\n    `Gesamt: ${eur(B.gesamtpreis)}; Gebühr ${eur(B.gebuehr)} bezahlt; Rest ${eur(B.rest)} geht an den Anbieter`,\n    `Stripe: ${stripeLink} (Sitzung ${zahlung.stripeSession})`,\n    `Testbuchung: ${test ? 'ja' : 'nein'}`, '',\n    `Zu tun: Bis ${frist} die Bestätigung vom Anbieter abwarten. Kommt keine, die Gebühr in Stripe erstatten und dem Gast Bescheid geben.`].join('\\n'),\n};\nconst out = [];\nfor (const m of [gast, anbieter, intern]) {\n  if (schon[m.key]) continue;\n  // Testbuchung: alles nur an hallo@, deutlich markiert – nie an Gast- oder Anbieter-Adressen.\n  const to = test ? INTERN : m.to;\n  out.push({ json: { senden: true, nr, key: m.key, to, subject: (test ? `[TEST an ${m.to}] ` : '') + m.subject, text: m.text } });\n}\nreturn out.length ? out : [{ json: { senden: false, grund: 'schon_gesendet', nr } }];"
+   },
+   "name": "Mails bauen",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2640,
+    20
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "c1",
+       "leftValue": "={{ $json.senden }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "name": "Senden?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    2860,
+    20
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "Stephan von Retreatwelt <hallo@retreatwelt.de>",
+    "toEmail": "={{ $json.to }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {
+     "appendAttribution": false,
+     "replyTo": "hallo@retreatwelt.de"
+    }
+   },
+   "name": "Mail senden",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    3080,
+    -80
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "rwSmtpHallo",
+     "name": "rw-smtp-hallo"
+    }
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "jsCode": "// Merkt, welche Mails raus sind – beim nächsten Aufruf geht keine doppelt.\nconst nr = $('Sitzung prüfen').first().json.nr;\nlet schon = {};\nconst inhalt = (it) => { const j = (it && it.json) || {}; return (j.data && typeof j.data === 'object' && !Array.isArray(j.data)) ? j.data : j; };\nfor (const it of $('Dateien auslesen').all()) { const j = inhalt(it); if (j.buchungsnr === nr && j.mails) schon = j.mails; }\nconst vorher = $('Mails bauen').all().map((i) => i.json);\nconst ergebnisse = $input.all().map((i) => i.json);\nconst mails = { ...schon };\nvorher.forEach((m, i) => { const e = ergebnisse[i] || {}; if (!e.error) mails[m.key] = new Date().toISOString(); });\nreturn [{ json: { buchungsnr: nr, mails, fehler: ergebnisse.filter((e) => e && e.error).map((e) => String(e.error.message || e.error).slice(0, 300)) } }];"
+   },
+   "name": "Gesendet merken",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3300,
+    -80
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "toJson",
+    "mode": "each",
+    "options": {
+     "fileName": "=mails-{{ $json.buchungsnr }}.json"
+    }
+   },
+   "name": "Als Datei (Mails)",
+   "type": "n8n-nodes-base.convertToFile",
+   "typeVersion": 1.1,
+   "position": [
+    3520,
+    -80
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "write",
+    "fileName": "=/home/node/.n8n-files/retreatwelt/{{ $binary.data.fileName }}",
+    "options": {}
+   },
+   "name": "Speichern (Mails)",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    3740,
+    -80
    ]
   },
   {
@@ -764,6 +908,101 @@
    ]
   },
   "Speichern (Zahlung)": {
+   "main": [
+    [
+     {
+      "node": "Dateien lesen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Dateien lesen": {
+   "main": [
+    [
+     {
+      "node": "Dateien auslesen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Dateien auslesen": {
+   "main": [
+    [
+     {
+      "node": "Mails bauen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Mails bauen": {
+   "main": [
+    [
+     {
+      "node": "Senden?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Senden?": {
+   "main": [
+    [
+     {
+      "node": "Mail senden",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Antwort bezahlt",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Mail senden": {
+   "main": [
+    [
+     {
+      "node": "Gesendet merken",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Gesendet merken": {
+   "main": [
+    [
+     {
+      "node": "Als Datei (Mails)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Als Datei (Mails)": {
+   "main": [
+    [
+     {
+      "node": "Speichern (Mails)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Speichern (Mails)": {
    "main": [
     [
      {
