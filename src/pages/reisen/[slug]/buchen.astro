@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const { r } = Astro.props as { r: Reise };
 const modus = (r.buchung?.modus ?? 'anfrage');
 const veranstalter = r.anbieter.eigenesAngebot
-  ? `${site.betreiber.firma}, Marke ${r.anbieter.name}, ${site.betreiber.strasse}, ${site.betreiber.ort}`
+  ? `${site.veranstalterEigen.firma}, Marke ${r.anbieter.name}, ${site.veranstalterEigen.strasse}, ${site.veranstalterEigen.ort}, ${site.veranstalterEigen.land}`
   : r.anbieter.name;
 const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark', 'Frankreich', 'Italien', 'Liechtenstein', 'Luxemburg', 'Niederlande', 'Polen', 'Spanien', 'Tschechien', 'Anderes Land'];
 ---
