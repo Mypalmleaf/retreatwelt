@@ -54,7 +54,7 @@ Wie streng der Tag getaktet ist, hängt stark vom Format ab. Am genauesten besch
 
 Das ergibt rund zehn Stunden Meditation am Tag. Achtsamkeitsretreats sind meist sanfter. Beim MBSR-Schweigeretreat im Odenwald zum Beispiel wechseln angeleitete Meditationen wie Bodyscan, achtsames Yoga, Sitz- und Gehmeditation mit stillem Sitzen ab. Das Schweigen beginnt nach einer Einführung am ersten Abend und wird am letzten Tag nach dem Frühstück langsam aufgehoben. Bei einer Zen-Sesshin am Benediktushof Holzkirchen gehören Zazen, Gehmeditation, Arbeitsmeditation, Vorträge und Einzelgespräche dazu.
 
-<figure class="fig"><img src="/img/atmo/stille-gehmeditation.jpg" alt="Gehmeditation am Morgen: langsam, schweigend, ganz bei jedem Schritt" loading="lazy" width="1600" height="1067" /><figcaption>Gehmeditation am Morgen: langsam, schweigend, ganz bei jedem Schritt · Symbolbild (KI-generiert)</figcaption></figure>
+<figure class="fig"><img src="/img/atmo/stille-gehmeditation.jpg" alt="Gehmeditation: langsam, schweigend, ganz bei jedem Schritt" loading="lazy" width="1600" height="1067" /><figcaption>Gehmeditation: langsam, schweigend, ganz bei jedem Schritt · Symbolbild (KI-generiert)</figcaption></figure>
 
 ## Die Regeln schützen deine Stille, nicht die Disziplin
 
@@ -92,7 +92,7 @@ Nicht jedes Schweigeretreat ist für den Einstieg gedacht. Die Sesshin am Benedi
 
 Wenn du noch nie länger meditiert hast, ist ein Wochenende oder ein Achtsamkeitsretreat mit vielen angeleiteten Einheiten ein guter Anfang. Ein zehntägiger Vipassana-Kurs ist dagegen eine große Herausforderung, auch körperlich. Zehn Stunden Sitzen am Tag spürst du in Rücken und Knien.
 
-<figure class="fig"><img src="/img/atmo/stille-mahlzeit.jpg" alt="Auch die Mahlzeiten finden im Schweigen statt – einfach, ruhig, ohne Ablenkung" loading="lazy" width="1600" height="1067" /><figcaption>Auch die Mahlzeiten finden im Schweigen statt – einfach, ruhig, ohne Ablenkung · Symbolbild (KI-generiert)</figcaption></figure>
+<figure class="fig"><img src="/img/atmo/stille-mahlzeit.jpg" alt="Gemeinsam essen, ohne zu reden – einfach, ruhig, ohne Ablenkung" loading="lazy" width="1600" height="1067" /><figcaption>Gemeinsam essen, ohne zu reden – einfach, ruhig, ohne Ablenkung · Symbolbild (KI-generiert)</figcaption></figure>
 
 ## Wann ein Schweigeretreat gerade nicht passt
 
