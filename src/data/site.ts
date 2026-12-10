@@ -14,10 +14,10 @@ export const site = {
     ustid: '', // noch keine USt-IdNr. (Stand 10.12.2026)
     email: 'hallo@retreatwelt.de', // Porkbun-Weiterleitung → info@svaha-digital.de
   },
-  // n8n-Webhooks. Leer = Testmodus: Formulare werden nicht verschickt.
+  // n8n-Webhook auf dem Svaha-Server (Workflow rwFormular). Leer = Mailprogramm-Ersatz.
   endpoints: {
-    anfrage: '',
-    anbieter: '',
+    anfrage: 'https://n8n.svaha-digital.de/webhook/retreatwelt-formular',
+    anbieter: 'https://n8n.svaha-digital.de/webhook/retreatwelt-formular',
   },
 };
 

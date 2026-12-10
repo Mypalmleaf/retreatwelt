@@ -7,6 +7,7 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const status = form.querySelector<HTMLElement>('.form-status')!;
+      status.setAttribute('role', 'status');
       const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
       const data = Object.fromEntries(new FormData(form).entries());
       if (data.website) return; // Honeypot: Bot
@@ -26,14 +27,14 @@
       }
       btn.disabled = true;
       try {
-        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, seite: location.pathname }) });
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, formular: form.dataset.formular, seite: location.pathname }) });
         if (!res.ok) throw new Error(String(res.status));
         form.querySelectorAll('input:not([type=hidden]):not([type=checkbox]), textarea').forEach((el) => ((el as HTMLInputElement).value = ''));
         status.className = 'form-status note ok';
         status.textContent = form.dataset.ok || 'Danke! Wir haben deine Nachricht erhalten.';
       } catch {
         status.className = 'form-status note';
-        status.textContent = 'Das hat leider nicht geklappt. Bitte versuch es später noch einmal oder schreib uns eine E-Mail.';
+        status.textContent = `Das hat leider nicht geklappt. Bitte versuch es später noch einmal oder schreib uns an ${form.dataset.mail}.`;
       } finally {
         btn.disabled = false;
       }
