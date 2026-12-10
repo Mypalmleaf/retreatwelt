@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+import { stephan, brotkrumen, ORG_ID } from '../lib/seo';
+const ld = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Wer steckt dahinter', url: 'https://retreatwelt.de/ueber-uns/', inLanguage: 'de-DE', about: { '@id': ORG_ID }, mainEntity: stephan() }, brotkrumen([{ name: 'Wer steckt dahinter', pfad: '/ueber-uns/' }])];
 ---
-<Base title="Wer steckt dahinter" description={`Warum es ${site.name} gibt und wer dahintersteht: Stephan Oesterreicher, Gründer von MyPalmLeaf und Begleiter von Pilgerreisen nach Südindien.`}>
+<Base jsonld={ld} bild="stephan" title="Wer steckt dahinter" description={`Warum es ${site.name} gibt und wer dahintersteht: Stephan Oesterreicher, Gründer von MyPalmLeaf und Begleiter von Pilgerreisen nach Südindien.`}>
   <section class="section">
     <div class="wrap about">
       <div>

@@ -33,3 +33,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  # Nach dem Deploy: neue und geänderte Seiten an IndexNow melden (Bing & Co.). Fehler hier stoppen den Deploy nicht.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: sleep 60 && node scripts/indexnow.mjs

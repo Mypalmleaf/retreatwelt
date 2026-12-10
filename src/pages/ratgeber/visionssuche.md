@@ -4,6 +4,7 @@ title: "Visionssuche: Was dich erwartet, wie sie abläuft und wie du eine gute L
 description: "Visionssuche: Ablauf mit Vorbereitung, vier Fastentagen allein in der Natur und Nachbereitung, Kosten, Rechtslage, Gesundheit und gute Leitung."
 datum: "2026-12-10"
 thema: "Stille & Natur"
+geaendert: "2026-12-10"
 lesezeit: 8
 bild: "frei/allgaeu-morgen"
 bildAlt: "Sonnenaufgang über bewaldeten Hügeln im Allgäu"
@@ -20,6 +21,23 @@ quellen:
   - "Deutscher Alpenverein: Übernachten im Freien in den Alpen – https://www.alpenverein.de/artikel/ubernachten-im-freien-in-den-alpen_f4293fe8-1dd7-4117-964c-4866813a888c"
   - "RIS Österreich: § 33 Forstgesetz 1975 (Benützung des Waldes zu Erholungszwecken) – https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10010371&Paragraf=33"
   - "TCS Touring Club Schweiz: Wild campen in der Schweiz – https://www.tcs.ch/de/camping-reisen/camping-insider/ratgeber/reisevorbereitung/wild-campen-in-der-schweiz.php"
+kurz:
+  - "Eine Visionssuche dauert meist <strong>10 bis 15 Tage</strong>: Vorbereitung in der Gruppe, vier Tage und vier Nächte allein in der Natur, dann Nachbereitung."
+  - "In der Solozeit fastest du in der Regel und trinkst nur Wasser. Ein Anbieter nennt drei bis vier Liter am Tag."
+  - "Mit Unterkunft, Verpflegung und Anreise kostet eine Visionssuche etwa <strong>1.500 bis 2.400 Euro</strong>, die reine Seminargebühr etwa 750 bis 1.500 Euro (Stand Dezember 2026)."
+  - "Bei Schwangerschaft, Essstörungen oder einer akuten psychischen Krise ist eine Visionssuche nicht geeignet. Sprich vor der Anmeldung mit deiner Ärztin oder deinem Arzt."
+  - "Eine gute Leitung bietet ein Vorgespräch, klare Ausschlusskriterien, ein tägliches Sicherheitssystem und ein genehmigtes Gelände."
+faq:
+  - frage: "Was nehme ich zur Visionssuche mit?"
+    antwort: "Für die Solozeit meist Plane oder Tarp, Schlafsack, Isomatte, wetterfeste Kleidung und genug Trinkwasser. Musst du die Ausrüstung erst kaufen, kommen Kosten hinzu."
+  - frage: "Bin ich bei der Visionssuche wirklich ganz allein?"
+    antwort: "Allein an deinem Platz, aber nicht schutzlos. Die Leitung bleibt in einem Basislager in der Nähe. Ein Beispiel für ein Sicherheitssystem: Du hinterlässt jeden Tag an einem verabredeten Ort ein Zeichen; fehlt es, schaut das Team nach."
+  - frage: "Hat man bei einer Visionssuche eine Vision?"
+    antwort: "Was du in diesen Tagen erlebst, lässt sich nicht vorhersagen: Langeweile, Hunger, Kälte, Angst, Weite oder Klarheit sind möglich. Eine Vision im Sinne einer Erscheinung ist nicht das Ziel."
+  - frage: "Darf man in Österreich oder der Schweiz im Freien übernachten?"
+    antwort: "In Österreich brauchen Lagern bei Dunkelheit und Zelten im Wald die Zustimmung des Waldeigentümers. In der Schweiz regeln Kantone und Gemeinden das unterschiedlich; in Naturschutzgebieten, im Nationalpark, in eidgenössischen Jagdbanngebieten und Wildruhezonen ist es laut TCS generell verboten."
+  - frage: "Wie groß ist die Gruppe bei einer Visionssuche?"
+    antwort: "Ein Anbieter nennt maximal zwölf Personen. Je größer die Gruppe, desto weniger Zeit bleibt für dein Erzählen."
 ---
 Vier Tage und vier Nächte allein draußen, ohne Essen, mit nicht viel mehr als einer Plane, einem Schlafsack und Wasser. So beschrieben klingt eine Visionssuche nach einer Mutprobe. Gemeint ist etwas anderes: eine bewusst gestaltete Schwellenzeit, in der du innehältst, Abschied nimmst oder eine neue Richtung suchst. Anbieter beschreiben sie als Übergangsritual, das es in vielen Kulturen gab.
 

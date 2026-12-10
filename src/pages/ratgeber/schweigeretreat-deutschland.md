@@ -4,6 +4,7 @@ title: "Schweigeretreat in Deutschland: Ablauf, Regeln, Kosten – und für wen 
 description: "Schweigeretreat in Deutschland: typischer Tagesablauf, Regeln wie Handyabgabe, echte Preisbeispiele von Spende bis rund 1.160 € und für wen es passt."
 datum: "2026-12-10"
 thema: "Stille & Natur"
+geaendert: "2026-12-10"
 lesezeit: 7
 bild: "frei/kloster-andechs"
 bildAlt: "Kloster Andechs in Bayern über einer Löwenzahnwiese"
@@ -19,6 +20,23 @@ quellen:
   - "Achtsamkeitsinstitut Ruhr: Fünftägiges Schweige-Retreat, Februar 2027 – https://www.achtsamkeitsinstitut-ruhr.de/schweigeretreat-mit-john-peacock/"
   - "Abtei Niederaltaich: Preise Gästehaus – https://www.abtei-niederaltaich.de/en/accommodation/prices"
   - "Schlosser u. a. (2019): Unpleasant meditation-related experiences in regular meditators, PLOS ONE – https://pmc.ncbi.nlm.nih.gov/articles/PMC6508707"
+kurz:
+  - "Ein Schweigeretreat ist eine begleitete Zeit, in der du mit anderen zusammen still bist und meditierst. Nur das Reden untereinander fällt weg."
+  - "Für etwa fünf Nächte mit Kurs, Unterkunft und Verpflegung zahlst du in Deutschland rund <strong>660 bis 1.160 Euro</strong> (Stand Dezember 2026). Vipassana-Kurse laufen über freiwillige Spenden."
+  - "Am strengsten ist der zehntägige Vipassana-Kurs: Wecken um <strong>4 Uhr</strong>, rund zehn Stunden Meditation am Tag, Handyabgabe bis Kursende."
+  - "Für den Einstieg passt ein kurzes, angeleitetes Format wie ein Achtsamkeitsretreat. Zen-Sesshins und manche Retreats setzen Erfahrung voraus."
+  - "Ein Schweigeretreat ersetzt keine ärztliche oder psychotherapeutische Behandlung. Wenn du in einer Krise steckst, sprich vorher mit Fachleuten."
+faq:
+  - frage: "Wie sieht ein Tag im Schweigeretreat aus?"
+    antwort: "Beim Vipassana-Kurs beginnt der Tag um 4 Uhr, Nachtruhe ist um 21:30 Uhr, dazwischen meditierst du rund zehn Stunden. Achtsamkeitsretreats sind meist sanfter, mit Bodyscan, achtsamem Yoga, Sitz- und Gehmeditation."
+  - frage: "Was kostet ein Vipassana-Kurs?"
+    antwort: "Es gibt keine Kursgebühr, die Kurse werden ausschließlich über freiwillige Spenden finanziert. Die Zentren nehmen Spenden nur von Menschen an, die schon einen Kurs abgeschlossen haben. Als Neue oder Neuer spendest du am Ende oder später, so viel du möchtest und kannst."
+  - frage: "Wo finden Vipassana-Kurse in Deutschland statt?"
+    antwort: "Unter anderem im Zentrum Dhamma Dvara in Triebel im sächsischen Vogtland."
+  - frage: "Kann ich ein paar stille Tage im Kloster verbringen?"
+    antwort: "Ja, ein Klostergästehaus ist eine Möglichkeit, wenn du kein angeleitetes Programm brauchst. In der Abtei Niederaltaich etwa kostet eine Übernachtung mit Frühstück, Mittag- und Abendessen laut Preisliste etwa 81 Euro im Doppelzimmer und 91 Euro im Einzelzimmer pro Person."
+  - frage: "Wie bereite ich mich auf ein Schweigeretreat vor?"
+    antwort: "Übe ein paar Wochen lang täglich eine kurze Zeit, kläre Abwesenheitsnotiz und Notfallkontakt, nimm bequeme Kleidung in Schichten mit und plane einen ruhigen Tag danach ein."
 ---
 Ein paar Tage nicht reden, nicht scrollen, nicht erklären. Für viele klingt das erst nach Verzicht und dann, beim zweiten Hinhören, nach Erleichterung. Ein Schweigeretreat ist genau das: eine begleitete Zeit, in der du mit anderen zusammen still bist und meditierst. In Deutschland gibt es dafür eine große Auswahl, vom Zen-Kloster über Achtsamkeitskurse bis zum zehntägigen Vipassana-Kurs.
 

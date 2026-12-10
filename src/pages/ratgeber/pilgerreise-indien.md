@@ -4,6 +4,7 @@ title: "Pilgerreise nach Indien: Ziele, beste Reisezeit, Visum und Sicherheit"
 description: "Pilgerreise nach Indien planen: die wichtigsten Ziele, die beste Reisezeit, das e-Visum für Deutsche mit aktuellen Gebühren und ehrliche Sicherheitstipps."
 datum: "2026-12-10"
 thema: "Indien & Pilgern"
+geaendert: "2026-12-10"
 lesezeit: 8
 bild: "reise/gruppe-tempelhof-girlanden"
 bildAlt: "Pilgergruppe mit Blumengirlanden in einem Tempelhof in Tamil Nadu"
@@ -19,6 +20,23 @@ quellen:
   - "Bar & Bench, Non-Hindus can't enter Agamic temples without giving undertaking (27.10.2026) – https://www.barandbench.com/news/litigation/non-hindus-cant-enter-agamic-temples-without-giving-undertaking-that-they-believe-in-the-deity-madras-high-court"
   - "LawBeat, Non-Hindus Displaying Religious Markers Cannot Enter Even Premises Of Agamic Temples In TN – https://lawbeat.in/amp/news-updates/non-hindus-displaying-religious-markers-cannot-enter-even-premises-of-agamic-temples-in-tn-madras-high-court-1647634"
   - "UNESCO, Mahabodhi Temple Complex at Bodh Gaya – https://whc.unesco.org/en/list/1056"
+kurz:
+  - "Als Deutsche brauchst du für Indien ein Visum. Für eine Pilgerreise reicht in der Regel das e-Tourist-Visum, beantragt nur auf <strong>indianvisaonline.gov.in</strong>."
+  - "Das 30-Tage-e-Visum kostet <strong>25 US-Dollar</strong> bei Einreise von Juli bis März und 10 US-Dollar von April bis Juni, plus 3 Prozent Bankgebühr (Stand 4. Dezember 2026)."
+  - "Für Südindien sind <strong>Dezember bis Februar</strong> für viele die angenehmste Zeit. Oktober bis Dezember bringt der Nordost-Monsun Regen, April bis Juni ist es sehr heiß."
+  - "Für Tamil Nadu gibt es <strong>keine Teilreisewarnung</strong>. Sie betrifft Jammu und Kaschmir, Manipur und das unmittelbare Grenzgebiet zu Pakistan."
+  - "Leg dich auf eine Region fest. Im Süden liegen viele bedeutende Tempel in Tamil Nadu nah beieinander."
+faq:
+  - frage: "Gibt es für Indien ein Visum bei Ankunft?"
+    antwort: "Nein, ein Visum bei Ankunft gibt es laut Auswärtigem Amt nicht. Du beantragst das e-Tourist-Visum vorher online, spätestens vier Tage vor der Einreise."
+  - frage: "Wie lange muss mein Reisepass für Indien gültig sein?"
+    antwort: "Bei Antragstellung des e-Visums muss dein Pass noch mindestens sechs Monate gültig sein und zwei leere Seiten für die Stempel haben."
+  - frage: "Was ist die E-Arrival Card für Indien?"
+    antwort: "Ein digitales Formular, das du frühestens 72 Stunden vor der Ankunft ausfüllst. Es ersetzt das Papierformular, aber nicht das Visum."
+  - frage: "Welche Pilgerziele gibt es in Indien?"
+    antwort: "Im Norden zum Beispiel Varanasi am Ganges, Rishikesh und Haridwar, Bodh Gaya mit dem Mahabodhi-Tempel und den Goldenen Tempel in Amritsar. Im Süden ist Tamil Nadu ein dichtes Tempelland mit jahrhundertealten Shiva- und Vishnu-Tempeln."
+  - frage: "Darf ich mein Handy mit in indische Tempel nehmen?"
+    antwort: "In großen Tempeln Tamil Nadus seit September 2026 nicht mehr. Du gibst es am Eingang gegen eine kleine Gebühr ab. Götterbilder fotografierst du nie ohne ausdrückliche Erlaubnis."
 ---
 Vielleicht trägst du den Wunsch schon lange in dir: einmal in Indien an einem Fluss sitzen, an dem seit Jahrhunderten gebetet wird, oder barfuß durch einen Tempel gehen, in dem die Lampen nie ausgehen. Eine Pilgerreise nach Indien ist etwas anderes als ein Badeurlaub. Sie verlangt ein wenig mehr Vorbereitung, und sie schenkt dir dafür Erfahrungen, die lange nachklingen. Dieser Ratgeber hilft dir, die großen Fragen zu klären: Wohin soll es gehen, wann ist die beste Zeit, wie bekommst du dein Visum, und worauf solltest du für deine Sicherheit achten.
 
@@ -64,7 +82,7 @@ Für Südindien sind die Monate Dezember bis Februar deshalb für viele Reisende
 
 Als deutsche Staatsangehörige brauchst du für Indien ein Visum. Ein Visum bei Ankunft gibt es laut Auswärtigem Amt nicht. Für eine Pilgerreise reicht in der Regel das **e-Tourist-Visum**, das du online beantragst.
 
-**Das Wichtigste in Kürze:**
+**Das Wichtigste zum Visum:**
 
 - Beantrage das e-Visum ausschließlich auf der offiziellen Regierungsseite **indianvisaonline.gov.in**. Die Seite warnt selbst vor Vermittlern, die zusätzliches Geld verlangen.
 - Stelle den Antrag spätestens **vier Tage vor der Einreise**. Laut den offiziellen Fragen und Antworten geht es frühestens 120 Tage vor der Reise.

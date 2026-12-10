@@ -4,6 +4,9 @@ import FormScript from '../../components/FormScript.astro';
 import Card from '../../components/Card.astro';
 import { reisen, type Reise, euro, datum, preisAb, zeitraum, wochentag } from '../../data/reisen';
 import { site } from '../../data/site';
+import { reiseFaq } from '../../data/faq';
+import { reiseRatgeber, standardRatgeber } from '../../data/verlinkung';
+import { reiseLd, brotkrumen, faqSeite, reiseBeschreibung } from '../../lib/seo';
 export function getStaticPaths() {
   return reisen.map((r) => ({ params: { slug: r.slug }, props: { r } }));
 }
@@ -18,8 +21,20 @@ const zeile = {
   buchen_ohne_vorkasse: 'Keine Anzahlung – du zahlst erst nach der Reise',
   buchen_und_bezahlen: `Anzahlung ${r.buchung?.anzahlungProzent ?? 20} %, Rest bis ${r.buchung?.restzahlungTageVorher ?? 30} Tage vor Reisebeginn`,
 }[modus];
+// SEO: strukturierte Daten, FAQ aus den Reisedaten, passende Ratgeber
+const faq = reiseFaq(r);
+const alleArtikel = Object.values(import.meta.glob('../ratgeber/*.md', { eager: true })) as any[];
+const passendeRatgeber = (reiseRatgeber[r.slug] ?? standardRatgeber)
+  .map((s) => alleArtikel.find((a) => a.url?.replace(/\/$/, '').endsWith(`/ratgeber/${s}`)))
+  .filter(Boolean);
+const themaLink = r.arten.includes('Pilgerreise') ? { href: '/pilgerreisen/', name: 'Pilgerreisen' } : r.ziel === 'Indien' ? { href: '/indien/', name: 'Reisen nach Indien' } : null;
+const ld = [
+  reiseLd(r),
+  brotkrumen([{ name: 'Reisen', pfad: '/reisen/' }, ...(themaLink ? [{ name: themaLink.name, pfad: themaLink.href }] : []), { name: r.titel, pfad: `/reisen/${r.slug}/` }]),
+  faqSeite(faq),
+];
 ---
-<Base title={r.titel} description={r.kurz} bild={r.bilder[0]}>
+<Base title={r.titel} description={reiseBeschreibung(r)} bild={r.bilder[0]} jsonld={ld}>
   <div class="top-block">
   <section class="wrap head">
     <p class="crumbs"><a href="/reisen/">Reisen</a> › {r.ziel} › {r.region}</p>
@@ -89,6 +104,19 @@ const zeile = {
         {r.anbieter.eigenesAngebot && <img src="/img/08-best091.jpg" alt="Stephan Oesterreicher, Reiseleiter" loading="lazy" width="160" height="160" />}
         <p>{r.anbieter.ueber}</p>
       </div>
+
+      <h2>Häufige Fragen</h2>
+      <div class="faq">{faq.map((f) => <details><summary>{f.frage}</summary><p>{f.antwort}</p></details>)}</div>
+
+      {passendeRatgeber.length > 0 && (
+        <>
+          <h2>Gut vorbereitet reisen</h2>
+          <ul class="mehr">
+            {passendeRatgeber.map((a) => <li><a href={a.url.endsWith('/') ? a.url : a.url + '/'}>{a.frontmatter.title}</a></li>)}
+            {themaLink && <li><a href={themaLink.href}>Alle {themaLink.name} im Überblick</a></li>}
+          </ul>
+        </>
+      )}
     </div>
 
     <aside class="side" id="buchen" aria-label={buchbar ? 'Buchen' : 'Anfragen'}>
@@ -301,4 +329,8 @@ const zeile = {
     .bar strong { font: 600 1.3rem var(--serif); }
     .bar.weg { transform: translateY(110%); }
   }
+  .faq details { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 8px; }
+  .faq summary { font-weight: 600; cursor: pointer; }
+  .faq details p { margin: 8px 0 0; }
+  .mehr li { margin-bottom: .4em; }
 </style>

@@ -4,6 +4,7 @@ title: "Was kostet ein Retreat? Preise in Deutschland, Europa und Indien im Verg
 description: "Was kostet ein Retreat? Echte Preisbeispiele für Deutschland, Mallorca, Alpen und Indien, Kosten pro Nacht im Vergleich und die Posten, die oft fehlen."
 datum: "2026-12-10"
 thema: "Gut planen"
+geaendert: "2026-12-10"
 lesezeit: 7
 bild: "atmo/kosten-seminarraum"
 bildAlt: "Heller Seminarraum mit Holzbalken und Yogamatten (Symbolbild, KI-generiert)"
@@ -24,6 +25,23 @@ quellen:
   - "Bewusst Reisen / ayurvedareisen.com: Ayurveda-Kur im Somatheeram Ayurveda Resort, Kerala – https://www.ayurvedareisen.com/asien/indien/ayurveda-mit-tradition/"
   - "vzbv: BGH-Urteil vom 09.12.2014, X ZR 85/12, Anzahlung von 20 Prozent – https://www.vzbv.de/urteile/anzahlung-von-20-prozent-auf-den-reisepreis"
   - "Bundesministerium der Justiz: § 651t BGB (Vorauszahlungen bei Pauschalreisen) – https://www.gesetze-im-internet.de/bgb/__651t.html"
+kurz:
+  - "Ein Retreat kostet von einer <strong>freiwilligen Spende</strong> bis zu mehreren Tausend Euro. Entscheidend ist, was drinsteckt: Unterkunft, Verpflegung, Anreise, Begleitung, Gruppengröße."
+  - "In Deutschland zahlst du für etwa fünf Nächte mit Kurs, Unterkunft und Verpflegung rund <strong>660 bis 1.080 Euro</strong>, ohne Anreise (Stand Dezember 2026)."
+  - "Eine Yogawoche auf Mallorca kostet etwa <strong>1.400 bis 2.000 Euro</strong> für sieben Nächte mit Unterkunft, Yoga und Verpflegung, ohne Flug."
+  - "In Indien reicht die Spanne von etwa <strong>12 bis 23 US-Dollar</strong> pro Nacht im Ashram bis 2.200 bis 4.400 Euro für eine begleitete Pilgerreise, jeweils ohne Langstreckenflug."
+  - "Vergleiche immer den Endpreis mit Unterkunft, allen Mahlzeiten, Anreise und Extras. Manche „ab“-Preise enthalten nur einen Teil davon."
+faq:
+  - frage: "Was kostet ein Vipassana-Retreat?"
+    antwort: "Die zehntägigen Vipassana-Kurse haben keine Kursgebühr. Sie werden über freiwillige Spenden finanziert, auch Unterkunft und Verpflegung."
+  - frage: "Was kostet ein Retreat pro Nacht?"
+    antwort: "Ohne Flug gerechnet liegen die Beispiele zwischen etwa 12 bis 23 US-Dollar im Ashram in Indien und etwa 315 bis 325 Euro bei einer begleiteten Pilgerreise in Südindien. Eine Yogawoche auf Mallorca kommt auf etwa 200 bis 285 Euro pro Nacht."
+  - frage: "Was kostet eine Ayurveda-Kur in Kerala?"
+    antwort: "Ein Beispiel: 13 Tage im Doppelzimmer ab etwa 1.755 Euro (Mai bis September 2027) bis 2.145 Euro (Dezember 2026 bis März 2027), mit Flughafentransfers, Vollpension, Behandlungen, Yoga und Meditation. Flug und e-Visum kommen dazu."
+  - frage: "Wie kann ich bei einem Retreat Geld sparen?"
+    antwort: "Wähle ein Doppel- statt Einzelzimmer, reise in der Nebensaison, nutze Frühbucherpreise oder bleib in der Nähe, das spart Flug und Reisezeit. Nicht sparen solltest du bei der Absicherung deines Geldes."
+  - frage: "Welche versteckten Kosten gibt es bei einem Retreat?"
+    antwort: "Frag nach Flughafentransfer, fehlenden Mahlzeiten, getrennt abgerechneter Unterkunft, Kurtaxe oder Übernachtungssteuer, Visum, Eintritten, Ausflügen, Behandlungen und einer erwarteten Spende für die Lehrenden."
 ---
 „Was kostet so ein Retreat eigentlich?“ Die ehrliche Antwort: von einer freiwilligen Spende bis zu mehreren Tausend Euro. Der Preis hängt weniger davon ab, wie spirituell ein Angebot ist, sondern davon, was drinsteckt: Unterkunft, Verpflegung, Anreise, Begleitung, Gruppengröße. Wer das auseinandernimmt, kann Angebote viel besser vergleichen.
 

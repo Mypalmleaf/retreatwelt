@@ -1,3 +1,30 @@
+# Retreatwelt – Suchmaschinen und KI-Assistenten sind ausdrücklich willkommen.
+# Kurzinfo für KI-Assistenten: https://retreatwelt.de/llms.txt (ausführlich: /llms-full.txt)
+
 User-agent: *
 Allow: /
+
+# Suchmaschinen
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: DuckDuckBot
+Allow: /
+
+# KI-Suche und KI-Assistenten (Antworten mit Quellenangabe)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: MistralAI-User
+User-agent: CCBot
+Allow: /
+
 Sitemap: https://retreatwelt.de/sitemap.xml

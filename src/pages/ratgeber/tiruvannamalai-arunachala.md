@@ -4,6 +4,7 @@ title: "Tiruvannamalai und Arunachala: Ramana-Ashram, Girivalam und Anreise"
 description: "Tiruvannamalai und Arunachala: der Ramana-Ashram mit seinen Regeln, die 14 km lange Umrundung (Girivalam), der Feuer-Tempel und die Anreise von Chennai."
 datum: "2026-12-10"
 thema: "Indien & Pilgern"
+geaendert: "2026-12-10"
 lesezeit: 8
 bild: "frei/arunachala-see"
 bildAlt: "Der Berg Arunachala über einem See bei Tiruvannamalai"
@@ -24,6 +25,23 @@ quellen:
   - "Lokmat Times, Devotees barred from climbing TN's Arunachaleswarar hill amid rain, landslide fears – https://www.lokmattimes.com/national/devotees-barred-from-climbing-tns-arunachaleswarar-hill-amid-rain-landslide-fears"
   - "Deccan Chronicle, Ban on Mobile Phones in Temples Comes Into Effect (01.09.2026) – https://www.deccanchronicle.com/amp/southern-states/tamil-nadu/ban-on-mobile-phones-in-temples-come-into-effect-rs-5-deposit-fee-at-designated-entrance-counters-1983931"
   - "Auswärtiges Amt, Indien: Reise- und Sicherheitshinweise (unverändert gültig seit 14.10.2026) – https://www.auswaertiges-amt.de/de/service/laender/indien-node/indiensicherheit-205998"
+kurz:
+  - "Der Girivalam um den Arunachala ist etwa <strong>14 Kilometer</strong> lang. Du gehst im Uhrzeigersinn und planst grob drei bis vier Stunden ein."
+  - "Der Ramana-Ashram ist offen für alle. Es gilt Stille, und auf dem Gelände ist Fotografieren verboten."
+  - "Übernachten im Ashram ist kostenlos, aber nur für Menschen, die wegen Ramana Maharshi kommen, und nur nach Online-Anfrage. Ausländische Gäste bleiben höchstens 14 Tage."
+  - "Vom Flughafen Chennai sind es etwa <strong>172 km</strong>. Fahr nach Möglichkeit bei Tageslicht."
+  - "Dezember und Januar sind meist am angenehmsten. Oktober und November sind Regenzeit, April und Mai die heißesten Monate."
+faq:
+  - frage: "Wo liegt der Ramana-Ashram in Tiruvannamalai?"
+    antwort: "Am Fuß des Arunachala, etwa zwei Kilometer südlich des großen Tempels. Der Bahnhof ist etwa drei Kilometer vom Ashram entfernt."
+  - frage: "Muss ich den Girivalam barfuß gehen?"
+    antwort: "Nein. Traditionell gehen viele Pilgernde barfuß, eine Pflicht ist das nicht. Nimm Sandalen in einer Tasche mit. Wer nicht so weit gehen kann, fährt die Strecke mit Auto oder Rikscha."
+  - frage: "Was ist Karthigai Deepam?"
+    antwort: "Das größte Fest von Tiruvannamalai, am Vollmondtag des tamilischen Monats Karthigai (November/Dezember). Auf dem Gipfel des Arunachala wird ein großes Feuer entzündet. 2026 fiel das Fest auf den 24. November."
+  - frage: "Was ziehe ich im Ramana-Ashram an?"
+    antwort: "Schultern und Knie bedeckt. Frauen tragen Saree, Salwar Kameez oder lockere, nicht durchsichtige westliche Kleidung mit Ärmeln. Shorts gelten als respektlos."
+  - frage: "Wer war Ramana Maharshi?"
+    antwort: "Ein Weiser, geboren am 30. Dezember 1879 in Tiruchuzhi. Er kam 1896 nach Tiruvannamalai und blieb dort bis zu seinem Tod am 14. April 1950. Im Mittelpunkt seiner Lehre steht die Selbstergründung, die Frage „Wer bin ich?“."
 ---
 Es gibt Orte, an denen es leichter fällt, still zu werden. Tiruvannamalai in Tamil Nadu ist für viele Suchende so ein Ort. Über der Stadt erhebt sich der Berg Arunachala, an seinem Fuß steht ein gewaltiger Shiva-Tempel, und ein paar Kilometer weiter liegt der Ashram des Weisen Ramana Maharshi. Menschen aus aller Welt kommen hierher, um zu meditieren, den Berg zu umrunden oder einfach einige Tage in dieser Atmosphäre zu verbringen. In diesem Ratgeber erfährst du, was dich erwartet, welche Regeln im Ashram gelten, wie die Umrundung des Berges abläuft und wie du am besten anreist.
 

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Orn from '../components/Orn.astro';
 import { site } from '../data/site';
+import { faqSeite, brotkrumen } from '../lib/seo';
 import { existsSync } from 'node:fs';
 const kopf = existsSync(process.cwd() + '/public/img/atmo/brief-schreiben.jpg') ? 'atmo/brief-schreiben' : 'atmo/ratgeber-planen';
 const faq = [
@@ -14,6 +15,7 @@ const faq = [
   ['Wie verdient ihr Geld?', `Anbieter zahlen uns eine Provision von ${site.provision} %, wenn über uns eine Buchung zustande kommt. Das macht die Reise für dich nicht teurer.`],
   ['Was passiert mit meinen Daten?', 'Deine Anfrage geht an den Anbieter der Reise und in Kopie an uns, damit wir die Vermittlung nachvollziehen können. Mehr nicht. Details stehen in der Datenschutzerklärung.'],
 ];
+const ld = [faqSeite(faq.map(([frage, antwort]) => ({ frage, antwort }))), brotkrumen([{ name: "So funktioniert's", pfad: '/so-funktionierts/' }])];
 const schritte = [
   ['Reise finden', 'Filtere nach Art, Ziel, Monat und Preis. Jede Reise ist mit Tagesablauf, Leistungen, Terminen und Preis beschrieben.'],
   site.buchungAktiv
@@ -22,7 +24,7 @@ const schritte = [
   ['In Ruhe entscheiden', 'Du bekommst meist innerhalb von zwei Werktagen eine persönliche Antwort. Gebucht wird erst, wenn du dir sicher bist.'],
 ];
 ---
-<Base title="So funktioniert's" description={`So funktioniert ${site.name}: Reise finden, unverbindlich anfragen, in Ruhe entscheiden.`} bild={kopf}>
+<Base title="So funktioniert's" description={`So funktioniert ${site.name}: Reise finden, unverbindlich anfragen, in Ruhe entscheiden.`} bild={kopf} jsonld={ld}>
   <section class="kopf">
     <img src={`/img/${kopf}.jpg`} alt="" width="1600" height="1067" fetchpriority="high" />
     <div class="wrap kopf-text">
