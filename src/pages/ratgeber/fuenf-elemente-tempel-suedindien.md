@@ -3,6 +3,7 @@ layout: ../../layouts/Ratgeber.astro
 title: "Die fünf Elemente-Tempel Südindiens (Pancha Bhoota Sthalam): Bedeutung und Route"
 description: "Die fünf Elemente-Tempel Südindiens (Pancha Bhoota Sthalam): welcher Tempel für welches Element steht, eine sinnvolle Route und Tipps für deinen Besuch."
 datum: "2026-12-10"
+thema: "Indien & Pilgern"
 lesezeit: 7
 bild: "02-temples26008"
 bildAlt: "Tempelturm in Südindien"
@@ -41,6 +42,8 @@ Kanchipuram liegt südwestlich von Chennai und ist eine der alten Tempelstädte 
 
 Kanchipuram ist außerdem für seine Seidenweberei bekannt. Wenn du Zeit hast, plan einen ruhigen Nachmittag in der Stadt ein.
 
+<figure class="fig"><img src="/img/01-temples26009.jpg" alt="Der Berg Arunachala über Tiruvannamalai – hier wird das Element Feuer verehrt (Foto: MyPalmLeaf)" loading="lazy" width="1600" height="1067" /><figcaption>Der Berg Arunachala über Tiruvannamalai – hier wird das Element Feuer verehrt (Foto: MyPalmLeaf)</figcaption></figure>
+
 ## Wasser in Thiruvanaikaval: die Quelle im Allerheiligsten
 
 Der Jambukeswarar-Tempel liegt in Thiruvanaikaval, ganz in der Nähe der Stadt Tiruchirappalli, kurz Trichy. Er steht für das Element Wasser. Im Allerheiligsten tritt Wasser aus einer unterirdischen Quelle aus. Nach der Überlieferung füllt sich der Raum immer wieder, auch wenn man das Wasser abschöpft.
@@ -58,6 +61,8 @@ Einmal im Jahr, zum Fest Karthigai Deepam im Tamil-Monat Karthigai (November/Dez
 Srikalahasti liegt in Andhra Pradesh, nördlich von Chennai und nicht weit von Tirupati. Der Srikalahasteeswara-Tempel steht für das Element Luft. Der Lingam wird hier als Vayu-Lingam verehrt, als Lingam der Luft, des Elements, das man nicht sieht und doch mit jedem Atemzug spürt.
 
 Weil Srikalahasti in einem anderen Bundesstaat liegt, gelten hier teils andere Regeln als in Tamil Nadu, zum Beispiel beim Fotografieren und bei der Kleidung. Frag am Eingang, was erlaubt ist.
+
+<figure class="fig"><img src="/img/reise/gruppe-archana-mit-priester.jpg" alt="Gemeinsame Archana mit einem Priester, Reisegruppe im Januar 2026 (Foto: MyPalmLeaf)" loading="lazy" width="1600" height="1067" /><figcaption>Gemeinsame Archana mit einem Priester, Reisegruppe im Januar 2026 (Foto: MyPalmLeaf)</figcaption></figure>
 
 ## Raum in Chidambaram: das Geheimnis hinter dem Vorhang
 

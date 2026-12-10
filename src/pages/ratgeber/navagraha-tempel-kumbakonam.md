@@ -3,6 +3,7 @@ layout: ../../layouts/Ratgeber.astro
 title: "Navagraha: die neun Planetentempel bei Kumbakonam – Bedeutung, Reihenfolge, Tipps"
 description: "Navagraha-Tempel bei Kumbakonam: welcher Tempel zu welchem Planeten gehört, wo sie liegen, wie du die Reihenfolge planst und was du wissen solltest."
 datum: "2026-12-10"
+thema: "Indien & Pilgern"
 lesezeit: 7
 bild: "05-temples26030"
 bildAlt: "Tempel in Tamil Nadu"
@@ -46,6 +47,8 @@ In den meisten der neun Tempel ist die Hauptgottheit Shiva in einer bestimmten F
 | Ketu | Ketu | Naganathaswamy-Tempel | Keezhperumpallam |
 
 Die heutigen Steinbauten gehen auf die Zeit der Chola-Dynastie zurück, grob zwischen dem 7. und 11. Jahrhundert. Mehrere der Tempel wurden schon von den tamilischen Shiva-Dichtern des 7. und 8. Jahrhunderts besungen. Traditionell ist jedem der sieben sichtbaren Planeten auch ein Wochentag zugeordnet, ganz ähnlich wie bei uns: die Sonne dem Sonntag, der Mond dem Montag, Saturn dem Samstag.
+
+<figure class="fig"><img src="/img/13-temples26038.jpg" alt="Tempelturm in Tamil Nadu (Foto: MyPalmLeaf)" loading="lazy" width="1600" height="1067" /><figcaption>Tempelturm in Tamil Nadu (Foto: MyPalmLeaf)</figcaption></figure>
 
 ## Wo die Tempel liegen: drei Gruppen rund um Kumbakonam
 
@@ -97,6 +100,8 @@ An den Planetentempeln siehst du immer wieder dieselben Formen der Verehrung:
 Ein besonderer Ort ist Vaitheeswaran Koil. Shiva wird hier als Vaidyanathar verehrt, als göttlicher Arzt (von *vaidya*, Arzt). In der Tradition kommen Menschen hierher, um für Gesundheit zu beten. Der Ort ist außerdem bekannt für die Palmblattlesung, die in Tamil Nadu eine lange Tradition hat.
 
 Samstag ist der Tag des Saturn. Wenn du Thirunallar an einem Samstag besuchst, plan mehr Zeit ein, weil dann besonders viele Gläubige kommen.
+
+<figure class="fig"><img src="/img/12-homa007.jpg" alt="Feuerritual (Homa) mit einem Priester (Foto: MyPalmLeaf)" loading="lazy" width="1600" height="1067" /><figcaption>Feuerritual (Homa) mit einem Priester (Foto: MyPalmLeaf)</figcaption></figure>
 
 ## Praktische Tipps für deinen Besuch
 

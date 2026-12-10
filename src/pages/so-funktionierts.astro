@@ -1,32 +1,87 @@
 ---
 import Base from '../layouts/Base.astro';
+import Orn from '../components/Orn.astro';
 import { site } from '../data/site';
+import { existsSync } from 'node:fs';
+const kopf = existsSync(process.cwd() + '/public/img/atmo/brief-schreiben.jpg') ? 'atmo/brief-schreiben' : 'atmo/ratgeber-planen';
 const faq = [
-  ['Kostet mich die Anfrage etwas?', 'Nein. Für Reisende ist die Anfrage und die Vermittlung kostenlos. Du zahlst nur den Reisepreis an den Anbieter – genauso viel wie bei einer direkten Buchung.'],
-  ['Bei wem buche ich?', `Direkt beim Anbieter. Er ist dein Vertragspartner und Veranstalter der Reise. ${site.name} stellt nur den Kontakt her.`],
+  ['Kostet mich die Anfrage etwas?', 'Nein. Für Reisende ist die Anfrage und die Vermittlung kostenlos. Du zahlst nur den Reisepreis – genauso viel wie bei einer direkten Buchung beim Anbieter.'],
+  ['Bei wem buche ich?', site.buchungAktiv
+    ? `Vertragspartner und Veranstalter ist immer der Anbieter der Reise – das steht bei jedem Angebot. Manche Reisen kannst du direkt hier online buchen, bei den anderen stellt ${site.name} den Kontakt her und du buchst beim Anbieter.`
+    : `Direkt beim Anbieter. Er ist dein Vertragspartner und Veranstalter der Reise. ${site.name} stellt nur den Kontakt her.`],
   ['Wie werden die Angebote ausgewählt?', 'Wir sehen uns jedes Angebot vor der Veröffentlichung an: Gibt es feste Termine und klare Preise? Ist beschrieben, was inklusive ist? Ist klar angegeben, in welcher Sprache die Reise begleitet wird? Angebote mit Heilversprechen veröffentlichen wir nicht.'],
   ['Wie ist die Reihenfolge der Angebote?', 'Wir sortieren nach Reisedatum. Niemand kann sich eine bessere Platzierung kaufen. Angebote, die vom Betreiber des Portals selbst stammen, kennzeichnen wir als „Eigenes Angebot“.'],
   ['Wie verdient ihr Geld?', `Anbieter zahlen uns eine Provision von ${site.provision} %, wenn über uns eine Buchung zustande kommt. Das macht die Reise für dich nicht teurer.`],
   ['Was passiert mit meinen Daten?', 'Deine Anfrage geht an den Anbieter der Reise und in Kopie an uns, damit wir die Vermittlung nachvollziehen können. Mehr nicht. Details stehen in der Datenschutzerklärung.'],
 ];
+const schritte = [
+  ['Reise finden', 'Filtere nach Art, Ziel, Monat und Preis. Jede Reise ist mit Tagesablauf, Leistungen, Terminen und Preis beschrieben.'],
+  site.buchungAktiv
+    ? ['Fragen oder direkt buchen', 'Stell deine Fragen unverbindlich. Bei Reisen mit „Jetzt buchen“ kannst du auch gleich online buchen – in zwei kurzen Schritten.']
+    : ['Unverbindlich anfragen', 'Deine Fragen gehen direkt an den Anbieter. Das kostet dich nichts und verpflichtet dich zu nichts.'],
+  ['In Ruhe entscheiden', 'Du bekommst meist innerhalb von zwei Werktagen eine persönliche Antwort. Gebucht wird erst, wenn du dir sicher bist.'],
+];
 ---
-<Base title="So funktioniert's" description={`So funktioniert ${site.name}: Reise finden, unverbindlich anfragen, direkt beim Anbieter buchen.`}>
+<Base title="So funktioniert's" description={`So funktioniert ${site.name}: Reise finden, unverbindlich anfragen, in Ruhe entscheiden.`} bild={kopf}>
+  <section class="kopf">
+    <img src={`/img/${kopf}.jpg`} alt="" width="1600" height="1067" fetchpriority="high" />
+    <div class="wrap kopf-text">
+      <p class="eyebrow">So funktioniert's</p>
+      <h1>Ganz in Ruhe – ohne Druck und ohne Kleingedrucktes.</h1>
+    </div>
+  </section>
+
   <section class="section">
-    <div class="wrap narrow prose">
-      <h1>So funktioniert's</h1>
-      <ol class="flow">
-        <li><strong>Reise finden.</strong> Filtere nach Art, Ziel, Monat und Preis.</li>
-        <li><strong>Unverbindlich anfragen.</strong> Deine Fragen gehen direkt an den Anbieter.</li>
-        <li><strong>Direkt buchen.</strong> Du klärst alles mit dem Anbieter und buchst bei ihm – zu seinen Bedingungen.</li>
-      </ol>
-      <h2>Häufige Fragen</h2>
-      {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    <div class="wrap schritte">
+      {schritte.map(([t, d], i) => (
+        <div class="schritt"><span class="num">{i + 1}</span><h2>{t}</h2><p class="muted">{d}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section sand">
+    <div class="wrap narrow">
+      <div class="center-head"><Orn /><h2>Häufige Fragen</h2></div>
+      <div class="faq">
+        {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="kontakt">
+        <img src="/img/stephan.jpg" alt="Stephan Oesterreicher" width="88" height="88" loading="lazy" />
+        <div>
+          <h2>Noch Fragen? Ich antworte persönlich.</h2>
+          <p class="muted">Schreib mir einfach – auch wenn du noch gar nicht weißt, welche Reise zu dir passt.</p>
+          <a class="btn" href={`mailto:${site.betreiber.email}`}>E-Mail schreiben</a>
+        </div>
+      </div>
     </div>
   </section>
 </Base>
 <style>
-  .flow li { margin-bottom: .6em; }
-  details { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
-  summary { font-weight: 600; cursor: pointer; }
-  details p { margin: 10px 0 0; }
+  .kopf { position: relative; min-height: clamp(340px, 42vw, 520px); display: flex; align-items: flex-end; overflow: hidden; }
+  .kopf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .kopf::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(250,247,242,0) 30%, rgba(250,247,242,.96) 88%); }
+  .kopf-text { position: relative; z-index: 1; padding-bottom: 12px; }
+  .kopf h1 { font-weight: 500; font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.6rem); max-width: 18ch; }
+  .schritte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .schritt { border-top: 1px solid var(--line); padding-top: 24px; }
+  .schritt .num { display: block; font: 400 3.5rem/1 var(--serif); color: var(--gold); margin-bottom: 14px; }
+  .schritt h2 { font-size: 1.4rem; margin-bottom: .4em; }
+  @media (max-width: 760px) { .schritte { grid-template-columns: 1fr; gap: 28px; } }
+  .center-head { text-align: center; margin-bottom: 28px; }
+  .center-head h2 { margin-top: 16px; }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; font: 500 1.2rem/1.4 var(--serif); padding: 20px 48px 20px 0; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; background: var(--teal-tint); color: var(--teal); display: grid; place-items: center; font: 400 1.4rem/1 var(--sans); }
+  .faq details[open] summary::after { content: '–'; }
+  .faq details p { margin: 0 0 22px; color: var(--ink-2); font-size: 1.0625rem; max-width: 62ch; }
+  .kontakt { display: flex; gap: 28px; align-items: flex-start; background: var(--sand); border-radius: var(--r-lg); padding: clamp(24px, 4vw, 40px); }
+  .kontakt img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; flex: none; }
+  .kontakt h2 { font-size: 1.5rem; margin-bottom: .3em; }
+  @media (max-width: 560px) { .kontakt { flex-direction: column; } }
 </style>

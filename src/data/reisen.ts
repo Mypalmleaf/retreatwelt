@@ -133,7 +133,7 @@ export const reisen: Reise[] = [
     dauerTage: 13,
     gruppeMax: 12,
     sprachen: ['Deutsch', 'Englisch'],
-    bilder: ['reise/gruppe-tempelhof-girlanden', 'reise/gruppe-auroville', 'reise/gruppe-archana-mit-priester', 'reise/gruppe-feuerzeremonie', 'reise/gruppe-schrein-namaste', '01-temples26009', '05-temples26030', '06-temples26003'],
+    bilder: ['01-temples26009', 'reise/gruppe-tempelhof-girlanden', 'reise/gruppe-archana-mit-priester', 'reise/gruppe-feuerzeremonie', 'reise/gruppe-auroville', 'reise/gruppe-schrein-namaste', '05-temples26030', '06-temples26003'],
     beschreibung: [
       'Seit Jahren reist Stephan zu den Tempeln Tamil Nadus – erst für sich selbst, dann mit kleinen Gruppen. Und immer wieder erlebt er dasselbe: Nach ein paar Tagen in diesen alten Steinheiligtümern werden die Menschen langsamer, atmen anders und fahren mit einer stillen Klarheit nach Hause.',
       'Diese Reise verbindet die zwei Pilgerwege, die den Menschen in Südindien selbst am meisten bedeuten. Zuerst die fünf Shiva-Tempel, die je ein Element der Schöpfung verkörpern – Luft, Erde, Feuer, Raum und Wasser. Danach die neun Tempel rund um Kumbakonam, je einer für eine der Planetenkräfte der vedischen Astrologie.',
@@ -162,7 +162,7 @@ export const reisen: Reise[] = [
     dauerTage: 8,
     gruppeMax: 12,
     sprachen: ['Deutsch', 'Englisch'],
-    bilder: ['reise/gruppe-vor-gopuram', 'reise/gruppe-archana-mit-priester', 'reise/gruppe-feuerzeremonie', 'reise/gruppe-tempelhof-girlanden', 'reise/gruppe-schrein-namaste', '02-temples26008', '06-temples26003'],
+    bilder: ['02-temples26008', 'reise/gruppe-tempelhof-girlanden', 'reise/gruppe-archana-mit-priester', 'reise/gruppe-feuerzeremonie', 'reise/gruppe-vor-gopuram', 'reise/gruppe-schrein-namaste', '06-temples26003'],
     beschreibung: [
       'Fünf große Shiva-Tempel verkörpern je ein Element der Schöpfung: die Luft in Srikalahasti, die Erde in Kanchipuram, das Feuer in Tiruvannamalai, den Raum in Chidambaram und das Wasser in Thiruvanaikaval bei Trichy.',
       'An jedem Tempel feiert die Gruppe mit den Priestern eine Archana – ein traditionelles Opferritual – und nimmt sich Zeit, einfach da zu sein. In Tiruvannamalai sitzt ihr in der Stille des Ashrams von Ramana Maharshi und geht den Girivalam um den heiligen Berg Arunachala.',
@@ -186,7 +186,7 @@ export const reisen: Reise[] = [
     dauerTage: 7,
     gruppeMax: 12,
     sprachen: ['Deutsch', 'Englisch'],
-    bilder: ['reise/gruppe-auroville', 'reise/gruppe-tempel-abend', 'reise/gruppe-einfuehrung-innen', '05-temples26030', '13-temples26038', '12-homa007'],
+    bilder: ['05-temples26030', 'reise/gruppe-auroville', 'reise/gruppe-tempel-abend', 'reise/gruppe-einfuehrung-innen', '13-temples26038', '12-homa007'],
     beschreibung: [
       'Rund um die alte Tempelstadt Kumbakonam liegen neun Tempel, je einer für die Navagraha – Sonne, Mond, Mars, Merkur, Jupiter, Venus, Saturn, Rahu und Ketu. Alle neun zu besuchen ist ein jahrhundertealter Pilgerweg.',
       'Jeden Tag gibt es eine kurze, bodenständige Einführung in die Planeten des Tages, und du bekommst ein persönliches Gespräch. Den Abschluss feiert die Gruppe in Pondicherry und Auroville.',

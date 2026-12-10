@@ -3,6 +3,7 @@ layout: ../../layouts/Ratgeber.astro
 title: "Yogareise nach Mallorca: beste Reisezeit, Regionen, Kosten und worauf du achten solltest"
 description: "Yogareise nach Mallorca: Klimadaten für jeden Monat, die passenden Regionen, echte Preise für eine Yogawoche und worauf du vor der Buchung achten solltest."
 datum: "2026-12-10"
+thema: "Yoga"
 lesezeit: 7
 bild: "atmo/thema-yoga"
 bildAlt: "Yoga-Plattform zwischen Olivenbäumen am Meer (Symbolbild, KI-generiert)"
@@ -60,6 +61,8 @@ Mallorca ist klein genug, um überall hinzukommen, aber die Landschaften sind se
 
 Frag bei jeder Finca konkret: Wie weit ist das nächste Dorf? Gibt es Ausflüge, oder brauche ich einen Mietwagen, um vom Gelände wegzukommen?
 
+<figure class="fig"><img src="/img/atmo/yoga-finca.jpg" alt="Morgens auf der Terrasse einer Finca: Matten ausrollen, bevor der Tag beginnt" loading="lazy" width="1600" height="1067" /><figcaption>Morgens auf der Terrasse einer Finca: Matten ausrollen, bevor der Tag beginnt · Symbolbild (KI-generiert)</figcaption></figure>
+
 ## Eine Yogawoche auf Mallorca kostet etwa 1.400 bis 2.000 Euro ohne Flug
 
 Wir haben uns echte Angebote für eine Woche mit sieben Nächten angesehen. Alle Preise gelten pro Person, ohne Flug:
@@ -93,6 +96,8 @@ Wie viel Struktur du dir wünschst, ist eine wichtige Frage an dich selbst. Manc
 Die Stornoregeln unterscheiden sich von Angebot zu Angebot erheblich. Bei einem der oben genannten Retreats etwa ist die Anzahlung von 500 Euro nicht erstattbar. Wer bis acht Wochen vorher absagt, bekommt die Hälfte der zweiten Zahlung zurück, ab vier Wochen vor Beginn nichts mehr. Das ist nicht ungewöhnlich, aber du solltest es vorher wissen. Eine Reiserücktrittsversicherung kann sinnvoll sein.
 
 Ist die Yogawoche eine Pauschalreise, etwa weil Unterkunft und Yogaprogramm zusammen verkauft werden, darf der Veranstalter Geld vor Reiseende nur verlangen, wenn dein Geld gegen seine Insolvenz abgesichert ist und er dir Name und Kontaktdaten des Absicherers klar mitgeteilt hat (§ 651t BGB). Den Nachweis nennt man Sicherungsschein. Alle Details dazu findest du in unseren [10 Prüffragen vor der Buchung](/ratgeber/serioeses-retreat-erkennen/).
+
+<figure class="fig"><img src="/img/atmo/yoga-bucht.jpg" alt="Zwischen den Stunden: eine stille Bucht zum Durchatmen" loading="lazy" width="1600" height="1067" /><figcaption>Zwischen den Stunden: eine stille Bucht zum Durchatmen · Symbolbild (KI-generiert)</figcaption></figure>
 
 ## Diese Fragen solltest du der Finca oder Lehrerin stellen
 

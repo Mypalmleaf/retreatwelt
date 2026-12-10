@@ -3,9 +3,10 @@ layout: ../../layouts/Ratgeber.astro
 title: "Pilgerreise nach Indien: Ziele, beste Reisezeit, Visum und Sicherheit"
 description: "Pilgerreise nach Indien planen: die wichtigsten Ziele, die beste Reisezeit, das e-Visum für Deutsche mit aktuellen Gebühren und ehrliche Sicherheitstipps."
 datum: "2026-12-10"
+thema: "Indien & Pilgern"
 lesezeit: 8
-bild: "01-temples26009"
-bildAlt: "Tempelanlage in Tamil Nadu, Südindien"
+bild: "reise/gruppe-tempelhof-girlanden"
+bildAlt: "Pilgergruppe mit Blumengirlanden in einem Tempelhof in Tamil Nadu"
 reihenfolge: 1
 reisenZiel: "Indien"
 quellen:
@@ -56,6 +57,8 @@ Eine einzige beste Reisezeit für ganz Indien gibt es nicht. Zwei Faktoren besti
 | Oktober bis Dezember | Nordost-Monsun, Zyklon-Gefahr | angenehm, wird ab Dezember kalt |
 
 Für Südindien sind die Monate Dezember bis Februar deshalb für viele Reisende die angenehmste Zeit. Plan im Dezember trotzdem etwas Puffer ein, falls der Regen noch nicht ganz vorbei ist.
+
+<figure class="fig"><img src="/img/07-best067.jpg" alt="Archana: ein Priester bringt im Tempel die Öllampe dar (Foto: MyPalmLeaf)" loading="lazy" width="1600" height="1067" /><figcaption>Archana: ein Priester bringt im Tempel die Öllampe dar (Foto: MyPalmLeaf)</figcaption></figure>
 
 ## Das e-Visum für Deutsche: nur über die offizielle Seite beantragen
 
@@ -109,6 +112,8 @@ Tempel sind in Indien keine Museen, sondern lebendige Orte des Gebets. Ein paar 
 - **Das Allerheiligste:** Den innersten Schrein betreten nur die Priester. Du stehst davor und nimmst am Ritual teil.
 
 Wenn du unsicher bist, schau, was die Menschen um dich herum tun. Ein freundliches Lächeln und eine kurze Frage öffnen in Indien viele Türen.
+
+<figure class="fig"><img src="/img/05-temples26030.jpg" alt="Farbiger Tempelturm (Gopuram) in Tamil Nadu (Foto: MyPalmLeaf)" loading="lazy" width="1600" height="1067" /><figcaption>Farbiger Tempelturm (Gopuram) in Tamil Nadu (Foto: MyPalmLeaf)</figcaption></figure>
 
 ## Allein, in der Gruppe oder begleitet: was zu dir passt
 

@@ -3,6 +3,7 @@ layout: ../../layouts/Ratgeber.astro
 title: "Visionssuche: Was dich erwartet, wie sie abläuft und wie du eine gute Leitung findest"
 description: "Visionssuche: Ablauf mit Vorbereitung, vier Fastentagen allein in der Natur und Nachbereitung, Kosten, Rechtslage, Gesundheit und gute Leitung."
 datum: "2026-12-10"
+thema: "Stille & Natur"
 lesezeit: 8
 bild: "atmo/thema-natur"
 bildAlt: "Mensch auf einem Felsen über einem Nebeltal (Symbolbild, KI-generiert)"

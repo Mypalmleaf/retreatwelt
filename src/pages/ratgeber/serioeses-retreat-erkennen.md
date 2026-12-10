@@ -3,6 +3,7 @@ layout: ../../layouts/Ratgeber.astro
 title: "Seriöses Retreat erkennen: 10 Prüffragen vor der Buchung"
 description: "Seriöses Retreat erkennen: 10 Prüffragen zu Veranstalter, Sicherungsschein, Anzahlung, Storno, Heilversprechen, Leitung und versteckten Kosten."
 datum: "2026-12-10"
+thema: "Gut planen"
 lesezeit: 8
 bild: "atmo/ratgeber-planen"
 bildAlt: "Notizbuch, Brille und Tee auf einem Holztisch (Symbolbild, KI-generiert)"

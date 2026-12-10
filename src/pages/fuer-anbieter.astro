@@ -6,10 +6,17 @@ const beispiel = 2000;
 ---
 <Base title="Für Anbieter: Angebot eintragen" description={`Trag deine spirituelle Reise oder dein Retreat kostenlos ein. Keine Grundgebühr – nur ${site.provision} % Provision bei Buchung.`}>
   <section class="section">
-    <div class="wrap narrow">
+    <div class="wrap hero-b2b">
+      <div>
       <p class="eyebrow">Für Anbieter</p>
       <h1>Mehr Gäste für deine Reisen – ohne Grundgebühr</h1>
       <p class="lead">{site.name} ist das Verzeichnis für spirituelle Reisen und Retreats, die auf Deutsch begleitet werden. Du trägst dein Angebot kostenlos ein und zahlst nur, wenn über uns jemand bucht.</p>
+      <p><a class="btn" href="#eintragen">Angebot eintragen</a></p>
+      </div>
+      <figure class="b2b-fig">
+        <img src="/img/reise/gruppe-einfuehrung-innen.jpg" alt="Reisegruppe bei einer Einführung im Tempel" width="1600" height="1067" fetchpriority="high" />
+        <figcaption class="label">So präsentieren wir Reisen: echte Fotos, klare Fakten</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -25,14 +32,16 @@ const beispiel = 2000;
   </section>
 
   <section class="section">
-    <div class="wrap narrow">
+    <div class="wrap">
       <h2>So läuft es</h2>
-      <ol class="steps">
-        <li><strong>Angebot einreichen.</strong> Über das Formular unten – mit Beschreibung, Terminen, Preisen und ein paar Fotos.</li>
-        <li><strong>Wir prüfen und veröffentlichen.</strong> Innerhalb weniger Tage. Wenn etwas fehlt, melden wir uns.</li>
-        <li><strong>Anfragen kommen direkt zu dir.</strong> Interessierte schreiben dir über dein Inserat. Du antwortest und buchst wie gewohnt.</li>
-        <li><strong>Provision nach der Reise.</strong> Wir fragen kurz nach, ob gebucht wurde, und schicken dir danach eine Rechnung.</li>
+      <ol class="steps4">
+        <li><span class="num">1</span><h3>Angebot einreichen</h3><p class="muted">Über das Formular unten – mit Beschreibung, Terminen, Preisen und ein paar Fotos.</p></li>
+        <li><span class="num">2</span><h3>Wir prüfen und veröffentlichen</h3><p class="muted">Innerhalb weniger Tage. Wenn etwas fehlt, melden wir uns.</p></li>
+        <li><span class="num">3</span><h3>Anfragen kommen direkt zu dir</h3><p class="muted">Interessierte schreiben dir über dein Inserat. Du antwortest und buchst wie gewohnt.</p></li>
+        <li><span class="num">4</span><h3>Provision nach der Reise</h3><p class="muted">Wir fragen kurz nach, ob gebucht wurde, und schicken dir danach eine Rechnung.</p></li>
       </ol>
+    </div>
+    <div class="wrap narrow">
       <h2>Wer passt zu uns?</h2>
       <ul>
         <li>Du leitest Pilgerreisen, Yoga-, Meditations-, Ayurveda- oder Naturretreats – in Deutschland oder weltweit.</li>
@@ -89,10 +98,24 @@ const beispiel = 2000;
 
 <style>
   .lead { font-size: 1.15rem; }
+  .hero-b2b { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hero-b2b h1 { font-weight: 500; font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.4rem); }
+  .b2b-fig { margin: 0; }
+  .b2b-fig img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--r-lg); box-shadow: var(--shadow-2); }
+  @media (max-width: 860px) { .hero-b2b { grid-template-columns: 1fr; } }
+  .steps4 { list-style: none; padding: 0; margin: 24px 0 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .steps4 li { border-top: 1px solid var(--line); padding-top: 20px; }
+  .steps4 .num { display: block; font: 400 3rem/1 var(--serif); color: var(--gold); margin-bottom: 12px; }
+  .steps4 h3 { font-size: 1.2rem; margin-bottom: .3em; }
+  @media (max-width: 860px) { .steps4 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .steps4 { grid-template-columns: 1fr; } }
+  .form { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: clamp(22px, 4vw, 40px); }
+  .facts > div + div { border-left: 1px solid var(--line); }
+  @media (max-width: 700px) { .facts > div + div { border-left: 0; border-top: 1px solid var(--line); padding-top: 20px; } }
   .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
-  .big { font-family: var(--serif); font-size: 2.6rem; color: var(--teal); margin: 0; }
+  .big { font: 400 clamp(3rem, 2rem + 3vw, 4.5rem)/1.1 var(--serif); color: var(--gold-ink); margin: 0 0 6px; }
   .center { text-align: center; margin-top: 24px; }
   @media (max-width: 700px) { .facts { grid-template-columns: 1fr; } }
-  .steps li { margin-bottom: .8em; }
-  .form h3 { margin: 12px 0 0; }
+  .form h3 { margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 1.3rem; }
+  .form h3:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
 </style>

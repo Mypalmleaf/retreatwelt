@@ -1,20 +1,98 @@
 ---
 import Base from '../../layouts/Base.astro';
-const seiten = Object.values(import.meta.glob('./*.md', { eager: true })) as any[];
-const liste = seiten
-  .map((s) => ({ url: s.url, ...s.frontmatter }))
-  .sort((a, b) => (a.reihenfolge ?? 99) - (b.reihenfolge ?? 99));
+import { artikel, themenReihenfolge } from '../../data/ratgeber';
+const [top, ...rest] = artikel;
+const themen = themenReihenfolge.filter((t) => artikel.some((a) => a.thema === t));
+import { existsSync } from 'node:fs';
+const kopf = existsSync(process.cwd() + '/public/img/atmo/ratgeber-lesen.jpg') ? 'atmo/ratgeber-lesen' : 'atmo/ratgeber-planen';
 ---
-<Base title="Ratgeber: spirituelle Reisen und Retreats" description="Ehrliche Ratgeber zu Pilgerreisen, Schweigeretreats, Yogareisen und Visionssuche: was dich erwartet, was es kostet und woran du ein seriöses Angebot erkennst.">
-  <section class="section"><div class="wrap narrow prose">
-    <h1>Ratgeber</h1>
-    <p class="lead">Was dich auf einer spirituellen Reise erwartet, was sie kostet und woran du ein seriöses Angebot erkennst. Ehrlich beschrieben, ohne Heilversprechen.</p>
-    <ul class="liste">
-      {liste.map((a) => <li><a href={a.url}><strong>{a.title}</strong></a><br /><span class="muted">{a.description}</span></li>)}
-    </ul>
-  </div></section>
+<Base title="Ratgeber: spirituelle Reisen und Retreats" description="Ehrliche Ratgeber zu Pilgerreisen, Schweigeretreats, Yogareisen und Visionssuche: was dich erwartet, was es kostet und woran du ein seriöses Angebot erkennst." bild={kopf}>
+  <section class="r-head">
+    <div class="wrap r-head-in">
+      <div>
+        <p class="eyebrow">Ratgeber</p>
+        <h1>Gut vorbereitet unterwegs.</h1>
+        <p class="lead">Was dich auf einer spirituellen Reise erwartet, was sie kostet und woran du ein seriöses Angebot erkennst. Ehrlich beschrieben, ohne Heilversprechen.</p>
+        <nav class="chips" aria-label="Themen">
+          <button type="button" class="chip-btn" aria-pressed="true" data-thema="">Alle</button>
+          {themen.map((t) => <button type="button" class="chip-btn" aria-pressed="false" data-thema={t}>{t}</button>)}
+        </nav>
+      </div>
+      <img src={`/img/${kopf}.jpg`} alt="" width="1600" height="1067" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section r-list">
+    <div class="wrap">
+      <a class="feature" href={top.url} data-thema={top.thema}>
+        {top.bild && <img src={`/img/${top.bild}.jpg`} alt="" width="1600" height="1067" />}
+        <div class="f-body">
+          <p class="r-thema">{top.thema}</p>
+          <h2>{top.title}</h2>
+          <p class="muted">{top.description}</p>
+          <p class="small muted">{top.lesezeit} Min. Lesezeit · <span class="link-arrow">Lesen</span></p>
+        </div>
+      </a>
+
+      <div class="grid r-grid">
+        {rest.map((a) => (
+          <a class="card r-card" href={a.url} data-thema={a.thema}>
+            {a.bild && <img src={`/img/${a.bild}.jpg`} alt="" loading="lazy" width="800" height="533" />}
+            <div class="r-body">
+              <p class="r-thema">{a.thema}</p>
+              <h3>{a.title}</h3>
+              <p class="muted desc">{a.description}</p>
+              <p class="small muted r-zeit">{a.lesezeit} Min. Lesezeit</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section sand">
+    <div class="wrap r-cta">
+      <div>
+        <h2>Lieber gleich eine passende Reise finden?</h2>
+        <p class="muted">Alle Reisen mit Tagesablauf, Leistungen, Terminen und Preis.</p>
+      </div>
+      <a class="btn" href="/reisen/">Reisen ansehen</a>
+    </div>
+  </section>
 </Base>
+
+<script>
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.chip-btn')];
+  const items = [...document.querySelectorAll<HTMLElement>('.r-list [data-thema]')];
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const t = b.dataset.thema;
+    items.forEach((i) => (i.hidden = !!t && i.dataset.thema !== t));
+  }));
+</script>
+
 <style>
-  .liste { list-style: none; padding: 0; }
-  .liste li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .r-head { padding-block: clamp(28px, 5vw, 64px) 8px; }
+  .r-head-in { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .r-head-in > img { border-radius: var(--r-lg); aspect-ratio: 4/3; object-fit: cover; width: 100%; height: auto; box-shadow: var(--shadow-1); }
+  .lead { font-size: var(--fs-lead); color: var(--ink-2); max-width: 46ch; }
+  @media (max-width: 860px) { .r-head-in { grid-template-columns: 1fr; } .r-head-in > img { order: -1; aspect-ratio: 16/9; } }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .chip-btn { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); font: 600 1rem var(--sans); color: var(--ink); cursor: pointer; }
+  .chip-btn[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+  .feature { display: grid; grid-template-columns: 1.25fr 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; text-decoration: none; color: inherit; box-shadow: var(--shadow-1); margin-bottom: 32px; }
+  .feature img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; }
+  .f-body { padding: clamp(24px, 4vw, 48px); align-self: center; }
+  .f-body h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); }
+  @media (max-width: 860px) { .feature { grid-template-columns: 1fr; } .feature img { min-height: 0; aspect-ratio: 3/2; } }
+  .r-thema { font-size: .9rem; font-weight: 600; color: var(--gold-ink); margin-bottom: 8px; }
+  .r-card img { aspect-ratio: 3/2; object-fit: cover; width: 100%; height: auto; }
+  .r-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .r-body h3 { font-size: 1.25rem; margin-bottom: .5em; }
+  .desc { font-size: 1rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .r-zeit { margin: auto 0 0; }
+  .r-cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+  .r-cta h2 { margin-bottom: .3em; }
+  .r-cta p { margin: 0; }
 </style>

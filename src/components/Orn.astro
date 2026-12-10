@@ -1,0 +1,8 @@
+---
+// Stern-Ornament aus dem Logo-Mandala (rein dekorativ).
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<div class={`orn ${cls}`} aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M12 1.5l2.2 5.3 5.2-2.2-2.2 5.2 5.3 2.2-5.3 2.2 2.2 5.2-5.2-2.2L12 22.5l-2.2-5.3-5.2 2.2 2.2-5.2L1.5 12l5.3-2.2-2.2-5.2 5.2 2.2z"/><circle cx="12" cy="12" r="2.6"/></svg>
+</div>

@@ -15,27 +15,50 @@ import { site } from '../data/site';
   </section>
 
   <section class="section alt">
-    <div class="wrap narrow prose">
+    <div class="wrap weg">
+      <div class="prose">
       <h2>Mein Weg</h2>
       <p>2009 war ich zum ersten Mal in Südindien, in einer Bibliothek für Palmblattlesungen. Damals wurde mein Blatt nicht gefunden. Elf Jahre später, 2020, war es so weit – und diese Erfahrung hat meinen Lebensweg verändert.</p>
+      <blockquote class="quote">Wenn Menschen verstehen, was um sie herum geschieht, wird aus einer Reise eine echte Erfahrung.<cite>Stephan Oesterreicher</cite></blockquote>
       <p>Daraus ist MyPalmLeaf entstanden. Heute bringen wir Menschen aus über 60 Ländern mit der Palmblatt-Tradition Tamil Nadus zusammen, mit Übersetzerinnen und Übersetzern in vielen Sprachen. Seit einigen Jahren begleite ich außerdem kleine Gruppen auf Pilgerreisen zu den alten Tempeln Südindiens: zu den fünf Elemente-Tempeln, den neun Planetentempeln und an den heiligen Berg Arunachala.</p>
       <p>Auf diesen Reisen habe ich immer wieder dasselbe erlebt: Wenn Menschen verstehen, was um sie herum geschieht – im Tempel, im Ritual, im Gespräch –, dann wird aus einer Reise eine echte Erfahrung. Dafür braucht es gute Begleitung in der eigenen Sprache.</p>
+      </div>
+      <figure class="weg-fig">
+        <img src="/img/chidambaram-nadi-bibliothek.jpg" alt="Palmblatt-Bibliothek in Chidambaram, Tamil Nadu" width="1600" height="1200" loading="lazy" />
+        <figcaption class="label">Die Palmblatt-Bibliothek in Chidambaram · echtes Foto</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <figure class="foto-band">
+    <img src="/img/03-best033.jpg" alt="Stephan an einem Tempelteich in Südindien" width="1600" height="900" loading="lazy" />
+  </figure>
+
+  <section class="section">
+    <div class="wrap narrow prose">
 
       <h2>Warum {site.name}?</h2>
       <p>Wer eine spirituelle Reise auf Deutsch sucht, findet heute vor allem zwei Dinge: große internationale Portale auf Englisch – oder viele kleine Anbieter, die man einzeln über Google zusammensuchen muss. Gerade die kleinen, liebevoll geführten Reisen gehen dabei oft unter.</p>
       <p>{site.name} soll das ändern: ein Ort, an dem du ausgewählte Pilgerreisen, Retreats und Auszeiten findest – auf Deutsch erklärt, ehrlich beschrieben, mit klarer Angabe der Begleitsprache und direkt beim Veranstalter anfragbar.</p>
 
+    </div>
+    <div class="wrap werte-wrap">
       <h2>Woran wir uns halten</h2>
-      <ul>
+      <ul class="werte">
         <li><strong>Ehrlich statt Versprechen.</strong> Wir beschreiben, was auf einer Reise passiert. Heilversprechen veröffentlichen wir nicht.</li>
         <li><strong>Direkt beim Anbieter.</strong> Du fragst kostenlos an und buchst beim Veranstalter. Das Geld geht direkt an ihn, nicht über uns.</li>
         <li><strong>Offen über eigene Angebote.</strong> Meine eigenen Pilgerreisen mit MyPalmLeaf sind als „Eigenes Angebot“ gekennzeichnet. Sie werden nicht bevorzugt angezeigt.</li>
         <li><strong>Klar, wie wir Geld verdienen.</strong> Anbieter zahlen {site.provision} % Provision, wenn über uns gebucht wird. Für dich wird die Reise dadurch nicht teurer.</li>
       </ul>
+    </div>
+  </section>
 
+  <section class="section sand">
+    <div class="wrap narrow kontakt">
       <h2>Kontakt</h2>
       <p>{site.name} wird von der {site.betreiber.firma} in Markgröningen bei Stuttgart betrieben. Du erreichst mich unter <a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a>.</p>
       <p><a class="btn" href="/reisen/">Reisen ansehen</a> <a class="btn ghost" href="/fuer-anbieter/">Als Anbieter dabei sein</a></p>
+      <p class="sig">Stephan</p>
     </div>
   </section>
 </Base>
@@ -44,6 +67,19 @@ import { site } from '../data/site';
   .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
   .portrait { width: 100%; height: auto; max-width: 380px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; justify-self: center; box-shadow: 0 12px 40px rgba(43,38,34,.12); }
   .lead { font-size: 1.2rem; }
-  .prose .btn { margin: 8px 8px 0 0; }
+  .btn { margin: 8px 8px 0 0; }
+  .weg { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .weg-fig { margin: 8px 0 0; position: sticky; top: 100px; }
+  .weg-fig img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 999px 999px var(--r) var(--r); }
+  @media (max-width: 860px) { .weg { grid-template-columns: 1fr; } .weg-fig { position: static; max-width: 420px; } }
+  .foto-band { margin: 0; }
+  .foto-band img { width: 100%; height: clamp(280px, 38vw, 560px); object-fit: cover; object-position: center 35%; display: block; }
+  .werte-wrap { margin-top: 24px; }
+  .werte-wrap h2 { text-align: center; margin-bottom: 28px; }
+  .werte { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .werte li { background: var(--surface); border-radius: var(--r); padding: 26px 28px; box-shadow: var(--shadow-1); color: var(--ink-2); }
+  .werte li strong { display: block; font: 600 1.2rem var(--serif); color: var(--ink); margin-bottom: 6px; }
+  @media (max-width: 700px) { .werte { grid-template-columns: 1fr; } }
+  .sig { font: italic 400 1.7rem var(--serif); color: var(--teal); margin-top: 20px; }
   @media (max-width: 760px) { .about { grid-template-columns: 1fr; } .portrait { max-width: 240px; grid-row: 1; } }
 </style>

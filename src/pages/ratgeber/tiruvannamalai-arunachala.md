@@ -3,9 +3,10 @@ layout: ../../layouts/Ratgeber.astro
 title: "Tiruvannamalai und Arunachala: Ramana-Ashram, Girivalam und Anreise"
 description: "Tiruvannamalai und Arunachala: der Ramana-Ashram mit seinen Regeln, die 14 km lange Umrundung (Girivalam), der Feuer-Tempel und die Anreise von Chennai."
 datum: "2026-12-10"
+thema: "Indien & Pilgern"
 lesezeit: 8
-bild: "06-temples26003"
-bildAlt: "Tempel in Tamil Nadu"
+bild: "01-temples26009"
+bildAlt: "Der Berg Arunachala über der Tempelstadt Tiruvannamalai"
 reihenfolge: 4
 reisenZiel: "Indien"
 quellen:
@@ -50,6 +51,8 @@ Seine Wohnorte am Berg kannst du bis heute besuchen:
 | 1916 bis 1922 | Skandashram, etwas höher am Hang |
 | 1922 bis 1950 | Sri Ramanasramam am Fuß des Berges |
 
+<figure class="fig"><img src="/img/06-temples26003.jpg" alt="Steinmetzarbeiten in einer südindischen Tempelanlage (Foto: MyPalmLeaf)" loading="lazy" width="1600" height="1067" /><figcaption>Steinmetzarbeiten in einer südindischen Tempelanlage (Foto: MyPalmLeaf)</figcaption></figure>
+
 ## Sri Ramanasramam: Stille, Einfachheit und klare Regeln
 
 Der Ashram liegt am Fuß des Arunachala, etwa zwei Kilometer südlich des großen Tempels. Er ist offen für alle, eine bestimmte Religion oder Praxis wird nicht verlangt. Du kannst einfach kommen, in den Hallen sitzen und meditieren.
@@ -85,6 +88,8 @@ Ramana Maharshi selbst hat die Umrundung empfohlen und niemanden davon abgehalte
 - **Wasser und Pausen:** Am Weg gibt es Stände und Tempel, nimm trotzdem genug Wasser mit.
 - **Barfuß oder nicht:** Wenn du es ausprobieren möchtest, nimm Sandalen in einer Tasche mit. Es ist keine Schande, sie anzuziehen.
 - **Im Auto:** Wer nicht so weit gehen kann, fährt die Strecke mit Auto oder Rikscha. Auch so ist es eine Umrundung.
+
+<figure class="fig"><img src="/img/03-best033.jpg" alt="An einem Tempelteich in Tamil Nadu (Foto: MyPalmLeaf)" loading="lazy" width="1600" height="1067" /><figcaption>An einem Tempelteich in Tamil Nadu (Foto: MyPalmLeaf)</figcaption></figure>
 
 ## Karthigai Deepam: das große Feuer auf dem Gipfel
 

@@ -3,7 +3,8 @@ import Base from './Base.astro';
 import Card from '../components/Card.astro';
 import { reisen } from '../data/reisen';
 import { site } from '../data/site';
-const { frontmatter: f } = Astro.props;
+import { artikel } from '../data/ratgeber';
+const { frontmatter: f, headings = [] } = Astro.props as { frontmatter: any; headings?: { depth: number; slug: string; text: string }[] };
 const passend = reisen.filter((r) =>
   (f.reisenZiel && r.ziel === f.reisenZiel) || (f.reisenArt && r.arten.includes(f.reisenArt)));
 const url = new URL(Astro.url.pathname, Astro.site).href;
@@ -19,34 +20,165 @@ const ld = {
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Ratgeber', item: 'https://retreatwelt.de/ratgeber/' },
   { '@type': 'ListItem', position: 2, name: f.title, item: url } ] };
+const toc = headings.filter((h) => h.depth === 2);
+const hier = Astro.url.pathname.replace(/\/$/, '').split('/').pop();
+const weiter = [
+  ...artikel.filter((a) => a.slug !== hier && a.thema === f.thema),
+  ...artikel.filter((a) => a.slug !== hier && a.thema !== f.thema),
+].slice(0, 3);
+const ki = typeof f.bild === 'string' && f.bild.startsWith('atmo/');
 ---
 <Base title={f.title} description={f.description} bild={f.bild}>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <script type="application/ld+json" set:html={JSON.stringify(crumbs)} />
-  <article class="section"><div class="wrap narrow prose">
-    <p class="crumbs small muted"><a href="/ratgeber/">Ratgeber</a></p>
-    <h1>{f.title}</h1>
-    <p class="meta small muted">Von {f.autor || 'Stephan Oesterreicher'} · {datumText}{f.lesezeit && ` · ${f.lesezeit} Min. Lesezeit`}</p>
-    {f.bild && <img class="hero-img" src={`/img/${f.bild}.jpg`} alt={f.bildAlt || ''} width="1600" height="1067" loading="eager" />}
-    <slot />
-    {f.quellen?.length > 0 && (
-      <details class="quellen"><summary>Quellen</summary><ul>{f.quellen.map((q: string) => <li>{q}</li>)}</ul></details>
+
+  <header class="a-head">
+    {f.bild && (
+      <figure class="a-hero">
+        <img src={`/img/${f.bild}.jpg`} alt={f.bildAlt || ''} width="1600" height="1067" loading="eager" fetchpriority="high" />
+        {ki && <figcaption>Symbolbild (KI-generiert)</figcaption>}
+      </figure>
     )}
-  </div></article>
+    <div class="wrap a-title">
+      <p class="crumbs"><a href="/ratgeber/">Ratgeber</a> · <span>{f.thema || 'Ratgeber'}</span></p>
+      <h1>{f.title}</h1>
+      <p class="a-lead">{f.description}</p>
+      <div class="byline">
+        <img src="/img/stephan.jpg" alt="" width="48" height="48" />
+        <p><strong>{f.autor || 'Stephan Oesterreicher'}</strong><br /><span class="muted">{datumText}{f.lesezeit && ` · ${f.lesezeit} Min. Lesezeit`}</span></p>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap a-body">
+    {toc.length > 2 && (
+      <aside class="toc" aria-label="Inhalt">
+        <details open>
+          <summary>In diesem Artikel</summary>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </details>
+      </aside>
+    )}
+    <article class="prose a-text">
+      <slot />
+      <div class="autor">
+        <img src="/img/stephan.jpg" alt="Stephan Oesterreicher" width="88" height="88" loading="lazy" />
+        <div>
+          <p class="autor-h">Geschrieben von {f.autor || 'Stephan Oesterreicher'}</p>
+          <p class="muted">Stephan reist seit Jahren zu den Tempeln Südindiens und begleitet kleine Gruppen. Mit {site.name} sammelt er ehrlich beschriebene spirituelle Reisen. <a href="/ueber-uns/">Mehr über uns</a></p>
+        </div>
+      </div>
+      {f.quellen?.length > 0 && (
+        <details class="quellen"><summary>Quellen ({f.quellen.length})</summary><ul>{f.quellen.map((q: string) => <li>{q}</li>)}</ul></details>
+      )}
+    </article>
+  </div>
+
   {passend.length > 0 && (
-    <section class="section soft"><div class="wrap">
-      <h2>Passende Reisen</h2>
-      <div class="grid">{passend.map((r) => <Card r={r} />)}</div>
+    <section class="section sand"><div class="wrap">
+      <p class="eyebrow">Passend zum Thema</p>
+      <h2>Reisen, die dazu passen</h2>
+      <div class="grid" style="margin-top:24px">{passend.map((r) => <Card r={r} />)}</div>
     </div></section>
   )}
+
+  <section class="section"><div class="wrap">
+    <h2>Weiterlesen</h2>
+    <div class="grid weiter">
+      {weiter.map((a) => (
+        <a class="card" href={a.url}>
+          {a.bild && <img src={`/img/${a.bild}.jpg`} alt="" loading="lazy" width="800" height="533" />}
+          <div class="w-body"><p class="w-thema">{a.thema}</p><h3>{a.title}</h3>{a.lesezeit && <p class="muted small">{a.lesezeit} Min. Lesezeit</p>}</div>
+        </a>
+      ))}
+    </div>
+  </div></section>
 </Base>
+
 <style>
-  .hero-img { width: 100%; height: auto; border-radius: 12px; margin: 8px 0 20px; background: var(--soft); }
-  .meta { margin-top: -6px; }
-  .quellen { margin-top: 2.4em; font-size: .9rem; }
+  .a-head { padding-top: 24px; }
+  .a-hero { margin: 0 auto; max-width: 1240px; padding: 0 var(--gutter); position: relative; }
+  .a-hero img { width: 100%; height: clamp(240px, 46vw, 540px); object-fit: cover; border-radius: var(--r-lg); background: var(--sand); }
+  .a-hero figcaption { position: absolute; right: calc(var(--gutter) + 12px); bottom: 12px; background: rgba(255,255,255,.85); color: var(--ink-2); font-size: .8rem; padding: 4px 10px; border-radius: 999px; }
+  .a-title { max-width: 860px; text-align: center; padding-top: 40px; }
+  .crumbs { font-size: .95rem; font-weight: 600; color: var(--gold-ink); }
+  .crumbs a { color: var(--gold-ink); }
+  .a-title h1 { font-size: clamp(2rem, 1.5rem + 2.2vw, 3rem); }
+  .a-lead { font-size: var(--fs-lead); color: var(--ink-2); max-width: 60ch; margin-inline: auto; }
+  .byline { display: inline-flex; align-items: center; gap: 12px; text-align: left; margin-top: 8px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+  .byline img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+  .byline p { margin: 0; font-size: .95rem; line-height: 1.4; }
+
+  .a-body { display: grid; grid-template-columns: 240px minmax(0, 700px); justify-content: center; gap: 56px; padding-block: 40px 72px; }
+  .a-body:not(:has(.toc)) { grid-template-columns: minmax(0, 700px); }
+  .toc details { position: sticky; top: 100px; }
+  .toc summary { font: 600 1rem var(--sans); color: var(--ink); cursor: pointer; list-style: none; margin-bottom: 10px; }
+  .toc summary::-webkit-details-marker { display: none; }
+  .toc ol { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+  .toc li a { display: block; padding: 7px 0 7px 14px; color: var(--ink-2); text-decoration: none; font-size: .95rem; line-height: 1.35; margin-left: -2px; border-left: 2px solid transparent; }
+  .toc li a:hover, .toc li a.aktiv { color: var(--teal); border-left-color: var(--gold); }
+  @media (max-width: 999px) {
+    .a-body { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 24px; }
+    .toc details { position: static; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 18px; margin-bottom: 24px; }
+    .toc summary { margin: 0; list-style: revert; }
+    .toc ol { margin-top: 10px; }
+  }
+
+  .a-text { font-size: 1.1875rem; line-height: 1.75; }
+  .a-text :global(> p:first-of-type) { font-size: 1.3rem; line-height: 1.6; color: var(--ink); }
+  .a-text :global(h2) { font-size: clamp(1.5rem, 1.3rem + .8vw, 1.9rem); margin-top: 2em; scroll-margin-top: 96px; }
+  .a-text :global(h2::before) { content: ''; display: block; width: 44px; height: 2px; background: var(--gold); margin-bottom: 18px; }
+  .a-text :global(h3) { font-size: 1.3rem; }
+  .a-text :global(blockquote) { margin: 2em 0; padding: 0 0 0 24px; border-left: 3px solid var(--gold); font: italic 500 1.35rem/1.5 var(--serif); color: var(--ink); }
+  .a-text :global(figure.fig) { margin: 2.2em 0; }
+  .a-text :global(figure.fig img) { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: var(--r); background: var(--sand); }
+  .a-text :global(figure.fig.breit) { margin-inline: clamp(-120px, -8vw, 0px); }
+  .a-text :global(figcaption) { font-size: .92rem; color: var(--ink-2); margin-top: 10px; }
+  .a-text :global(table) { display: block; overflow-x: auto; border-collapse: collapse; font-size: 1rem; margin: 1.5em 0; background: var(--surface); border-radius: var(--r-sm); border: 1px solid var(--line); }
+  .a-text :global(th), .a-text :global(td) { border-bottom: 1px solid var(--line); padding: 10px 14px; text-align: left; vertical-align: top; }
+  .a-text :global(th) { background: var(--sand); font-size: .95rem; }
+  .a-text :global(tbody tr:nth-child(even)) { background: #FBF8F3; }
+  @media (max-width: 620px) {
+    .a-text :global(table), .a-text :global(tbody), .a-text :global(tr), .a-text :global(td) { display: block; width: 100%; }
+    .a-text :global(thead) { display: none; }
+    .a-text :global(table) { border: 0; background: none; }
+    .a-text :global(tr) { background: var(--surface) !important; border: 1px solid var(--line); border-radius: var(--r-sm); margin-bottom: 12px; padding: 6px 0; }
+    .a-text :global(td) { border: 0; padding: 4px 16px; }
+    .a-text :global(td:first-child) { font: 600 1.1rem var(--serif); padding-top: 10px; }
+    .a-text :global(td[data-l]:not(:first-child))::before { content: attr(data-l) ': '; font-weight: 600; color: var(--ink-2); }
+  }
+  .a-text :global(ul li::marker) { color: var(--gold); }
+  .autor { display: flex; gap: 20px; align-items: flex-start; background: var(--sand); border-radius: var(--r); padding: 22px; margin-top: 3em; }
+  .autor img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; flex: none; }
+  .autor p { margin: 0 0 4px; font-size: 1rem; line-height: 1.55; }
+  .autor-h { font: 600 1.15rem var(--serif) !important; }
+  .quellen { margin-top: 2em; font-size: .92rem; }
+  .quellen summary { cursor: pointer; font-weight: 600; color: var(--teal); }
   .quellen li { overflow-wrap: anywhere; }
-  .crumbs a { color: inherit; }
-  .prose :global(table) { display: block; overflow-x: auto; border-collapse: collapse; font-size: .92rem; margin: 1em 0; }
-  .prose :global(th), .prose :global(td) { border-bottom: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
-  .soft { background: var(--paper); border-top: 1px solid var(--line); }
+
+  .weiter { margin-top: 24px; }
+  .weiter img { aspect-ratio: 3/2; object-fit: cover; width: 100%; height: auto; }
+  .w-body { padding: 18px 22px 20px; }
+  .w-body h3 { font-size: 1.2rem; margin-bottom: .4em; }
+  .w-body p { margin: 0; }
+  .w-thema { font-size: .9rem; font-weight: 600; color: var(--gold-ink); margin-bottom: 6px !important; }
 </style>
+
+<script>
+  document.querySelectorAll('.a-text table').forEach((t) => {
+    const k = [...t.querySelectorAll('thead th')].map((th) => th.textContent?.trim() || '');
+    t.querySelectorAll('tbody tr').forEach((tr) => tr.querySelectorAll('td').forEach((td, i) => { if (k[i]) td.setAttribute('data-l', k[i]); }));
+  });
+  // Inhaltsverzeichnis: aktuellen Abschnitt markieren; auf dem Handy eingeklappt starten.
+  const toc = document.querySelector<HTMLDetailsElement>('.toc details');
+  if (toc && matchMedia('(max-width: 999px)').matches) toc.open = false;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  if (links.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) {
+        links.forEach((l) => l.classList.toggle('aktiv', l.hash === '#' + e.target.id));
+      }
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    document.querySelectorAll('.a-text h2[id]').forEach((h) => io.observe(h));
+  }
+</script>

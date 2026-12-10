@@ -1,31 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
-import { reisen } from '../data/reisen';
+import Orn from '../components/Orn.astro';
+import { reisen, preisAb, euro, zeitraum } from '../data/reisen';
 import { site } from '../data/site';
+import { artikel } from '../data/ratgeber';
+import { existsSync } from 'node:fs';
+const bandBild = existsSync(process.cwd() + '/public/img/atmo/band-lichter.jpg') ? 'atmo/band-lichter' : 'atmo/band-abendlicht';
 
 // Themen-Kacheln: nur zeigen, wenn es dazu eine Reise oder einen Ratgeber gibt.
 const anzahl = (art: string) => reisen.filter((r) => r.arten.includes(art)).length;
+const reiseText = (n: number) => `${n} ${n === 1 ? 'Reise' : 'Reisen'}`;
 const kacheln = [
-  { titel: 'Pilgerreisen', bild: '13-temples26038', href: '/pilgerreisen/', sub: `${anzahl('Pilgerreise')} Reisen` },
-  { titel: 'Stille & Meditation', bild: 'atmo/thema-stille', href: '/reisen/?art=Meditation+%26+Stille', sub: `${anzahl('Meditation & Stille')} Reisen · Ratgeber` },
-  { titel: 'Yoga', bild: 'atmo/thema-yoga', href: '/ratgeber/yogareise-mallorca/', sub: 'Ratgeber lesen' },
-  { titel: 'Natur & Visionssuche', bild: 'atmo/thema-natur', href: '/ratgeber/visionssuche/', sub: 'Ratgeber lesen' },
-  { titel: 'Ayurveda', bild: 'atmo/thema-ayurveda', href: '/reisen/?art=Ayurveda', sub: `${anzahl('Ayurveda')} Reise${anzahl('Ayurveda') === 1 ? '' : 'n'}` },
-].filter((k) => !k.sub.startsWith('0 '));
-const ratgeber = [
-  { titel: 'Seriöses Retreat erkennen: 10 Prüffragen vor der Buchung', bild: 'atmo/ratgeber-planen', href: '/ratgeber/serioeses-retreat-erkennen/', min: 8 },
-  { titel: 'Pilgerreise nach Indien: Ziele, Reisezeit, Visum und Sicherheit', bild: '01-temples26009', href: '/ratgeber/pilgerreise-indien/', min: 8 },
-  { titel: 'Schweigeretreat in Deutschland: Ablauf, Regeln, Kosten', bild: 'atmo/thema-stille', href: '/ratgeber/schweigeretreat-deutschland/', min: 7 },
-];
+  { titel: 'Pilgerreisen', bild: '13-temples26038', href: '/pilgerreisen/', sub: reiseText(anzahl('Pilgerreise')), n: anzahl('Pilgerreise') },
+  { titel: 'Stille & Meditation', bild: 'atmo/thema-stille', href: '/reisen/?art=Meditation+%26+Stille', sub: `${reiseText(anzahl('Meditation & Stille'))} · Ratgeber`, n: 1 },
+  { titel: 'Ayurveda', bild: 'atmo/thema-ayurveda', href: '/reisen/?art=Ayurveda', sub: reiseText(anzahl('Ayurveda')), n: anzahl('Ayurveda') },
+  { titel: 'Yoga', bild: 'atmo/thema-yoga', href: '/ratgeber/yogareise-mallorca/', sub: 'Ratgeber lesen', n: 1 },
+  { titel: 'Natur & Visionssuche', bild: 'atmo/thema-natur', href: '/ratgeber/visionssuche/', sub: 'Ratgeber lesen', n: 1 },
+].filter((k) => k.n > 0);
+const [haupt, ...weitere] = reisen;
+const ratgeber = artikel.slice(0, 3);
 const lead = site.buchungAktiv
-  ? 'Ausgewählte Pilgerreisen und Retreats – ehrlich beschrieben, mit klarer Angabe der Begleitsprache. Frag in Ruhe nach oder buche direkt online, in wenigen Minuten.'
+  ? 'Ausgewählte Pilgerreisen und Retreats – ehrlich beschrieben, mit klarer Angabe der Begleitsprache. Frag in Ruhe nach oder buche direkt online.'
   : 'Ausgewählte Pilgerreisen und Retreats – ehrlich beschrieben, mit klarer Angabe der Begleitsprache. Du fragst direkt beim Veranstalter an, kostenlos und unverbindlich.';
 ---
 <Base bild="atmo/hero-morgenstille">
   <section class="hero">
-    <div class="wrap hero-in">
-      <div>
+    <div class="hero-in">
+      <div class="hero-text">
         <p class="eyebrow">Pilgerreisen · Retreats · Auszeiten</p>
         <h1>Reisen, die nach innen führen.</h1>
         <p class="lead">{lead}</p>
@@ -33,26 +35,33 @@ const lead = site.buchungAktiv
           <a class="btn" href="/reisen/">Reisen ansehen</a>
           <a class="link-arrow" href="/so-funktionierts/">So funktioniert's</a>
         </div>
-        <ul class="checks">
-          <li>Begleitsprache auf einen Blick</li>
-          <li>Klare Preise, feste Termine</li>
-          <li>{site.buchungAktiv ? 'Eigene Reisen: Bezahlung erst nach der Reise' : 'Anfrage kostenlos und unverbindlich'}</li>
-        </ul>
       </div>
-      <img class="hero-img" src="/img/atmo/hero-morgenstille.jpg" alt="" width="1600" height="1067" fetchpriority="high" />
+      <figure class="hero-fig">
+        <img src="/img/atmo/hero-morgenstille.jpg" alt="" width="1600" height="1067" fetchpriority="high" />
+        <figcaption class="label ki">Stimmungsbild</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="section tiles-sec">
+  <div class="strip">
+    <div class="wrap strip-in">
+      <p><strong>Ehrlich beschrieben</strong><span>Tagesablauf, Leistungen, Preis – ohne Kleingedrucktes</span></p>
+      <p><strong>Sprache auf einen Blick</strong><span>Bei jeder Reise steht, wie sie begleitet wird</span></p>
+      <p><strong>{site.buchungAktiv ? 'Eigene Reisen: Zahlung nach der Reise' : 'Kostenlos anfragen'}</strong><span>{site.buchungAktiv ? 'Keine Anzahlung, keine Vorkasse' : 'Unverbindlich, ohne Vermittlungsgebühr'}</span></p>
+    </div>
+  </div>
+
+  <section class="section">
     <div class="wrap">
-      <h2>Wonach ist dir gerade?</h2>
-      <p class="sub">Wähle ein Thema – wir zeigen dir passende Reisen und ehrliche Ratgeber.</p>
-      <div class="tiles">
+      <div class="sec-head">
+        <div><h2>Wonach ist dir gerade?</h2><p class="sub">Wähle ein Thema – wir zeigen dir passende Reisen und ehrliche Ratgeber.</p></div>
+      </div>
+      <div class="tiles" data-n={kacheln.length}>
         {kacheln.map((k) => (
           <a class="tile" href={k.href}>
-            <img src={`/img/${k.bild}.jpg`} alt="" loading="lazy" width="600" height="750" />
+            <img src={`/img/${k.bild}.jpg`} alt="" loading="lazy" width="800" height="1000" />
             <span class="tile-t">{k.titel}</span>
-            <span class="tile-s">{k.sub}</span>
+            <span class="tile-s">{k.sub} →</span>
           </a>
         ))}
       </div>
@@ -61,69 +70,77 @@ const lead = site.buchungAktiv
 
   <section class="section sand">
     <div class="wrap">
-      <p class="eyebrow">Feste Termine</p>
-      <h2>Als Nächstes unterwegs</h2>
-      <p class="sub">Kleine Gruppen, klare Preise, die Begleitsprache steht bei jeder Reise.</p>
-      <div class="grid" style="margin-top:28px">{reisen.slice(0, 6).map((r) => <Card r={r} />)}</div>
-      <p style="margin-top:28px"><a class="btn secondary" href="/reisen/">Alle Reisen ansehen</a></p>
+      <div class="sec-head">
+        <div><p class="eyebrow">Feste Termine</p><h2>Als Nächstes unterwegs</h2></div>
+        <a class="link-arrow" href="/reisen/">Alle {reisen.length} Reisen</a>
+      </div>
+      <a class="big" href={`/reisen/${haupt.slug}/`}>
+        <img src={`/img/${haupt.bilder[0]}.jpg`} alt={`${haupt.titel} – ${haupt.region}`} loading="lazy" width="1600" height="1067" />
+        <div class="big-body">
+          <p class="card-date">{zeitraum(haupt.termine[0])}</p>
+          <h3>{haupt.titel}</h3>
+          <p class="muted">{haupt.kurz}</p>
+          <p class="big-facts">{haupt.dauerTage} Tage · {haupt.region}, {haupt.ziel}{haupt.gruppeMax && ` · max. ${haupt.gruppeMax} Personen`}</p>
+          <p class="big-price">ab {euro(preisAb(haupt))} <small>p. P.</small></p>
+          <span class="btn secondary">Reise ansehen</span>
+        </div>
+      </a>
+      <div class="grid two-up">{weitere.slice(0, 2).map((r) => <Card r={r} />)}</div>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap">
-      <h2>So einfach geht's</h2>
+    <div class="wrap steps-wrap">
+      <div class="steps-intro">
+        <p class="eyebrow">So funktioniert's</p>
+        <h2>Einfach – und ohne Druck.</h2>
+        <p class="muted">Wir sind kein Reisebüro mit Verkaufszielen. Wir sammeln Reisen, die wir guten Gewissens empfehlen, und beschreiben sie so, dass du in Ruhe entscheiden kannst.</p>
+        <a class="link-arrow" href="/so-funktionierts/">Mehr dazu</a>
+      </div>
       <ol class="steps">
-        <li><span class="num">1</span><h3>In Ruhe stöbern</h3><p class="muted">Jede Reise mit Tagesablauf, Leistungen, Terminen und Preis – ohne Kleingedrucktes.</p></li>
+        <li><span class="num">1</span><div><h3>In Ruhe stöbern</h3><p class="muted">Jede Reise mit Tagesablauf, Leistungen, Terminen und Preis.</p></div></li>
         {site.buchungAktiv
-          ? <li><span class="num">2</span><h3>Fragen oder direkt buchen</h3><p class="muted">Stell deine Fragen unverbindlich – oder buche online in zwei kurzen Schritten.</p></li>
-          : <li><span class="num">2</span><h3>Unverbindlich anfragen</h3><p class="muted">Deine Fragen gehen direkt an den Veranstalter. Das kostet dich nichts.</p></li>}
-        <li><span class="num">3</span><h3>Persönlich klären</h3><p class="muted">Du bekommst meist innerhalb von zwei Werktagen Antwort und entscheidest in Ruhe.</p></li>
+          ? <li><span class="num">2</span><div><h3>Fragen oder direkt buchen</h3><p class="muted">Stell deine Fragen unverbindlich – oder buche online in zwei kurzen Schritten.</p></div></li>
+          : <li><span class="num">2</span><div><h3>Unverbindlich anfragen</h3><p class="muted">Deine Fragen gehen direkt an den Veranstalter. Das kostet dich nichts.</p></div></li>}
+        <li><span class="num">3</span><div><h3>Persönlich klären</h3><p class="muted">Du bekommst meist innerhalb von zwei Werktagen Antwort und entscheidest in Ruhe.</p></div></li>
       </ol>
     </div>
   </section>
 
-  <section class="section sand">
-    <div class="wrap">
-      <h2>Worauf du dich verlassen kannst</h2>
-      <div class="trust">
-        <div><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span><h3>Sprache auf einen Blick</h3><p class="muted">Bei jeder Reise steht, in welcher Sprache sie begleitet wird – viele auf Deutsch.</p></div>
-        <div><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>Jedes Angebot geprüft</h3><p class="muted">Echte Termine, klare Preise, nachvollziehbare Leistungen – sonst geht es nicht online.</p></div>
-        <div><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span><h3>Für dich kostenlos</h3><p class="muted">Keine Vermittlungsgebühr, keine versteckten Aufschläge.</p></div>
-        <div><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><h3>Echte Menschen dahinter</h3><p class="muted">{site.betreiber.firma} aus Markgröningen bei Stuttgart. Du erreichst uns persönlich.</p></div>
-      </div>
+  <section class="person">
+    <img src="/img/03-best033.jpg" alt="Stephan Oesterreicher an einem Tempelteich in Südindien" loading="lazy" width="1200" height="900" />
+    <div class="person-text">
+      <p class="eyebrow light">Wer dahinter steht</p>
+      <h2>Hallo, ich bin Stephan.</h2>
+      <p>Ich reise seit Jahren zu den Tempeln Südindiens und weiß, wie schwer es ist, ein ehrliches Angebot zu finden. Retreatwelt soll dir diese Suche leichter machen: weniger Werbung, mehr Klarheit.</p>
+      <p class="soft">Einige Reisen veranstaltet meine eigene Marke MyPalmLeaf – das kennzeichnen wir immer offen. {site.betreiber.firma}, Markgröningen bei Stuttgart.</p>
+      <a class="btn light" href="/ueber-uns/">Mehr über uns</a>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap person">
-      <img src="/img/03-best033.jpg" alt="Stephan Oesterreicher an einem Tempelteich in Südindien" loading="lazy" width="1200" height="900" />
-      <div>
-        <p class="eyebrow">Wer dahinter steht</p>
-        <h2>Hallo, ich bin Stephan.</h2>
-        <p>Ich reise seit Jahren zu den Tempeln Südindiens und weiß, wie schwer es ist, ein ehrliches Angebot auf Deutsch zu finden. Retreatwelt soll dir diese Suche leichter machen: weniger Werbung, mehr Klarheit.</p>
-        <p class="muted">Einige Reisen veranstaltet meine eigene Marke MyPalmLeaf – das kennzeichnen wir immer offen.</p>
-        <a class="link-arrow" href="/ueber-uns/">Mehr über uns</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section sand">
     <div class="wrap">
-      <h2>Gut vorbereitet reisen</h2>
+      <div class="center-head">
+        <Orn />
+        <h2>Gut vorbereitet reisen</h2>
+        <p class="sub">Ehrliche Ratgeber – was dich erwartet, was es kostet, worauf du achten solltest.</p>
+      </div>
       <div class="grid rg">
         {ratgeber.map((a) => (
-          <a class="card" href={a.href}>
-            <img src={`/img/${a.bild}.jpg`} alt="" loading="lazy" width="800" height="533" />
-            <div class="rg-body"><h3>{a.titel}</h3><p class="muted small">{a.min} Min. Lesezeit</p></div>
+          <a class="rg-card" href={a.url}>
+            {a.bild && <img src={`/img/${a.bild}.jpg`} alt="" loading="lazy" width="800" height="533" />}
+            <p class="rg-thema">{a.thema}</p>
+            <h3>{a.title}</h3>
+            <p class="muted small">{a.lesezeit} Min. Lesezeit</p>
           </a>
         ))}
       </div>
-      <p style="margin-top:24px"><a class="link-arrow" href="/ratgeber/">Alle Ratgeber</a></p>
+      <p class="center"><a class="btn secondary" href="/ratgeber/">Alle Ratgeber</a></p>
     </div>
   </section>
 
   <section class="band">
-    <img src="/img/atmo/band-abendlicht.jpg" alt="" loading="lazy" width="2400" height="1029" />
+    <img src={`/img/${bandBild}.jpg`} alt="" loading="lazy" width="2400" height="630" />
     <div class="wrap band-in">
       <div class="band-box">
         <h2>Noch unsicher, ob eine Reise zu dir passt?</h2>
@@ -132,76 +149,101 @@ const lead = site.buchungAktiv
       </div>
     </div>
   </section>
-
-  <section class="b2b">
-    <div class="wrap b2b-in">
-      <p>Du leitest Reisen oder Retreats auf Deutsch? Trag dein Angebot kostenlos ein – nur {site.provision} % Provision, wenn wirklich gebucht wird.</p>
-      <a class="link-arrow" href="/fuer-anbieter/">Angebot eintragen</a>
-    </div>
-  </section>
 </Base>
 
 <style>
-  .hero { padding-block: clamp(32px, 5vw, 72px) var(--section-y); }
-  .hero-in { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
-  .hero-img { border-radius: var(--r-lg); aspect-ratio: 4/3; width: 100%; height: auto; object-fit: cover; box-shadow: var(--shadow-1); }
-  .hero h1 { max-width: 13ch; }
-  .lead { font-size: var(--fs-lead); color: var(--ink-2); max-width: 44ch; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; margin-top: 28px; }
-  .checks { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 8px; }
-  .checks li::before { content: ''; display: inline-block; width: 22px; height: 22px; margin-right: 10px; vertical-align: -5px; border-radius: 50%; background: var(--teal-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%2324595A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
+  .hero { padding-top: clamp(24px, 4vw, 56px); }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-left: max(var(--gutter), calc((100vw - 1160px) / 2 + var(--gutter))); }
+  .hero h1 { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.4rem); font-weight: 500; letter-spacing: -0.015em; line-height: 1.06; max-width: 11ch; }
+  .lead { font-size: var(--fs-lead); color: var(--ink-2); max-width: 40ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin-top: 32px; }
+  .hero-fig { margin: 0; position: relative; }
+  .hero-fig img { width: 100%; height: clamp(420px, 44vw, 640px); object-fit: cover; border-radius: var(--r-lg) 0 0 var(--r-lg); }
+  .hero-fig .label { position: absolute; left: 16px; bottom: 14px; background: rgba(255,255,255,.88); padding: 4px 12px; border-radius: 999px; margin: 0; font-size: .8rem; }
   @media (max-width: 899px) {
-    .hero { padding-top: 16px; }
-    .hero-in { grid-template-columns: 1fr; gap: 24px; }
-    .hero-img { order: -1; aspect-ratio: 16/10; max-height: 42vh; }
+    .hero { padding-top: 0; }
+    .hero-in { grid-template-columns: 1fr; padding: 0; gap: 24px; }
+    .hero-text { padding: 0 var(--gutter); }
+    .hero-fig { order: -1; }
+    .hero-fig img { height: 46vh; border-radius: 0; }
     .hero-actions .btn { width: 100%; }
   }
 
-  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
-  @media (max-width: 899px) { .tiles { grid-template-columns: 1fr 1fr; } }
-  .tile { position: relative; border-radius: var(--r); overflow: hidden; aspect-ratio: 4/5; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; color: #fff; text-decoration: none; }
-  .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(20,30,30,.72)); }
-  @media (prefers-reduced-motion: no-preference) { .tile img { transition: transform .4s; } .tile:hover img { transform: scale(1.04); } }
-  .tile-t, .tile-s { position: relative; z-index: 1; }
-  .tile-t { font: 600 1.35rem/1.2 var(--serif); }
-  .tile-s { font-size: .95rem; opacity: .95; }
+  .strip { background: var(--sand); margin-top: clamp(32px, 5vw, 64px); }
+  .strip-in { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .strip p { margin: 0; padding: 20px 24px; display: grid; gap: 2px; border-left: 1px solid rgba(196,154,69,.45); }
+  .strip p:first-child { border-left: 0; padding-left: 0; }
+  .strip strong { font: 600 1.1rem var(--serif); }
+  .strip span { color: var(--ink-2); font-size: .98rem; }
+  @media (max-width: 760px) { .strip-in { grid-template-columns: 1fr; } .strip p { border-left: 0; border-top: 1px solid rgba(196,154,69,.45); padding: 14px 0; } .strip p:first-child { border-top: 0; } }
 
-  .steps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; gap: 20px; } }
-  .num { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--teal-tint); color: var(--teal); font: 700 1.2rem var(--serif); margin-bottom: 12px; }
-  .steps h3 { margin-bottom: .3em; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 32px; }
+  .sec-head h2, .sec-head .sub { margin-bottom: 0; }
+  .sec-head .sub { margin-top: 8px; }
 
-  .trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 28px; }
-  @media (max-width: 899px) { .trust { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 520px) { .trust { grid-template-columns: 1fr; } }
-  .ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--teal-tint); margin-bottom: 12px; }
-  .ic svg { width: 26px; height: 26px; fill: none; stroke: var(--teal); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-  .trust h3 { font-size: 1.2rem; margin-bottom: .3em; }
-
-  .person { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
-  .person img { border-radius: var(--r-lg); aspect-ratio: 4/3; object-fit: cover; width: 100%; height: auto; }
-  @media (max-width: 760px) { .person { grid-template-columns: 1fr; } }
-
-  .rg { margin-top: 24px; }
-  .rg img { aspect-ratio: 3/2; object-fit: cover; width: 100%; height: auto; }
-  .rg-body { padding: 18px 22px 20px; }
-  .rg h3 { font-size: 1.2rem; margin-bottom: .4em; }
-  .rg p { margin: 0; }
-
-  .band { position: relative; min-height: 420px; display: flex; align-items: center; overflow: hidden; }
-  .band > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .band::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(250,247,242,.96) 0%, rgba(250,247,242,.85) 40%, transparent 72%); }
-  .band-in { position: relative; z-index: 2; width: 100%; }
-  .band-box { max-width: 30rem; padding-block: 48px; }
-  @media (max-width: 760px) {
-    .band { display: block; min-height: 0; }
-    .band > img { position: static; aspect-ratio: 16/9; }
-    .band::before { display: none; }
-    .band-box { padding-block: 32px 48px; }
+  .tiles { display: grid; gap: 16px; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 280px 280px; }
+  .tiles .tile:first-child { grid-row: span 2; }
+  .tiles[data-n='4'] .tile:last-child { grid-column: span 2; }
+  @media (max-width: 899px) {
+    .tiles { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+    .tiles .tile { aspect-ratio: 4/5; }
+    .tiles .tile:first-child { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 16/10; }
   }
+  .tile { position: relative; border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; color: #fff; text-decoration: none; min-height: 200px; }
+  .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.88) contrast(.97); }
+  .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(20,30,30,.72)); }
+  @media (prefers-reduced-motion: no-preference) { .tile img { transition: transform .5s; } .tile:hover img { transform: scale(1.04); } }
+  .tile-t, .tile-s { position: relative; z-index: 1; }
+  .tile-t { font: 500 1.6rem/1.15 var(--serif); }
+  .tile-s { font-size: 1rem; opacity: .95; margin-top: 4px; }
 
-  .b2b { background: var(--sand); border-top: 1px solid var(--line); }
-  .b2b-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; padding-block: 28px; }
-  .b2b-in p { margin: 0; max-width: 62ch; }
+  .big { display: grid; grid-template-columns: 1.5fr 1fr; background: var(--surface); border-radius: var(--r-lg); overflow: hidden; text-decoration: none; color: inherit; box-shadow: var(--shadow-1); margin-bottom: 28px; }
+  .big img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; }
+  .big-body { padding: clamp(24px, 4vw, 44px); align-self: center; }
+  .big-body p { margin-bottom: .7em; }
+  .big h3 { font: 500 clamp(1.5rem, 1.2rem + 1vw, 2rem)/1.2 var(--serif); }
+  .card-date { color: var(--gold-ink); font-weight: 600; }
+  .big-facts { color: var(--ink-2); }
+  .big-price { font: 600 1.5rem var(--serif); }
+  .big-price small { font: 400 1rem var(--sans); color: var(--ink-2); }
+  .big:hover { box-shadow: var(--shadow-2); }
+  @media (max-width: 860px) { .big { grid-template-columns: 1fr; } .big img { min-height: 0; aspect-ratio: 4/3; } }
+  .two-up { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 760px) { .two-up { grid-template-columns: 1fr; } }
+
+  .steps-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  @media (max-width: 860px) { .steps-wrap { grid-template-columns: 1fr; } }
+  .steps { list-style: none; padding: 0; margin: 0; }
+  .steps li { display: flex; gap: 28px; padding: 24px 0; border-top: 1px solid var(--line); }
+  .steps li:first-child { border-top: 0; padding-top: 0; }
+  .num { font: 400 3.5rem/1 var(--serif); color: var(--gold); min-width: 1.2ch; }
+  .steps h3 { margin-bottom: .3em; }
+  .steps p { margin: 0; }
+
+  .person { display: grid; grid-template-columns: 1fr 1fr; background: var(--footer); color: var(--footer-ink); }
+  .person img { width: 100%; height: 100%; min-height: 460px; object-fit: cover; }
+  .person-text { padding: clamp(36px, 6vw, 96px); align-self: center; max-width: 620px; }
+  .person h2 { color: #fff; font-size: clamp(2rem, 1.5rem + 2vw, 2.8rem); font-weight: 500; }
+  .person .soft { opacity: .8; }
+  .eyebrow.light { color: var(--gold); }
+  @media (max-width: 860px) { .person { grid-template-columns: 1fr; } .person img { min-height: 0; aspect-ratio: 4/3; } }
+
+  .center-head { text-align: center; margin-bottom: 40px; }
+  .center-head h2 { margin-top: 18px; }
+  .center-head .sub { margin-inline: auto; }
+  .center { text-align: center; margin-top: 36px; }
+  .rg { gap: 40px 28px; }
+  .rg-card { text-decoration: none; color: inherit; display: block; }
+  .rg-card img { aspect-ratio: 3/2; object-fit: cover; width: 100%; height: auto; border-radius: var(--r); margin-bottom: 16px; }
+  .rg-card:hover h3 { color: var(--teal); }
+  .rg-thema { font-size: .9rem; font-weight: 600; color: var(--gold-ink); margin-bottom: 6px; }
+  .rg-card h3 { font-size: 1.3rem; margin-bottom: .4em; }
+
+  .band { position: relative; min-height: 520px; display: flex; align-items: center; overflow: hidden; background: #2a2018; }
+  .band > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .band::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(20,16,12,.78) 0%, rgba(20,16,12,.55) 40%, transparent 75%); }
+  .band-in { position: relative; z-index: 2; width: 100%; color: #fff; }
+  .band-box { max-width: 30rem; padding-block: 56px; }
+  .band-box h2 { color: #fff; font-weight: 500; }
+  @media (max-width: 760px) { .band { min-height: 460px; align-items: flex-end; } .band::before { background: linear-gradient(180deg, transparent 20%, rgba(20,16,12,.82) 75%); } }
 </style>

@@ -3,9 +3,10 @@ layout: ../../layouts/Ratgeber.astro
 title: "Was kostet ein Retreat? Preise in Deutschland, Europa und Indien im Vergleich"
 description: "Was kostet ein Retreat? Echte Preisbeispiele für Deutschland, Mallorca, Alpen und Indien, Kosten pro Nacht im Vergleich und die Posten, die oft fehlen."
 datum: "2026-12-10"
+thema: "Gut planen"
 lesezeit: 7
-bild: "atmo/ratgeber-planen"
-bildAlt: "Notizbuch, Brille und Tee auf einem Holztisch (Symbolbild, KI-generiert)"
+bild: "atmo/kosten-seminarraum"
+bildAlt: "Heller Seminarraum mit Holzbalken und Yogamatten (Symbolbild, KI-generiert)"
 reihenfolge: 8
 quellen:
   - "Vipassana-Meditation: Verhaltensregeln (Finanzierung über Spenden) – https://www.dhamma.org/de/about/code"

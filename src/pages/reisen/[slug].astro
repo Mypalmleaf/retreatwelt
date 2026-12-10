@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import FormScript from '../../components/FormScript.astro';
+import Card from '../../components/Card.astro';
 import { reisen, type Reise, euro, datum, preisAb, zeitraum, wochentag } from '../../data/reisen';
 import { site } from '../../data/site';
 export function getStaticPaths() {
@@ -10,6 +11,7 @@ const { r } = Astro.props as { r: Reise };
 const modus = site.buchungAktiv ? (r.buchung?.modus ?? 'anfrage') : 'anfrage';
 const buchbar = modus !== 'anfrage';
 const t0 = r.termine[0];
+const andere = reisen.filter((x) => x.slug !== r.slug).sort((a, b) => Number(b.arten.some((x) => r.arten.includes(x))) - Number(a.arten.some((x) => r.arten.includes(x)))).slice(0, 3);
 const echteFotos = r.bilder.some((b) => b.startsWith('reise/'));
 const zeile = {
   anfrage: 'Kostenlos und ohne Verpflichtung',
@@ -18,6 +20,7 @@ const zeile = {
 }[modus];
 ---
 <Base title={r.titel} description={r.kurz} bild={r.bilder[0]}>
+  <div class="top-block">
   <section class="wrap head">
     <p class="crumbs"><a href="/reisen/">Reisen</a> › {r.ziel} › {r.region}</p>
     <h1>{r.titel}</h1>
@@ -26,7 +29,7 @@ const zeile = {
       <div><span class="fl">Dauer</span><strong>{r.dauerTage} Tage</strong></div>
       {r.gruppeMax && <div><span class="fl">Gruppe</span><strong>max. {r.gruppeMax} Personen</strong></div>}
       <div><span class="fl">Sprache</span><strong>{r.sprachen.join(' & ')}</strong></div>
-      <div><span class="fl">Preis</span><strong>ab {euro(preisAb(r))} p. P.</strong></div>
+      <div><span class="fl">Preis</span><strong class="nowrap">ab {euro(preisAb(r))} p. P.</strong></div>
       <a class="btn" href="#buchen">{buchbar ? 'Termin wählen' : 'Unverbindlich anfragen'}</a>
     </div>
     <p class="by muted">Veranstalter: {r.anbieter.name}{r.anbieter.eigenesAngebot && ` – eine Marke der ${site.betreiber.firma}, die auch ${site.name} betreibt.`}</p>
@@ -35,7 +38,8 @@ const zeile = {
   <section class="wrap gallery" aria-label="Fotos">
     {r.bilder.slice(0, 5).map((b, i) => <img src={`/img/${b}.jpg`} alt={i === 0 ? `${r.titel} – ${r.region}` : `Eindruck ${i + 1} der Reise ${r.titel}`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />)}
   </section>
-  {echteFotos && <p class="wrap foto-note muted">Echte Fotos unserer Gruppe auf der Reise im Januar 2026.</p>}
+  {echteFotos && <p class="wrap foto-note"><span class="label">Echte Fotos von unserer Reise im Januar 2026</span></p>}
+  </div>
 
   <section class="wrap layout">
     <div class="main">
@@ -148,6 +152,13 @@ const zeile = {
     </aside>
   </section>
 
+  {andere.length > 0 && (
+    <section class="section sand mehr-reisen"><div class="wrap">
+      <h2>Das könnte dich auch interessieren</h2>
+      <div class="grid" style="margin-top:24px">{andere.map((x) => <Card r={x} />)}</div>
+    </div></section>
+  )}
+
   <div class="bar" aria-hidden="true">
     <p>ab <strong>{euro(preisAb(r))}</strong> p. P.</p>
     <a class="btn" href="#buchen" tabindex="-1">{buchbar ? 'Buchen' : 'Anfragen'}</a>
@@ -229,11 +240,14 @@ const zeile = {
     .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; grid-template-rows: none; }
     .gallery img { flex: 0 0 86%; aspect-ratio: 4/3; height: auto; scroll-snap-align: start; }
   }
-  .foto-note { font-size: .9rem; margin-top: 8px; }
+  .foto-note { margin-top: 4px; }
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; padding-block: 32px 56px; }
-  @media (max-width: 919px) { .layout { grid-template-columns: 1fr; gap: 24px; } .side { order: -1; } }
+  @media (max-width: 919px) { .layout { grid-template-columns: 1fr; gap: 24px; } }
+  .top-block { display: flex; flex-direction: column; }
+  @media (max-width: 760px) { .top-block .gallery { order: -1; margin: 0; padding: 0; } .top-block .gallery img { border-radius: 0; flex-basis: 92%; } .head { padding-top: 20px; } }
+  .nowrap { white-space: nowrap; }
   .main h2 { margin-top: 1.6em; font-size: 1.55rem; }
-  .lead { font-size: var(--fs-lead); }
+  .lead { font: 400 clamp(1.25rem, 1.1rem + .5vw, 1.4rem)/1.55 var(--serif); color: var(--ink); }
   .gut { background: var(--teal-tint); border-radius: var(--r); padding: 4px 24px 8px; margin-top: 24px; }
   .gut h2 { font-size: 1.25rem; margin-top: 1em; }
   .days { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
