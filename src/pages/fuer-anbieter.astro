@@ -48,7 +48,7 @@ const beispiel = 2000;
     <div class="wrap narrow">
       <h2>Angebot einreichen</h2>
       <p class="muted">Dauert etwa 10 Minuten. Fotos und längere Texte kannst du auch als Link schicken (z. B. zu deiner Website oder einem Ordner).</p>
-      <form class="form" data-endpoint={site.endpoints.anbieter} data-ok="Danke! Wir sehen uns dein Angebot an und melden uns innerhalb weniger Tage.">
+      <form class="form" data-endpoint={site.endpoints.anbieter} data-mail={site.betreiber.email} data-subject="Neues Angebot für Retreatwelt" data-ok="Danke! Wir sehen uns dein Angebot an und melden uns innerhalb weniger Tage.">
         <h3>Über dich</h3>
         <div class="row">
           <label>Name des Anbieters / der Firma<input name="firma" required /></label>

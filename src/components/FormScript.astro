@@ -14,9 +14,14 @@
       const endpoint = form.dataset.endpoint;
       status.hidden = false;
       if (!endpoint) {
+        // Solange kein Webhook aktiv ist: E-Mail-Programm mit vorausgefüllter Nachricht öffnen.
+        const labels: Record<string, string> = {};
+        form.querySelectorAll('label').forEach((l) => { const el = l.querySelector('input,select,textarea') as HTMLInputElement | null; if (el?.name) labels[el.name] = (l.childNodes[0]?.textContent || el.name).trim(); });
+        const lines = Object.entries(data).filter(([k, v]) => v && v !== 'on').map(([k, v]) => `${labels[k] || k}: ${v}`);
+        const subject = form.dataset.subject || 'Anfrage über Retreatwelt';
+        location.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n') + '\n\nGesendet über ' + location.href)}`;
         status.className = 'form-status note';
-        status.textContent = 'Testmodus: Das Portal ist noch nicht live, deine Angaben wurden nicht verschickt.';
-        console.info('Formular (Testmodus)', data);
+        status.textContent = `Dein E-Mail-Programm öffnet sich mit deiner Nachricht – bitte dort noch auf „Senden“ klicken. Falls nichts passiert: schreib uns an ${form.dataset.mail}.`;
         return;
       }
       btn.disabled = true;

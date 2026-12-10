@@ -18,7 +18,7 @@ const { r } = Astro.props as { r: Reise };
   </section>
 
   <section class="wrap gallery">
-    {r.bilder.slice(0, 5).map((b, i) => <img src={`/img/${b}.jpg`} alt="" loading={i ? 'lazy' : 'eager'} />)}
+    {r.bilder.slice(0, 5).map((b, i) => <img src={`/img/${b}.jpg`} alt={i === 0 ? `${r.titel} – ${r.region}` : `Eindruck ${i + 1} der Reise ${r.titel}`} loading="eager" fetchpriority={i === 0 ? 'high' : 'auto'} />)}
   </section>
 
   <section class="wrap layout">
@@ -59,7 +59,7 @@ const { r } = Astro.props as { r: Reise };
         <p class="price">ab <strong>{euro(preisAb(r))}</strong> <span class="muted">p. P.</span></p>
         <h2>Unverbindlich anfragen</h2>
         <p class="muted small">Deine Anfrage geht direkt an {r.anbieter.name}. Du bekommst in der Regel innerhalb von 2 Werktagen eine Antwort.</p>
-        <form class="form" data-endpoint={site.endpoints.anfrage} data-ok={`Danke! Deine Anfrage ist bei ${r.anbieter.name}. Du bekommst gleich eine Bestätigung per E-Mail.`}>
+        <form class="form" data-endpoint={site.endpoints.anfrage} data-mail={site.betreiber.email} data-subject={`Anfrage: ${r.titel}`} data-ok={`Danke! Deine Anfrage ist bei ${r.anbieter.name}. Du bekommst gleich eine Bestätigung per E-Mail.`}>
           <input type="hidden" name="reise" value={r.slug} />
           <input type="hidden" name="anbieter" value={r.anbieter.name} />
           <label>Termin<select name="termin">{r.termine.map((t) => <option value={t.von}>{datum(t.von)} – {datum(t.bis)}</option>)}</select></label>
@@ -88,7 +88,7 @@ const { r } = Astro.props as { r: Reise };
   .crumbs a { color: var(--muted); }
   .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: .95rem; }
   .gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 200px 200px; gap: 8px; margin-top: 24px; }
-  .gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+  .gallery img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 10px; background: var(--soft); }
   .gallery img:first-child { grid-row: span 2; }
   @media (max-width: 760px) { .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 120px 120px; } .gallery img:first-child { grid-column: span 2; grid-row: auto; } .gallery img:nth-child(n+6) { display: none; } }
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; padding-block: 36px 24px; }

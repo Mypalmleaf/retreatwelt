@@ -20,7 +20,7 @@ const nav = [
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
-  {bild && <meta property="og:image" content={`/img/${bild}.jpg`} />}
+  {bild && <meta property="og:image" content={new URL(`/img/${bild}.jpg`, Astro.site).href} />}
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%231f5c5a'/><path d='M9 20c3-7 11-7 14 0' stroke='%23f7f3ec' stroke-width='2.4' fill='none'/></svg>" />
 </head>
 <body>
@@ -59,12 +59,13 @@ const nav = [
 <style is:global>
   :root {
     --bg: #f7f3ec; --paper: #fffdf9; --ink: #2b2622; --muted: #6b625a; --line: #e4dccf;
-    --teal: #1f5c5a; --teal-d: #164543; --gold: #b8863b; --soft: #efe7da;
+    --teal: #1f5c5a; --teal-d: #164543; --gold: #b8863b; --gold-text: #8a6224; --soft: #efe7da;
     --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
     --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --r: 14px;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); }
   img { max-width: 100%; display: block; }
@@ -101,12 +102,12 @@ const nav = [
 
   .section { padding: 64px 0; }
   .section.alt { background: var(--paper); border-block: 1px solid var(--line); }
-  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; color: var(--gold); font-weight: 700; margin-bottom: .6em; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; color: var(--gold-text); font-weight: 700; margin-bottom: .6em; }
 
   .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
   .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; }
   .card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(43,38,34,.09); }
-  .card img { aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+  .card img { aspect-ratio: 4/3; object-fit: cover; width: 100%; height: auto; background: var(--soft); }
   .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .card h3 { margin: 0; }
   .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .88rem; color: var(--muted); }

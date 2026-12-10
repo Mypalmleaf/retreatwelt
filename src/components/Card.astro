@@ -7,7 +7,7 @@ const monat = new Date(naechster.von + 'T12:00:00').toLocaleDateString('de-DE', 
 ---
 <a class="card" href={`/reisen/${r.slug}/`}
    data-arten={r.arten.join('|')} data-ziel={r.ziel} data-monate={monate(r).join('|')} data-preis={preisAb(r)} data-dauer={r.dauerTage}>
-  <img src={`/img/${r.bilder[0]}.jpg`} alt="" loading="lazy" width="800" height="600" />
+  <img src={`/img/${r.bilder[0]}.jpg`} alt={`${r.titel} – ${r.region}, ${r.ziel}`} loading="lazy" width="800" height="600" />
   <div class="card-body">
     <div class="meta">
       {r.arten.slice(0, 2).map((a) => <span class="tag">{a}</span>)}
