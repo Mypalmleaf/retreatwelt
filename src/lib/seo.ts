@@ -1,6 +1,6 @@
 // Strukturierte Daten (JSON-LD) für Google, Bing und KI-Assistenten.
 // Alles wird aus den vorhandenen Daten erzeugt – keine Angabe, die nicht auch sichtbar auf der Seite steht.
-import { site, veranstalterFuer } from '../data/site';
+import { site, veranstalterFuer, veranstalterDerReise } from '../data/site';
 import { type Reise, preisAb } from '../data/reisen';
 
 export const BASIS = 'https://retreatwelt.de';
@@ -81,9 +81,10 @@ export function faqSeite(fragen: Frage[]) {
 }
 
 // Veranstalter: bei eigenen Angeboten (Marke MyPalmLeaf) site.veranstalterEigen, sonst der Anbieter selbst.
-function veranstalter(r: Reise) {
+// von = Reisebeginn des Termins: eigene Reisen haben je Termin einen anderen Veranstalter (OÜ bis Januar 2027, danach Svaha).
+function veranstalter(r: Reise, von: string = r.termine[0].von) {
   return r.anbieter.eigenesAngebot
-    ? (() => { const v = veranstalterFuer(r.termine[0].von); return { '@type': 'Organization', name: v.firma, brand: { '@type': 'Brand', name: r.anbieter.name }, address: { '@type': 'PostalAddress', streetAddress: v.strasse, postalCode: v.ort.split(' ')[0], addressLocality: v.ort.split(' ').slice(1).join(' '), addressCountry: v.landCode }, url: `${BASIS}/` }; })()
+    ? (() => { const v = veranstalterFuer(von); return { '@type': 'Organization', name: v.firma, brand: { '@type': 'Brand', name: r.anbieter.name }, address: { '@type': 'PostalAddress', streetAddress: v.strasse, postalCode: v.ort.split(' ')[0], addressLocality: v.ort.split(' ').slice(1).join(' '), addressCountry: v.landCode }, url: `${BASIS}/` }; })()
     : { '@type': 'Organization', name: r.anbieter.name, ...(r.anbieter.web ? { url: r.anbieter.web } : {}) };
 }
 
@@ -92,7 +93,7 @@ export function reiseLd(r: Reise) {
   // Keine availability: Die Reisen sind nur auf Anfrage, „InStock“ wäre irreführend.
   const angebot = (preis: number, name: string, von: string) => ({
     '@type': 'Offer', name, price: preis, priceCurrency: 'EUR', url: `${url}#anfrage`,
-    validThrough: von, eligibleRegion: ['DE', 'AT', 'CH'], seller: veranstalter(r),
+    validThrough: von, eligibleRegion: ['DE', 'AT', 'CH'], seller: veranstalter(r, von),
   });
   const preise = r.termine.flatMap((t) => [t.preisDZ, t.preisEZ ?? t.preisDZ]);
   return {
@@ -104,7 +105,8 @@ export function reiseLd(r: Reise) {
     url,
     image: r.bilder.slice(0, 3).map(bildUrl),
     touristType: r.arten,
-    provider: veranstalter(r),
+    // Wechselt der Veranstalter zwischen den Terminen, steht er nur bei den einzelnen Angeboten (seller).
+    ...(veranstalterDerReise(r.termine).length === 1 || !r.anbieter.eigenesAngebot ? { provider: veranstalter(r) } : {}),
     itinerary: {
       '@type': 'ItemList',
       numberOfItems: r.verlauf.length,
