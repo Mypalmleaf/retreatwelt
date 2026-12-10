@@ -37,6 +37,12 @@ const endpoint = site.endpoints.buchung;
   const d = JSON.parse(sessionStorage.getItem('rw-danke') || 'null');
   const nr = new URLSearchParams(location.search).get('nr') || '';
   document.getElementById('d-nr').textContent = nr;
+  // Messung nur einmal pro Buchung (nicht beim Neuladen) und nie für Vorschau-Buchungen.
+  const messe = (ev, wert) => {
+    if (!d || d.test || sessionStorage.getItem('rw-gemessen-' + nr)) return;
+    sessionStorage.setItem('rw-gemessen-' + nr, '1');
+    window.rwTrack?.(ev, { nr, id: d.slug, name: d.titel, anbieter: d.anbieter, value: wert, formular: ev === 'generate_lead' ? 'buchung' : undefined });
+  };
   if (d && d.nr === nr) {
     document.getElementById('d-h').textContent = `Danke, ${d.vorname} – deine Reise ist gebucht!`;
     document.getElementById('d-reise').textContent = `${d.titel} · ${d.termin} · ${d.personen} ${d.personen === 1 ? 'Person' : 'Personen'} · ${d.sum}`;
@@ -54,10 +60,12 @@ const endpoint = site.endpoints.buchung;
       z.innerHTML = bezahlt
         ? `<strong>Die Buchungsgebühr ist bezahlt.</strong> ${d.anbieter} bestätigt deine Buchung innerhalb von 48 Stunden und schreibt dir, wie du den Rest bezahlst. Ohne Bestätigung bekommst du die Gebühr komplett zurück.`
         : '<strong>Die Buchungsgebühr ist noch nicht bezahlt.</strong> Erst mit der Zahlung ist deine Buchung verbindlich.';
+      if (bezahlt) messe('purchase', d.geb);
       if (!bezahlt && d.checkoutUrl) { const b = document.getElementById('d-pay'); b.textContent = 'Buchungsgebühr jetzt bezahlen'; b.href = d.checkoutUrl; b.hidden = false; }
     }
     else if (d.modus === 'buchen_ohne_vorkasse') z.innerHTML = '<strong>Du zahlst erst nach der Reise.</strong> Die Rechnung kommt nach deiner Rückkehr per E-Mail.';
     else if (d.checkoutUrl) { z.textContent = 'Letzter Schritt: Bitte bezahle die Anzahlung. Du kannst auch später bezahlen – der Link steht in deiner Bestätigungs-E-Mail.'; const b = document.getElementById('d-pay'); b.href = d.checkoutUrl; b.hidden = false; }
+    if (d.modus !== 'buchen_mit_gebuehr') messe('generate_lead', d.wert);
     document.getElementById('d-test').hidden = !d.test;
   }
   })();

@@ -32,6 +32,8 @@
         form.querySelectorAll('input:not([type=hidden]):not([type=checkbox]), textarea').forEach((el) => ((el as HTMLInputElement).value = ''));
         status.className = 'form-status note ok';
         status.textContent = form.dataset.ok || 'Danke! Wir haben deine Nachricht erhalten.';
+        const fz = form.dataset.formular || 'anfrage';
+        (window as any).rwTrack?.(fz === 'anbieter' ? 'anbieter_lead' : 'generate_lead', { formular: fz, id: data.reise ? String(data.reise) : undefined });
       } catch {
         status.className = 'form-status note';
         status.textContent = `Das hat leider nicht geklappt. Bitte versuch es später noch einmal oder schreib uns an ${form.dataset.mail}.`;

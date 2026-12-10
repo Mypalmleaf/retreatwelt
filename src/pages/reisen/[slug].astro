@@ -227,6 +227,10 @@ const passt = passtZuDir(r);
   <FormScript />
 </Base>
 
+<script is:inline define:vars={{ mess: { id: r.slug, name: r.titel, anbieter: r.anbieter.name, value: Math.min(...r.termine.map((t) => t.preisDZ)) } }}>
+  window.rwTrack?.('view_item', mess);
+</script>
+
 <script>
   // Mobile Leiste unten ausblenden, solange die Buchungsbox sichtbar ist.
   const bar = document.querySelector<HTMLElement>('.bar');

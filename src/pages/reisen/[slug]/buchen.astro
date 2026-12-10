@@ -120,6 +120,7 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
   const sel = `${dt(t.von)} – ${dt(t.bis)} · ${p} ${p === 1 ? 'Person' : 'Personen'}, ${zText}`;
   strip.querySelector('.strip-sel').textContent = sel;
   strip.querySelector('.strip-sum').textContent = eur(sum);
+  window.rwTrack?.('begin_checkout', { id: R.slug, name: R.titel, anbieter: R.anbieter, value: sum });
 
   const key = 'rw-buchung-' + R.slug;
   if (q.get('abgebrochen') === '1') { const n = document.createElement('p'); n.className = 'note'; n.textContent = 'Die Zahlung wurde abgebrochen – es ist nichts gebucht und nichts abgebucht. Du kannst es einfach noch einmal versuchen.'; strip.insertAdjacentElement('afterend', n); }
@@ -182,6 +183,7 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
     if (!s2.elements.namedItem('agb').checked) { f.hidden = false; f.textContent = 'Bitte bestätige, dass du Formblatt und Reisebedingungen erhalten hast.'; return; }
     f.hidden = true;
     const btn = s2.querySelector('.buchen-btn'); btn.disabled = true; btn.textContent = 'Wird gebucht …';
+    window.rwTrack?.('add_payment_info', { id: R.slug, name: R.titel, anbieter: R.anbieter, value: sum });
     const payload = { ...daten, formular: 'buchung', modus: R.modus, reise: R.slug, anbieter: R.anbieter, termin: t.von, personen: p, zimmer, preisAnzeige: sum, idempotenz: idem, seite: location.pathname };
     try {
       let nr = 'TEST-' + idem.slice(0, 6).toUpperCase(), checkoutUrl = '';
@@ -190,7 +192,7 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
         if (!res.ok) throw new Error(String(res.status));
         const j = await res.json(); nr = j.buchungsnr; checkoutUrl = j.checkoutUrl || '';
       }
-      sessionStorage.setItem('rw-danke', JSON.stringify({ nr, vorname: daten.vorname, titel: R.titel, termin: `${dt(t.von)} – ${dt(t.bis)}`, personen: p, sum: eur(sum), modus: R.modus, checkoutUrl, anbieter: R.anbieter, test: !endpoint }));
+      sessionStorage.setItem('rw-danke', JSON.stringify({ nr, vorname: daten.vorname, titel: R.titel, termin: `${dt(t.von)} – ${dt(t.bis)}`, personen: p, sum: eur(sum), modus: R.modus, checkoutUrl, anbieter: R.anbieter, test: !endpoint, slug: R.slug, wert: sum, geb: Math.round(sum * gebProzent / 100) }));
       sessionStorage.removeItem(key);
       // Buchungsgebühr: direkt weiter zur Stripe-Bezahlseite; zurück kommt der Gast auf /buchung/danke/
       if (R.modus === 'buchen_mit_gebuehr' && checkoutUrl) { location.href = checkoutUrl; return; }
