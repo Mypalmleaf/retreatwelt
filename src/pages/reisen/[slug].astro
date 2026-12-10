@@ -61,7 +61,7 @@ const { r } = Astro.props as { r: Reise };
         <p class="price">ab <strong>{euro(preisAb(r))}</strong> <span class="muted">p. P.</span></p>
         <h2>Unverbindlich anfragen</h2>
         <p class="muted small">Deine Anfrage geht direkt an {r.anbieter.name}. Du bekommst in der Regel innerhalb von 2 Werktagen eine Antwort.</p>
-        <form class="form" data-formular="anfrage" data-endpoint={site.endpoints.anfrage} data-mail={site.betreiber.email} data-subject={`Anfrage: ${r.titel}`} data-ok={`Danke! Deine Anfrage ist bei ${r.anbieter.name}. Du bekommst gleich eine Bestätigung per E-Mail.`}>
+        <form class="form" data-formular="anfrage" data-endpoint={site.endpoints.anfrage} data-mail={site.betreiber.email} data-subject={`Anfrage: ${r.titel}`} data-ok={`Danke! Deine Anfrage ist bei ${r.anbieter.name}. Du bekommst eine Antwort per E-Mail, meist innerhalb von 2 Werktagen.`}>
           <input type="hidden" name="reise" value={r.slug} />
           <input type="hidden" name="anbieter" value={r.anbieter.name} />
           <label>Termin<select name="termin">{r.termine.map((t) => <option value={t.von}>{datum(t.von)} – {datum(t.bis)}</option>)}</select></label>
