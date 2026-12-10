@@ -1,7 +1,8 @@
 // Angebote. Quelle für die drei eigenen Reisen: Master-Inserat DE vom 05.12.2026.
 // Partnerangebote kommen über das Anbieter-Formular und werden erst nach Freigabe hier eingetragen.
 
-export type Termin = { von: string; bis: string; preisDZ: number; preisEZ?: number };
+// ohneVorkasse: bei diesem Termin zahlst du erst nach der Reise (z. B. Chidambaram 20.02.2027, Stephan 10.12.: Veranstalter Svaha ohne Sicherungsschein).
+export type Termin = { von: string; bis: string; preisDZ: number; preisEZ?: number; ohneVorkasse?: boolean };
 export type Tag = { tag: string; titel: string; text: string };
 export type Anbieter = { name: string; ueber: string; eigenesAngebot: boolean; web?: string };
 // Wer die Gruppe begleitet (nur echte Angaben – kein Platzhalter).
@@ -303,7 +304,7 @@ export const alleReisen: Reise[] = [
     ],
     termine: [
       { von: '2027-01-08', bis: '2027-01-14', preisDZ: 2200, preisEZ: 2500 },
-      { von: '2027-02-20', bis: '2027-02-26', preisDZ: 2200, preisEZ: 2500 },
+      { von: '2027-02-20', bis: '2027-02-26', preisDZ: 2200, preisEZ: 2500, ohneVorkasse: true },
     ],
     bedingungen: bedingungenMplAnfrage,
     essen: essenVeg, unterkunft: 'Hotels im Boutique-Stil, Doppel- oder Einzelzimmer', passt: ['Einen spirituellen Hintergrund brauchst du nicht – nur Offenheit.'], leitung: [stephan],

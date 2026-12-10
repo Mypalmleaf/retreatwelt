@@ -105,6 +105,7 @@ const passt = passtZuDir(r);
           <div class="date-row">
             <strong>{wochentag(t.von)} – {wochentag(t.bis)}</strong>
             <span>Doppelzimmer {euro(t.preisDZ)} p. P.{t.preisEZ && ` · Einzelzimmer ${euro(t.preisEZ)}`}</span>
+            {t.ohneVorkasse && <span class="vk">Keine Vorauszahlung – du zahlst erst nach der Reise</span>}
           </div>
         ))}
       </div>
@@ -374,4 +375,5 @@ const passt = passtZuDir(r);
   @media (max-width: 480px) { .blick dl > div { grid-template-columns: 1fr; gap: 2px; } }
   .passt-nein { font-weight: 600; margin: 14px 0 4px; }
   .host-name { margin: 0 0 6px; }
+  .vk { color: var(--teal); font-weight: 600; font-size: .95rem; }
 </style>

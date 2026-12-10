@@ -12,6 +12,8 @@ export function aufEinenBlick(r: Reise) {
   if (r.essen) zeilen.push(['Essen', r.essen]);
   if (r.unterkunft) zeilen.push(['Unterkunft', r.unterkunft]);
   if (r.anforderung) zeilen.push(['Unterwegs', r.anforderung]);
+  const ohne = r.termine.filter((t) => t.ohneVorkasse);
+  if (ohne.length && ohne.length < r.termine.length) zeilen.push(['Bezahlen', `Beim Termin ab ${ohne.map((t) => t.von.split('-').reverse().join('.')).join(', ')} zahlst du erst nach der Reise – keine Vorauszahlung.`]);
   return zeilen;
 }
 
