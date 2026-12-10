@@ -81,6 +81,30 @@ const exklusiv = [
   'Eine Palmblattlesung (getrennt buchbar)',
 ];
 
+// Ayurveda-Retreat und Chidambaram-Reise: Quelle mypalmleaf.com/de/ayurveda-retreat/ und
+// mypalmleaf.com/de/palm-leaf-reading-in-india/ (Stand 10.12.2026). Entwurf, offene Punkte stehen bei Stephan.
+// Nur die erste Bedingung, weil „findet in jedem Fall statt“ und der Buchungsschluss für diese Reisen nicht belegt sind.
+const bedingungenMplAnfrage = [bedingungenMpl[0]];
+
+const ayurvedaTage: Tag[] = [
+  { tag: 'Tag 1 · Sa 30.01.', titel: 'Ankommen in Kerala', text: 'Abholung am Flughafen Trivandrum, Fahrt zum Ayurveda-Zentrum am See, eine sanfte Begrüßung und Zeit zum Ankommen.' },
+  { tag: 'Tag 2 · So 31.01.', titel: 'Dein persönlicher Plan', text: 'Ausführliches Gespräch mit deinem Ayurveda-Arzt, mit Pulsdiagnose (Nadi Pariksha). Daraus entsteht dein persönliches Panchakarma-Programm, die Anwendungen beginnen.' },
+  { tag: 'Tag 3–8 · 01.–06.02.', titel: 'Panchakarma-Anwendungen', text: 'Täglich Anwendungen nach deinem Plan, etwa Abhyanga und Shirodhara, dazu Kräuterzubereitungen und ayurvedische Mahlzeiten. Dein Arzt bespricht jeden Tag mit dir, wie es weitergeht. Ihr bleibt auf dem Gelände – die Ruhe gehört dazu.' },
+  { tag: 'Tag 9–14 · 07.–12.02.', titel: 'Aufbauen und durchatmen', text: 'Die Anwendungen werden aufbauend. Morgens Yoga und Pranayama am See, Zeit für Meditation und kurze Ausflüge zu den Backwaters und zu Tempeln.' },
+  { tag: 'Tag 15 · Sa 13.02.', titel: 'Amritapuri-Ashram', text: 'Letztes Arztgespräch mit Empfehlungen für zu Hause, dann Fahrt zum Amritapuri-Ashram von Amma: Bhajans, gemeinsame Stille und die Möglichkeit zum Darshan. Übernachtung im Ashram.' },
+  { tag: 'Tag 16 · So 14.02.', titel: 'Abreise', text: 'Ein ruhiger Morgen im Ashram, dann Transfer zum Flughafen Trivandrum.' },
+];
+
+const chidambaramTage: Tag[] = [
+  { tag: 'Tag 1', titel: 'Ankommen in Chennai', text: 'Abholung am Flughafen, Fahrt ins Hotel, Willkommensessen und ein Eröffnungskreis, in dem du deine Absicht für die Reise setzt.' },
+  { tag: 'Tag 2', titel: 'Pondicherry und Auroville', text: 'Fahrt an der Küste nach Süden, Besuch in Auroville, Darshan im Ganesha-Tempel und abends ein Spaziergang an der Strandpromenade von Pondicherry.' },
+  { tag: 'Tag 3', titel: 'Chidambaram: Bibliothek und Nataraja-Tempel', text: 'Die ersten Palmblattlesungen in der Nadi-Bibliothek. Besuch des Nataraja-Tempels, in dem Shiva als kosmischer Tänzer verehrt wird.' },
+  { tag: 'Tag 4', titel: 'Lesungen und Zeit für dich', text: 'Die Lesungen gehen weiter. Wer noch wartet, erkundet die alten Straßen und kleinere Tempel; wer schon gelesen wurde, hat Zeit zum Schreiben und Nachspüren.' },
+  { tag: 'Tag 5', titel: 'Letzte Lesungen und Homa', text: 'Die letzten Lesungen, danach eine Homa-Feuerzeremonie für die ganze Gruppe – ein altes vedisches Ritual, in dem um Segen für den weiteren Weg gebeten wird. Die Teilnahme ist freiwillig. Weiterfahrt Richtung Pondicherry.' },
+  { tag: 'Tag 6', titel: 'Matrimandir und Mahabalipuram', text: 'Morgenmeditation im goldenen Matrimandir in Auroville, nachmittags die Küstentempel von Mahabalipuram am Golf von Bengalen, UNESCO-Welterbe.' },
+  { tag: 'Tag 7', titel: 'Abreise', text: 'Ein ruhiger Morgen, Abschlusskreis und Transfer zum Flughafen Chennai.' },
+];
+
 export const reisen: Reise[] = [
   {
     slug: 'suedindien-5-elemente-und-navagraha',
@@ -155,6 +179,89 @@ export const reisen: Reise[] = [
     bedingungen: bedingungenMpl,
     anbieter: mpl,
     hinweis: keineLesung,
+  },
+  {
+    slug: 'ayurveda-retreat-kerala-panchakarma',
+    titel: 'Ayurveda-Retreat in Kerala: 16 Tage Panchakarma am See',
+    kurz: 'Sechzehn Tage Panchakarma nach ayurvedischer Tradition in einem 100 Jahre alten Kerala-Haus am See, begleitet von deinem eigenen Ayurveda-Arzt. Höchstens acht Gäste, zum Abschluss eine Nacht im Amritapuri-Ashram.',
+    arten: ['Ayurveda'],
+    ziel: 'Indien',
+    region: 'Kerala',
+    dauerTage: 16,
+    gruppeMax: 8,
+    sprachen: ['Englisch'],
+    bilder: ['ayurveda-see', 'ayurveda-cottage', 'ayurveda-sitzplatz-am-see', 'ayurveda-innenhof', 'ayurveda-pavillon', 'ayurveda-garten'],
+    beschreibung: [
+      'Am Ufer eines stillen Sees in Kerala, nicht weit von Trivandrum, liegt das Sarvaram Ayurveda Centre: ein 100 Jahre altes Kerala-Tharavad mit Palisandersäulen, handgeschnitzten Decken und einem Kräutergarten. Kein Hotel-Spa, sondern ein gewachsenes ayurvedisches Zuhause – sechzehn Tage lang auch deins.',
+      'Am zweiten Tag nimmt sich dein Ayurveda-Arzt ausführlich Zeit für dich und stellt dein persönliches Panchakarma-Programm zusammen. Dazu gehören traditionelle Anwendungen wie Abhyanga, Shirodhara und Kräuterdampf, ayurvedische vegetarische Küche und jeden Tag ein Gespräch mit dem Arzt. In der zweiten Hälfte kommen Yoga und Meditation am See und kurze Ausflüge zu den Backwaters dazu.',
+      'Die Gruppe bleibt klein, höchstens acht Gäste. Vorerfahrung mit Ayurveda oder Yoga brauchst du nicht. Zum Abschluss verbringst du eine Nacht im Amritapuri-Ashram von Amma, mit Bhajans, Stille und der Möglichkeit zum Darshan.',
+    ],
+    verlauf: ayurvedaTage,
+    inklusive: [
+      'Flughafentransfers Trivandrum, Abholung und Rückfahrt',
+      '14 Nächte im Sarvaram Ayurveda Centre am See und 1 Nacht im Amritapuri-Ashram',
+      'Alle Mahlzeiten, vegetarische ayurvedische Küche',
+      'Das komplette Panchakarma-Programm nach deinem persönlichen Plan',
+      'Kräuterzubereitungen und ayurvedische Mittel nach Verordnung des Arztes',
+      'Tägliche Gespräche mit deinem Ayurveda-Arzt',
+      'Privater Transfer zum Amritapuri-Ashram',
+      'Begleitung auf Englisch während der ganzen Reise',
+    ],
+    exklusive: [
+      'Internationale Flüge',
+      'Indien-Visum',
+      'Reise- und Auslandskrankenversicherung (dringend empfohlen)',
+      'Trinkgelder und persönliche Ausgaben',
+      'Eine Palmblattlesung (auf Wunsch zubuchbar, 490 €)',
+    ],
+    termine: [{ von: '2027-01-30', bis: '2027-02-14', preisDZ: 4500, preisEZ: 4500 }],
+    bedingungen: bedingungenMplAnfrage,
+    anbieter: mpl,
+    hinweis:
+      'Ayurveda ersetzt keine ärztliche Behandlung. Wenn du gesundheitliche Beschwerden hast, sprich bitte vor deiner Anfrage mit deiner Ärztin oder deinem Arzt. Ob das Programm zu dir passt, klärt der Ayurveda-Arzt vor Ort; in der Schwangerschaft und bei akuten Erkrankungen ist es nicht empfohlen. Der Preis ist im Einzel- und im Doppelzimmer gleich. Auf Wunsch kommt für eine Palmblattlesung ein Leser zu dir ins Zentrum, mit Übersetzung ins Deutsche oder Englische.',
+  },
+  {
+    slug: 'palmblattlesung-chidambaram-reise',
+    titel: 'Reise zur Palmblattlesung nach Chidambaram',
+    kurz: 'Sieben Tage in Südindien mit deiner eigenen Palmblattlesung in einer Nadi-Bibliothek in Chidambaram – privat, zwei bis vier Stunden, mit Übersetzung, Aufnahme und Abschrift. Dazu der Nataraja-Tempel, eine Homa-Feuerzeremonie, Auroville und Mahabalipuram.',
+    arten: ['Pilgerreise'],
+    ziel: 'Indien',
+    region: 'Tamil Nadu',
+    dauerTage: 7,
+    gruppeMax: 12,
+    sprachen: ['Englisch'],
+    bilder: ['chidambaram-gruppe-girlanden', 'chidambaram-palmblatt-leser', 'chidambaram-nadi-bibliothek', 'chidambaram-lesung-mit-uebersetzer', 'chidambaram-gruppe-auroville', 'chidambaram-leser-mit-palmblaettern'],
+    beschreibung: [
+      'Nach der Nadi-Tradition haben alte Weise die Lebenswege einzelner Menschen auf Palmblätter geschrieben, in alter tamilischer Schrift. In Chidambaram, der Tempelstadt des tanzenden Shiva, sitzt du selbst in der Bibliothek, wenn dein Blatt gesucht und vorgelesen wird.',
+      'Deine Palmblattlesung ist privat, ganz für dich allein, und dauert zwei bis vier Stunden. Über deinen Fingerabdruck wird das passende Bündel gefunden, der Leser sucht mit gezielten Fragen dein Blatt und liest es dir vor. Ein Übersetzer ist die ganze Zeit dabei, und du bekommst eine Audioaufnahme und eine schriftliche Abschrift.',
+      'Rund um die Lesungen erlebt ihr den Nataraja-Tempel, eine gemeinsame Homa-Feuerzeremonie, Auroville mit dem Matrimandir und die Küstentempel von Mahabalipuram. Die Gruppe bleibt klein, höchstens 12 Menschen. Einen spirituellen Hintergrund brauchst du nicht – nur Offenheit.',
+    ],
+    verlauf: chidambaramTage,
+    inklusive: [
+      'Flughafentransfers Chennai, Abholung und Rückfahrt',
+      'Alle Fahrten vor Ort',
+      '6 Nächte in Hotels im Boutique-Stil, Doppel- oder Einzelzimmer',
+      'Alle vegetarischen Mahlzeiten',
+      'Alle Eintritte und Besichtigungen',
+      'Deine private Palmblattlesung (2–4 Stunden)',
+      'Übersetzung während der Lesung, Audioaufnahme und schriftliche Abschrift',
+      'Homa-Feuerzeremonie für die Gruppe',
+      'Persönliche Reisebegleitung während der ganzen Reise',
+    ],
+    exklusive: [
+      'Internationale Flüge',
+      'Visagebühren',
+      'Reiseversicherung (dringend empfohlen)',
+      'Trinkgelder und persönliche Ausgaben',
+    ],
+    termine: [
+      { von: '2027-01-08', bis: '2027-01-14', preisDZ: 2200, preisEZ: 2500 },
+      { von: '2027-02-20', bis: '2027-02-26', preisDZ: 2200, preisEZ: 2500 },
+    ],
+    bedingungen: bedingungenMplAnfrage,
+    anbieter: mpl,
+    hinweis:
+      'Die Lesung wird live ins Englische übersetzt, wenn möglich auch in deine Sprache; die Abschrift bekommst du in deiner Sprache. Selten wird ein Blatt in der ersten Sitzung nicht gefunden – dann sucht der Leser weiter.',
   },
 ];
 
