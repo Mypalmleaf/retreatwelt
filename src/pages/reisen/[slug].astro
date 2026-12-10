@@ -7,14 +7,14 @@ export function getStaticPaths() {
   return reisen.map((r) => ({ params: { slug: r.slug }, props: { r } }));
 }
 const { r } = Astro.props as { r: Reise };
-const modus = site.buchungAktiv ? r.buchung.modus : 'anfrage';
+const modus = site.buchungAktiv ? (r.buchung?.modus ?? 'anfrage') : 'anfrage';
 const buchbar = modus !== 'anfrage';
 const t0 = r.termine[0];
 const echteFotos = r.bilder.some((b) => b.startsWith('reise/'));
 const zeile = {
   anfrage: 'Kostenlos und ohne Verpflichtung',
   buchen_ohne_vorkasse: 'Keine Anzahlung – du zahlst erst nach der Reise',
-  buchen_und_bezahlen: `Anzahlung ${r.buchung.anzahlungProzent ?? 20} %, Rest bis ${r.buchung.restzahlungTageVorher ?? 30} Tage vor Reisebeginn`,
+  buchen_und_bezahlen: `Anzahlung ${r.buchung?.anzahlungProzent ?? 20} %, Rest bis ${r.buchung?.restzahlungTageVorher ?? 30} Tage vor Reisebeginn`,
 }[modus];
 ---
 <Base title={r.titel} description={r.kurz} bild={r.bilder[0]}>
@@ -101,7 +101,7 @@ const zeile = {
                   <span><strong>{wochentag(t.von)} – {wochentag(t.bis)}</strong><span class="muted">{r.dauerTage} Tage · ab {euro(t.preisDZ)} p. P.</span></span>
                 </label>
               ))}
-              {r.buchung.buchungsschluss && <p class="hint">Buchbar bis {datum(r.buchung.buchungsschluss)}</p>}
+              {r.buchung?.buchungsschluss && <p class="hint">Buchbar bis {datum(r.buchung?.buchungsschluss)}</p>}
             </fieldset>
             <div class="stepper-row">
               <span id="p-label">Wie viele Personen reisen?</span>

@@ -24,7 +24,7 @@ export type Reise = {
   bedingungen: string[];
   anbieter: Anbieter;
   hinweis?: string;
-  buchung: Buchung;
+  buchung?: Buchung; // fehlt = Anfrage
 };
 
 // Buchungsmodus je Reise (Expertenrat 10.12.2026, 02-ux-booking.md):
@@ -291,8 +291,10 @@ export const datum = (iso: string) =>
   new Date(iso + 'T12:00:00').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
 export const monate = (r: Reise) => [...new Set(r.termine.map((t) => t.von.slice(0, 7)))];
 
-// Kartenbild: echte Reisefotos haben eine 800-px-Fassung.
-export const klein = (b: string) => (b.startsWith('reise/') ? `${b}-800` : b);
+// Kartenbild: wenn es eine 800-px-Fassung gibt (Datei „…-800.jpg“), die nehmen.
+import { existsSync } from 'node:fs';
+export const klein = (b: string) => (existsSync(`${process.cwd()}/public/img/${b}-800.jpg`) ? `${b}-800` : b);
+export const modusVon = (r: Reise): Buchungsmodus => r.buchung?.modus ?? 'anfrage';
 export const zeitraum = (t: Termin) => {
   const a = new Date(t.von + 'T12:00:00'), b = new Date(t.bis + 'T12:00:00');
   const m = (d: Date) => d.toLocaleDateString('de-DE', { month: 'long' });

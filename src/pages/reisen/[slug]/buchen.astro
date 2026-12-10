@@ -5,10 +5,10 @@ import { reisen, type Reise, euro, wochentag } from '../../../data/reisen';
 import { site } from '../../../data/site';
 export function getStaticPaths() {
   if (!site.buchungAktiv) return [];
-  return reisen.filter((r) => r.buchung.modus !== 'anfrage').map((r) => ({ params: { slug: r.slug }, props: { r } }));
+  return reisen.filter((r) => (r.buchung?.modus ?? 'anfrage') !== 'anfrage').map((r) => ({ params: { slug: r.slug }, props: { r } }));
 }
 const { r } = Astro.props as { r: Reise };
-const modus = r.buchung.modus;
+const modus = (r.buchung?.modus ?? 'anfrage');
 const veranstalter = r.anbieter.eigenesAngebot
   ? `${site.betreiber.firma}, Marke ${r.anbieter.name}, ${site.betreiber.strasse}, ${site.betreiber.ort}`
   : r.anbieter.name;
@@ -80,7 +80,7 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
         <h2>Zahlung</h2>
         {modus === 'buchen_ohne_vorkasse'
           ? <p><strong>Keine Anzahlung.</strong> Du bekommst nach der Reise eine Rechnung per E-Mail und zahlst sie innerhalb von 14 Tagen per Überweisung.</p>
-          : <p>Anzahlung jetzt: <strong class="p-anz"></strong> ({r.buchung.anzahlungProzent ?? 20} %). Den Rest zahlst du bis {r.buchung.restzahlungTageVorher ?? 30} Tage vor Reisebeginn. Du zahlst sicher über Stripe (Karte, SEPA-Lastschrift, Apple Pay, Google Pay). {r.buchung.sicherungsscheinUrl && <a href={r.buchung.sicherungsscheinUrl}>Sicherungsschein ansehen</a>}</p>}
+          : <p>Anzahlung jetzt: <strong class="p-anz"></strong> ({r.buchung?.anzahlungProzent ?? 20} %). Den Rest zahlst du bis {r.buchung?.restzahlungTageVorher ?? 30} Tage vor Reisebeginn. Du zahlst sicher über Stripe (Karte, SEPA-Lastschrift, Apple Pay, Google Pay). {r.buchung?.sicherungsscheinUrl && <a href={r.buchung?.sicherungsscheinUrl}>Sicherungsschein ansehen</a>}</p>}
 
         <h2>Wenn du nicht reisen kannst</h2>
         <p>Du kannst jederzeit vor Reisebeginn zurücktreten. Dann gelten die Stornobedingungen des Veranstalters (<a href="#" class="entwurf">Reisebedingungen</a>). Ein 14-tägiges Widerrufsrecht gibt es bei Pauschalreisen nicht. Wir empfehlen eine Reiserücktrittsversicherung.</p>
@@ -99,7 +99,7 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
   </section>
 </Base>
 
-<script define:vars={{ endpoint: site.endpoints.buchung, anzProzent: r.buchung.anzahlungProzent ?? 20 }}>
+<script define:vars={{ endpoint: site.endpoints.buchung, anzProzent: r.buchung?.anzahlungProzent ?? 20 }}>
   const eur = (n) => n.toLocaleString('de-DE') + ' €';
   const dt = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
   const strip = document.querySelector('.strip');
