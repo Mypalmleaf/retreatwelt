@@ -314,6 +314,52 @@ export const alleReisen: Reise[] = [
 ];
 
 
+// Partnerinserat – Freigabe Anne-Sophie Fenner per Mail an hallo@ am 10.12.2026 17:39 („Gerne darfst du mein Mallorca Retreat in dein Angebot aufnehmen“),
+// Korrekturen aus ihrem PDF, Fotos von ihr. Preise in CHF, Euro-Werte gerundet zum Kurs ~1,09 (Stand 10.12.2026).
+alleReisen.push({
+  slug: 'jivamukti-yoga-retreat-mallorca',
+  titel: 'Jivamukti Yoga, Meditation & Stille auf Mallorca',
+  kurz: 'Jivamukti Yoga, Meditation, Schweigen bis Mittag und Yoga Nidra im Holistic Resort Cal Reiet auf Mallorca – geleitet von der Zürcher Lehrerin Anne-Sophie Fenner. Im Frühling 5 Tage, im Herbst 6 Tage.',
+  arten: ['Yoga-Retreat', 'Meditation & Stille'],
+  ziel: 'Spanien',
+  region: 'Mallorca',
+  dauerTage: 5,
+  gruppeMax: 16,
+  sprachen: ['Englisch', 'Deutsch'],
+  bilder: ['partner/annfee-mallorca-yoga-shala', 'partner/annfee-mallorca-ausblick', 'partner/annfee-mallorca-pool', 'partner/annfee-mallorca-zimmer', 'partner/annfee-anne-sophie-yoga'],
+  beschreibung: [
+    'Cal Reiet ist ein ruhiges Haus inmitten mediterraner Gärten, das Meer liegt etwa 15 Minuten entfernt. Du beginnst den Tag mit Meditation und einer Jivamukti-Yoga-Klasse; bis zum Mittagessen bleibt es still. Nachmittags folgen Restorative Yoga und Atembewusstsein, abends Yoga Nidra.',
+    'Die Mahlzeiten sind vegetarisch und vegan, es gibt einen teilweisen Digital Detox. Freie Nachmittage kannst du am Pool, bei Spaziergängen im Dorf oder am Meer verbringen. Die Retreats sind für alle Level offen, etwas Yogaerfahrung wird empfohlen.',
+    'Die Yogaklassen sind auf Englisch, Anne-Sophie erklärt manches zusätzlich auf Deutsch; zwischen den Klassen wird Deutsch gesprochen.',
+  ],
+  verlauf: [
+    { tag: 'Täglich', titel: 'Stiller Vormittag, sanfter Nachmittag', text: 'Morgens Meditation und Jivamukti Yoga, Schweigen bis zum Mittagessen; nachmittags Restorative Yoga und Atembewusstsein, abends Yoga Nidra.' },
+  ],
+  inklusive: [
+    '4 Nächte (Frühling) bzw. 5 Nächte (Herbst) im Einzel- oder Doppelzimmer mit eigenem Bad',
+    'Vegetarisch-vegane Vollpension',
+    'Tägliche Morgenmeditation und Jivamukti Yoga',
+    'Restorative Yoga und Atembewusstsein am Nachmittag',
+    'Yoga Nidra am Abend',
+  ],
+  exklusive: ['Anreise (kein Transfer: Mietauto oder Taxi, ca. 45 Minuten ab Flughafen Palma)', 'Annullationskostenversicherung (empfohlen)'],
+  termine: [
+    { von: '2027-03-09', bis: '2027-03-13', preisDZ: 1580, preisEZ: 2130 },
+    { von: '2027-10-30', bis: '2027-11-04', preisDZ: 2210, preisEZ: 2790 },
+  ],
+  bedingungen: [
+    'Höchstens 16 Teilnehmende; grundlegende Yogaerfahrung wird empfohlen',
+    'Anzahlung CHF 200 direkt nach der Anmeldung (nicht rückerstattbar), Gesamtbetrag spätestens 31 Tage vor Retreatbeginn – gezahlt wird direkt an die Anbieterin',
+    'Storno: bis 90 Tage vorher volle Rückerstattung, 89–40 Tage vorher 40 % Rückerstattung, ab 40 Tagen keine Rückerstattung (die Anzahlung ist in jedem Fall nicht rückerstattbar)',
+  ],
+  essen: 'Vegetarisch-vegane Vollpension',
+  unterkunft: 'Holistic Resort Cal Reiet, Einzel- oder Doppelzimmer mit eigenem Bad',
+  anforderung: 'Für alle Level, etwas Yogaerfahrung wird empfohlen',
+  leitung: [{ name: 'Anne-Sophie Fenner', rolle: 'Jivamukti-Yogalehrerin, leitet das Retreat', bio: 'Anne-Sophie Fenner ist zertifizierte Jivamukti-Yogalehrerin, Tänzerin, Choreografin und Bodyworkerin mit über 40 Jahren Erfahrung im Unterrichten von Bewegung. In ihren Yogaklassen verbindet sie fundiertes Körperwissen mit der spirituellen und philosophischen Tradition des Yoga. Ihre dynamischen und körperlich herausfordernden Asana-Klassen zeichnen sich durch Präzision, Freude an der Bewegung und das Zusammenspiel von Atem und Musik aus. Sie unterrichtet Jivamukti Yoga in den Zürcher Studios VVOO und AIRYOGA und leitet Yoga- und Meditationsretreats in der Schweiz, in Österreich und auf Mallorca.', sprachen: ['Deutsch', 'Englisch'], foto: 'partner/annfee-anne-sophie-fenner', fotoAlt: 'Anne-Sophie Fenner, Yogalehrerin' }],
+  anbieter: { name: 'AnnFée Yoga', ueber: 'Anne-Sophie Fenner unterrichtet Jivamukti Yoga in Zürich und leitet Yoga- und Meditationsretreats in der Schweiz, in Österreich und auf Mallorca.', eigenesAngebot: false, web: 'annfeeyoga.com' },
+  hinweis: 'Die Preise gelten pro Person und werden in Schweizer Franken berechnet: Frühling (4 Nächte) CHF 1.450 im Doppel-, CHF 1.950 im Einzelzimmer; Herbst (5 Nächte) CHF 2.030 im Doppel-, CHF 2.560 im Einzelzimmer. Die Euro-Beträge sind gerundet und können mit dem Wechselkurs schwanken.',
+});
+
 // Partnerinserat – Freigabe Sandra Bärenfeldt per Mail an hallo@ am 10.12.2026 17:54 („Das passt so für mich“ + Ergänzungen).
 // FOTOS FEHLEN NOCH (Sandra fragt nach Format) – ohne echtes Foto nicht veröffentlichen.
 alleReisen.push({
