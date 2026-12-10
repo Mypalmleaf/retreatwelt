@@ -1,24 +1,45 @@
 ---
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
-import { reisen } from '../data/reisen';
+import { reisen, preisAb, euro, datum } from '../data/reisen';
 import { themen, type Thema } from '../data/themen';
-import { brotkrumen, ORG_ID, SITE_ID } from '../lib/seo';
+import { brotkrumen, faqSeite, ORG_ID, SITE_ID } from '../lib/seo';
 export function getStaticPaths() {
   return themen.map((t) => ({ params: { thema: t.slug }, props: { t } }));
 }
 const { t } = Astro.props as { t: Thema };
-const passend = reisen.filter((r) => (!t.filter.art || r.arten.includes(t.filter.art)) && (!t.filter.ziel || r.ziel === t.filter.ziel));
+const passend = reisen.filter((r) =>
+  (!t.filter.art || r.arten.includes(t.filter.art)) &&
+  (!t.filter.ziel || r.ziel === t.filter.ziel) &&
+  (!t.filter.region || r.region === t.filter.region));
 const alle = Object.values(import.meta.glob('./ratgeber/*.md', { eager: true })) as any[];
 const artikel = t.ratgeber
   .map((s) => alle.find((a) => a.url?.endsWith(`/ratgeber/${s}`) || a.url?.endsWith(`/ratgeber/${s}/`)))
   .filter(Boolean);
-const ld = [{
+
+// Preis-, Termin- und Sprachfrage kommen aus den Reisedaten, damit sie nie veralten.
+const faq = [...(t.faq ?? [])];
+if (t.stichwort && passend.length > 0) {
+  const ohneFlug = passend.every((r) => r.exklusive.some((x) => /Flug|Flüge/.test(x)));
+  const min = Math.min(...passend.map(preisAb));
+  const termine = passend.map((r) => `${r.titel}${/Tage/.test(r.titel) ? '' : ` (${r.dauerTage} Tage)`}: ${r.termine.map((x) => `${datum(x.von)}–${datum(x.bis)}`).join(', ')}`).join('; ');
+  faq.unshift({
+    frage: `Was kostet eine begleitete ${t.stichwort}, und wann sind die Termine?`,
+    antwort: `Die ${passend.length === 1 ? 'Reise' : 'Reisen'} auf dieser Seite ${passend.length === 1 ? 'kostet' : 'kosten'} ab ${euro(min)} pro Person im Doppelzimmer${ohneFlug ? ', ohne internationale Flüge' : ''}. Termine: ${termine}.`,
+  });
+  faq.push({
+    frage: passend.length === 1 ? 'In welcher Sprache wird die Reise begleitet?' : 'In welcher Sprache werden die Reisen begleitet?',
+    antwort: passend.map((r) => `${r.titel}: ${r.sprachen.join(' und ')}`).join('. ') + (passend.length === 1 ? '.' : '. Die Sprache steht bei jeder Reise dabei.'),
+  });
+}
+
+const ld: object[] = [{
   '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.titel, description: t.description,
   url: new URL(`/${t.slug}/`, Astro.site).href, inLanguage: 'de-DE', isPartOf: { '@id': SITE_ID }, publisher: { '@id': ORG_ID },
   mainEntity: { '@type': 'ItemList', name: t.h1, numberOfItems: passend.length,
     itemListElement: passend.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/reisen/${r.slug}/`, Astro.site).href, name: r.titel })) },
-}, brotkrumen([{ name: t.titel, pfad: `/${t.slug}/` }])];
+}, brotkrumen([{ name: t.h1, pfad: `/${t.slug}/` }])];
+if (faq.length > 0) ld.push(faqSeite(faq));
 ---
 <Base title={t.titel} description={t.description} bild={passend[0]?.bilder[0]} jsonld={ld}>
   <section class="section"><div class="wrap">
@@ -30,15 +51,45 @@ const ld = [{
     <div class="grid">{passend.map((r) => <Card r={r} />)}</div>
     <p class="muted" style="margin-top:20px">Neue Angebote kommen laufend dazu. <a href="/reisen/">Alle Reisen ansehen</a></p>
   </div></section>
-  {artikel.length > 0 && (
+
+  {t.passt && (
     <section class="section soft"><div class="wrap narrow prose">
+      <h2>Ist das was für dich?</h2>
+      <div class="passt">
+        <div><h3>Passt gut, wenn …</h3><ul>{t.passt.ja.map((x) => <li>{x}</li>)}</ul></div>
+        <div><h3>Eher nicht, wenn …</h3><ul>{t.passt.nein.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+    </div></section>
+  )}
+
+  {t.abschnitte && (
+    <section class="section"><div class="wrap narrow prose">
+      {t.abschnitte.map((a) => <><h2>{a.h2}</h2><Fragment set:html={a.html} /></>)}
+    </div></section>
+  )}
+
+  {faq.length > 0 && (
+    <section class="section soft"><div class="wrap narrow prose">
+      <h2>Häufige Fragen</h2>
+      <div class="faq">{faq.map((f) => <details><summary>{f.frage}</summary><p>{f.antwort}</p></details>)}</div>
+    </div></section>
+  )}
+
+  {artikel.length > 0 && (
+    <section class="section"><div class="wrap narrow prose">
       <h2>Gut vorbereitet reisen</h2>
       <ul class="liste">{artikel.map((a) => <li><a href={a.url}><strong>{a.frontmatter.title}</strong></a><br /><span class="muted">{a.frontmatter.description}</span></li>)}</ul>
     </div></section>
   )}
 </Base>
 <style>
-  .soft { background: var(--paper); border-top: 1px solid var(--line); }
+  .soft { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .liste { list-style: none; padding: 0; }
   .liste li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .passt { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; }
+  .passt h3 { margin-top: 0; }
+  @media (max-width: 700px) { .passt { grid-template-columns: 1fr; } }
+  .faq details { background: var(--bg, #fff); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 8px; }
+  .faq summary { font-weight: 600; cursor: pointer; }
+  .faq details p { margin: 8px 0 0; }
 </style>

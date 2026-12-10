@@ -2,7 +2,12 @@
 // Nur Themen anlegen, zu denen es echte Angebote gibt (leere Kategorieseiten schaden bei Google).
 export type Thema = {
   slug: string; titel: string; h1: string; description: string;
-  intro: string[]; filter: { art?: string; ziel?: string }; ratgeber: string[];
+  intro: string[]; filter: { art?: string; ziel?: string; region?: string }; ratgeber: string[];
+  // Optional: Abschnitte (HTML erlaubt, nur eigene Texte), „Ist das was für dich?“ und FAQ (→ FAQPage).
+  abschnitte?: { h2: string; html: string }[];
+  passt?: { ja: string[]; nein: string[] };
+  faq?: { frage: string; antwort: string }[];
+  stichwort?: string; // für die automatische Preis-/Termin-Frage, z. B. „Pilgerreise nach Südindien“
 };
 
 export const themen: Thema[] = [
@@ -27,7 +32,104 @@ export const themen: Thema[] = [
       'Indien ist für viele das Land der spirituellen Sehnsucht, und zugleich überwältigend laut, voll und anders. Eine begleitete Reise nimmt dir Organisation und Sprache ab, damit du dich auf die Orte einlassen kannst.',
       'Hier findest du begleitete Reisen nach Indien, vor allem zu den großen Tempeln Südindiens, und ein Ayurveda-Retreat in Kerala. Bei jeder Reise steht, in welcher Sprache sie begleitet wird. Du fragst kostenlos und unverbindlich direkt beim Veranstalter an.',
     ],
+    abschnitte: [
+      {
+        h2: 'Pilgerreise oder Ayurveda-Kur?',
+        html: `<p>Für Tempel, Rituale und Stille in Tamil Nadu: <a href="/pilgerreise-suedindien/">Pilgerreise nach Südindien</a>. Für zwei Wochen Panchakarma in Kerala: <a href="/ayurveda-kur-indien/">Ayurveda-Kur in Indien</a>.</p>`,
+      },
+    ],
     filter: { ziel: 'Indien' },
     ratgeber: ['pilgerreise-indien', 'ayurveda-kur-kerala', 'palmblattbibliothek-indien-besuchen', 'fuenf-elemente-tempel-suedindien', 'navagraha-tempel-kumbakonam', 'tiruvannamalai-arunachala'],
+  },
+  {
+    slug: 'pilgerreise-suedindien',
+    titel: 'Pilgerreise Südindien: begleitete Tempelreisen',
+    h1: 'Pilgerreise nach Südindien',
+    description: 'Begleitete Pilgerreise nach Südindien: Elemente-Tempel, Navagraha-Tempel, Arunachala und Chidambaram in Tamil Nadu. Feste Termine, kleine Gruppen.',
+    intro: [
+      'Viele Pilgerreisen nach Südindien führen nach Tamil Nadu. Hier liegen viele bedeutende Shiva- und Vishnu-Tempel nah beieinander: jahrhundertealte Orte, die bis heute voll gelebt werden. Für viele sind Dezember bis Februar die angenehmste Reisezeit.',
+      'Hier findest du begleitete Pilgerreisen nach Südindien mit festen Terminen, kleinen Gruppen und klaren Preisen. Bei jeder Reise steht, in welcher Sprache sie begleitet wird. Du fragst kostenlos und unverbindlich direkt beim Veranstalter an.',
+    ],
+    abschnitte: [
+      {
+        h2: 'Die wichtigsten Pilgerziele in Tamil Nadu',
+        html: `<ul>
+<li><strong>Die fünf Elemente-Tempel</strong> (Pancha Bhoota Sthalam): Shiva-Tempel für Erde, Wasser, Feuer, Luft und Raum. Vier liegen in Tamil Nadu, einer in Andhra Pradesh. <a href="/ratgeber/fuenf-elemente-tempel-suedindien/">Mehr zu den Elemente-Tempeln</a></li>
+<li><strong>Die neun Navagraha-Tempel</strong> rund um Kumbakonam, je einem der neun „Planeten“ zugeordnet. Du musst nicht an Astrologie glauben, um sie als lebendige Orte des Gebets zu erleben. <a href="/ratgeber/navagraha-tempel-kumbakonam/">Mehr zu den Navagraha-Tempeln</a></li>
+<li><strong>Tiruvannamalai</strong> mit dem Berg Arunachala, dem Ashram von Ramana Maharshi und dem Girivalam, der etwa 14 Kilometer langen Umrundung des Berges. <a href="/ratgeber/tiruvannamalai-arunachala/">Mehr zu Tiruvannamalai</a></li>
+<li><strong>Chidambaram</strong>, der Raum-Tempel unter den fünf Elemente-Tempeln. Rund 27 Kilometer entfernt liegt Vaitheeswarankoil, der bekannteste Ort mit Palmblattbibliotheken. <a href="/ratgeber/palmblattbibliothek-indien-besuchen/">Mehr zur Palmblattlesung</a></li>
+</ul>`,
+      },
+      {
+        h2: 'Vor der Reise: Visum, Reisezeit, Tempelregeln',
+        html: `<p>Als Deutsche brauchst du für Indien ein Visum. Für eine Pilgerreise reicht in der Regel das e-Tourist-Visum, das du vorher online beantragst, und zwar ausschließlich über die offizielle Seite indianvisaonline.gov.in. Von Oktober bis Dezember bringt der Nordost-Monsun Regen, von April bis Juni ist es sehr heiß.</p>
+<p>In den Tempeln bleiben die Schuhe draußen, Schultern und Knie sind bedeckt. In großen Tempeln Tamil Nadus sind Handys seit September 2026 nicht mehr erlaubt, und manche Tempel verlangen von Nicht-Hindus eine schriftliche Erklärung. Alles Weitere steht im Ratgeber <a href="/ratgeber/pilgerreise-indien/">Pilgerreise nach Indien</a>.</p>`,
+      },
+    ],
+    passt: {
+      ja: [
+        'Du möchtest die großen Tempel Südindiens nicht nur ansehen, sondern an Ritualen teilnehmen und Zeit in Stille verbringen.',
+        'Du reist lieber in einer kleinen, begleiteten Gruppe, statt dich selbst um Fahrer, Unterkünfte und Tempelregeln zu kümmern.',
+        'Du kommst mit Hitze und langen Autofahrten zurecht. Etappen von drei Stunden und mehr sind auf indischen Straßen normal.',
+        'Du bist offen für eine fremde Religion, ohne selbst Hindu sein zu müssen.',
+      ],
+      nein: [
+        'Du suchst Erholung am Strand oder ein Wellnesshotel. Eine Tempelreise ist voll und laut, und manche Tage beginnen früh.',
+        'Du möchtest jeden Tag frei planen. Begleitete Reisen haben ein festes Programm.',
+        'Barfuß über heiße Steinböden zu gehen, ist für dich ein Problem. In den Tempeln ziehst du die Schuhe aus.',
+      ],
+    },
+    faq: [
+      { frage: 'Wann ist die beste Reisezeit für eine Pilgerreise nach Südindien?', antwort: 'Für viele sind Dezember bis Februar am angenehmsten. Von Oktober bis Dezember bringt der Nordost-Monsun Regen, von April bis Juni ist es sehr heiß.' },
+      { frage: 'Brauche ich für Südindien ein Visum?', antwort: 'Ja. Als Deutsche brauchst du für Indien ein Visum, für eine Pilgerreise reicht in der Regel das e-Tourist-Visum. Du beantragst es vorher online, und zwar ausschließlich über die offizielle Seite indianvisaonline.gov.in, spätestens vier Tage vor der Einreise.' },
+      { frage: 'Ist Tamil Nadu sicher?', antwort: 'Für Tamil Nadu gibt es keine Teilreisewarnung des Auswärtigen Amts. Sie betrifft Jammu und Kaschmir, Manipur und das unmittelbare Grenzgebiet zu Pakistan. Lies die aktuellen Hinweise trotzdem kurz vor der Abreise; die allgemeinen Sicherheitshinweise des Auswärtigen Amts, etwa zum Straßenverkehr, gelten auch dort.' },
+      { frage: 'Darf ich als Nicht-Hindu in die Tempel?', antwort: 'In die meisten Tempel ja, meist zumindest in den äußeren Bereich. In Tamil Nadu können Tempelverwaltungen von Nicht-Hindus eine schriftliche Erklärung verlangen, dass sie der Gottheit mit Ehrfurcht begegnen und die Bräuche des Tempels achten. Ohne Erklärung endet der Weg in der Regel am Flaggenmast (Kodimaram). Wer sichtbare Zeichen einer anderen Religion trägt und keine Ehrfurcht bekundet, darf nach einem Gerichtsurteil vom Oktober 2026 nicht einmal aufs Tempelgelände. Das Allerheiligste betreten ohnehin in der Regel nur die Priester. Götterbilder fotografierst du nie ohne ausdrückliche Erlaubnis.' },
+      { frage: 'Wie viele Tage brauche ich für die fünf Elemente-Tempel?', antwort: 'Mindestens fünf bis sechs Tage, angenehmer sind sieben bis acht Tage, etwa von Chennai nach Trichy.' },
+    ],
+    stichwort: 'Pilgerreise nach Südindien',
+    filter: { art: 'Pilgerreise', ziel: 'Indien', region: 'Tamil Nadu' },
+    ratgeber: ['pilgerreise-indien', 'fuenf-elemente-tempel-suedindien', 'navagraha-tempel-kumbakonam', 'tiruvannamalai-arunachala', 'palmblattbibliothek-indien-besuchen', 'serioeses-retreat-erkennen'],
+  },
+  {
+    slug: 'ayurveda-kur-indien',
+    titel: 'Ayurveda-Kur in Indien: Panchakarma in Kerala',
+    h1: 'Ayurveda-Kur in Indien',
+    description: 'Ayurveda-Kur in Indien: was bei Panchakarma passiert, wie lange sie dauert, was sie kostet und wie eine begleitete Kur in kleiner Gruppe aussieht.',
+    intro: [
+      'Wer eine Ayurveda-Kur in Indien sucht, landet oft in Kerala. Der Bundesstaat an der Südwestküste nennt sich selbst „Home of Ayurveda“, und seine Tourismusbehörde vergibt eigene Klassifizierungen für Ayurveda-Zentren. Im Mittelpunkt einer klassischen Kur steht Panchakarma: Vorbereitung mit Öl und Wärme, ausleitende Verfahren und eine Nachsorge mit langsam aufbauender Kost.',
+      'Hier findest du eine begleitete Ayurveda-Kur in Indien mit festen Terminen und klarem Preis, weitere Angebote kommen dazu. Ayurveda ersetzt keine ärztliche Behandlung. Ob eine Kur für dich passt, besprichst du vorher mit deiner Ärztin oder deinem Arzt und vor Ort mit dem Ayurveda-Arzt.',
+    ],
+    abschnitte: [
+      {
+        h2: 'Wie lange dauert eine Ayurveda-Kur, und was kostet sie?',
+        html: `<p>Plane mindestens 14 Tage ein. Kürzere Aufenthalte lassen kaum Raum für Vorbereitung, Ausleitung und Nachsorge. Die Beispiele in unserem Ratgeber kosten ohne Flug ab etwa 1.755 bis ab 7.490 Euro pro Person, Stand Dezember 2026. Dazu kommen Flug, Visum und Versicherung. Die Krankenkasse zahlt eine Panchakarma-Kur in der Regel nicht.</p>`,
+      },
+      {
+        h2: 'Woran du ein gutes Ayurveda-Zentrum erkennst',
+        html: `<p>Achte auf registrierte Ärztinnen und Ärzte, eine gültige Klassifizierung von Kerala Tourism und ehrliche Antworten auf deine Fragen. Wie ein Kurtag aussieht, welche Reisezeit sich eignet und was Teilnehmende auch an Unangenehmem berichten, liest du im Ratgeber <a href="/ratgeber/ayurveda-kur-kerala/">Ayurveda-Kur in Kerala</a>.</p>`,
+      },
+    ],
+    passt: {
+      ja: [
+        'Du kannst dir zwei Wochen oder mehr nehmen und möchtest in dieser Zeit zur Ruhe kommen.',
+        'Du bist bereit, dich an einen festen Tagesablauf, einfache Kost und den Rat des Ayurveda-Arztes zu halten.',
+        'Du möchtest nicht allein in ein fremdes Kurzentrum reisen, sondern in einer kleinen Gruppe.',
+      ],
+      nein: [
+        'Du suchst vor allem Ausflüge und Abwechslung. Während der Kur sind Ausflüge in manchen Häusern bewusst nicht vorgesehen.',
+        'Du bist schwanger oder akut krank. In diesem Fall wird zum Beispiel das Ayurveda-Retreat am See auf dieser Seite nicht empfohlen. Sprich in jedem Fall vorher mit deiner Ärztin oder deinem Arzt.',
+        'Du erwartest, dass eine Kur eine Krankheit heilt. Ayurveda ersetzt keine ärztliche Behandlung.',
+      ],
+    },
+    faq: [
+      { frage: 'Wie lange sollte eine Ayurveda-Kur in Indien dauern?', antwort: 'Mindestens 14 Tage. Manche Programme gibt es erst ab 21 Nächten. Allein die Nachsorge mit aufbauender Kost dauert nach einem ausleitenden Verfahren drei bis sieben Tage.' },
+      { frage: 'Wann ist die beste Zeit für eine Ayurveda-Kur in Kerala?', antwort: 'Für Reisende ist die Zeit ab Dezember meist angenehmer, weil der Regen dann deutlich nachlässt. Nach ayurvedischer Tradition gilt dagegen der Monsun, vor allem Juli und August, als ideale Zeit für eine Kur.' },
+      { frage: 'Was passiert bei einer Panchakarma-Kur?', antwort: 'Zuerst bereiten Ölanwendungen und Schwitzbehandlungen den Körper vor. Dann folgen die ausleitenden Verfahren, die der Arzt für dich auswählt, und danach eine Nachsorge mit langsam aufbauender Kost.' },
+      { frage: 'Zahlt die Krankenkasse eine Ayurveda-Kur in Indien?', antwort: 'In der Regel nicht. Bei der Techniker Krankenkasse etwa gehören Panchakarma-Kuren nicht zum Leistungskatalog. Frag im Zweifel bei deiner eigenen Kasse nach.' },
+      { frage: 'Welches Visum brauche ich für eine Ayurveda-Kur?', antwort: 'Das offizielle e-Visa-Portal Indiens führt ein e-Medical-Visum für Ayush-Zwecke, für das du ein Schreiben der Klinik brauchst. Kläre vor dem Antrag mit dem Zentrum, welche Visumart zu deinem Aufenthalt passt.' },
+    ],
+    stichwort: 'Ayurveda-Kur in Indien',
+    filter: { art: 'Ayurveda', ziel: 'Indien' },
+    ratgeber: ['ayurveda-kur-kerala', 'pilgerreise-indien', 'serioeses-retreat-erkennen', 'retreat-kosten'],
   },
 ];
