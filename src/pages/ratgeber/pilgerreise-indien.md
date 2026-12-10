@@ -79,7 +79,7 @@ Für Südindien sind die Monate Dezember bis Februar deshalb für viele Reisende
 
 Als deutsche Staatsangehörige brauchst du für Indien ein Visum. Ein Visum bei Ankunft gibt es laut Auswärtigem Amt nicht. Für eine Pilgerreise reicht in der Regel das **e-Tourist-Visum**, das du online beantragst.
 
-**Das Wichtigste in Kürze:**
+**Das Wichtigste zum Visum:**
 
 - Beantrage das e-Visum ausschließlich auf der offiziellen Regierungsseite **indianvisaonline.gov.in**. Die Seite warnt selbst vor Vermittlern, die zusätzliches Geld verlangen.
 - Stelle den Antrag spätestens **vier Tage vor der Einreise**. Laut den offiziellen Fragen und Antworten geht es frühestens 120 Tage vor der Reise.

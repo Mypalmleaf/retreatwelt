@@ -5,7 +5,9 @@ import { reisen } from '../data/reisen';
 import { site } from '../data/site';
 import Bild from '../components/Bild.astro';
 import { brotkrumen, faqSeite, bildUrl, ORG_ID, STEPHAN_ID, type Frage } from '../lib/seo';
-const { frontmatter: f } = Astro.props;
+const { frontmatter: f, headings = [] } = Astro.props;
+// Hat der Text schon einen Abschnitt „Häufige Fragen“, heißt der Block aus dem Frontmatter „Weitere Fragen“.
+const faqTitel = headings.some((h: any) => /Häufige Fragen/i.test(h.text)) ? 'Weitere Fragen' : 'Häufige Fragen';
 const passend = reisen.filter((r) =>
   (f.reisenZiel && r.ziel === f.reisenZiel) || (f.reisenArt && r.arten.includes(f.reisenArt)));
 const url = new URL(Astro.url.pathname, Astro.site).href;
@@ -32,7 +34,7 @@ const ld: object[] = [
     publisher: { '@type': 'Organization', '@id': ORG_ID, name: site.name, logo: { '@type': 'ImageObject', url: 'https://retreatwelt.de/logo.png' } },
     image: f.bild ? bildUrl(f.bild) : 'https://retreatwelt.de/logo.png',
     ...(f.quellen?.length ? { citation: f.quellen } : {}),
-    ...(kurz.length ? { abstract: kurz.join(' ') } : {}),
+    ...(kurz.length ? { abstract: kurz.join(' ').replace(/<[^>]+>/g, '') } : {}),
   },
   brotkrumen([{ name: 'Ratgeber', pfad: '/ratgeber/' }, { name: f.title, pfad: Astro.url.pathname }]),
   ...(faq.length ? [faqSeite(faq)] : []),
@@ -52,7 +54,7 @@ const ld: object[] = [
     )}
     <slot />
     {faq.length > 0 && (
-      <section class="faq"><h2>Häufige Fragen</h2>
+      <section class="faq"><h2>{faqTitel}</h2>
         {faq.map((q) => <details><summary>{q.frage}</summary><p set:html={q.antwort} /></details>)}
       </section>
     )}
