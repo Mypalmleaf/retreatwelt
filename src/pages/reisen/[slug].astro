@@ -32,7 +32,7 @@ const zeile = {
       <div><span class="fl">Preis</span><strong class="nowrap">ab {euro(preisAb(r))} p. P.</strong></div>
       <a class="btn" href="#buchen">{buchbar ? 'Termin wählen' : 'Unverbindlich anfragen'}</a>
     </div>
-    <p class="by muted">Veranstalter: {r.anbieter.name}{r.anbieter.eigenesAngebot && ` – eine Marke der ${site.betreiber.firma}, die auch ${site.name} betreibt.`}</p>
+    <p class="by muted">Veranstalter: {r.anbieter.name}{r.anbieter.eigenesAngebot && ` – eine Marke der ${site.veranstalterEigen.firma} (Tallinn, Estland). Eigenes Angebot: Hinter MyPalmLeaf und ${site.name} steht Stephan Oesterreicher.`}</p>
   </section>
 
   <section class="wrap gallery" aria-label="Fotos">
@@ -81,7 +81,7 @@ const zeile = {
         ? <ul><li>Du buchst online in zwei kurzen Schritten und bekommst sofort eine Bestätigung per E-Mail.</li>{modus === 'buchen_ohne_vorkasse' && <li>Keine Anzahlung: Du bekommst nach der Reise eine Rechnung.</li>}<li>Ein 14-tägiges Widerrufsrecht gibt es bei Pauschalreisen nicht. Du kannst aber jederzeit vor Reisebeginn zurücktreten – es gelten die Stornobedingungen des Veranstalters.</li>{r.bedingungen.filter((b) => !b.startsWith('Du fragst')).map((b) => <li>{b}</li>)}</ul>
         : <ul>{r.bedingungen.map((b) => <li>{b}</li>)}</ul>}
       {r.anbieter.eigenesAngebot
-        ? <p class="muted small">Veranstalter dieser Reise ist die {site.betreiber.firma} (Marke {r.anbieter.name}). Es gelten ihre Reisebedingungen.</p>
+        ? <p class="muted small">Veranstalter dieser Reise ist die {site.veranstalterEigen.firma}, {site.veranstalterEigen.strasse}, {site.veranstalterEigen.ort}, {site.veranstalterEigen.land} (Marke {r.anbieter.name}). Es gelten ihre Reisebedingungen.</p>
         : <p class="muted small">Es gelten die Reisebedingungen des Veranstalters. {site.name} vermittelt nur den Kontakt und ist nicht Vertragspartner der Reise.</p>}
 
       <h2>Über den Anbieter</h2>
