@@ -314,6 +314,54 @@ export const alleReisen: Reise[] = [
 ];
 
 
+// Partnerinserat – Freigabe Sandra Bärenfeldt per Mail an hallo@ am 10.12.2026 17:54 („Das passt so für mich“ + Ergänzungen).
+// FOTOS FEHLEN NOCH (Sandra fragt nach Format) – ohne echtes Foto nicht veröffentlichen.
+alleReisen.push({
+  slug: 'frauenwoche-ferragudo-algarve',
+  nurVorschau: true, // bis echte Fotos da sind
+  titel: 'Auszeit am Atlantik: Frauenwoche in Ferragudo, Algarve',
+  kurz: 'Eine Woche mit Meditation, bewusstem Atmen und Vijnana Yoga für höchstens sechs Frauen im Fischerdorf Ferragudo – begleitet von einer Berlinerin, die seit über 30 Jahren an der Algarve lebt.',
+  arten: ['Meditation & Stille', 'Yoga-Retreat'],
+  ziel: 'Portugal',
+  region: 'Algarve',
+  dauerTage: 8,
+  gruppeMax: 6,
+  sprachen: ['Deutsch'],
+  bilder: [],
+  beschreibung: [
+    'Ferragudo ist ein kleines Dorf direkt am Atlantik mit Stränden, Cafés und viel Natur. Du wohnst in der Hotelanlage One2Seven in Strand- und Ortsnähe in deinem eigenen Schlafzimmer, jeden Morgen gibt es ein gesundes Frühstück. Die Gruppe ist auf sechs Frauen begrenzt.',
+    'Das gemeinsame Programm findet vormittags von 9 bis 13 Uhr statt: Meditation, Körperwahrnehmung mit Vijnana Yoga, bewusstes Atmen, ein wenig Portugiesisch und Austausch in der Gruppe. Die Nachmittage sind bewusst frei, damit du die Umgebung nach Herzenslust entdecken kannst. Sandra hat Ideen und Vorschläge – aber alles kann, nichts muss: Du entscheidest selbst, was und ob du etwas unternimmst.',
+  ],
+  verlauf: [
+    { tag: 'Täglich', titel: 'Vormittags gemeinsam, nachmittags frei', text: '9–13 Uhr: Meditation, Vijnana Yoga und Körperwahrnehmung, bewusstes Atmen, ein wenig Portugiesisch und Austausch in der Gruppe. Die Nachmittage gehören dir.' },
+  ],
+  inklusive: [
+    '7 Nächte im eigenen Schlafzimmer (Hotelanlage One2Seven)',
+    'Tägliches gesundes Frühstück',
+    'Gemeinsames Vormittagsprogramm (9–13 Uhr) mit Meditation, Vijnana Yoga und bewusstem Atmen',
+    'Austausch in der kleinen Frauengruppe',
+    'Täglich ein wenig Portugiesisch, Einblicke in Kultur und Orte',
+  ],
+  exklusive: ['Flüge', 'Flughafentransfers', 'Optionale Spa-Anwendungen und Ausflüge', 'Persönliche Ausgaben'],
+  termine: [
+    { von: '2027-01-03', bis: '2027-01-10', preisDZ: 1049 },
+    { von: '2027-03-11', bis: '2027-03-18', preisDZ: 1049 },
+    { von: '2027-04-03', bis: '2027-04-10', preisDZ: 1049 },
+    { von: '2027-10-10', bis: '2027-10-17', preisDZ: 1049 },
+    { von: '2027-11-07', bis: '2027-11-14', preisDZ: 1049 },
+    { von: '2027-12-05', bis: '2027-12-12', preisDZ: 1049 },
+  ],
+  bedingungen: [
+    'Für Frauen; mindestens 3, höchstens 6 Teilnehmerinnen',
+    'Bei Buchung 30 % Anzahlung, der Rest einen Monat vor Anreise – gezahlt wird direkt an die Anbieterin',
+    'Storno in den letzten 30 Tagen: 30–15 Tage vorher 50 %, 14–7 Tage 75 %, ab 6 Tagen oder bei Nichtanreise 100 % des Gesamtbetrags',
+  ],
+  essen: 'Tägliches gesundes Frühstück',
+  unterkunft: 'Eigenes Schlafzimmer in einem von zwei Häusern der Hotelanlage (je 3 Zimmer, 2 Bäder, Wohnzimmer und Küche zum Teilen); alle Balkone mit Pool- oder Meerblick, kein Aufpreis',
+  leitung: [{ name: 'Sandra Bärenfeldt', rolle: 'Leitet die Frauenwoche', bio: 'Sandra stammt aus Berlin und lebt seit über 30 Jahren an der Algarve. Sie unterrichtet Vijnana Yoga und bietet Strandyoga, Privatstunden und kleine Retreats in Ferragudo an.', sprachen: ['Deutsch'] }],
+  anbieter: { name: 'All life is Yoga', ueber: 'Sandra Bärenfeldt unterrichtet Vijnana Yoga in Lagoa an der Algarve und lädt mehrmals im Jahr zu kleinen Frauen-Auszeiten in Ferragudo ein.', eigenesAngebot: false, web: 'all-life-is-yoga.com' },
+});
+
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
 alleReisen.push({
   slug: 'testreise-stille-allgaeu',
