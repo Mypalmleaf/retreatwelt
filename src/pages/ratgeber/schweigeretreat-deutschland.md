@@ -5,8 +5,9 @@ description: "Schweigeretreat in Deutschland: typischer Tagesablauf, Regeln wie 
 datum: "2026-12-10"
 thema: "Stille & Natur"
 lesezeit: 7
-bild: "atmo/stille-kreuzgang"
-bildAlt: "Stiller Klosterinnenhof mit Steinbögen und einer Bank im Morgennebel (Symbolbild, KI-generiert)"
+bild: "frei/kloster-andechs"
+bildAlt: "Kloster Andechs in Bayern über einer Löwenzahnwiese"
+bildNachweis: "Foto: Niko Lewman / Unsplash"
 reihenfolge: 5
 reisenArt: "Meditation & Stille"
 quellen:

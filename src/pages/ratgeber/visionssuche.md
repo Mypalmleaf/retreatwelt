@@ -5,8 +5,9 @@ description: "Visionssuche: Ablauf mit Vorbereitung, vier Fastentagen allein in 
 datum: "2026-12-10"
 thema: "Stille & Natur"
 lesezeit: 8
-bild: "atmo/thema-natur"
-bildAlt: "Mensch auf einem Felsen über einem Nebeltal (Symbolbild, KI-generiert)"
+bild: "frei/allgaeu-morgen"
+bildAlt: "Sonnenaufgang über bewaldeten Hügeln im Allgäu"
+bildNachweis: "Foto: Sören Helmreich / Unsplash"
 reihenfolge: 7
 reisenArt: "Natur & Schamanismus"
 quellen:

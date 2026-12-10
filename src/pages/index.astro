@@ -13,10 +13,10 @@ const anzahl = (art: string) => reisen.filter((r) => r.arten.includes(art)).leng
 const reiseText = (n: number) => `${n} ${n === 1 ? 'Reise' : 'Reisen'}`;
 const kacheln = [
   { titel: 'Pilgerreisen', bild: '13-temples26038', href: '/pilgerreisen/', sub: reiseText(anzahl('Pilgerreise')), n: anzahl('Pilgerreise') },
-  { titel: 'Stille & Meditation', bild: 'atmo/thema-stille', href: '/reisen/?art=Meditation+%26+Stille', sub: `${reiseText(anzahl('Meditation & Stille'))} · Ratgeber`, n: 1 },
-  { titel: 'Ayurveda', bild: 'atmo/thema-ayurveda', href: '/reisen/?art=Ayurveda', sub: reiseText(anzahl('Ayurveda')), n: anzahl('Ayurveda') },
-  { titel: 'Yoga', bild: 'atmo/thema-yoga', href: '/ratgeber/yogareise-mallorca/', sub: 'Ratgeber lesen', n: 1 },
-  { titel: 'Natur & Visionssuche', bild: 'atmo/thema-natur', href: '/ratgeber/visionssuche/', sub: 'Ratgeber lesen', n: 1 },
+  { titel: 'Stille & Meditation', bild: 'atmo/stille-kreuzgang', href: '/reisen/?art=Meditation+%26+Stille', sub: `${reiseText(anzahl('Meditation & Stille'))} · Ratgeber`, n: 1 },
+  { titel: 'Ayurveda', bild: 'frei/kerala-hausboot', href: '/reisen/?art=Ayurveda', sub: reiseText(anzahl('Ayurveda')), n: anzahl('Ayurveda') },
+  { titel: 'Yoga', bild: 'frei/mallorca-kueste', href: '/ratgeber/yogareise-mallorca/', sub: 'Ratgeber lesen', n: 1 },
+  { titel: 'Natur & Visionssuche', bild: 'frei/allgaeu-morgen', href: '/ratgeber/visionssuche/', sub: 'Ratgeber lesen', n: 1 },
 ].filter((k) => k.n > 0);
 const [haupt, ...weitere] = reisen;
 const ratgeber = artikel.slice(0, 3);

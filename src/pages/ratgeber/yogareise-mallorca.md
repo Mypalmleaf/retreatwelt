@@ -5,8 +5,9 @@ description: "Yogareise nach Mallorca: Klimadaten für jeden Monat, die passende
 datum: "2026-12-10"
 thema: "Yoga"
 lesezeit: 7
-bild: "atmo/thema-yoga"
-bildAlt: "Yoga-Plattform zwischen Olivenbäumen am Meer (Symbolbild, KI-generiert)"
+bild: "frei/mallorca-kueste"
+bildAlt: "Felsküste im Norden Mallorcas im Morgenlicht"
+bildNachweis: "Foto: Tim Diercks / Pexels"
 reihenfolge: 6
 reisenArt: "Yoga-Retreat"
 quellen:

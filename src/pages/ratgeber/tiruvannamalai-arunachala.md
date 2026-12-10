@@ -5,8 +5,9 @@ description: "Tiruvannamalai und Arunachala: der Ramana-Ashram mit seinen Regeln
 datum: "2026-12-10"
 thema: "Indien & Pilgern"
 lesezeit: 8
-bild: "01-temples26009"
-bildAlt: "Der Berg Arunachala über der Tempelstadt Tiruvannamalai"
+bild: "frei/arunachala-see"
+bildAlt: "Der Berg Arunachala über einem See bei Tiruvannamalai"
+bildNachweis: "Foto: Arunachala Photos / Unsplash"
 reihenfolge: 4
 reisenZiel: "Indien"
 quellen:
