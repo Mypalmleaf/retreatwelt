@@ -32,7 +32,7 @@ const zeile = {
       <div><span class="fl">Preis</span><strong class="nowrap">ab {euro(preisAb(r))} p. P.</strong></div>
       <a class="btn" href="#buchen">{buchbar ? 'Termin wählen' : 'Unverbindlich anfragen'}</a>
     </div>
-    <p class="by muted">Veranstalter: {r.anbieter.name}{r.anbieter.eigenesAngebot && ` – eine Marke der ${site.veranstalterEigen.firma} (Tallinn, Estland). Eigenes Angebot: Hinter MyPalmLeaf und ${site.name} steht Stephan Oesterreicher.`}</p>
+    <p class="by muted">{r.anbieter.eigenesAngebot ? `${r.anbieter.name} – Veranstalter ist die ${site.veranstalterEigen.firma}, Markgröningen, die auch ${site.name} betreibt (eigenes Angebot).` : `Veranstalter: ${r.anbieter.name}`}</p>
   </section>
 
   <section class="wrap gallery" aria-label="Fotos">
