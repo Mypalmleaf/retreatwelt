@@ -87,7 +87,24 @@ const muster = reisen.find((x) => x.anbieter.eigenesAngebot) ?? reisen[0];
   <section class="section alt" id="eintragen">
     <div class="wrap narrow">
       <h2>Angebot eintragen</h2>
-      <p class="muted">Dauert etwa 10 Minuten. Fotos und längere Texte kannst du auch als Link schicken (z. B. zu deiner Website oder einem Ordner).</p>
+      <p class="muted">Am schnellsten: Schick uns deinen Namen und einen Link zu deinem Angebot. Wir schauen es uns an und melden uns – die Details klären wir dann gemeinsam.</p>
+      <form class="form kurz" data-formular="anbieter" data-endpoint={site.endpoints.anbieter} data-mail={site.betreiber.email} data-subject="Neuer Anbieter (Kurzform) für Retreatwelt" data-ok="Danke! Wir schauen uns dein Angebot an und melden uns innerhalb weniger Tage per E-Mail.">
+        <h3>In 1 Minute</h3>
+        <input type="hidden" name="kurzform" value="ja – Details noch offen" />
+        <div class="row">
+          <label>Dein Name<input name="name" required autocomplete="name" /></label>
+          <label>E-Mail<input type="email" name="email" required autocomplete="email" /></label>
+        </div>
+        <label>Link zu deinem Angebot<input type="text" inputmode="url" autocomplete="url" name="web" required placeholder="www.deine-seite.de/retreat" /></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <label class="check"><input type="checkbox" name="datenschutz" required /> <span>Ich bin einverstanden, dass ihr mich zu meinem Angebot kontaktiert (<a href="/datenschutz/">Datenschutz</a>).</span></label>
+        <button class="btn" type="submit">Angebot vorschlagen</button>
+        <p class="form-status" hidden></p>
+      </form>
+
+      <details class="lang">
+        <summary>Lieber gleich alle Angaben eintragen? <span class="muted">(ca. 10 Minuten)</span></summary>
+        <p class="muted">Fotos und längere Texte kannst du auch als Link schicken (z. B. zu deiner Website oder einem Ordner).</p>
       <form class="form" data-formular="anbieter" data-endpoint={site.endpoints.anbieter} data-mail={site.betreiber.email} data-subject="Neues Angebot für Retreatwelt" data-ok="Danke! Wir sehen uns dein Angebot an und melden uns innerhalb weniger Tage.">
         <h3>Über dich</h3>
         <div class="row">
@@ -122,6 +139,7 @@ const muster = reisen.find((x) => x.anbieter.eigenesAngebot) ?? reisen[0];
         <button class="btn" type="submit">Angebot eintragen</button>
         <p class="form-status" hidden></p>
       </form>
+      </details>
     </div>
   </section>
   <FormScript />
@@ -157,5 +175,11 @@ const muster = reisen.find((x) => x.anbieter.eigenesAngebot) ?? reisen[0];
   .center { text-align: center; margin-top: 24px; }
   @media (max-width: 700px) { .facts { grid-template-columns: 1fr; } }
   .form h3 { margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 1.3rem; }
+  .kurz { margin-bottom: 20px; }
+  .lang > summary { cursor: pointer; font-weight: 600; color: var(--teal-dark); min-height: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 0; list-style: none; }
+  .lang > summary::-webkit-details-marker { display: none; }
+  .lang > summary::after { content: '▾'; transition: transform .2s; }
+  .lang[open] > summary::after { transform: rotate(180deg); }
+  .lang > summary .muted { font-weight: 400; }
   .form h3:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
 </style>

@@ -40,7 +40,9 @@ const vListe = veranstalterDerReise(r.termine);
 const veranstText = vListe.length === 1 ? vListe[0].kurz : r.termine.map((t) => `Termin ${new Date(t.von).toLocaleDateString(TAG, { month: 'long', year: 'numeric' })}: ${veranstalterFuer(t.von).kurz}`).join('; ');
 const veranstLang = vListe.length === 1 ? `${vListe[0].firma}, ${vListe[0].strasse}, ${vListe[0].ort}, ${vListe[0].land}` : r.termine.map((t) => { const v = veranstalterFuer(t.von); return `Termin ${new Date(t.von).toLocaleDateString(TAG, { month: 'long', year: 'numeric' })}: ${v.firma}, ${v.strasse}, ${v.ort}, ${v.land}`; }).join('; ');
 import { aufEinenBlick, passtZuDir } from '../../lib/steckbrief';
-const blick = aufEinenBlick(r);
+// Dauer, Sprache und Gruppe stehen schon in der Kopfleiste – hier nicht noch einmal.
+const blick = aufEinenBlick(r).filter(([k]) => !['Dauer', 'Begleitung', 'Gruppe'].includes(k));
+const sichtbareTage = 3;
 const passt = passtZuDir(r);
 ---
 <Base title={r.titel} description={reiseBeschreibung(r)} bild={r.bilder[0]} jsonld={ld}>
@@ -72,15 +74,15 @@ const passt = passtZuDir(r);
         <dl>{blick.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </section>
       <p class="lead">{r.kurz}</p>
-      {r.beschreibung.map((p) => <p>{p}</p>)}
+      {r.beschreibung.slice(0, 1).map((p) => <p>{p}</p>)}
+      {r.beschreibung.length > 1 && (
+        <details class="weiter"><summary>Mehr über die Reise lesen</summary>{r.beschreibung.slice(1).map((p) => <p>{p}</p>)}</details>
+      )}
 
-      {(r.hinweis || r.anbieter.eigenesAngebot) && (
+      {r.hinweis && (
         <div class="gut">
           <h2>Gut zu wissen</h2>
-          <ul>
-            {r.hinweis && <li>{r.hinweis}</li>}
-            {r.bedingungen.filter((b) => !b.startsWith('Du fragst')).map((b) => <li>{b}</li>)}
-          </ul>
+          <p>{r.hinweis}</p>
         </div>
       )}
 
@@ -92,16 +94,25 @@ const passt = passtZuDir(r);
 
       <h2>Reiseverlauf</h2>
       <ol class="days">
-        {r.verlauf.map((t) => <li><span class="d">{t.tag}</span><strong>{t.titel}</strong><span>{t.text}</span></li>)}
+        {r.verlauf.slice(0, sichtbareTage).map((t) => <li><span class="d">{t.tag}</span><strong>{t.titel}</strong><span>{t.text}</span></li>)}
       </ol>
+      {r.verlauf.length > sichtbareTage && (
+        <details class="days-mehr">
+          <summary>Ganzen Reiseverlauf zeigen <span class="muted">({r.verlauf.length - sichtbareTage} weitere Abschnitte)</span></summary>
+          <ol class="days" start={sichtbareTage + 1}>
+            {r.verlauf.slice(sichtbareTage).map((t) => <li><span class="d">{t.tag}</span><strong>{t.titel}</strong><span>{t.text}</span></li>)}
+          </ol>
+        </details>
+      )}
 
       <div class="two">
-        <div><h2>Inklusive</h2><ul class="yes">{r.inklusive.map((x) => <li>{x}</li>)}</ul></div>
+        <div><h2>Inklusive</h2><ul class="yes">{r.inklusive.slice(0, 5).map((x) => <li>{x}</li>)}</ul>
+          {r.inklusive.length > 5 && <details class="weiter"><summary>Alle {r.inklusive.length} Leistungen zeigen</summary><ul class="yes">{r.inklusive.slice(5).map((x) => <li>{x}</li>)}</ul></details>}</div>
         <div><h2>Nicht inklusive</h2><ul class="no">{r.exklusive.map((x) => <li>{x}</li>)}</ul></div>
       </div>
 
-      <h2>Termine und Preise</h2>
-      <div class="dates">
+      {(!buchbar || r.termine.length > 1) && <h2>Termine und Preise</h2>}
+      {(!buchbar || r.termine.length > 1) && <div class="dates">
         {r.termine.map((t) => (
           <div class="date-row">
             <strong>{wochentag(t.von)} – {wochentag(t.bis)}</strong>
@@ -109,7 +120,7 @@ const passt = passtZuDir(r);
             {t.ohneVorkasse && <span class="vk">Keine Vorauszahlung – du zahlst erst nach der Reise</span>}
           </div>
         ))}
-      </div>
+      </div>}
 
       <h2>Buchung und Storno</h2>
       {buchbar
@@ -126,7 +137,9 @@ const passt = passtZuDir(r);
             {l.foto && <img src={`/img/${l.foto}.jpg`} alt={l.fotoAlt ?? l.name} loading="lazy" width="160" height="160" />}
             <div>
               <p class="host-name"><strong>{l.name}</strong><br /><span class="muted">{l.rolle}</span></p>
-              <p>{l.bio}</p>
+              {(() => { const m = l.bio.match(/^(.+?[.!?])\s+(.+)$/s); return m
+                ? <><p>{m[1]}</p><details class="weiter"><summary>Mehr über {l.name.split(' ')[0]}</summary><p>{m[2]}</p></details></>
+                : <p>{l.bio}</p>; })()}
               <p class="small muted">Sprachen: {l.sprachen.join(', ')}</p>
             </div>
           </div>
@@ -217,7 +230,7 @@ const passt = passtZuDir(r);
   {andere.length > 0 && (
     <section class="section sand mehr-reisen"><div class="wrap">
       <h2>Das könnte dich auch interessieren</h2>
-      <div class="grid" style="margin-top:24px">{andere.map((x) => <Card r={x} />)}</div>
+      <div class="grid wisch" style="margin-top:24px">{andere.map((x) => <Card r={x} />)}</div>
     </div></section>
   )}
 
@@ -382,4 +395,19 @@ const passt = passtZuDir(r);
   .passt-nein { font-weight: 600; margin: 14px 0 4px; }
   .host-name { margin: 0 0 6px; }
   .vk { color: var(--teal); font-weight: 600; font-size: .95rem; }
+  .gut p { margin: 0 0 14px; }
+  .weiter .yes { margin-top: 0; }
+  /* Weitere Reisen: auf dem Handy nebeneinander zum Wischen statt drei Karten untereinander */
+  @media (max-width: 760px) {
+    .wisch { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 12px; scroll-padding-inline: var(--gutter); }
+    .wisch > :global(*) { flex: 0 0 84%; scroll-snap-align: start; min-width: 0; }
+  }
+  .weiter, .days-mehr { margin: 0 0 1em; }
+  .weiter summary, .days-mehr summary { cursor: pointer; color: var(--teal-dark); font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 6px; list-style: none; }
+  .weiter summary::-webkit-details-marker, .days-mehr summary::-webkit-details-marker { display: none; }
+  .weiter summary::after, .days-mehr summary::after { content: '▾'; transition: transform .2s; }
+  .weiter[open] summary::after, .days-mehr[open] summary::after { transform: rotate(180deg); }
+  .weiter[open] summary, .days-mehr[open] summary { margin-bottom: 8px; }
+  .days-mehr summary .muted { font-weight: 400; }
+  .days + .days-mehr { margin-top: -8px; padding-left: 24px; }
 </style>
