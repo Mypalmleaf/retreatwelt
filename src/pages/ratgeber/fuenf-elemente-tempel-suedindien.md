@@ -155,4 +155,4 @@ Im Inneren meist nicht. In großen Tempeln Tamil Nadus sind Handys seit Septembe
 
 ## Die fünf Elemente-Tempel in einer begleiteten Gruppe
 
-Im Januar 2027 führt eine deutsch begleitete Reise in acht Tagen zu allen fünf Elemente-Tempeln, mit einer gemeinsamen Archana an jedem Haupttempel, Stille im Ashram von Ramana Maharshi und der Umrundung des Arunachala. Die Gruppe hat höchstens zwölf Teilnehmende, Veranstalter ist die Conscious Innovation Lab OÜ aus Tallinn unter der Marke MyPalmLeaf. Alle Details findest du unten bei den passenden Reisen oder in der Übersicht aller [Reisen](/reisen/).
+Im Januar 2027 führt eine deutsch begleitete Reise in acht Tagen zu allen fünf Elemente-Tempeln, mit einer gemeinsamen Archana an jedem Haupttempel, Stille im Ashram von Ramana Maharshi und der Umrundung des Arunachala. Die Gruppe hat höchstens zwölf Teilnehmende, Veranstalter ist die Svaha UG unter der Marke MyPalmLeaf. Alle Details findest du unten bei den passenden Reisen oder in der Übersicht aller [Reisen](/reisen/).

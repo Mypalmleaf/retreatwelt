@@ -32,7 +32,7 @@ export function reiseFaq(r: Reise): Frage[] {
   f.push({
     frage: 'Wer veranstaltet die Reise?',
     antwort: r.anbieter.eigenesAngebot
-      ? `Veranstalterin ist die ${site.veranstalterEigen.firma} aus Tallinn (Estland), unter der Marke ${r.anbieter.name}. Hinter ${r.anbieter.name} und ${site.name} steht Stephan Oesterreicher; deshalb ist die Reise als „Eigenes Angebot“ gekennzeichnet.`
+      ? `Veranstalterin ist die ${site.betreiber.firma}; angeboten wird die Reise von ${r.anbieter.name}. Die ${site.betreiber.firma} betreibt auch ${site.name}; deshalb ist die Reise als „Eigenes Angebot“ gekennzeichnet.`
       : `Veranstalter ist ${r.anbieter.name}. ${site.name} stellt nur den Kontakt her und ist nicht Vertragspartner der Reise.`,
   });
   f.push({

@@ -23,7 +23,7 @@ export function organisation() {
     legalName: b.firma,
     url: `${BASIS}/`,
     logo: { '@type': 'ImageObject', url: abs('/logo.png'), width: 512, height: 512 },
-    description: 'Verzeichnis spiritueller Reisen und Retreats auf Deutsch: Pilgerreisen, Ayurveda, Meditation, Yoga. Retreatwelt vermittelt den Kontakt zum Veranstalter; bei eigenen Angeboten der Marke MyPalmLeaf ist die Conscious Innovation Lab OÜ (Tallinn) Veranstalterin.',
+    description: 'Verzeichnis spiritueller Reisen und Retreats auf Deutsch: Pilgerreisen, Ayurveda, Meditation, Yoga. Retreatwelt vermittelt den Kontakt zum Veranstalter; bei eigenen Angeboten ist die Svaha UG Veranstalterin.',
     email: b.email,
     address: { '@type': 'PostalAddress', streetAddress: b.strasse, postalCode: b.ort.split(' ')[0], addressLocality: b.ort.split(' ').slice(1).join(' '), addressCountry: 'DE' },
     founder: { '@id': STEPHAN_ID },
@@ -83,7 +83,7 @@ export function faqSeite(fragen: Frage[]) {
 // Veranstalter: bei eigenen Angeboten (Marke MyPalmLeaf) site.veranstalterEigen, sonst der Anbieter selbst.
 function veranstalter(r: Reise) {
   return r.anbieter.eigenesAngebot
-    ? { '@type': 'Organization', name: site.veranstalterEigen.firma, brand: { '@type': 'Brand', name: r.anbieter.name }, address: { '@type': 'PostalAddress', streetAddress: site.veranstalterEigen.strasse, postalCode: site.veranstalterEigen.ort.split(' ')[0], addressLocality: site.veranstalterEigen.ort.split(' ').slice(1).join(' '), addressCountry: 'EE' } }
+    ? { '@type': 'Organization', name: site.veranstalterEigen.firma, brand: { '@type': 'Brand', name: r.anbieter.name }, address: { '@type': 'PostalAddress', streetAddress: site.veranstalterEigen.strasse, postalCode: site.veranstalterEigen.ort.split(' ')[0], addressLocality: site.veranstalterEigen.ort.split(' ').slice(1).join(' '), addressCountry: site.veranstalterEigen.land === 'Deutschland' ? 'DE' : site.veranstalterEigen.land }, url: `${BASIS}/` }
     : { '@type': 'Organization', name: r.anbieter.name, ...(r.anbieter.web ? { url: r.anbieter.web } : {}) };
 }
 

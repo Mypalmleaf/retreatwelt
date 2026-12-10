@@ -167,4 +167,4 @@ Pflichtimpfungen gibt es bei direkter Einreise aus Deutschland nicht. Empfohlen 
 
 ## Begleitete Pilgerreisen nach Südindien
 
-Wenn du Südindien nicht allein entdecken möchtest: Im Januar 2027 begleiten wir kleine Gruppen auf Deutsch durch Tamil Nadu, zu den fünf Elemente-Tempeln, zu den neun Planetentempeln oder auf beiden Wegen in einer Reise. Veranstalter ist die Conscious Innovation Lab OÜ aus Tallinn unter der Marke MyPalmLeaf. Die Termine und alle Leistungen findest du unten bei den passenden Reisen.
+Wenn du Südindien nicht allein entdecken möchtest: Im Januar 2027 begleiten wir kleine Gruppen auf Deutsch durch Tamil Nadu, zu den fünf Elemente-Tempeln, zu den neun Planetentempeln oder auf beiden Wegen in einer Reise. Veranstalter ist die Svaha UG unter der Marke MyPalmLeaf. Die Termine und alle Leistungen findest du unten bei den passenden Reisen.

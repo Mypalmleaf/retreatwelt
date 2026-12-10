@@ -162,4 +162,4 @@ Dezember und Januar sind meist am angenehmsten. Wenn du Ruhe suchst, meide Vollm
 
 ## Tiruvannamalai auf einer begleiteten Reise erleben
 
-Auf der Reise zu den fünf Elemente-Tempeln im Januar 2027 verbringt die Gruppe zwei Tage in Tiruvannamalai: einen am Feuer-Tempel mit gemeinsamer Archana, einen mit Stille im Ashram von Ramana Maharshi und dem Girivalam, zu Fuß oder mit dem Auto. Die Reise ist deutsch begleitet, die Gruppe hat höchstens zwölf Teilnehmende, Veranstalter ist die Conscious Innovation Lab OÜ aus Tallinn unter der Marke MyPalmLeaf. Details findest du unten bei den passenden Reisen oder unter [Reisen](/reisen/).
+Auf der Reise zu den fünf Elemente-Tempeln im Januar 2027 verbringt die Gruppe zwei Tage in Tiruvannamalai: einen am Feuer-Tempel mit gemeinsamer Archana, einen mit Stille im Ashram von Ramana Maharshi und dem Girivalam, zu Fuß oder mit dem Auto. Die Reise ist deutsch begleitet, die Gruppe hat höchstens zwölf Teilnehmende, Veranstalter ist die Svaha UG unter der Marke MyPalmLeaf. Details findest du unten bei den passenden Reisen oder unter [Reisen](/reisen/).
