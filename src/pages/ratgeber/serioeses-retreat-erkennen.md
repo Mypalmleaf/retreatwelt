@@ -5,8 +5,8 @@ description: "Seriöses Retreat erkennen: 10 Prüffragen zu Veranstalter, Sicher
 datum: "2026-12-10"
 thema: "Gut planen"
 lesezeit: 8
-bild: "atmo/ratgeber-planen"
-bildAlt: "Notizbuch, Brille und Tee auf einem Holztisch (Symbolbild, KI-generiert)"
+bild: "atmo/serioes-gespraech"
+bildAlt: "Zwei Menschen im Gespräch bei einer Tasse Tee unter einem Baum (Symbolbild, KI-generiert)"
 reihenfolge: 0
 reisenArt: "Pilgerreise"
 quellen:

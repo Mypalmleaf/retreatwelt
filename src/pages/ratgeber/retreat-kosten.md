@@ -55,6 +55,8 @@ In Deutschland rechnen manche Seminarhäuser Kursgebühr und Unterkunft getrennt
 
 Dazu kommt deine Anreise, die innerhalb Deutschlands meist überschaubar bleibt. Wenn du mehr darüber wissen willst, wie solche Tage ablaufen, lies unseren Ratgeber zum [Schweigeretreat in Deutschland](/ratgeber/schweigeretreat-deutschland/).
 
+<figure class="fig"><img src="/img/atmo/kosten-zimmer.jpg" alt="Einzelzimmer oder Mehrbettzimmer? Die Unterkunft macht oft den größten Preisunterschied" loading="lazy" width="1600" height="1067" /><figcaption>Einzelzimmer oder Mehrbettzimmer? Die Unterkunft macht oft den größten Preisunterschied · Symbolbild (KI-generiert)</figcaption></figure>
+
 ## Eine Yogawoche im europäischen Ausland kostet etwa 1.400 bis 2.000 Euro plus Flug
 
 Bei den Beispielen im europäischen Ausland sind Unterkunft und Verpflegung meist im Paketpreis enthalten:

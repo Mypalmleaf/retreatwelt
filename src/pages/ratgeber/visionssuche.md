@@ -42,6 +42,8 @@ In den ersten Tagen geht es nicht nur um Packlisten. Du klärst, warum du hier b
 
 Dazu kommt das Praktische: Wie fastet man vier Tage sicher? Wie schütze ich mich vor Regen? Wo ist mein Platz, und wie funktioniert das Sicherheitssystem? Am Ende der Vorbereitung soll jede und jeder wissen, was in den Solotagen zu tun ist und was im Notfall.
 
+<figure class="fig"><img src="/img/atmo/natur-tarp.jpg" alt="Der eigene Platz für die Solozeit: Tarp, Schlafsack, Wasser – mehr braucht es nicht" loading="lazy" width="1600" height="1067" /><figcaption>Der eigene Platz für die Solozeit: Tarp, Schlafsack, Wasser – mehr braucht es nicht · Symbolbild (KI-generiert)</figcaption></figure>
+
 ## In der Solozeit bist du allein, aber nicht unbegleitet
 
 Die vier Tage und Nächte allein sind das Herz der Visionssuche. Du bleibst an deinem Platz, meist mit Plane oder Tarp, Schlafsack, Isomatte, wetterfester Kleidung und genug Trinkwasser. Ein Anbieter nennt drei bis vier Liter Wasser pro Tag und betont, dass es kein Heilfasten im medizinischen Sinn ist.
@@ -65,6 +67,8 @@ Nach den Hinweisen der DAK zum Fasten ist Fasten nicht geeignet für Schwangere 
 Mindestens genauso wichtig ist die Psyche. Ein Anbieter schließt Menschen in akuten psychischen Krisen wie Psychosen oder schweren Depressionen ausdrücklich aus und hält eine Teilnahme erst nach Abklingen der akuten Phase und in Absprache mit einer Ärztin für möglich. Ein anderer schreibt, die Visionssuche sei kein Ersatz für eine medizinische und vor allem psychotherapeutische Behandlung.
 
 Eine Visionssuche ist also keine Therapie. Sie kann ein bedeutsamer Übergang sein, aber sie heilt keine Krankheit.
+
+<figure class="fig"><img src="/img/atmo/natur-steinkreis.jpg" alt="Ein Steinkreis als Schwelle: Hier beginnt und endet die Zeit allein" loading="lazy" width="1600" height="1067" /><figcaption>Ein Steinkreis als Schwelle: Hier beginnt und endet die Zeit allein · Symbolbild (KI-generiert)</figcaption></figure>
 
 ## Übernachten im Freien ist in DE, AT und CH nicht überall erlaubt
 
