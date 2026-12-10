@@ -1,4 +1,5 @@
 ---
+import { TAG } from '../../../i18n';
 // Buchungsstrecke (2 Schritte). Wird nur gebaut, wenn PUBLIC_BUCHUNG=1 (siehe site.ts).
 import Base from '../../../layouts/Base.astro';
 import { reisen, type Reise, euro, wochentag } from '../../../data/reisen';
@@ -105,9 +106,9 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
   </section>
 </Base>
 
-<script define:vars={{ endpoint: site.endpoints.buchung, anzProzent: r.buchung?.anzahlungProzent ?? 20, gebProzent: site.provision }}>
-  const eur = (n) => n.toLocaleString('de-DE') + ' €';
-  const dt = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+<script define:vars={{ endpoint: site.endpoints.buchung, anzProzent: r.buchung?.anzahlungProzent ?? 20, gebProzent: site.provision, TAG }}>
+  const eur = (n) => n.toLocaleString(TAG) + ' €';
+  const dt = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString(TAG, { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
   const strip = document.querySelector('.strip');
   const R = JSON.parse(strip.dataset.reise);
   const q = new URLSearchParams(location.search);

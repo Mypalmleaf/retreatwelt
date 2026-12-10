@@ -5,14 +5,15 @@ import { reisen } from '../data/reisen';
 import { site } from '../data/site';
 import { artikel } from '../data/ratgeber';
 import { brotkrumen, faqSeite, bildUrl, ORG_ID, STEPHAN_ID, type Frage } from '../lib/seo';
+import { TAG } from '../i18n';
 const { frontmatter: f, headings = [] } = Astro.props as { frontmatter: any; headings?: { depth: number; slug: string; text: string }[] };
 const passend = reisen.filter((r) =>
   (f.reisenZiel && r.ziel === f.reisenZiel) || (f.reisenArt && r.arten.includes(f.reisenArt)));
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const datum = new Date(f.datum + 'T12:00:00');
-const datumText = datum.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+const datumText = datum.toLocaleDateString(TAG, { day: 'numeric', month: 'long', year: 'numeric' });
 const geaendertText = f.geaendert && f.geaendert !== f.datum
-  ? new Date(f.geaendert + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  ? new Date(f.geaendert + 'T12:00:00').toLocaleDateString(TAG, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 // Optionale Felder im Frontmatter: kurz (Liste „Das Wichtigste in Kürze“), faq (Liste aus frage/antwort)
 const kurz: string[] = f.kurz ?? [];
 const faq: Frage[] = f.faq ?? [];
@@ -21,7 +22,7 @@ const autorName = f.autor || 'Stephan Oesterreicher';
 const ld: object[] = [
   {
     '@context': 'https://schema.org', '@type': 'Article', headline: f.title, description: f.description,
-    datePublished: f.datum, dateModified: f.geaendert || f.datum, inLanguage: 'de-DE',
+    datePublished: f.datum, dateModified: f.geaendert || f.datum, inLanguage: TAG,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     author: autorName === 'Stephan Oesterreicher' ? { '@type': 'Person', '@id': STEPHAN_ID, name: autorName, url: 'https://retreatwelt.de/ueber-uns/' } : { '@type': 'Person', name: autorName },
     publisher: { '@type': 'Organization', '@id': ORG_ID, name: site.name, logo: { '@type': 'ImageObject', url: 'https://retreatwelt.de/logo.png' } },

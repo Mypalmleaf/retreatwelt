@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import FormScript from '../components/FormScript.astro';
 import { site, arten } from '../data/site';
+import { TAG } from '../i18n';
 const beispiel = 2000;
 ---
 <Base title="Für Anbieter: Angebot eintragen" description={`Trag deine spirituelle Reise oder dein Retreat kostenlos ein. Keine Grundgebühr – nur ${site.provision} % Provision bei Buchung.`}>
@@ -27,7 +28,7 @@ const beispiel = 2000;
         <div><p class="big">{site.provision} %</p><p>Provision vom Reisepreis – nur bei einer Buchung über uns</p></div>
         <div><p class="big">100 %</p><p>der Zahlung geht direkt an dich. Wir rechnen die Provision nach der Reise ab.</p></div>
       </div>
-      <p class="muted center">Beispiel: Ein Gast bucht über uns eine Reise für {beispiel.toLocaleString('de-DE')} €. Du zahlst {(beispiel * site.provision / 100).toLocaleString('de-DE')} € Provision. Große internationale Portale nehmen meist 15 % und mehr.</p>
+      <p class="muted center">Beispiel: Ein Gast bucht über uns eine Reise für {beispiel.toLocaleString(TAG)} €. Du zahlst {(beispiel * site.provision / 100).toLocaleString(TAG)} € Provision. Große internationale Portale nehmen meist 15 % und mehr.</p>
     </div>
   </section>
 

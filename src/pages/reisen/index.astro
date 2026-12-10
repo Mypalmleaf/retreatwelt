@@ -5,13 +5,14 @@ import FormScript from '../../components/FormScript.astro';
 import { reisen, monate } from '../../data/reisen';
 import { arten, site } from '../../data/site';
 import { brotkrumen, SITE_ID } from '../../lib/seo';
+import { TAG } from '../../i18n';
 const ld = [{
-  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Spirituelle Reisen finden', url: 'https://retreatwelt.de/reisen/', inLanguage: 'de-DE', isPartOf: { '@id': SITE_ID },
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Spirituelle Reisen finden', url: 'https://retreatwelt.de/reisen/', inLanguage: TAG, isPartOf: { '@id': SITE_ID },
   mainEntity: { '@type': 'ItemList', numberOfItems: reisen.length, itemListElement: reisen.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://retreatwelt.de/reisen/${r.slug}/`, name: r.titel })) },
 }, brotkrumen([{ name: 'Reisen', pfad: '/reisen/' }])];
 const ziele = [...new Set(reisen.map((r) => r.ziel))].sort();
 const alleMonate = [...new Set(reisen.flatMap(monate))].sort();
-const mName = (m: string) => new Date(m + '-15').toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+const mName = (m: string) => new Date(m + '-15').toLocaleDateString(TAG, { month: 'long', year: 'numeric' });
 ---
 <Base title="Spirituelle Reisen und Retreats finden" description="Spirituelle Reisen und Retreats mit festen Terminen und klaren Preisen: Pilgerreisen nach Südindien, Ayurveda in Kerala, Meditation und mehr. Kostenlos und unverbindlich anfragen." bild="13-temples26038" jsonld={ld}>
   <section class="kopf">

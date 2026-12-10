@@ -1,4 +1,5 @@
 ---
+import { TAG } from '../i18n';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import { reisen, preisAb, euro, datum } from '../data/reisen';
@@ -35,7 +36,7 @@ if (t.stichwort && passend.length > 0) {
 
 const ld: object[] = [{
   '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.titel, description: t.description,
-  url: new URL(`/${t.slug}/`, Astro.site).href, inLanguage: 'de-DE', isPartOf: { '@id': SITE_ID }, publisher: { '@id': ORG_ID },
+  url: new URL(`/${t.slug}/`, Astro.site).href, inLanguage: TAG, isPartOf: { '@id': SITE_ID }, publisher: { '@id': ORG_ID },
   mainEntity: { '@type': 'ItemList', name: t.h1, numberOfItems: passend.length,
     itemListElement: passend.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/reisen/${r.slug}/`, Astro.site).href, name: r.titel })) },
 }, brotkrumen([{ name: t.h1, pfad: `/${t.slug}/` }])];

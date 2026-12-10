@@ -1,5 +1,6 @@
 // Angebote. Quelle für die drei eigenen Reisen: Master-Inserat DE vom 05.12.2026.
 // Partnerangebote kommen über das Anbieter-Formular und werden erst nach Freigabe hier eingetragen.
+import { TAG } from '../i18n';
 
 // ohneVorkasse: bei diesem Termin zahlst du erst nach der Reise (z. B. Chidambaram 20.02.2027, Stephan 10.12.: Veranstalter Svaha ohne Sicherungsschein).
 export type Termin = { von: string; bis: string; preisDZ: number; preisEZ?: number; ohneVorkasse?: boolean };
@@ -438,9 +439,9 @@ export const reisen: Reise[] = alleReisen
   .sort((a, b) => ersterTermin(a).localeCompare(ersterTermin(b)));
 
 export const preisAb = (r: Reise) => Math.min(...r.termine.map((t) => t.preisDZ));
-export const euro = (n: number) => n.toLocaleString('de-DE') + ' €';
+export const euro = (n: number) => n.toLocaleString(TAG) + ' €';
 export const datum = (iso: string) =>
-  new Date(iso + 'T12:00:00').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  new Date(iso + 'T12:00:00').toLocaleDateString(TAG, { day: '2-digit', month: '2-digit', year: 'numeric' });
 export const monate = (r: Reise) => [...new Set(r.termine.map((t) => t.von.slice(0, 7)))];
 
 // Kartenbild: wenn es eine 800-px-Fassung gibt (Datei „…-800.jpg“), die nehmen.
@@ -449,13 +450,13 @@ export const klein = (b: string) => (existsSync(`${process.cwd()}/public/img/${b
 export const modusVon = (r: Reise): Buchungsmodus => r.buchung?.modus ?? 'anfrage';
 export const zeitraum = (t: Termin) => {
   const a = new Date(t.von + 'T12:00:00'), b = new Date(t.bis + 'T12:00:00');
-  const m = (d: Date) => d.toLocaleDateString('de-DE', { month: 'long' });
+  const m = (d: Date) => d.toLocaleDateString(TAG, { month: 'long' });
   return a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()
     ? `${a.getDate()}.–${b.getDate()}. ${m(b)} ${b.getFullYear()}`
     : `${a.getDate()}. ${m(a)} – ${b.getDate()}. ${m(b)} ${b.getFullYear()}`;
 };
 export const wochentag = (iso: string) =>
-  new Date(iso + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+  new Date(iso + 'T12:00:00').toLocaleDateString(TAG, { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
 
 // Regel: In Reiseangeboten nur echte Fotos – KI-Bilder (img/atmo/) brechen den Build ab.
 for (const r of reisen) for (const b of r.bilder)

@@ -4,6 +4,7 @@ import { site } from '../data/site';
 import Orn from '../components/Orn.astro';
 import masse from '../data/bildmasse.json';
 import { organisation, website } from '../lib/seo';
+import { AKTIV } from '../i18n';
 // jsonld: strukturierte Daten der Seite (siehe src/lib/seo.ts). typ: og:type.
 interface Props { title?: string; description?: string; bild?: string; noindex?: boolean; jsonld?: object[]; typ?: 'website' | 'article' }
 const { title, description = site.claim, bild, noindex = false, jsonld = [], typ = 'website' } = Astro.props;
@@ -22,7 +23,7 @@ const nav = [
 ];
 ---
 <!doctype html>
-<html lang="de">
+<html lang={AKTIV.lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,9 +31,11 @@ const nav = [
   <meta name="description" content={description} />
   <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
   <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang={AKTIV.lang} href={canonical} />
+  <link rel="alternate" hreflang="x-default" href={canonical} />
   <meta property="og:type" content={typ} />
   <meta property="og:site_name" content={site.name} />
-  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale" content={AKTIV.og} />
   <meta property="og:url" content={canonical} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />

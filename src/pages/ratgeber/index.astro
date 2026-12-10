@@ -1,9 +1,10 @@
 ---
+import { TAG } from '../../i18n';
 import Base from '../../layouts/Base.astro';
 import { artikel, themenReihenfolge } from '../../data/ratgeber';
 import { brotkrumen, SITE_ID } from '../../lib/seo';
 const ld = [{
-  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Ratgeber: spirituelle Reisen und Retreats', url: 'https://retreatwelt.de/ratgeber/', inLanguage: 'de-DE', isPartOf: { '@id': SITE_ID },
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Ratgeber: spirituelle Reisen und Retreats', url: 'https://retreatwelt.de/ratgeber/', inLanguage: TAG, isPartOf: { '@id': SITE_ID },
   mainEntity: { '@type': 'ItemList', numberOfItems: artikel.length, itemListElement: artikel.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://retreatwelt.de${a.url}`, name: a.title })) },
 }, brotkrumen([{ name: 'Ratgeber', pfad: '/ratgeber/' }])];
 const [top, ...rest] = artikel;

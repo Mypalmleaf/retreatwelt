@@ -2,6 +2,7 @@
 // Alles wird aus den vorhandenen Daten erzeugt – keine Angabe, die nicht auch sichtbar auf der Seite steht.
 import { site, veranstalterFuer, veranstalterDerReise } from '../data/site';
 import { type Reise, preisAb } from '../data/reisen';
+import { TAG } from '../i18n';
 
 export const BASIS = 'https://retreatwelt.de';
 export const ORG_ID = `${BASIS}/#organisation`;
@@ -40,7 +41,7 @@ export function website() {
     name: site.name,
     alternateName: site.domain,
     url: `${BASIS}/`,
-    inLanguage: 'de-DE',
+    inLanguage: TAG,
     description: site.claim,
     publisher: { '@id': ORG_ID },
   };
@@ -129,7 +130,7 @@ export function reiseLd(r: Reise) {
 }
 
 // Gesamtpreis-Spanne für die Kurzbeschreibung in Suchergebnissen
-export const preisText = (r: Reise) => `ab ${preisAb(r).toLocaleString('de-DE')} €`;
+export const preisText = (r: Reise) => `ab ${preisAb(r).toLocaleString(TAG)} €`;
 
 // Meta-Description für Reiseseiten: harte Fakten zuerst (Dauer, Region, Preis), dann der Kurztext; max. ~160 Zeichen.
 export function reiseBeschreibung(r: Reise) {

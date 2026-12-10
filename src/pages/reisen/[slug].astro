@@ -4,6 +4,7 @@ import FormScript from '../../components/FormScript.astro';
 import Card from '../../components/Card.astro';
 import { reisen, type Reise, euro, datum, preisAb, zeitraum, wochentag } from '../../data/reisen';
 import { site } from '../../data/site';
+import { TAG } from '../../i18n';
 import { reiseFaq } from '../../data/faq';
 import { reiseRatgeber, standardRatgeber } from '../../data/verlinkung';
 import { reiseLd, brotkrumen, faqSeite, reiseBeschreibung } from '../../lib/seo';
@@ -36,8 +37,8 @@ const ld = [
 ];
 import { veranstalterDerReise, veranstalterFuer } from '../../data/site';
 const vListe = veranstalterDerReise(r.termine);
-const veranstText = vListe.length === 1 ? vListe[0].kurz : r.termine.map((t) => `Termin ${new Date(t.von).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}: ${veranstalterFuer(t.von).kurz}`).join('; ');
-const veranstLang = vListe.length === 1 ? `${vListe[0].firma}, ${vListe[0].strasse}, ${vListe[0].ort}, ${vListe[0].land}` : r.termine.map((t) => { const v = veranstalterFuer(t.von); return `Termin ${new Date(t.von).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}: ${v.firma}, ${v.strasse}, ${v.ort}, ${v.land}`; }).join('; ');
+const veranstText = vListe.length === 1 ? vListe[0].kurz : r.termine.map((t) => `Termin ${new Date(t.von).toLocaleDateString(TAG, { month: 'long', year: 'numeric' })}: ${veranstalterFuer(t.von).kurz}`).join('; ');
+const veranstLang = vListe.length === 1 ? `${vListe[0].firma}, ${vListe[0].strasse}, ${vListe[0].ort}, ${vListe[0].land}` : r.termine.map((t) => { const v = veranstalterFuer(t.von); return `Termin ${new Date(t.von).toLocaleDateString(TAG, { month: 'long', year: 'numeric' })}: ${v.firma}, ${v.strasse}, ${v.ort}, ${v.land}`; }).join('; ');
 import { aufEinenBlick, passtZuDir } from '../../lib/steckbrief';
 const blick = aufEinenBlick(r);
 const passt = passtZuDir(r);
@@ -252,7 +253,7 @@ const passt = passtZuDir(r);
     const sum = wahl.querySelector<HTMLElement>('.sum')!;
     const submit = wahl.querySelector<HTMLButtonElement>('button[type=submit]')!;
     const gruppe = wahl.querySelector<HTMLElement>('.gruppe')!;
-    const eur = (n: number) => n.toLocaleString('de-DE') + ' €';
+    const eur = (n: number) => n.toLocaleString(document.documentElement.lang) + ' €'; // Sprache aus <html lang> (src/i18n)
     let p = 1;
     const termin = () => termine.find((t) => t.von === (wahl.querySelector<HTMLInputElement>('input[name=termin]:checked')?.value)) || termine[0];
     function zimmerOptionen(neu = false) {
