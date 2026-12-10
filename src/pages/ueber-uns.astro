@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Wer steckt dahinter" description={`Warum es ${site.name} gibt und wer dahintersteht: Stephan Oesterreicher, Gründer von MyPalmLeaf und Begleiter von Pilgerreisen nach Südindien.`}>
+  <section class="section">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow">Wer steckt dahinter</p>
+        <h1>Hallo, ich bin Stephan.</h1>
+        <p class="lead">Ich habe {site.name} gegründet, weil ich selbst lange gesucht habe: nach Reisen, die nicht nur schön sind, sondern etwas in einem bewegen – und die auf Deutsch begleitet werden.</p>
+      </div>
+      <img class="portrait" src="/img/stephan.jpg" alt="Stephan Oesterreicher, Gründer von Retreatwelt" width="700" height="700" />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap narrow prose">
+      <h2>Mein Weg</h2>
+      <p>2009 war ich zum ersten Mal in Südindien, in einer Bibliothek für Palmblattlesungen. Damals wurde mein Blatt nicht gefunden. Elf Jahre später, 2020, war es so weit – und diese Erfahrung hat meinen Lebensweg verändert.</p>
+      <p>Daraus ist MyPalmLeaf entstanden. Heute bringen wir Menschen aus über 60 Ländern mit der Palmblatt-Tradition Tamil Nadus zusammen, mit Übersetzerinnen und Übersetzern in vielen Sprachen. Seit einigen Jahren begleite ich außerdem kleine Gruppen auf Pilgerreisen zu den alten Tempeln Südindiens: zu den fünf Elemente-Tempeln, den neun Planetentempeln und an den heiligen Berg Arunachala.</p>
+      <p>Auf diesen Reisen habe ich immer wieder dasselbe erlebt: Wenn Menschen verstehen, was um sie herum geschieht – im Tempel, im Ritual, im Gespräch –, dann wird aus einer Reise eine echte Erfahrung. Dafür braucht es gute Begleitung in der eigenen Sprache.</p>
+
+      <h2>Warum {site.name}?</h2>
+      <p>Wer eine spirituelle Reise auf Deutsch sucht, findet heute vor allem zwei Dinge: große internationale Portale auf Englisch – oder viele kleine Anbieter, die man einzeln über Google zusammensuchen muss. Gerade die kleinen, liebevoll geführten Reisen gehen dabei oft unter.</p>
+      <p>{site.name} soll das ändern: ein Ort, an dem du ausgewählte Pilgerreisen, Retreats und Auszeiten findest, die auf Deutsch begleitet werden – ehrlich beschrieben und direkt beim Veranstalter anfragbar.</p>
+
+      <h2>Woran wir uns halten</h2>
+      <ul>
+        <li><strong>Ehrlich statt Versprechen.</strong> Wir beschreiben, was auf einer Reise passiert. Heilversprechen veröffentlichen wir nicht.</li>
+        <li><strong>Direkt beim Anbieter.</strong> Du fragst kostenlos an und buchst beim Veranstalter. Das Geld geht direkt an ihn, nicht über uns.</li>
+        <li><strong>Offen über eigene Angebote.</strong> Meine eigenen Pilgerreisen mit MyPalmLeaf sind als „Eigenes Angebot“ gekennzeichnet. Sie werden nicht bevorzugt angezeigt.</li>
+        <li><strong>Klar, wie wir Geld verdienen.</strong> Anbieter zahlen {site.provision} % Provision, wenn über uns gebucht wird. Für dich wird die Reise dadurch nicht teurer.</li>
+      </ul>
+
+      <h2>Kontakt</h2>
+      <p>{site.name} wird von der {site.betreiber.firma} in Markgröningen bei Stuttgart betrieben. Du erreichst mich unter <a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a>.</p>
+      <p><a class="btn" href="/reisen/">Reisen ansehen</a> <a class="btn ghost" href="/fuer-anbieter/">Als Anbieter dabei sein</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+  .portrait { width: 100%; height: auto; max-width: 380px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; justify-self: center; box-shadow: 0 12px 40px rgba(43,38,34,.12); }
+  .lead { font-size: 1.2rem; }
+  .prose .btn { margin: 8px 8px 0 0; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } .portrait { max-width: 240px; grid-row: 1; } }
+</style>

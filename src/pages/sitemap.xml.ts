@@ -1,6 +1,6 @@
 import { reisen } from '../data/reisen';
 
-const statisch = ['', 'reisen/', 'so-funktionierts/', 'fuer-anbieter/', 'impressum/', 'datenschutz/', 'nutzungsbedingungen/', 'partnerbedingungen/'];
+const statisch = ['', 'reisen/', 'so-funktionierts/', 'fuer-anbieter/', 'ueber-uns/', 'impressum/', 'datenschutz/', 'nutzungsbedingungen/', 'partnerbedingungen/'];
 
 export function GET() {
   const urls = [...statisch, ...reisen.map((r) => `reisen/${r.slug}/`)];
