@@ -14,13 +14,26 @@ export const site = {
     ustid: '', // noch keine USt-IdNr. (Stand 10.12.2026)
     email: 'hallo@retreatwelt.de', // Porkbun-Weiterleitung → info@svaha-digital.de
   },
-  // Veranstalter der eigenen Reisen (Marke MyPalmLeaf) bei Buchung über Retreatwelt.
-  // Stephan 10.12.2026: schon jetzt die Svaha UG (MyPalmLeaf wechselt am 01.01.2027 von der CIL OÜ zur Svaha).
+  // Veranstalter der eigenen Reisen (Marke MyPalmLeaf), je nach Reisebeginn.
+  // Stephan 10.12.2026: Reisen mit Beginn im Januar 2027 wickelt noch die estnische OÜ ab,
+  // spätere Termine die Svaha UG (MyPalmLeaf wechselt zur Svaha). Abfrage über veranstalterFuer(von).
+  wechselAb: '2027-02-01',
   veranstalterEigen: {
+    firma: 'Conscious Innovation Lab OÜ',
+    kurz: 'Conscious Innovation Lab OÜ, Tallinn',
+    strasse: 'Tööstuse tn 48',
+    ort: '10416 Tallinn',
+    land: 'Estland',
+    landCode: 'EE',
+    register: 'Estnisches Handelsregister (Äriregister), Reg.-Nr. 14825448',
+  },
+  veranstalterEigenNeu: {
     firma: 'Svaha UG (haftungsbeschränkt)',
+    kurz: 'Svaha UG, Markgröningen',
     strasse: 'Im Bissinger Pfad 11',
     ort: '71706 Markgröningen',
     land: 'Deutschland',
+    landCode: 'DE',
     register: 'Amtsgericht Stuttgart, HRB 808874',
   },
   // n8n-Webhook auf dem Svaha-Server (Workflow rwFormular). Leer = Mailprogramm-Ersatz.
@@ -45,3 +58,8 @@ export const arten = [
   'Natur & Schamanismus',
   'Mantra & Kirtan',
 ] as const;
+
+/** Veranstalter eines eigenen Angebots (Marke MyPalmLeaf) für einen Termin mit Beginn `von` (YYYY-MM-DD). */
+export const veranstalterFuer = (von: string) => (von < site.wechselAb ? site.veranstalterEigen : site.veranstalterEigenNeu);
+/** Alle Veranstalter, die bei den Terminen einer eigenen Reise vorkommen (meist einer). */
+export const veranstalterDerReise = (termine: { von: string }[]) => [...new Set(termine.map((t) => veranstalterFuer(t.von)))];

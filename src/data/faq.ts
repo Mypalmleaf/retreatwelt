@@ -1,7 +1,7 @@
 // Häufige Fragen auf den Reiseseiten. Die Antworten entstehen nur aus den Reisedaten in reisen.ts
 // (Preis, Termine, Sprache, Gruppe, Leistungen, Hinweise) – keine zusätzlichen Versprechen.
 import { type Reise, euro, datum } from './reisen';
-import { site } from './site';
+import { site, veranstalterFuer } from './site';
 import type { Frage } from '../lib/seo';
 
 const liste = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} und ${xs[xs.length - 1]}`);
@@ -32,7 +32,7 @@ export function reiseFaq(r: Reise): Frage[] {
   f.push({
     frage: 'Wer veranstaltet die Reise?',
     antwort: r.anbieter.eigenesAngebot
-      ? `Veranstalterin ist die ${site.betreiber.firma}; angeboten wird die Reise von ${r.anbieter.name}. Die ${site.betreiber.firma} betreibt auch ${site.name}; deshalb ist die Reise als „Eigenes Angebot“ gekennzeichnet.`
+      ? `Angeboten wird die Reise von ${r.anbieter.name}. Veranstalter: ${r.termine.map((t) => (r.termine.length > 1 ? `Termin ab ${t.von.split('-').reverse().join('.')}: ` : '') + veranstalterFuer(t.von).firma).join('; ')}. Hinter ${r.anbieter.name} und ${site.name} steht Stephan Oesterreicher; deshalb ist die Reise als „Eigenes Angebot“ gekennzeichnet.`
       : `Veranstalter ist ${r.anbieter.name}. ${site.name} stellt nur den Kontakt her und ist nicht Vertragspartner der Reise.`,
   });
   f.push({

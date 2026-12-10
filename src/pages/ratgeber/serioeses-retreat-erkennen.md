@@ -51,7 +51,7 @@ Die erste Frage klingt banal: Mit wem schließt du eigentlich den Vertrag? Bei R
 
 Schau ins Impressum der Website. Wer geschäftsmäßig online anbietet, muss nach § 5 Digitale-Dienste-Gesetz unter anderem Name und Anschrift, bei Firmen auch Rechtsform und vertretungsberechtigte Person, eine E-Mail-Adresse sowie gegebenenfalls Registernummer und Umsatzsteuer-ID angeben. Fehlt ein vollständiges Impressum oder gibt es nur ein Kontaktformular und eine Handynummer, ist das ein deutliches Warnsignal.
 
-Zur Offenheit: retreatwelt.de wird von der Svaha UG betrieben. Die Reisen, die derzeit hier stehen, veranstaltet die Svaha UG selbst unter der Marke MyPalmLeaf; sie sind als „Eigenes Angebot“ gekennzeichnet. Bei Angeboten anderer Anbieter ist der jeweilige Anbieter dein Vertragspartner, und wir stellen nur den Kontakt her.
+Zur Offenheit: retreatwelt.de wird von der Svaha UG betrieben. Die Reisen, die derzeit hier stehen, kommen von der Marke MyPalmLeaf, hinter der wie hinter Retreatwelt Stephan Oesterreicher steht; sie sind als „Eigenes Angebot“ gekennzeichnet. Veranstalter ist je nach Termin die Conscious Innovation Lab OÜ aus Tallinn oder die Svaha UG – das steht bei jeder Reise. Bei Angeboten anderer Anbieter ist der jeweilige Anbieter dein Vertragspartner, und wir stellen nur den Kontakt her.
 
 ## 2. Bei einer Pauschalreise gehören Formblatt und Sicherungsschein dazu
 

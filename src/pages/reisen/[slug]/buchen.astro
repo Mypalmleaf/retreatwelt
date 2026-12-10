@@ -2,7 +2,7 @@
 // Buchungsstrecke (2 Schritte). Wird nur gebaut, wenn PUBLIC_BUCHUNG=1 (siehe site.ts).
 import Base from '../../../layouts/Base.astro';
 import { reisen, type Reise, euro, wochentag } from '../../../data/reisen';
-import { site } from '../../../data/site';
+import { site, veranstalterFuer } from '../../../data/site';
 export function getStaticPaths() {
   if (!site.buchungAktiv) return [];
   return reisen.filter((r) => (r.buchung?.modus ?? 'anfrage') !== 'anfrage').map((r) => ({ params: { slug: r.slug }, props: { r } }));
@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const { r } = Astro.props as { r: Reise };
 const modus = (r.buchung?.modus ?? 'anfrage');
 const veranstalter = r.anbieter.eigenesAngebot
-  ? `${site.veranstalterEigen.firma}, Marke ${r.anbieter.name}, ${site.veranstalterEigen.strasse}, ${site.veranstalterEigen.ort}, ${site.veranstalterEigen.land}`
+  ? r.termine.map((t) => { const v = veranstalterFuer(t.von); return (r.termine.length > 1 ? `Termin ab ${t.von.split('-').reverse().join('.')}: ` : '') + `${v.firma}, Marke ${r.anbieter.name}, ${v.strasse}, ${v.ort}, ${v.land}`; }).join(' · ')
   : r.anbieter.name;
 const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark', 'Frankreich', 'Italien', 'Liechtenstein', 'Luxemburg', 'Niederlande', 'Polen', 'Spanien', 'Tschechien', 'Anderes Land'];
 ---

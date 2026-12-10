@@ -33,6 +33,10 @@ const ld = [
   brotkrumen([{ name: 'Reisen', pfad: '/reisen/' }, ...(themaLink ? [{ name: themaLink.name, pfad: themaLink.href }] : []), { name: r.titel, pfad: `/reisen/${r.slug}/` }]),
   faqSeite(faq),
 ];
+import { veranstalterDerReise, veranstalterFuer } from '../../data/site';
+const vListe = veranstalterDerReise(r.termine);
+const veranstText = vListe.length === 1 ? vListe[0].kurz : r.termine.map((t) => `Termin ${new Date(t.von).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}: ${veranstalterFuer(t.von).kurz}`).join('; ');
+const veranstLang = vListe.length === 1 ? `${vListe[0].firma}, ${vListe[0].strasse}, ${vListe[0].ort}, ${vListe[0].land}` : r.termine.map((t) => { const v = veranstalterFuer(t.von); return `Termin ${new Date(t.von).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}: ${v.firma}, ${v.strasse}, ${v.ort}, ${v.land}`; }).join('; ');
 ---
 <Base title={r.titel} description={reiseBeschreibung(r)} bild={r.bilder[0]} jsonld={ld}>
   <div class="top-block">
@@ -47,7 +51,7 @@ const ld = [
       <div><span class="fl">Preis</span><strong class="nowrap">ab {euro(preisAb(r))} p. P.</strong></div>
       <a class="btn" href="#buchen">{buchbar ? 'Termin wählen' : 'Unverbindlich anfragen'}</a>
     </div>
-    <p class="by muted">{r.anbieter.eigenesAngebot ? `${r.anbieter.name} – Veranstalter ist die ${site.veranstalterEigen.firma}, Markgröningen, die auch ${site.name} betreibt (eigenes Angebot).` : `Veranstalter: ${r.anbieter.name}`}</p>
+    <p class="by muted">{r.anbieter.eigenesAngebot ? `${r.anbieter.name} (eigenes Angebot – hinter MyPalmLeaf und ${site.name} steht Stephan Oesterreicher). Veranstalter: ${veranstText}.` : `Veranstalter: ${r.anbieter.name}`}</p>
   </section>
 
   <section class="wrap gallery" aria-label="Fotos">
@@ -96,7 +100,7 @@ const ld = [
         ? <ul><li>Du buchst online in zwei kurzen Schritten und bekommst sofort eine Bestätigung per E-Mail.</li>{modus === 'buchen_ohne_vorkasse' && <li>Keine Anzahlung: Du bekommst nach der Reise eine Rechnung.</li>}<li>Ein 14-tägiges Widerrufsrecht gibt es bei Pauschalreisen nicht. Du kannst aber jederzeit vor Reisebeginn zurücktreten – es gelten die Stornobedingungen des Veranstalters.</li>{r.bedingungen.filter((b) => !b.startsWith('Du fragst')).map((b) => <li>{b}</li>)}</ul>
         : <ul>{r.bedingungen.map((b) => <li>{b}</li>)}</ul>}
       {r.anbieter.eigenesAngebot
-        ? <p class="muted small">Veranstalter dieser Reise ist die {site.veranstalterEigen.firma}, {site.veranstalterEigen.strasse}, {site.veranstalterEigen.ort}, {site.veranstalterEigen.land} (Marke {r.anbieter.name}). Es gelten ihre Reisebedingungen.</p>
+        ? <p class="muted small">Veranstalter dieser Reise (Marke {r.anbieter.name}): {veranstLang}. Es gelten die Reisebedingungen des Veranstalters.</p>
         : <p class="muted small">Es gelten die Reisebedingungen des Veranstalters. {site.name} vermittelt nur den Kontakt und ist nicht Vertragspartner der Reise.</p>}
 
       <h2>Über den Anbieter</h2>

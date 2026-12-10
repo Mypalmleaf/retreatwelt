@@ -149,4 +149,4 @@ Viele Menschen erleben die Palmblattlesung trotzdem als bedeutsame Begegnung mit
 
 ## In eigener Sache
 
-Eine offene Anmerkung: MyPalmLeaf und Retreatwelt gehören zusammen. Stephan Oesterreicher hat beide gegründet; MyPalmLeaf bietet selbst Palmblattlesungen an, und die [Reise zur Palmblattlesung nach Chidambaram](/reisen/palmblattlesung-chidambaram-reise/) veranstaltet die Svaha UG, die Retreatwelt betreibt. Wir haben uns deshalb bemüht, alle Angaben mit Quellen zu belegen und unser eigenes Angebot klar als Beispiel zu kennzeichnen.
+Eine offene Anmerkung: MyPalmLeaf und Retreatwelt gehören zusammen. Stephan Oesterreicher hat beide gegründet; MyPalmLeaf bietet selbst Palmblattlesungen an, und die [Reise zur Palmblattlesung nach Chidambaram](/reisen/palmblattlesung-chidambaram-reise/) veranstaltet beim Termin im Januar 2027 die Conscious Innovation Lab OÜ (Tallinn), beim Termin im Februar 2027 die Svaha UG, die Retreatwelt betreibt. Wir haben uns deshalb bemüht, alle Angaben mit Quellen zu belegen und unser eigenes Angebot klar als Beispiel zu kennzeichnen.
