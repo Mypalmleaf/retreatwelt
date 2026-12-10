@@ -7,11 +7,11 @@ const ziele = [...new Set(reisen.map((r) => r.ziel))].sort();
 const alleMonate = [...new Set(reisen.flatMap(monate))].sort();
 const mName = (m: string) => new Date(m + '-15').toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
 ---
-<Base title="Spirituelle Reisen finden" description="Alle spirituellen Reisen und Retreats auf Deutsch: Pilgerreisen, Yoga, Meditation, Ayurveda und mehr.">
+<Base title="Spirituelle Reisen finden" description="Spirituelle Reisen und Retreats, ehrlich beschrieben: Pilgerreisen, Yoga, Meditation, Ayurveda und mehr.">
   <section class="section">
     <div class="wrap">
       <h1>Spirituelle Reisen finden</h1>
-      <p class="muted">Alle Angebote sind auf Deutsch begleitet. Du fragst direkt beim Anbieter an – kostenlos und unverbindlich.</p>
+      <p class="muted">Bei jeder Reise steht, in welcher Sprache sie begleitet wird. Du fragst direkt beim Anbieter an – kostenlos und unverbindlich.</p>
       <form class="filters" id="filter" aria-label="Reisen filtern">
         <label>Art<select name="art"><option value="">Alle</option>{arten.map((a) => <option>{a}</option>)}</select></label>
         <label>Ziel<select name="ziel"><option value="">Alle</option>{ziele.map((z) => <option>{z}</option>)}</select></label>

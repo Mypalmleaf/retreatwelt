@@ -2,7 +2,7 @@
 export const site = {
   name: 'Retreatwelt',
   domain: 'retreatwelt.de',
-  claim: 'Spirituelle Reisen und Retreats – auf Deutsch begleitet',
+  claim: 'Spirituelle Reisen und Retreats – ausgewählt und ehrlich beschrieben',
   provision: 12, // Prozent vom Reisepreis, nur bei Buchung
   betreiber: {
     firma: 'Svaha UG (haftungsbeschränkt)',

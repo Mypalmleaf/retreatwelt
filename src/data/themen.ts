@@ -8,11 +8,11 @@ export type Thema = {
 export const themen: Thema[] = [
   {
     slug: 'pilgerreisen',
-    titel: 'Pilgerreisen auf Deutsch begleitet',
+    titel: 'Begleitete Pilgerreisen',
     h1: 'Pilgerreisen',
-    description: 'Spirituelle Pilgerreisen mit deutschsprachiger Begleitung: feste Termine, klare Preise, direkt beim Veranstalter unverbindlich anfragen.',
+    description: 'Begleitete spirituelle Pilgerreisen: feste Termine, klare Preise, die Begleitsprache bei jeder Reise angegeben, direkt beim Veranstalter unverbindlich anfragen.',
     intro: [
-      'Eine Pilgerreise ist mehr als Sightseeing: Du besuchst Orte, die Menschen seit Jahrhunderten als heilig verehren, und nimmst dir Zeit für das, was sie in dir auslösen. Hier findest du Pilgerreisen, die auf Deutsch begleitet werden, mit festen Terminen und klar beschriebenen Leistungen.',
+      'Eine Pilgerreise ist mehr als Sightseeing: Du besuchst Orte, die Menschen seit Jahrhunderten als heilig verehren, und nimmst dir Zeit für das, was sie in dir auslösen. Hier findest du begleitete Pilgerreisen mit festen Terminen und klar beschriebenen Leistungen. Bei jeder Reise steht, in welcher Sprache sie begleitet wird.',
       'Du fragst kostenlos und unverbindlich direkt beim Veranstalter an. Er ist dein Vertragspartner; wir stellen nur den Kontakt her.',
     ],
     filter: { art: 'Pilgerreise' },
@@ -22,10 +22,10 @@ export const themen: Thema[] = [
     slug: 'indien',
     titel: 'Spirituelle Reisen nach Indien',
     h1: 'Spirituelle Reisen nach Indien',
-    description: 'Spirituelle Reisen und Pilgerreisen nach Indien mit deutschsprachiger Begleitung: Tempel in Südindien, feste Termine, unverbindlich anfragen.',
+    description: 'Spirituelle Reisen und Pilgerreisen nach Indien: Tempel in Südindien, Ayurveda in Kerala, feste Termine, unverbindlich anfragen.',
     intro: [
       'Indien ist für viele das Land der spirituellen Sehnsucht, und zugleich überwältigend laut, voll und anders. Eine begleitete Reise nimmt dir Organisation und Sprache ab, damit du dich auf die Orte einlassen kannst.',
-      'Hier findest du Reisen nach Indien mit deutschsprachiger Begleitung, vor allem zu den großen Tempeln Südindiens. Du fragst kostenlos und unverbindlich direkt beim Veranstalter an.',
+      'Hier findest du begleitete Reisen nach Indien, vor allem zu den großen Tempeln Südindiens, und ein Ayurveda-Retreat in Kerala. Bei jeder Reise steht, in welcher Sprache sie begleitet wird. Du fragst kostenlos und unverbindlich direkt beim Veranstalter an.',
     ],
     filter: { ziel: 'Indien' },
     ratgeber: ['pilgerreise-indien', 'fuenf-elemente-tempel-suedindien', 'navagraha-tempel-kumbakonam', 'tiruvannamalai-arunachala'],
