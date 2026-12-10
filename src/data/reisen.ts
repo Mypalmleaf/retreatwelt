@@ -37,8 +37,7 @@ const keineLesung =
   'Das ist eine begleitete Pilgerreise – Reisen, Tempel, Rituale. Eine Palmblattlesung ist nicht Teil der Reise und kann getrennt gebucht werden.';
 
 const bedingungenMpl = [
-  'Eine Anzahlung von 500 € sichert deinen Platz, der Rest ist 30 Tage vor Beginn fällig.',
-  'Absage 30 Tage oder früher vor Beginn: Du bekommst alles zurück, auch die Anzahlung. Innerhalb von 30 Tagen wird die Anzahlung einbehalten.',
+  'Du fragst unverbindlich an, jetzt ist keine Zahlung fällig. Buchungs-, Zahlungs- und Stornobedingungen bekommst du schriftlich, bevor du verbindlich buchst.',
   'Die Reise findet in jedem Fall statt – keine Absage wegen zu weniger Anmeldungen.',
   'Buchungsschluss: 10. Januar 2027 (wegen des Visums).',
 ];

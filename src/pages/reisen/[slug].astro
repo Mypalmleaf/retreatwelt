@@ -48,7 +48,9 @@ const { r } = Astro.props as { r: Reise };
 
       <h2>Buchung und Storno</h2>
       <ul>{r.bedingungen.map((b) => <li>{b}</li>)}</ul>
-      <p class="muted small">Es gelten die Reisebedingungen des Veranstalters. {site.name} vermittelt nur den Kontakt und ist nicht Vertragspartner der Reise.</p>
+      {r.anbieter.eigenesAngebot
+        ? <p class="muted small">Veranstalter dieser Reise ist die {site.betreiber.firma} (Marke {r.anbieter.name}). Es gelten ihre Reisebedingungen.</p>
+        : <p class="muted small">Es gelten die Reisebedingungen des Veranstalters. {site.name} vermittelt nur den Kontakt und ist nicht Vertragspartner der Reise.</p>}
 
       <h2>Über den Anbieter</h2>
       <p>{r.anbieter.ueber}</p>
