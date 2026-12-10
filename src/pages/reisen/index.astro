@@ -36,14 +36,14 @@ const mName = (m: string) => new Date(m + '-15').toLocaleDateString('de-DE', { m
         {reisen.map((r) => <Card r={r} />)}
         <div class="mehr">
           <h2>Nichts Passendes dabei?</h2>
-          <p>Sag uns, was du suchst – Stephan schlägt dir persönlich passende Reisen vor, ehrlich, auch wenn es nicht bei uns ist.</p>
+          <p>Sag uns, was du suchst – wir schlagen dir innerhalb von 24 Stunden passende Reisen vor, ehrlich, auch wenn es nicht bei uns ist.</p>
           <a class="btn secondary" href="#empfehlung">Empfehlung bekommen</a>
         </div>
       </div>
       <section class="empf" id="empfehlung" aria-labelledby="empf-h">
         <h2 id="empf-h">Sag uns, was du suchst</h2>
-        <p class="muted">Wir schlagen dir passende Reisen vor – persönlich, per E-Mail, meist innerhalb von 2 Werktagen. Kostenlos und unverbindlich.</p>
-        <form class="form" data-formular="empfehlung" data-endpoint={site.endpoints.anfrage} data-mail={site.betreiber.email} data-subject="Ich suche eine Reise" data-ok="Danke! Wir melden uns mit Vorschlägen per E-Mail.">
+        <p class="muted">Wir schlagen dir innerhalb von 24 Stunden passende Reisen vor – persönlich, per E-Mail. Kostenlos und unverbindlich.</p>
+        <form class="form" data-formular="empfehlung" data-endpoint={site.endpoints.anfrage} data-mail={site.betreiber.email} data-subject="Ich suche eine Reise" data-ok="Danke! Du bekommst innerhalb von 24 Stunden Vorschläge per E-Mail.">
           <div class="row">
             <label>Vorname<input name="vorname" autocomplete="given-name" required /></label>
             <label>E-Mail-Adresse<input type="email" name="email" autocomplete="email" required /></label>
