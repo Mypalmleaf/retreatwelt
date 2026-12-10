@@ -12,7 +12,7 @@ export const site = {
     vertreten: 'Stephan Oesterreicher (Geschäftsführer)',
     register: 'Amtsgericht Stuttgart, HRB 808874',
     ustid: '', // noch keine USt-IdNr. (Stand 10.12.2026)
-    email: 'info@svaha-digital.de', // bis hallo@retreatwelt.de eingerichtet ist
+    email: 'hallo@retreatwelt.de', // Porkbun-Weiterleitung → info@svaha-digital.de
   },
   // n8n-Webhooks. Leer = Testmodus: Formulare werden nicht verschickt.
   endpoints: {
