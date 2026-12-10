@@ -24,6 +24,20 @@ export type Reise = {
   bedingungen: string[];
   anbieter: Anbieter;
   hinweis?: string;
+  buchung: Buchung;
+};
+
+// Buchungsmodus je Reise (Expertenrat 10.12.2026, 02-ux-booking.md):
+// anfrage = unverbindlich; buchen_ohne_vorkasse = verbindlich, Zahlung erst nach Reiseende;
+// buchen_und_bezahlen = nur Partner mit Sicherungsschein + Stripe Connect (Direct Charge).
+export type Buchungsmodus = 'anfrage' | 'buchen_ohne_vorkasse' | 'buchen_und_bezahlen';
+export type Buchung = {
+  modus: Buchungsmodus;
+  buchungsschluss?: string;
+  anzahlungProzent?: number;
+  restzahlungTageVorher?: number;
+  stripeAccount?: string;
+  sicherungsscheinUrl?: string;
 };
 
 const mpl: Anbieter = {
@@ -35,6 +49,9 @@ const mpl: Anbieter = {
 
 const keineLesung =
   'Das ist eine begleitete Pilgerreise – Reisen, Tempel, Rituale. Eine Palmblattlesung ist nicht Teil der Reise und kann getrennt gebucht werden.';
+
+// Eigene Reisen: ohne Kundengeldabsicherung keine Zahlung vor Reiseende (§ 651t BGB, Stephan 10.12.).
+const buchungMpl: Buchung = { modus: 'buchen_ohne_vorkasse', buchungsschluss: '2027-01-10' };
 
 const bedingungenMpl = [
   'Du fragst unverbindlich an, jetzt ist keine Zahlung fällig. Buchungs-, Zahlungs- und Stornobedingungen bekommst du schriftlich, bevor du verbindlich buchst.',
@@ -116,7 +133,7 @@ export const reisen: Reise[] = [
     dauerTage: 13,
     gruppeMax: 12,
     sprachen: ['Deutsch', 'Englisch'],
-    bilder: ['01-temples26009', '05-temples26030', '02-temples26008', '07-best067', '04-homa006', '06-temples26003', '13-temples26038', '08-best091'],
+    bilder: ['reise/gruppe-tempelhof-girlanden', 'reise/gruppe-auroville', 'reise/gruppe-archana-mit-priester', 'reise/gruppe-feuerzeremonie', 'reise/gruppe-schrein-namaste', '01-temples26009', '05-temples26030', '06-temples26003'],
     beschreibung: [
       'Seit Jahren reist Stephan zu den Tempeln Tamil Nadus – erst für sich selbst, dann mit kleinen Gruppen. Und immer wieder erlebt er dasselbe: Nach ein paar Tagen in diesen alten Steinheiligtümern werden die Menschen langsamer, atmen anders und fahren mit einer stillen Klarheit nach Hause.',
       'Diese Reise verbindet die zwei Pilgerwege, die den Menschen in Südindien selbst am meisten bedeuten. Zuerst die fünf Shiva-Tempel, die je ein Element der Schöpfung verkörpern – Luft, Erde, Feuer, Raum und Wasser. Danach die neun Tempel rund um Kumbakonam, je einer für eine der Planetenkräfte der vedischen Astrologie.',
@@ -133,6 +150,7 @@ export const reisen: Reise[] = [
     bedingungen: bedingungenMpl,
     anbieter: mpl,
     hinweis: keineLesung,
+    buchung: buchungMpl,
   },
   {
     slug: 'suedindien-5-elemente-tempel',
@@ -144,7 +162,7 @@ export const reisen: Reise[] = [
     dauerTage: 8,
     gruppeMax: 12,
     sprachen: ['Deutsch', 'Englisch'],
-    bilder: ['02-temples26008', '01-temples26009', '06-temples26003', '15-temples26004', '07-best067', '04-homa006', '08-best091'],
+    bilder: ['reise/gruppe-vor-gopuram', 'reise/gruppe-archana-mit-priester', 'reise/gruppe-feuerzeremonie', 'reise/gruppe-tempelhof-girlanden', 'reise/gruppe-schrein-namaste', '02-temples26008', '06-temples26003'],
     beschreibung: [
       'Fünf große Shiva-Tempel verkörpern je ein Element der Schöpfung: die Luft in Srikalahasti, die Erde in Kanchipuram, das Feuer in Tiruvannamalai, den Raum in Chidambaram und das Wasser in Thiruvanaikaval bei Trichy.',
       'An jedem Tempel feiert die Gruppe mit den Priestern eine Archana – ein traditionelles Opferritual – und nimmt sich Zeit, einfach da zu sein. In Tiruvannamalai sitzt ihr in der Stille des Ashrams von Ramana Maharshi und geht den Girivalam um den heiligen Berg Arunachala.',
@@ -156,6 +174,7 @@ export const reisen: Reise[] = [
     bedingungen: bedingungenMpl,
     anbieter: mpl,
     hinweis: keineLesung,
+    buchung: buchungMpl,
   },
   {
     slug: 'navagraha-planetentempel-tamil-nadu',
@@ -167,7 +186,7 @@ export const reisen: Reise[] = [
     dauerTage: 7,
     gruppeMax: 12,
     sprachen: ['Deutsch', 'Englisch'],
-    bilder: ['05-temples26030', '13-temples26038', '07-best067', '12-homa007', '16-web009', '03-best033'],
+    bilder: ['reise/gruppe-auroville', 'reise/gruppe-tempel-abend', 'reise/gruppe-einfuehrung-innen', '05-temples26030', '13-temples26038', '12-homa007'],
     beschreibung: [
       'Rund um die alte Tempelstadt Kumbakonam liegen neun Tempel, je einer für die Navagraha – Sonne, Mond, Mars, Merkur, Jupiter, Venus, Saturn, Rahu und Ketu. Alle neun zu besuchen ist ein jahrhundertealter Pilgerweg.',
       'Jeden Tag gibt es eine kurze, bodenständige Einführung in die Planeten des Tages, und du bekommst ein persönliches Gespräch. Den Abschluss feiert die Gruppe in Pondicherry und Auroville.',
@@ -179,6 +198,7 @@ export const reisen: Reise[] = [
     bedingungen: bedingungenMpl,
     anbieter: mpl,
     hinweis: keineLesung,
+    buchung: buchungMpl,
   },
   {
     slug: 'ayurveda-retreat-kerala-panchakarma',
@@ -270,3 +290,19 @@ export const euro = (n: number) => n.toLocaleString('de-DE') + ' €';
 export const datum = (iso: string) =>
   new Date(iso + 'T12:00:00').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
 export const monate = (r: Reise) => [...new Set(r.termine.map((t) => t.von.slice(0, 7)))];
+
+// Kartenbild: echte Reisefotos haben eine 800-px-Fassung.
+export const klein = (b: string) => (b.startsWith('reise/') ? `${b}-800` : b);
+export const zeitraum = (t: Termin) => {
+  const a = new Date(t.von + 'T12:00:00'), b = new Date(t.bis + 'T12:00:00');
+  const m = (d: Date) => d.toLocaleDateString('de-DE', { month: 'long' });
+  return a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()
+    ? `${a.getDate()}.–${b.getDate()}. ${m(b)} ${b.getFullYear()}`
+    : `${a.getDate()}. ${m(a)} – ${b.getDate()}. ${m(b)} ${b.getFullYear()}`;
+};
+export const wochentag = (iso: string) =>
+  new Date(iso + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+
+// Regel: In Reiseangeboten nur echte Fotos – KI-Bilder (img/atmo/) brechen den Build ab.
+for (const r of reisen) for (const b of r.bilder)
+  if (b.startsWith('atmo/')) throw new Error(`KI-Bild in Reise "${r.slug}": ${b} – in Reiseangeboten sind nur echte Fotos erlaubt.`);

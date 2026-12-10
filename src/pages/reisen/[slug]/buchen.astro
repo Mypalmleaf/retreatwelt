@@ -1,0 +1,215 @@
+---
+// Buchungsstrecke (2 Schritte). Wird nur gebaut, wenn PUBLIC_BUCHUNG=1 (siehe site.ts).
+import Base from '../../../layouts/Base.astro';
+import { reisen, type Reise, euro, wochentag } from '../../../data/reisen';
+import { site } from '../../../data/site';
+export function getStaticPaths() {
+  if (!site.buchungAktiv) return [];
+  return reisen.filter((r) => r.buchung.modus !== 'anfrage').map((r) => ({ params: { slug: r.slug }, props: { r } }));
+}
+const { r } = Astro.props as { r: Reise };
+const modus = r.buchung.modus;
+const veranstalter = r.anbieter.eigenesAngebot
+  ? `${site.betreiber.firma}, Marke ${r.anbieter.name}, ${site.betreiber.strasse}, ${site.betreiber.ort}`
+  : r.anbieter.name;
+const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark', 'Frankreich', 'Italien', 'Liechtenstein', 'Luxemburg', 'Niederlande', 'Polen', 'Spanien', 'Tschechien', 'Anderes Land'];
+---
+<Base title={`Buchen: ${r.titel}`} noindex>
+  <section class="wrap buchen">
+    {!site.endpoints.buchung && <p class="note test">Vorschau / Testmodus: Es wird nichts gebucht und nichts gesendet.</p>}
+
+    <div class="strip" data-reise={JSON.stringify({ slug: r.slug, titel: r.titel, termine: r.termine, anbieter: r.anbieter.name, modus })}>
+      <p><strong>{r.titel}</strong><br /><span class="strip-sel muted">–</span> · <strong class="strip-sum">–</strong></p>
+      <a href={`/reisen/${r.slug}/#buchen`}>ändern</a>
+    </div>
+
+    <form class="form schritt" id="s1" novalidate>
+      <p class="eyebrow">Schritt 1 von 2 – dauert etwa 2 Minuten</p>
+      <h1>Wer reist mit?</h1>
+
+      <fieldset class="block">
+        <legend>Du <span class="hint">(bekommst Bestätigung und Rechnung)</span></legend>
+        <div class="row">
+          <label>Vorname<input name="vorname" autocomplete="given-name" required /></label>
+          <label>Nachname<input name="nachname" autocomplete="family-name" required /></label>
+        </div>
+        <p class="hint">Bitte genau wie im Reisepass – das brauchen wir für Hotels und Visum.</p>
+        <label>E-Mail-Adresse<input type="email" name="email" autocomplete="email" required /><span class="hint">Hierhin schicken wir deine Buchungsbestätigung.</span></label>
+        <label>Telefon (am besten Handy)<input type="tel" name="telefon" autocomplete="tel" required /><span class="hint">Nur für Rückfragen und Notfälle während der Reise.</span></label>
+        <label>Straße und Hausnummer<input name="strasse" autocomplete="address-line1" required /></label>
+        <div class="row plz">
+          <label>PLZ<input name="plz" autocomplete="postal-code" inputmode="numeric" required /></label>
+          <label>Ort<input name="ort" autocomplete="address-level2" required /></label>
+        </div>
+        <label>Land<select name="land" autocomplete="country-name">{laender.map((l) => <option>{l}</option>)}</select></label>
+      </fieldset>
+
+      <div class="mitreisende"></div>
+
+      <details class="block">
+        <summary>Möchtest du uns noch etwas sagen? (optional)</summary>
+        <label>Besondere Wünsche zur Verpflegung oder Fragen<textarea name="nachricht" placeholder="Zum Beispiel: Ich esse kein Gluten."></textarea></label>
+      </details>
+
+      <p class="fehler note" role="alert" hidden></p>
+      <button class="btn block" type="submit">Weiter zur Übersicht</button>
+      <p class="hint center">Du kannst im nächsten Schritt alles noch einmal prüfen. Noch ist nichts gebucht.</p>
+    </form>
+
+    <form class="form schritt" id="s2" hidden>
+      <p class="eyebrow">Schritt 2 von 2</p>
+      <h1>Bitte prüfe deine Buchung</h1>
+
+      <div class="pruef">
+        <div class="pk"><h2>Deine Reise</h2><a href={`/reisen/${r.slug}/#buchen`}>ändern</a></div>
+        <p><strong>{r.titel}</strong><br /><span class="p-termin"></span> · {r.dauerTage} Tage · {r.region}, {r.ziel}<br /><span class="muted">Veranstalter: {veranstalter}</span></p>
+        <p class="small"><strong>Inklusive:</strong> {r.inklusive.join(' · ')}</p>
+        <p class="small"><strong>Nicht inklusive:</strong> {r.exklusive.join(' · ')}</p>
+
+        <div class="pk"><h2>Reisende</h2><button type="button" class="linkbtn zurueck">ändern</button></div>
+        <p class="p-reisende"></p>
+
+        <div class="pk"><h2>Kontakt</h2><button type="button" class="linkbtn zurueck">ändern</button></div>
+        <p class="p-kontakt"></p>
+
+        <h2>Preis</h2>
+        <div class="preis-tab"><span class="p-zeile"></span><span class="p-zeile-sum"></span></div>
+        <div class="preis-tab gesamt"><strong>Gesamtpreis</strong><strong class="p-sum"></strong></div>
+        <p class="hint">Reisepreis inkl. aller Steuern und Gebühren.</p>
+
+        <h2>Zahlung</h2>
+        {modus === 'buchen_ohne_vorkasse'
+          ? <p><strong>Keine Anzahlung.</strong> Du bekommst nach der Reise eine Rechnung per E-Mail und zahlst sie innerhalb von 14 Tagen per Überweisung.</p>
+          : <p>Anzahlung jetzt: <strong class="p-anz"></strong> ({r.buchung.anzahlungProzent ?? 20} %). Den Rest zahlst du bis {r.buchung.restzahlungTageVorher ?? 30} Tage vor Reisebeginn. Du zahlst sicher über Stripe (Karte, SEPA-Lastschrift, Apple Pay, Google Pay). {r.buchung.sicherungsscheinUrl && <a href={r.buchung.sicherungsscheinUrl}>Sicherungsschein ansehen</a>}</p>}
+
+        <h2>Wenn du nicht reisen kannst</h2>
+        <p>Du kannst jederzeit vor Reisebeginn zurücktreten. Dann gelten die Stornobedingungen des Veranstalters (<a href="#" class="entwurf">Reisebedingungen</a>). Ein 14-tägiges Widerrufsrecht gibt es bei Pauschalreisen nicht. Wir empfehlen eine Reiserücktrittsversicherung.</p>
+        <p class="note">ENTWURF – vor dem Freischalten nötig: Stornostaffel, Reisebedingungen und Formblatt zur Pauschalreise.</p>
+      </div>
+
+      <label class="check"><input type="checkbox" name="agb" required /> <span>Ich habe das <a href="#" class="entwurf">Formblatt zur Pauschalreise</a> erhalten und akzeptiere die <a href="#" class="entwurf">Reisebedingungen</a> des Veranstalters.</span></label>
+      <p class="fehler note" role="alert" hidden></p>
+      <button class="btn block buchen-btn" type="submit">Zahlungspflichtig buchen</button>
+      <p class="center unter">{modus === 'buchen_ohne_vorkasse' ? 'Bezahlt wird erst nach der Reise.' : 'Danach kannst du die Anzahlung bezahlen.'}</p>
+      <p class="hint">Mit deiner Buchung gibst du ein verbindliches Angebot ab. Der Vertrag kommt mit der Buchungsbestätigung zustande, die du per E-Mail bekommst. Hinweise zum Datenschutz: <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+      <button type="button" class="linkbtn zurueck">← Zurück zu deinen Angaben</button>
+    </form>
+
+    <p class="kontakt small muted">Fragen? <a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a>{site.telefon && <> · <a href={`tel:${site.telefon.replace(/\s/g, '')}`}>{site.telefon}</a></>}</p>
+  </section>
+</Base>
+
+<script define:vars={{ endpoint: site.endpoints.buchung, anzProzent: r.buchung.anzahlungProzent ?? 20 }}>
+  const eur = (n) => n.toLocaleString('de-DE') + ' €';
+  const dt = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+  const strip = document.querySelector('.strip');
+  const R = JSON.parse(strip.dataset.reise);
+  const q = new URLSearchParams(location.search);
+  const t = R.termine.find((x) => x.von === q.get('termin')) || R.termine[0];
+  const p = Math.min(4, Math.max(1, parseInt(q.get('p') || '1', 10) || 1));
+  const zimmer = q.get('zimmer') || (p === 1 ? 'ez' : 'dz');
+  const einzel = zimmer === 'ez' && t.preisEZ ? t.preisEZ : t.preisDZ;
+  const sum = einzel * p;
+  const zText = { ez: p === 1 ? 'Einzelzimmer' : `${p} Einzelzimmer`, dz: p === 2 ? '1 Doppelzimmer' : 'Doppelzimmer', 'dz-teilen': 'Doppelzimmer teilen' }[zimmer] || 'Doppelzimmer';
+  const sel = `${dt(t.von)} – ${dt(t.bis)} · ${p} ${p === 1 ? 'Person' : 'Personen'}, ${zText}`;
+  strip.querySelector('.strip-sel').textContent = sel;
+  strip.querySelector('.strip-sum').textContent = eur(sum);
+
+  const key = 'rw-buchung-' + R.slug;
+  const s1 = document.getElementById('s1'), s2 = document.getElementById('s2');
+  // Mitreisende: nur Vor- und Nachname
+  const mr = s1.querySelector('.mitreisende');
+  for (let i = 2; i <= p; i++) {
+    mr.insertAdjacentHTML('beforeend', `<fieldset class="block"><legend>Person ${i}</legend><div class="row"><label>Vorname<input name="vorname${i}" required /></label><label>Nachname<input name="nachname${i}" required /></label></div><p class="hint">Bitte genau wie im Reisepass.</p></fieldset>`);
+  }
+  // Eingaben merken, damit "Zurück" nichts verliert
+  try { const alt = JSON.parse(sessionStorage.getItem(key) || '{}'); for (const [k, v] of Object.entries(alt)) { const el = s1.elements.namedItem(k); if (el && 'value' in el) el.value = v; } } catch {}
+  s1.addEventListener('input', () => sessionStorage.setItem(key, JSON.stringify(Object.fromEntries(new FormData(s1)))));
+
+  // Fehler im Klartext neben dem Feld, geprüft beim Verlassen
+  function pruefe(el) {
+    let msg = '';
+    if (el.required && !el.value.trim()) msg = 'Bitte ausfüllen.';
+    else if (el.type === 'email' && el.value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value)) msg = 'Bitte prüfe die E-Mail-Adresse (z. B. name@beispiel.de).';
+    let m = el.parentElement.querySelector('.feld-fehler');
+    if (msg) { if (!m) { m = document.createElement('span'); m.className = 'feld-fehler'; el.insertAdjacentElement('afterend', m); } m.textContent = msg; el.setAttribute('aria-invalid', 'true'); }
+    else { m?.remove(); el.removeAttribute('aria-invalid'); }
+    return !msg;
+  }
+  s1.addEventListener('focusout', (e) => { if (e.target.matches('input[required]')) pruefe(e.target); });
+
+  let daten = {};
+  s1.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const felder = [...s1.querySelectorAll('input[required]')];
+    const ok = felder.map(pruefe).every(Boolean);
+    const f = s1.querySelector('.fehler');
+    if (!ok) { f.hidden = false; f.textContent = 'Bitte prüfe die markierten Felder.'; s1.querySelector('[aria-invalid]')?.focus(); return; }
+    f.hidden = true;
+    daten = Object.fromEntries(new FormData(s1));
+    const namen = [`${daten.vorname} ${daten.nachname} (du)`];
+    for (let i = 2; i <= p; i++) namen.push(`${daten['vorname' + i]} ${daten['nachname' + i]}`);
+    s2.querySelector('.p-termin').textContent = `${dt(t.von)} – ${dt(t.bis)}`;
+    s2.querySelector('.p-reisende').textContent = `${namen.join(' · ')} — Zimmer: ${zText}`;
+    s2.querySelector('.p-kontakt').textContent = `${daten.email} · ${daten.telefon} · ${daten.strasse}, ${daten.plz} ${daten.ort}, ${daten.land}`;
+    s2.querySelector('.p-zeile').textContent = `${p} × ${zText.includes('Einzel') ? 'Einzelzimmer' : 'Doppelzimmer'} à ${eur(einzel)}`;
+    s2.querySelector('.p-zeile-sum').textContent = eur(sum);
+    s2.querySelector('.p-sum').textContent = eur(sum);
+    const anz = s2.querySelector('.p-anz'); if (anz) anz.textContent = eur(Math.round(sum * anzProzent / 100));
+    s1.hidden = true; s2.hidden = false; window.scrollTo(0, 0); s2.querySelector('h1').focus?.();
+  });
+  document.querySelectorAll('.zurueck').forEach((b) => b.addEventListener('click', () => { s2.hidden = true; s1.hidden = false; window.scrollTo(0, 0); }));
+  document.querySelectorAll('.entwurf').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); alert('Entwurf: Dieses Dokument wird vor dem Freischalten ergänzt.'); }));
+
+  // Idempotenz: eine Kennung pro Formular-Sitzung gegen Doppelbuchungen
+  const idem = sessionStorage.getItem(key + '-id') || (crypto.randomUUID?.() || String(Date.now()));
+  sessionStorage.setItem(key + '-id', idem);
+
+  s2.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = s2.querySelector('.fehler');
+    if (!s2.elements.namedItem('agb').checked) { f.hidden = false; f.textContent = 'Bitte bestätige, dass du Formblatt und Reisebedingungen erhalten hast.'; return; }
+    f.hidden = true;
+    const btn = s2.querySelector('.buchen-btn'); btn.disabled = true; btn.textContent = 'Wird gebucht …';
+    const payload = { ...daten, formular: 'buchung', modus: R.modus, reise: R.slug, anbieter: R.anbieter, termin: t.von, personen: p, zimmer, preisAnzeige: sum, idempotenz: idem, seite: location.pathname };
+    try {
+      let nr = 'TEST-' + idem.slice(0, 6).toUpperCase(), checkoutUrl = '';
+      if (endpoint) {
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error(String(res.status));
+        const j = await res.json(); nr = j.buchungsnr; checkoutUrl = j.checkoutUrl || '';
+      }
+      sessionStorage.setItem('rw-danke', JSON.stringify({ nr, vorname: daten.vorname, titel: R.titel, termin: `${dt(t.von)} – ${dt(t.bis)}`, personen: p, sum: eur(sum), modus: R.modus, checkoutUrl, anbieter: R.anbieter, test: !endpoint }));
+      sessionStorage.removeItem(key);
+      location.href = '/buchung/danke/?nr=' + encodeURIComponent(nr);
+    } catch {
+      f.hidden = false; f.textContent = 'Das hat leider nicht geklappt – es wurde nichts gebucht. Bitte versuch es noch einmal oder schreib uns.';
+      btn.disabled = false; btn.textContent = 'Zahlungspflichtig buchen';
+    }
+  });
+</script>
+
+<style>
+  .buchen { max-width: 720px; padding-block: 32px 64px; }
+  .test { margin-bottom: 20px; }
+  .strip { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 20px; margin-bottom: 28px; }
+  .strip p { margin: 0; }
+  .schritt h1 { font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.4rem); }
+  .block { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; display: grid; gap: 14px; margin: 0; }
+  .block legend { font: 600 1.2rem var(--serif); float: left; width: 100%; margin-bottom: 4px; }
+  .block summary { cursor: pointer; font-weight: 600; color: var(--teal); min-height: 32px; }
+  .mitreisende { display: grid; gap: 16px; }
+  .plz { grid-template-columns: 30% 1fr !important; }
+  .feld-fehler { color: #A3261B; font-weight: 600; font-size: var(--fs-small); }
+  [aria-invalid] { border-color: #A3261B !important; }
+  .fehler { background: #FBEAE7; border-left-color: #A3261B; }
+  .center { text-align: center; }
+  .pruef { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 6px 22px 16px; }
+  .pruef h2 { font-size: 1.15rem; margin: 1.2em 0 .4em; }
+  .pk { display: flex; justify-content: space-between; align-items: baseline; }
+  .linkbtn { background: none; border: 0; padding: 8px 0; color: var(--teal); font: 600 1rem var(--sans); text-decoration: underline; cursor: pointer; }
+  .preis-tab { display: flex; justify-content: space-between; gap: 12px; }
+  .gesamt { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; font-size: 1.15rem; }
+  .unter { font-weight: 600; color: var(--teal); margin: -4px 0 0; }
+  .kontakt { text-align: center; margin-top: 28px; }
+</style>

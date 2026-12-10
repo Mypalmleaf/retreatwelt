@@ -4,6 +4,8 @@ title: "Schweigeretreat in Deutschland: Ablauf, Regeln, Kosten – und für wen 
 description: "Schweigeretreat in Deutschland: typischer Tagesablauf, Regeln wie Handyabgabe, echte Preisbeispiele von Spende bis rund 1.160 € und für wen es passt."
 datum: "2026-12-10"
 lesezeit: 7
+bild: "atmo/thema-stille"
+bildAlt: "Stilles Meditationszimmer mit Sitzkissen (Symbolbild, KI-generiert)"
 reihenfolge: 5
 reisenArt: "Meditation & Stille"
 quellen:

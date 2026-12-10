@@ -15,7 +15,14 @@ export const site = {
     email: 'hallo@retreatwelt.de', // Porkbun-Weiterleitung → info@svaha-digital.de
   },
   // n8n-Webhook auf dem Svaha-Server (Workflow rwFormular). Leer = Mailprogramm-Ersatz.
+  telefon: '', // TODO Stephan: Telefonnummer für Rückfragen (Expertenrat: Pflicht für Vertrauen)
+  // Direktbuchung: nur sichtbar, wenn beim Build PUBLIC_BUCHUNG=1 gesetzt ist (lokale Vorschau).
+  // Live bleibt es beim Anfrage-Modus, bis Stephan Stornobedingungen, Reisebedingungen, Formblatt
+  // und Rechnungsablauf freigegeben hat.
+  buchungAktiv: import.meta.env.PUBLIC_BUCHUNG === '1',
   endpoints: {
+    buchung: '', // leer = Testmodus: nichts wird gesendet
+
     anfrage: 'https://n8n.svaha-digital.de/webhook/retreatwelt-formular',
     anbieter: 'https://n8n.svaha-digital.de/webhook/retreatwelt-formular',
   },

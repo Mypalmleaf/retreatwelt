@@ -1,23 +1,38 @@
 ---
-import { type Reise, preisAb, euro, monate } from '../data/reisen';
+import { type Reise, preisAb, euro, monate, zeitraum, klein } from '../data/reisen';
 interface Props { r: Reise }
 const { r } = Astro.props;
 const naechster = r.termine[0];
-const monat = new Date(naechster.von + 'T12:00:00').toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
 ---
-<a class="card" href={`/reisen/${r.slug}/`}
+<a class="card rcard" href={`/reisen/${r.slug}/`}
    data-arten={r.arten.join('|')} data-ziel={r.ziel} data-monate={monate(r).join('|')} data-preis={preisAb(r)} data-dauer={r.dauerTage}>
-  <img src={`/img/${r.bilder[0]}.jpg`} alt={`${r.titel} – ${r.region}, ${r.ziel}`} loading="lazy" width="800" height="600" />
+  <div class="card-media">
+    <img src={`/img/${klein(r.bilder[0])}.jpg`} alt={`${r.titel} – ${r.region}, ${r.ziel}`} loading="lazy" width="800" height="533" />
+    <span class="chip">{r.arten[0]}</span>
+  </div>
   <div class="card-body">
-    <div class="meta">
-      {r.arten.slice(0, 2).map((a) => <span class="tag">{a}</span>)}
-      {r.anbieter.eigenesAngebot && <span class="tag own" title="Angebot des Portalbetreibers">Eigenes Angebot</span>}
-    </div>
+    <p class="card-date">{zeitraum(naechster)}{r.termine.length > 1 && ' · weitere Termine'}</p>
     <h3>{r.titel}</h3>
-    <div class="meta">
-      <span>{r.ziel} · {r.region}</span><span>{r.dauerTage} Tage</span><span>ab {monat}</span>
-    </div>
-    <p class="muted" style="margin:0;font-size:.95rem">{r.kurz.length > 150 ? r.kurz.slice(0, 147).replace(/\s\S*$/, '') + ' …' : r.kurz}</p>
-    <p class="price">ab {euro(preisAb(r))} <small>p. P. im Doppelzimmer</small></p>
+    <p class="card-facts">{r.dauerTage} Tage · {r.region}, {r.ziel}{r.gruppeMax && ` · max. ${r.gruppeMax} Personen`}</p>
+    <p class="card-by">Veranstalter: {r.anbieter.name}</p>
+  </div>
+  <div class="card-foot">
+    <p class="card-price">ab {euro(preisAb(r))} <small>p. P. im DZ</small></p>
+    <span class="link-arrow" aria-hidden="true">Ansehen</span>
   </div>
 </a>
+
+<style>
+  .card-media { position: relative; }
+  .card-media img { aspect-ratio: 3/2; width: 100%; height: auto; object-fit: cover; background: var(--sand-2); }
+  .chip { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,.92); color: var(--ink); font: 600 .875rem/1 var(--sans); padding: 8px 12px; border-radius: 999px; }
+  .card-body { padding: 20px 22px 4px; display: grid; gap: 6px; }
+  .card-body p { margin: 0; }
+  .card-date { color: var(--gold-ink); font-weight: 600; font-size: .95rem; }
+  .rcard h3 { font-size: 1.3rem; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card-facts { color: var(--ink-2); font-size: 1rem; }
+  .card-by { color: var(--ink-2); font-size: var(--fs-small); }
+  .card-foot { margin-top: auto; padding: 16px 22px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 1px solid var(--line); margin-top: 14px; }
+  .card-price { margin: 0; font: 600 1.35rem var(--serif); }
+  .card-price small { font: 400 .9375rem var(--sans); color: var(--ink-2); }
+</style>

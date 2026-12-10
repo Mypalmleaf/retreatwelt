@@ -4,6 +4,8 @@ title: "Visionssuche: Was dich erwartet, wie sie abläuft und wie du eine gute L
 description: "Visionssuche: Ablauf mit Vorbereitung, vier Fastentagen allein in der Natur und Nachbereitung, Kosten, Rechtslage, Gesundheit und gute Leitung."
 datum: "2026-12-10"
 lesezeit: 8
+bild: "atmo/thema-natur"
+bildAlt: "Mensch auf einem Felsen über einem Nebeltal (Symbolbild, KI-generiert)"
 reihenfolge: 7
 reisenArt: "Natur & Schamanismus"
 quellen:

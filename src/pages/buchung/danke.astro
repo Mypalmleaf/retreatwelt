@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+---
+<Base title="Danke für deine Buchung" noindex>
+  <section class="wrap danke">
+    <div class="ok-head">
+      <span class="haken" aria-hidden="true">✓</span>
+      <h1 id="d-h">Danke – deine Reise ist gebucht!</h1>
+    </div>
+    <p class="note test" id="d-test" hidden>Testmodus: Diese Buchung wurde nicht gesendet.</p>
+    <div class="box">
+      <p>Buchungsnummer <strong id="d-nr">–</strong></p>
+      <p id="d-reise"></p>
+      <p id="d-zahlung"></p>
+      <a class="btn" id="d-pay" hidden>Anzahlung jetzt bezahlen</a>
+    </div>
+    <h2>So geht es weiter</h2>
+    <ol class="next">
+      <li><strong>In wenigen Minuten:</strong> deine Buchungsbestätigung per E-Mail. Nichts da? Schau bitte im Spam-Ordner nach oder schreib uns.</li>
+      <li><strong>In den nächsten 2 Werktagen:</strong> Wir melden uns persönlich bei dir und beantworten deine Fragen.</li>
+      <li><strong>Vor der Reise:</strong> Du bekommst ein kurzes Formular für die Reiseunterlagen und eine Anleitung zum Visum.</li>
+    </ol>
+    <p class="muted">Fragen? <a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a>{site.telefon && <> · <a href={`tel:${site.telefon.replace(/\s/g, '')}`}>{site.telefon}</a></>}</p>
+    <p><a class="link-arrow" href="/reisen/">Weitere Reisen ansehen</a></p>
+  </section>
+</Base>
+
+<script>
+  const d = JSON.parse(sessionStorage.getItem('rw-danke') || 'null');
+  const nr = new URLSearchParams(location.search).get('nr') || '';
+  document.getElementById('d-nr')!.textContent = nr;
+  if (d && d.nr === nr) {
+    document.getElementById('d-h')!.textContent = `Danke, ${d.vorname} – deine Reise ist gebucht!`;
+    document.getElementById('d-reise')!.textContent = `${d.titel} · ${d.termin} · ${d.personen} ${d.personen === 1 ? 'Person' : 'Personen'} · ${d.sum}`;
+    const z = document.getElementById('d-zahlung')!;
+    if (d.modus === 'buchen_ohne_vorkasse') z.innerHTML = '<strong>Du zahlst erst nach der Reise.</strong> Die Rechnung kommt nach deiner Rückkehr per E-Mail.';
+    else if (d.checkoutUrl) { z.textContent = 'Letzter Schritt: Bitte bezahle die Anzahlung. Du kannst auch später bezahlen – der Link steht in deiner Bestätigungs-E-Mail.'; const b = document.getElementById('d-pay') as HTMLAnchorElement; b.href = d.checkoutUrl; b.hidden = false; }
+    document.getElementById('d-test')!.hidden = !d.test;
+  }
+</script>
+
+<style>
+  .danke { max-width: 720px; padding-block: 48px 72px; }
+  .ok-head { display: flex; gap: 16px; align-items: center; }
+  .haken { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border-radius: 50%; background: var(--teal-tint); color: var(--teal); font-size: 1.8rem; font-weight: 700; }
+  .ok-head h1 { margin: 0; font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.4rem); }
+  .test { margin-top: 20px; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px 24px; margin: 28px 0; }
+  .next li { margin-bottom: .7em; }
+</style>

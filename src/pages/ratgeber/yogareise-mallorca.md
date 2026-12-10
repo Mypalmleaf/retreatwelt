@@ -4,6 +4,8 @@ title: "Yogareise nach Mallorca: beste Reisezeit, Regionen, Kosten und worauf du
 description: "Yogareise nach Mallorca: Klimadaten für jeden Monat, die passenden Regionen, echte Preise für eine Yogawoche und worauf du vor der Buchung achten solltest."
 datum: "2026-12-10"
 lesezeit: 7
+bild: "atmo/thema-yoga"
+bildAlt: "Yoga-Plattform zwischen Olivenbäumen am Meer (Symbolbild, KI-generiert)"
 reihenfolge: 6
 reisenArt: "Yoga-Retreat"
 quellen:
