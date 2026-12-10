@@ -48,10 +48,12 @@ Wenn du zum ersten Mal ein Schweigeretreat buchst, stellst du dir vielleicht vor
 
 Grob lassen sich in Deutschland vier Richtungen unterscheiden:
 
-- **Vipassana nach S. N. Goenka:** zehn Tage, sehr strenge Regeln, finanziert ausschließlich über Spenden. In Deutschland finden die Kurse unter anderem im Zentrum Dhamma Dvara in Triebel im sächsischen Vogtland statt.
-- **Zen-Sesshin:** mehrtägige Zen-Retreats mit Sitzmeditation (Zazen), Gehmeditation, Arbeitsmeditation und Vorträgen. Teils nur für Menschen mit Vorerfahrung.
-- **Achtsamkeitsretreats:** etwa im Rahmen von MBSR, mit angeleiteten Meditationen, Bodyscan und achtsamer Bewegung. Teils auch für Einsteigerinnen offen.
-- **Kloster und Kontemplation:** christliche Kontemplation oder einfach ein paar stille Tage im Gästehaus eines Klosters.
+<ul class="fact-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><strong>Vipassana nach S. N. Goenka</strong><span>Zehn Tage, sehr strenge Regeln, finanziert ausschließlich über Spenden. In Deutschland finden die Kurse unter anderem im Zentrum Dhamma Dvara in Triebel im sächsischen Vogtland statt.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></svg></span><strong>Zen-Sesshin</strong><span>Mehrtägige Zen-Retreats mit Sitzmeditation (Zazen), Gehmeditation, Arbeitsmeditation und Vorträgen. Teils nur für Menschen mit Vorerfahrung.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/><path d="M12 22c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/><circle cx="12" cy="6" r="3"/></svg></span><strong>Achtsamkeitsretreats</strong><span>Etwa im Rahmen von MBSR, mit angeleiteten Meditationen, Bodyscan und achtsamer Bewegung. Teils auch für Einsteigerinnen offen.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22h18"/><path d="M5 22V10l7-5 7 5v12"/><path d="M12 2v3"/><path d="M10 22v-5a2 2 0 0 1 4 0v5"/></svg></span><strong>Kloster und Kontemplation</strong><span>Christliche Kontemplation oder einfach ein paar stille Tage im Gästehaus eines Klosters.</span></li>
+</ul>
 
 ## Ein Tag im Schweigen beginnt früh und hat einen festen Takt
 
@@ -73,18 +75,20 @@ Wie streng der Tag getaktet ist, hängt stark vom Format ab. Am genauesten besch
 
 Das ergibt rund zehn Stunden Meditation am Tag. Achtsamkeitsretreats sind meist sanfter. Beim MBSR-Schweigeretreat im Odenwald zum Beispiel wechseln angeleitete Meditationen wie Bodyscan, achtsames Yoga, Sitz- und Gehmeditation mit stillem Sitzen ab. Das Schweigen beginnt nach einer Einführung am ersten Abend und wird am letzten Tag nach dem Frühstück langsam aufgehoben. Bei einer Zen-Sesshin am Benediktushof Holzkirchen gehören Zazen, Gehmeditation, Arbeitsmeditation, Vorträge und Einzelgespräche dazu.
 
-<figure class="fig"><img src="/img/atmo/stille-gehmeditation.jpg" alt="Gehmeditation: langsam, schweigend, ganz bei jedem Schritt" loading="lazy" width="1600" height="1067" /><figcaption>Gehmeditation: langsam, schweigend, ganz bei jedem Schritt · Symbolbild (KI-generiert)</figcaption></figure>
+<figure class="fig"><div class="ki-wrap"><img src="/img/atmo/stille-gehmeditation.jpg" alt="Eine Person geht langsam auf einem geharkten Kiesweg durch einen Klostergarten im Morgenlicht" loading="lazy" width="1600" height="1066" /><span class="ki-tag">Symbolbild (KI)</span></div><figcaption>Gehmeditation: langsam, schweigend, ganz bei jedem Schritt · Symbolbild (KI-generiert)</figcaption></figure>
 
 ## Die Regeln schützen deine Stille, nicht die Disziplin
 
 Die Regeln wirken auf den ersten Blick streng. Sie haben aber einen schlichten Sinn: Jede Unterhaltung, jede Nachricht und jedes Buch zieht dich wieder aus der Erfahrung heraus. Am deutlichsten sind die Regeln wieder beim Vipassana-Kurs formuliert:
 
-- **Edle Stille:** Kein Gespräch mit anderen Teilnehmenden, auch keine Gesten, Zeichen oder Zettel. Mit Lehrperson und Kursbetreuung sprichst du nur, wenn nötig.
-- **Handyabgabe:** Handys und andere elektronische Geräte werden bis zum Kursende abgegeben.
-- **Kein Lesen, kein Schreiben:** Bücher, Schreibzeug und Notizen sind nicht erlaubt.
-- **Trennung:** Männer und Frauen sind getrennt, auch Paare haben während des Kurses keinen Kontakt.
-- **Essen:** einfache vegetarische Mahlzeiten. Ein Abendessen gibt es nicht, Neue bekommen um 17 Uhr Tee mit Milch und Obst. Fasten ist nicht erlaubt.
-- **Bleiben:** Du verpflichtest dich, die vollen zehn Tage zu bleiben.
+<ul class="fact-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="m2 2 20 20"/></svg></span><strong>Edle Stille</strong><span>Kein Gespräch mit anderen Teilnehmenden, auch keine Gesten, Zeichen oder Zettel. Mit Lehrperson und Kursbetreuung sprichst du nur, wenn nötig.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/><path d="m2 2 20 20"/></svg></span><strong>Handyabgabe</strong><span>Handys und andere elektronische Geräte werden bis zum Kursende abgegeben.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="m2 2 20 20"/></svg></span><strong>Kein Lesen, kein Schreiben</strong><span>Bücher, Schreibzeug und Notizen sind nicht erlaubt.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><circle cx="6" cy="8" r="2.5"/><path d="M2 20v-2a4 4 0 0 1 8 0v2"/><circle cx="18" cy="8" r="2.5"/><path d="M14 20v-2a4 4 0 0 1 8 0v2"/></svg></span><strong>Trennung</strong><span>Männer und Frauen sind getrennt, auch Paare haben während des Kurses keinen Kontakt.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span><strong>Essen</strong><span>Einfache vegetarische Mahlzeiten. Ein Abendessen gibt es nicht, Neue bekommen um 17 Uhr Tee mit Milch und Obst. Fasten ist nicht erlaubt.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><strong>Bleiben</strong><span>Du verpflichtest dich, die vollen zehn Tage zu bleiben.</span></li>
+</ul>
 
 Andere Häuser sind weniger streng. Ob du dein Handy abgeben musst oder nur ausschalten sollst, steht nicht immer in der Ausschreibung. Frag einfach nach. Und überleg dir vorher, wer dich im Notfall erreichen soll und wie, damit du innerlich loslassen kannst.
 
@@ -92,12 +96,12 @@ Andere Häuser sind weniger streng. Ob du dein Handy abgeben musst oder nur auss
 
 Bei Schweigeretreats in Deutschland setzt sich der Preis meist aus zwei Teilen zusammen: der Kursgebühr und den Kosten für Unterkunft und Verpflegung, die das Haus oft getrennt abrechnet. Hier echte Beispiele für etwa fünf Nächte:
 
-| Angebot | Kursgebühr | Unterkunft und Verpflegung | Gesamt etwa |
-|---|---|---|---|
-| Vipassana, 10 Tage, Triebel | keine, nur freiwillige Spende | in der Spende enthalten | freiwillig |
-| Zen-Sesshin, Benediktushof, Januar 2027, 5 Nächte | 340 € | 63,50–96,50 € pro Tag (Mehrbett- bis Einzelzimmer, Preise 2027 ab 5 Nächten) | 660–820 € |
-| MBSR-Schweigeretreat, Odenwald, 5 Nächte | 490 € | 489,50 € (DZ) bzw. 589,50 € (EZ) | 980–1.080 € |
-| Schweige-Retreat bei Kassel, Februar 2027, 5 Nächte | 550 € | etwa 112 € (DZ) bzw. 122 € (EZ) pro Tag | 1.110–1.160 € |
+<ul class="fact-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+<li><p class="fact-num">Spende</p><strong>Vipassana, 10 Tage, Triebel</strong><span>Keine Kursgebühr, nur freiwillige Spende. Unterkunft und Verpflegung sind darin enthalten.</span></li>
+<li><p class="fact-num">660–820 €</p><strong>Zen-Sesshin, Benediktushof, Januar 2027, 5 Nächte</strong><span>Kursgebühr 340 €, dazu 63,50–96,50 € pro Tag für Unterkunft und Verpflegung (Mehrbett- bis Einzelzimmer, Preise 2027 ab 5 Nächten)</span></li>
+<li><p class="fact-num">980–1.080 €</p><strong>MBSR-Schweigeretreat, Odenwald, 5 Nächte</strong><span>Kursgebühr 490 €, dazu 489,50 € (DZ) bzw. 589,50 € (EZ) für Unterkunft und Verpflegung</span></li>
+<li><p class="fact-num">1.110–1.160 €</p><strong>Schweige-Retreat bei Kassel, Februar 2027, 5 Nächte</strong><span>Kursgebühr 550 €, dazu etwa 112 € (DZ) bzw. 122 € (EZ) pro Tag für Unterkunft und Verpflegung</span></li>
+</ul>
 
 Beim Vipassana-Kurs nehmen die Zentren Spenden nur von Menschen an, die schon einen Kurs abgeschlossen haben. Als Neue oder Neuer spendest du also am Ende oder später, so viel du möchtest und kannst.
 
@@ -111,7 +115,7 @@ Nicht jedes Schweigeretreat ist für den Einstieg gedacht. Die Sesshin am Benedi
 
 Wenn du noch nie länger meditiert hast, ist ein Wochenende oder ein Achtsamkeitsretreat mit vielen angeleiteten Einheiten ein guter Anfang. Ein zehntägiger Vipassana-Kurs ist dagegen eine große Herausforderung, auch körperlich. Zehn Stunden Sitzen am Tag spürst du in Rücken und Knien.
 
-<figure class="fig"><img src="/img/atmo/stille-mahlzeit.jpg" alt="Gemeinsam essen, ohne zu reden – einfach, ruhig, ohne Ablenkung" loading="lazy" width="1600" height="1067" /><figcaption>Gemeinsam essen, ohne zu reden – einfach, ruhig, ohne Ablenkung · Symbolbild (KI-generiert)</figcaption></figure>
+<figure class="fig"><div class="ki-wrap"><img src="/img/atmo/stille-mahlzeit.jpg" alt="Ein schlichter Holztisch mit Schalen, Brot, Äpfeln und einer Kerze in einem hellen, weißen Raum" loading="lazy" width="1600" height="1066" /><span class="ki-tag">Symbolbild (KI)</span></div><figcaption>Gemeinsam essen, ohne zu reden – einfach, ruhig, ohne Ablenkung · Symbolbild (KI-generiert)</figcaption></figure>
 
 ## Wann ein Schweigeretreat gerade nicht passt
 
@@ -130,13 +134,15 @@ Ein guter Veranstalter fragt das ohnehin ab und bietet ein Vorgespräch an. Wora
 
 ## So bereitest du dich gut vor
 
+<figure class="fig"><img src="/img/frei/meditation-kissen-kerzen.jpg" alt="Sitzkissen, eine karierte Decke, ein Teeset und zwei Matten auf einem hellen Holzboden, von oben fotografiert" loading="lazy" width="2400" height="1602" /><figcaption>Bequeme Kleidung in Schichten und eine Decke helfen dir, dich an Raum und Tageszeit anzupassen. · Foto: Pavel Danilyuk / Pexels</figcaption></figure>
+
 - **Übe vorher:** Wenn du ein paar Wochen lang täglich eine kurze Zeit sitzt, weißt du schon, worauf du dich einlässt.
 - **Kläre den Alltag:** Abwesenheitsnotiz, Notfallkontakt, Haustier, Pflanzen. Je weniger offen ist, desto leichter wird die Stille.
 - **Bequeme Kleidung in Schichten:** So kannst du dich an Raum und Tageszeit anpassen, ohne zu frieren oder zu schwitzen.
 - **Rechne mit Unruhe:** Langeweile, Müdigkeit oder innerer Widerstand können auftauchen. Bleib freundlich mit dir und sprich mit der Leitung, wenn es zu viel wird.
 - **Plane einen ruhigen Tag danach:** Direkt vom Retreat ins Büro ist hart.
 
-Auf retreatwelt.de findest du derzeit ausschließlich drei begleitete Pilgerreisen nach Südindien, zu denen auch Zeiten der Stille gehören. Neue Angebote kommen laufend dazu. Schau unter [Reisen](/reisen/) oder lies weiter im [Ratgeber](/ratgeber/), zum Beispiel, [was ein Retreat kostet](/ratgeber/retreat-kosten/).
+Auf retreatwelt.de findest du eine kleine Auswahl an Reisen, darunter Pilgerreisen nach Südindien mit Zeiten der Stille und ein Yoga-Retreat auf Mallorca, bei dem bis zum Mittagessen geschwiegen wird. Neue Angebote kommen laufend dazu. Schau unter [Reisen](/reisen/) oder lies weiter im [Ratgeber](/ratgeber/), zum Beispiel, [was ein Retreat kostet](/ratgeber/retreat-kosten/).
 
 ## Häufige Fragen
 

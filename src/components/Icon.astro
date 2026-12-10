@@ -1,0 +1,7 @@
+---
+// Linien-Symbole (nach Lucide, ISC-Lizenz), inline als SVG. Nutzung: <Icon n="kalender" />
+import { iconPfade } from '../lib/icons';
+interface Props { n: string }
+const { n } = Astro.props;
+---
+<svg viewBox="0 0 24 24" aria-hidden="true" set:html={iconPfade[n] ?? ''} />

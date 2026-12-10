@@ -52,7 +52,7 @@ Indien ist riesig. Wer beim ersten Mal zu viel will, verbringt die Reise im Auto
 | Norden | Amritsar (Punjab) | Goldener Tempel, das zentrale Heiligtum der Sikhs |
 | Süden | Tamil Nadu | Dichtes Tempelland mit jahrhundertealten Shiva- und Vishnu-Tempeln, die bis heute voll gelebt werden |
 
-Der Süden hat für eine erste Pilgerreise einen praktischen Vorteil: Viele bedeutende Tempel liegen in Tamil Nadu nah beieinander. Rund um die Stadt Kumbakonam findest du zum Beispiel alle [neun Planetentempel](/ratgeber/navagraha-tempel-kumbakonam/), und die [fünf Elemente-Tempel](/ratgeber/fuenf-elemente-tempel-suedindien/) lassen sich in gut einer Woche auf einer Route besuchen. Mit [Tiruvannamalai und dem heiligen Berg Arunachala](/ratgeber/tiruvannamalai-arunachala/) liegt dort auch einer der stillsten Orte Indiens, der Ashram von Ramana Maharshi.
+<div class="split"><figure><img src="/img/05-temples26030.jpg" alt="Farbenfroh bemalter Tempelturm über einem Torbau, davor Palmen und ein Vorplatz" loading="lazy" width="1600" height="900" /><figcaption>Süden: dichtes Tempelland in Tamil Nadu. (Foto: MyPalmLeaf)</figcaption></figure><div><h3>Der Süden für die erste Reise</h3><p>Der Süden hat für eine erste Pilgerreise einen praktischen Vorteil: Viele bedeutende Tempel liegen in Tamil Nadu nah beieinander. Rund um die Stadt Kumbakonam findest du zum Beispiel alle <a href="/ratgeber/navagraha-tempel-kumbakonam/">neun Planetentempel</a>, und die <a href="/ratgeber/fuenf-elemente-tempel-suedindien/">fünf Elemente-Tempel</a> lassen sich in gut einer Woche auf einer Route besuchen. Mit <a href="/ratgeber/tiruvannamalai-arunachala/">Tiruvannamalai und dem heiligen Berg Arunachala</a> liegt dort auch einer der stillsten Orte Indiens, der Ashram von Ramana Maharshi.</p></div></div>
 
 Frag dich vor der Wahl: Suchst du eher Stille und Meditation, oder möchtest du das bunte, laute Tempelleben erleben? Beides gibt es in Indien, oft nur wenige Kilometer voneinander entfernt.
 
@@ -60,11 +60,11 @@ Frag dich vor der Wahl: Suchst du eher Stille und Meditation, oder möchtest du 
 
 Eine einzige beste Reisezeit für ganz Indien gibt es nicht. Zwei Faktoren bestimmen sie: Hitze und Regen.
 
-**Monsun im größten Teil Indiens:** Laut Auswärtigem Amt liegt die Hauptmonsunzeit von Juli bis September. Dann kommt es landesweit zu Überschwemmungen und Erdrutschen, auch der Verkehr ist oft eingeschränkt.
-
-**Sonderfall Tamil Nadu:** Der Südosten Indiens bekommt seinen meisten Regen später, durch den Nordost-Monsun von Oktober bis Dezember. Nach Angaben des indischen Wetterdienstes fällt in dieser Zeit fast die Hälfte des Jahresniederschlags (rund 48 Prozent). Dazu kommt: An der Ostküste sind Zyklone laut Auswärtigem Amt vor allem von September bis Dezember nicht ungewöhnlich.
-
-**Hitze:** April bis Juni ist heiße Trockenzeit. Der Ashram in Tiruvannamalai nennt für April und Mai Temperaturen um die Mitte der 40 Grad als nicht ungewöhnlich.
+<ul class="fact-row">
+<li><p class="fact-num">Jul–Sep</p><strong>Monsun im größten Teil Indiens</strong><span>Laut Auswärtigem Amt die Hauptmonsunzeit. Dann kommt es landesweit zu Überschwemmungen und Erdrutschen, auch der Verkehr ist oft eingeschränkt.</span></li>
+<li><p class="fact-num">Okt–Dez</p><strong>Sonderfall Tamil Nadu</strong><span>Der Südosten bekommt seinen meisten Regen später, durch den Nordost-Monsun: nach Angaben des indischen Wetterdienstes fast die Hälfte des Jahresniederschlags (rund 48 Prozent). An der Ostküste sind Zyklone laut Auswärtigem Amt vor allem von September bis Dezember nicht ungewöhnlich.</span></li>
+<li><p class="fact-num">Apr–Jun</p><strong>Hitze</strong><span>Heiße Trockenzeit. Der Ashram in Tiruvannamalai nennt für April und Mai Temperaturen um die Mitte der 40 Grad als nicht ungewöhnlich.</span></li>
+</ul>
 
 | Zeitraum | Süden (Tamil Nadu) | Norden (z. B. Varanasi, Rishikesh) |
 |---|---|---|
@@ -76,7 +76,7 @@ Eine einzige beste Reisezeit für ganz Indien gibt es nicht. Zwei Faktoren besti
 
 Für Südindien sind die Monate Dezember bis Februar deshalb für viele Reisende die angenehmste Zeit. Plan im Dezember trotzdem etwas Puffer ein, falls der Regen noch nicht ganz vorbei ist.
 
-<figure class="fig"><img src="/img/07-best067.jpg" alt="Archana: ein Priester bringt im Tempel die Öllampe dar (Foto: MyPalmLeaf)" loading="lazy" width="1600" height="1067" /><figcaption>Archana: ein Priester bringt im Tempel die Öllampe dar (Foto: MyPalmLeaf)</figcaption></figure>
+<figure class="fig"><img src="/img/07-best067.jpg" alt="Ein Priester schwenkt eine Öllampe vor einer mit Blumengirlanden geschmückten Gottheit, daneben ein zweiter Priester" loading="lazy" width="1600" height="900" /><figcaption>Archana: Ein Priester bringt im Tempel die Öllampe dar. (Foto: MyPalmLeaf)</figcaption></figure>
 
 ## Das e-Visum für Deutsche: nur über die offizielle Seite beantragen
 
@@ -92,14 +92,14 @@ Als deutsche Staatsangehörige brauchst du für Indien ein Visum. Ein Visum bei 
 - Bei der Einreise werden deine biometrischen Daten erfasst. Achte darauf, dass dein Pass einen Einreisestempel bekommt – fehlt er, drohen laut Auswärtigem Amt Verzögerungen bei der Ausreise.
 - Zusätzlich füllst du die digitale **E-Arrival Card** aus, frühestens 72 Stunden vor der Ankunft. Sie ersetzt das Papierformular, aber nicht das Visum.
 
-**Gebühren** laut offizieller Gebührentabelle von indianvisaonline.gov.in, **Stand 4. Dezember 2026**, für deutsche Staatsangehörige:
+**Gebühren in US-Dollar** laut offizieller Gebührentabelle von indianvisaonline.gov.in, **Stand 4. Dezember 2026**, für deutsche Staatsangehörige:
 
-| e-Tourist-Visum | Gebühr |
-|---|---|
-| 30 Tage, Einreise April bis Juni | 10 US-Dollar |
-| 30 Tage, Einreise Juli bis März | 25 US-Dollar |
-| 1 Jahr | 40 US-Dollar |
-| 5 Jahre | 200 US-Dollar |
+<ul class="fact-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">
+<li><p class="fact-num">10 $</p><strong>30 Tage</strong><span>Einreise April bis Juni</span></li>
+<li><p class="fact-num">25 $</p><strong>30 Tage</strong><span>Einreise Juli bis März</span></li>
+<li><p class="fact-num">40 $</p><strong>1 Jahr</strong><span>e-Tourist-Visum</span></li>
+<li><p class="fact-num">200 $</p><strong>5 Jahre</strong><span>e-Tourist-Visum</span></li>
+</ul>
 
 Dazu kommt eine Bankgebühr von 3 Prozent. Die Gebühr wird nicht erstattet, auch wenn das Visum abgelehnt wird. Gebühren können sich ändern – schau kurz vor deinem Antrag noch einmal in die aktuelle Tabelle.
 
@@ -123,19 +123,22 @@ Was das Auswärtige Amt darüber hinaus nennt und was du ernst nehmen solltest:
 
 Tempel sind in Indien keine Museen, sondern lebendige Orte des Gebets. Ein paar Regeln helfen dir, dich respektvoll und entspannt zu bewegen:
 
-- **Schuhe aus:** Schuhe bleiben vor dem Tempel, oft gibt es am Eingang eine Schuhaufbewahrung. Nimm Schuhe nie mit hinein, auch nicht in der Hand.
-- **Kleidung:** Schultern und Knie bedeckt, lockere, nicht durchsichtige Kleidung. Ein Schal ist für Frauen immer praktisch.
-- **Handy und Fotos:** In großen Tempeln Tamil Nadus dürfen Handys seit September 2026 nicht mehr mit hinein. Du gibst sie am Eingang gegen eine kleine Gebühr ab. Götterbilder fotografierst du nie ohne ausdrückliche Erlaubnis.
+<ul class="fact-row">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0z"/><path d="M16 17h4"/><path d="M4 13h4"/></svg></span><strong>Schuhe aus</strong><span>Schuhe bleiben vor dem Tempel, oft gibt es am Eingang eine Schuhaufbewahrung. Nimm Schuhe nie mit hinein, auch nicht in der Hand.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span><strong>Kleidung</strong><span>Schultern und Knie bedeckt, lockere, nicht durchsichtige Kleidung. Ein Schal ist für Frauen immer praktisch.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 2 20 20"/><path d="M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16"/><path d="M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5"/><path d="M14.12 15.12A3 3 0 1 1 9.88 10.88"/></svg></span><strong>Handy und Fotos</strong><span>In großen Tempeln Tamil Nadus dürfen Handys seit September 2026 nicht mehr mit hinein. Du gibst sie am Eingang gegen eine kleine Gebühr ab. Götterbilder fotografierst du nie ohne ausdrückliche Erlaubnis.</span></li>
+</ul>
+
 - **Zugang für Nicht-Hindus:** In Tamil Nadu können Tempelverwaltungen von Nicht-Hindus eine schriftliche Erklärung verlangen, dass sie an die Gottheit glauben bzw. ihr mit Ehrfurcht begegnen und die Bräuche achten. Ohne diese Erklärung endet der Weg in der Regel am Flaggenmast (Kodimaram) im Vorhof. Nach einem Urteil des Gerichts in Madurai vom Oktober 2026 dürfen Nicht-Hindus, die sichtbare Zeichen einer anderen Religion tragen und keine solche Erklärung abgeben, nicht einmal das Tempelgelände betreten. Wie streng das vor Ort umgesetzt wird, ist von Tempel zu Tempel verschieden.
 - **Das Allerheiligste:** Den innersten Schrein betreten nur die Priester. Du stehst davor und nimmst am Ritual teil.
 
 Wenn du unsicher bist, schau, was die Menschen um dich herum tun. Ein freundliches Lächeln und eine kurze Frage öffnen in Indien viele Türen.
 
-<figure class="fig"><img src="/img/05-temples26030.jpg" alt="Farbiger Tempelturm (Gopuram) in Tamil Nadu (Foto: MyPalmLeaf)" loading="lazy" width="1600" height="1067" /><figcaption>Farbiger Tempelturm (Gopuram) in Tamil Nadu (Foto: MyPalmLeaf)</figcaption></figure>
-
 ## Allein, in der Gruppe oder begleitet: was zu dir passt
 
 Allein zu reisen gibt dir die meiste Freiheit, verlangt aber auch die meiste Organisation: Fahrer, Unterkünfte, Tempelzeiten, Rituale. Viele Tempel schließen mittags für einige Stunden, und ohne jemanden, der die Sprache spricht und die Abläufe kennt, siehst du oft nur die Außenseite.
+
+<figure class="fig"><img src="/img/reise/gruppe-feuerzeremonie.jpg" alt="Eine Reisegruppe mit Blumenketten steht barfuß in einer Tempelhalle neben einer großen Feuerschale" loading="lazy" width="1600" height="1200" /><figcaption>Begleitet reisen heißt: Rituale erklärt bekommen, statt nur zuzuschauen. (Foto: MyPalmLeaf, Januar 2026)</figcaption></figure>
 
 Eine begleitete Gruppenreise nimmt dir diese Arbeit ab. Achte bei der Auswahl auf eine kleine Gruppengröße, klare Leistungen und schriftliche Bedingungen, bevor du zahlst. Worauf es dabei ankommt, liest du in unserem Ratgeber [Seriöses Retreat erkennen](/ratgeber/serioeses-retreat-erkennen/). Einen Überblick über alle Angebote findest du unter [Reisen](/reisen/).
 

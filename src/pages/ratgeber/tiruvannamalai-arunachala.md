@@ -49,6 +49,8 @@ Es gibt Orte, an denen es leichter fällt, still zu werden. Tiruvannamalai in Ta
 
 Für Gläubige ist Arunachala nicht einfach ein heiliger Berg. In der Tradition gilt der Berg selbst als Verkörperung Shivas. Deshalb wird er nicht nur bestiegen, sondern vor allem umrundet, so wie man in einem Tempel den Schrein umrundet.
 
+<figure class="fig"><img src="/img/01-temples26009.jpg" alt="Der bewaldete Berg Arunachala erhebt sich hinter den weißen Tempeltürmen von Tiruvannamalai" loading="lazy" width="1600" height="900" /><figcaption>Für Gläubige ist der Berg selbst heilig, nicht nur der Tempel an seinem Fuß. (Foto: MyPalmLeaf)</figcaption></figure>
+
 Der große Tempel am Fuß des Berges, der Arunachaleswarar- oder Annamalaiyar-Tempel, ist einer der [fünf Elemente-Tempel Südindiens](/ratgeber/fuenf-elemente-tempel-suedindien/). Er steht für das Feuer. Die Anlage umfasst etwa zehn Hektar und hat vier große Tortürme. Der höchste, im Osten, ist rund 66 Meter hoch und hat elf Stockwerke. Der Tempel wird seit 1951 von der Tempelbehörde des Bundesstaats Tamil Nadu (HR&CE) verwaltet.
 
 Im Tempel gibt es eine unterirdische Kammer, den Pathala Lingam. Hier verbrachte der junge Ramana Maharshi kurz nach seiner Ankunft eine Zeit in tiefer Versenkung.
@@ -63,26 +65,29 @@ Im Mittelpunkt seiner Lehre steht die Selbstergründung, die Frage „Wer bin ic
 
 Seine Wohnorte am Berg kannst du bis heute besuchen:
 
-| Zeitraum | Ort |
-|---|---|
-| ab 1896 | zunächst im Tempel, unter anderem im Pathala Lingam |
-| 1899 bis 1916 | Virupaksha-Höhle am Hang des Arunachala |
-| 1916 bis 1922 | Skandashram, etwas höher am Hang |
-| 1922 bis 1950 | Sri Ramanasramam am Fuß des Berges |
-
-<figure class="fig"><img src="/img/06-temples26003.jpg" alt="Steinmetzarbeiten in einer südindischen Tempelanlage (Foto: MyPalmLeaf)" loading="lazy" width="1600" height="1067" /><figcaption>Steinmetzarbeiten in einer südindischen Tempelanlage (Foto: MyPalmLeaf)</figcaption></figure>
+<ol class="fact-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+<li><p class="fact-num">ab 1896</p><strong>Im Tempel</strong><span>zunächst im großen Tempel, unter anderem im Pathala Lingam</span></li>
+<li><p class="fact-num">1899–1916</p><strong>Virupaksha-Höhle</strong><span>am Hang des Arunachala</span></li>
+<li><p class="fact-num">1916–1922</p><strong>Skandashram</strong><span>etwas höher am Hang</span></li>
+<li><p class="fact-num">1922–1950</p><strong>Sri Ramanasramam</strong><span>am Fuß des Berges</span></li>
+</ol>
 
 ## Sri Ramanasramam: Stille, Einfachheit und klare Regeln
 
 Der Ashram liegt am Fuß des Arunachala, etwa zwei Kilometer südlich des großen Tempels. Er ist offen für alle, eine bestimmte Religion oder Praxis wird nicht verlangt. Du kannst einfach kommen, in den Hallen sitzen und meditieren.
 
+<figure class="fig"><img src="/img/frei/arunachala-reisfeld.jpg" alt="Der Berg Arunachala hinter einem grünen Reisfeld, gerahmt von Bäumen und Palmen" loading="lazy" width="2400" height="1412" /><figcaption>Im Ashram selbst wird nicht fotografiert – der Berg ist immer im Blick. · Foto: Arunachala Photos / Unsplash</figcaption></figure>
+
 Der Ashram bittet seine Gäste um einige Dinge, die du kennen solltest:
 
-- **Stille:** Handy aus oder stumm, keine Gespräche in den Hallen. Der Ashram ist ein Ort für Meditation und Besinnung, nicht für Besichtigungen.
-- **Fotografieren:** Auf dem Gelände des Ashrams ist Fotografieren verboten, ebenso Rauchen und Alkohol.
-- **Kleidung:** Schultern und Knie bedeckt. Frauen tragen Saree, Salwar Kameez oder lockere, nicht durchsichtige westliche Kleidung mit Ärmeln. Shorts gelten als respektlos.
-- **Schuhe:** Bleiben draußen, am Eingang gibt es eine Schuhaufbewahrung.
-- **Sitzen:** Zeig mit den Fußsohlen nicht auf andere Menschen.
+<ul class="fact-row">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6a1.4 1.4 0 0 1-1 .4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="m22 9-6 6M16 9l6 6"/></svg></span><strong>Stille</strong><span>Handy aus oder stumm, keine Gespräche in den Hallen. Der Ashram ist ein Ort für Meditation und Besinnung, nicht für Besichtigungen.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 2 20 20"/><path d="M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16"/><path d="M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5"/><path d="M14.12 15.12A3 3 0 1 1 9.88 10.88"/></svg></span><strong>Fotografieren</strong><span>Auf dem Gelände des Ashrams ist Fotografieren verboten.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg></span><strong>Rauchen und Alkohol</strong><span>Beides ist auf dem Gelände ebenfalls verboten.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span><strong>Kleidung</strong><span>Schultern und Knie bedeckt. Frauen tragen Saree, Salwar Kameez oder lockere, nicht durchsichtige westliche Kleidung mit Ärmeln. Shorts gelten als respektlos.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0z"/><path d="M16 17h4"/><path d="M4 13h4"/></svg></span><strong>Schuhe</strong><span>Bleiben draußen, am Eingang gibt es eine Schuhaufbewahrung.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v5M6 20c1-3 3-5 6-5s5 2 6 5M5 13h14"/></svg></span><strong>Sitzen</strong><span>Zeig mit den Fußsohlen nicht auf andere Menschen.</span></li>
+</ul>
 
 **Übernachten im Ashram:** Der Ashram hat einfache Gästezimmer, die Unterkunft ist kostenlos, Spenden sind willkommen. Die Zimmer sind aber ausdrücklich Menschen vorbehalten, die wegen Ramana Maharshi kommen. Wer vor allem Tempel besuchen oder den Berg umrunden möchte, soll sich eine andere Unterkunft suchen. Anfragen gehen nur online über das Anmeldeportal des Ashrams, nicht telefonisch und nicht bei Ankunft. Ausländische Gäste können höchstens 14 Tage bleiben, empfohlen sind mindestens drei. Vollmond- und Festtage solltest du meiden. Die Regeln können sich ändern, lies vor der Anfrage die aktuelle Seite des Ashrams.
 
@@ -98,6 +103,8 @@ Wichtig: Laut Ashram ist das Steigen über Skandashram hinaus nicht erlaubt, und
 
 Die Umrundung des Arunachala heißt Girivalam oder Giri Pradakshina. Der Weg ist etwa 14 Kilometer lang. Du gehst im Uhrzeigersinn, sodass der Berg immer zu deiner Rechten liegt. Traditionell gehen viele Pilgernde barfuß. Eine Pflicht ist das nicht.
 
+<figure class="fig"><img src="/img/frei/arunachala-girivalam.jpg" alt="Der felsige Gipfel des Arunachala über bewaldeten Hängen unter klarem blauem Himmel" loading="lazy" width="2400" height="1598" /><figcaption>Der Arunachala vom Umrundungsweg aus, nahe dem Vayu-Lingam-Schrein. Früh am Morgen ist es hier kühler und stiller. · Foto: Adityamadhav83, CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">creativecommons.org/licenses/by/4.0</a>), via <a href="https://commons.wikimedia.org/wiki/File:View_of_Arunachala_hill_from_Vayu_Lingam_temple_area.jpg">Wikimedia Commons</a></figcaption></figure>
+
 Ramana Maharshi selbst hat die Umrundung empfohlen und niemanden davon abgehalten, auch keine alten oder schwachen Menschen. Er riet nur: langsam gehen. Bei gemütlichem Tempo und mit Pausen an den vielen kleinen Schreinen am Weg solltest du grob drei bis vier Stunden einplanen.
 
 **Tipps für deine Umrundung:**
@@ -108,7 +115,6 @@ Ramana Maharshi selbst hat die Umrundung empfohlen und niemanden davon abgehalte
 - **Barfuß oder nicht:** Wenn du es ausprobieren möchtest, nimm Sandalen in einer Tasche mit. Es ist keine Schande, sie anzuziehen.
 - **Im Auto:** Wer nicht so weit gehen kann, fährt die Strecke mit Auto oder Rikscha. Auch so ist es eine Umrundung.
 
-<figure class="fig"><img src="/img/03-best033.jpg" alt="An einem Tempelteich in Tamil Nadu (Foto: MyPalmLeaf)" loading="lazy" width="1600" height="1067" /><figcaption>An einem Tempelteich in Tamil Nadu (Foto: MyPalmLeaf)</figcaption></figure>
 
 ## Karthigai Deepam: das große Feuer auf dem Gipfel
 
@@ -118,13 +124,13 @@ Zum Fest kommen nach Presseberichten mehrere Millionen Menschen in die Stadt. Un
 
 ## Anreise: von Chennai, Bengaluru oder Puducherry
 
-Tiruvannamalai hat keinen eigenen Flughafen. Die Entfernungen laut Ashram:
+Tiruvannamalai hat keinen eigenen Flughafen. Die ungefähren Entfernungen laut Ashram:
 
-| Von | Ungefähre Entfernung |
-|---|---|
-| Flughafen Chennai | etwa 172 km |
-| Puducherry | etwa 100 km |
-| Bengaluru | etwa 200 km |
+<ul class="fact-row">
+<li><p class="fact-num">172 km</p><strong>Flughafen Chennai</strong><span>zugelassener Einreiseflughafen für das e-Visum</span></li>
+<li><p class="fact-num">100 km</p><strong>Puducherry</strong><span>an der Ostküste</span></li>
+<li><p class="fact-num">200 km</p><strong>Bengaluru</strong><span>Hauptstadt des Nachbarstaats Karnataka</span></li>
+</ul>
 
 Die meisten Reisenden aus Europa landen in Chennai. Am Flughafen gibt es Taxis, bequemer ist ein vorab gebuchter Fahrer. Rechne auf indischen Straßen mit mehreren Stunden Fahrt. Das Auswärtige Amt rät, Überlandfahrten bei Dunkelheit zu vermeiden. Bei einer späten Landung ist eine Nacht in Chennai deshalb oft die bessere Wahl.
 

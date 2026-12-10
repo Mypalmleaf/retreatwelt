@@ -11,6 +11,8 @@ const ld = [{
   mainEntity: { '@type': 'ItemList', numberOfItems: reisen.length, itemListElement: reisen.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://retreatwelt.de/reisen/${r.slug}/`, name: r.titel })) },
 }, brotkrumen([{ name: 'Reisen', pfad: '/reisen/' }])];
 const ziele = [...new Set(reisen.map((r) => r.ziel))].sort();
+// Nur Filterwerte anbieten, die auch Treffer haben (sonst „0 Reisen“ ohne Erklärung)
+const artenMit = arten.map((a) => [a, reisen.filter((r) => r.arten.includes(a)).length] as const).filter(([, n]) => n > 0);
 const alleMonate = [...new Set(reisen.flatMap(monate))].sort();
 const mName = (m: string) => new Date(m + '-15').toLocaleDateString(TAG, { month: 'long', year: 'numeric' });
 ---
@@ -25,14 +27,15 @@ const mName = (m: string) => new Date(m + '-15').toLocaleDateString(TAG, { month
   <section class="section liste-sec">
     <div class="wrap">
       <form class="filters" id="filter" aria-label="Reisen filtern">
-        <label>Art<select name="art"><option value="">Alle</option>{arten.map((a) => <option>{a}</option>)}</select></label>
+        <label>Art<select name="art"><option value="">Alle</option>{artenMit.map(([a, n]) => <option value={a}>{a} ({n})</option>)}</select></label>
         <label>Ziel<select name="ziel"><option value="">Alle</option>{ziele.map((z) => <option>{z}</option>)}</select></label>
         <label>Monat<select name="monat"><option value="">Alle</option>{alleMonate.map((m) => <option value={m}>{mName(m)}</option>)}</select></label>
         <label>Dauer<select name="dauer"><option value="">Egal</option><option value="1-7">bis 7 Tage</option><option value="8-14">8 bis 14 Tage</option><option value="15-99">15 Tage und mehr</option></select></label>
-        <label>Begleitung<select name="sprache"><option value="">Egal</option><option value="Deutsch">auf Deutsch</option><option value="Englisch">auf Englisch</option></select></label>
-        <label>Preis bis<select name="preis"><option value="">Egal</option><option value="1000">1.000 €</option><option value="2000">2.000 €</option><option value="3000">3.000 €</option><option value="5000">5.000 €</option></select></label>
+        <label>Sprache<select name="sprache"><option value="">Egal</option><option value="Deutsch">auf Deutsch</option><option value="Englisch">auf Englisch</option></select></label>
+        <label>Preis bis<select name="preis"><option value="">Egal</option><option value="2000">2.000 €</option><option value="3000">3.000 €</option><option value="5000">5.000 €</option></select></label>
       </form>
       <p class="muted count" id="count" aria-live="polite"></p>
+      <div class="note" id="leer" hidden>Für diese Auswahl gibt es gerade keine Reise. Probier einen anderen Filter – es kommen laufend neue Angebote dazu. Oder lass dir weiter unten <a href="#empfehlung">passende Reisen empfehlen</a>.</div>
       <div class="grid" id="liste">
         {reisen.map((r) => <Card r={r} />)}
         <div class="mehr">
@@ -61,7 +64,6 @@ const mName = (m: string) => new Date(m + '-15').toLocaleDateString(TAG, { month
           <p class="form-status" hidden></p>
         </form>
       </section>
-      <div class="note" id="leer" hidden>Für diese Auswahl gibt es gerade keine Reise. Probier einen anderen Filter – es kommen laufend neue Angebote dazu.</div>
     </div>
   </section>
   <FormScript />
@@ -97,9 +99,11 @@ const mName = (m: string) => new Date(m + '-15').toLocaleDateString(TAG, { month
 <style>
   .filters { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 24px 0 8px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
   .filters label { display: grid; gap: 4px; font-size: .95rem; font-weight: 600; color: var(--muted); }
-  .filters select { font: 1rem var(--sans); padding: 9px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .filters select { font: 1rem var(--sans); min-height: 48px; padding: 9px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: #fff; color: var(--ink); }
+  #leer { margin: 8px 0 20px; }
   @media (max-width: 980px) { .filters { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 720px) { .filters { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 720px) { .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .filters label, .filters select { min-width: 0; width: 100%; }
   .count { margin: 12px 0 18px; font-size: .92rem; }
   .card[hidden] { display: none; }
   .kopf { position: relative; min-height: clamp(260px, 30vw, 380px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; }

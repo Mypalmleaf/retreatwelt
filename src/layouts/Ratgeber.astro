@@ -7,8 +7,11 @@ import { artikel } from '../data/ratgeber';
 import { brotkrumen, faqSeite, bildUrl, ORG_ID, STEPHAN_ID, type Frage } from '../lib/seo';
 import { TAG } from '../i18n';
 const { frontmatter: f, headings = [] } = Astro.props as { frontmatter: any; headings?: { depth: number; slug: string; text: string }[] };
-const passend = reisen.filter((r) =>
+// Höchstens 3 passende Reisen; ohne Treffer die nächsten Termine, damit kein Artikel in einer Sackgasse endet.
+const treffer = reisen.filter((r) =>
   (f.reisenZiel && r.ziel === f.reisenZiel) || (f.reisenArt && r.arten.includes(f.reisenArt)));
+const passend = (treffer.length > 0 ? treffer : reisen).slice(0, 3);
+const passendTitel = treffer.length > 0 ? 'Reisen, die dazu passen' : 'Aktuelle Reisen mit festen Terminen';
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const datum = new Date(f.datum + 'T12:00:00');
 const datumText = datum.toLocaleDateString(TAG, { day: 'numeric', month: 'long', year: 'numeric' });
@@ -99,7 +102,7 @@ const ki = typeof f.bild === 'string' && f.bild.startsWith('atmo/');
   {passend.length > 0 && (
     <section class="section sand"><div class="wrap">
       <p class="eyebrow">Passend zum Thema</p>
-      <h2>Reisen, die dazu passen</h2>
+      <h2>{passendTitel}</h2>
       <div class="grid" style="margin-top:24px">{passend.map((r) => <Card r={r} />)}</div>
     </div></section>
   )}
@@ -110,6 +113,7 @@ const ki = typeof f.bild === 'string' && f.bild.startsWith('atmo/');
       {weiter.map((a) => (
         <a class="card" href={a.url}>
           {a.bild && <img src={`/img/${a.bild}.jpg`} alt="" loading="lazy" width="800" height="533" />}
+          {a.bild?.startsWith('atmo/') && <span class="ki-tag w-ki">Symbolbild (KI)</span>}
           <div class="w-body"><p class="w-thema">{a.thema}</p><h3>{a.title}</h3>{a.lesezeit && <p class="muted small">{a.lesezeit} Min. Lesezeit</p>}</div>
         </a>
       ))}
@@ -185,6 +189,8 @@ const ki = typeof f.bild === 'string' && f.bild.startsWith('atmo/');
   .quellen li { overflow-wrap: anywhere; }
 
   .weiter { margin-top: 24px; }
+  .weiter .card { position: relative; }
+  .weiter .w-ki { bottom: auto; top: 12px; }
   .weiter img { aspect-ratio: 3/2; object-fit: cover; width: 100%; height: auto; }
   .w-body { padding: 18px 22px 20px; }
   .w-body h3 { font-size: 1.2rem; margin-bottom: .4em; }

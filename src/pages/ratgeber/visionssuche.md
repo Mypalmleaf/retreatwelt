@@ -47,11 +47,11 @@ Hier erfährst du, wie eine Visionssuche im deutschsprachigen Raum typischerweis
 
 Die Formate unterscheiden sich im Detail, aber der Aufbau ist bei den Anbietern, die wir uns angesehen haben, fast immer gleich:
 
-| Phase | Dauer | Was passiert |
-|---|---|---|
-| Vorbereitung | etwa 3 bis 4 Tage | Gruppe kennenlernen, Absicht klären, Übungen in der Natur, Einzelgespräch, Einweisung in Fasten und Sicherheit, eigenen Platz finden |
-| Solozeit | 4 Tage und 4 Nächte | allein an einem selbst gewählten Platz in der Natur, fastend, nur mit Wasser |
-| Nachbereitung | etwa 3 bis 4 Tage | Fastenbrechen, Erholung, Erzählen im Kreis, Rückkehr in den Alltag vorbereiten |
+<ol class="fact-row">
+<li><p class="fact-num">3–4 Tage</p><strong>1 · Vorbereitung</strong><span>Etwa drei bis vier Tage: Gruppe kennenlernen, Absicht klären, Übungen in der Natur, Einzelgespräch, Einweisung in Fasten und Sicherheit, eigenen Platz finden</span></li>
+<li><p class="fact-num">4 + 4</p><strong>2 · Solozeit</strong><span>4 Tage und 4 Nächte allein an einem selbst gewählten Platz in der Natur, fastend, nur mit Wasser</span></li>
+<li><p class="fact-num">3–4 Tage</p><strong>3 · Nachbereitung</strong><span>Etwa drei bis vier Tage: Fastenbrechen, Erholung, Erzählen im Kreis, Rückkehr in den Alltag vorbereiten</span></li>
+</ol>
 
 Ein Beispiel: Eine Visionssuche in Witzenhausen im Juni 2027 dauert elf Tage, im Großen Walsertal in Vorarlberg zwölf Tage, auf Kreta im November 2027 fünfzehn Tage. Bei einem anderen Anbieter sind es zehn Tage mit jeweils rund drei Tagen Vor- und Nachbereitung.
 
@@ -61,13 +61,13 @@ In den ersten Tagen geht es nicht nur um Packlisten. Du klärst, warum du hier b
 
 Dazu kommt das Praktische: Wie fastet man vier Tage sicher? Wie schütze ich mich vor Regen? Wo ist mein Platz, und wie funktioniert das Sicherheitssystem? Am Ende der Vorbereitung soll jede und jeder wissen, was in den Solotagen zu tun ist und was im Notfall.
 
-<figure class="fig"><img src="/img/atmo/natur-tarp.jpg" alt="Der eigene Platz für die Solozeit: Tarp, Schlafsack, Wasser – mehr braucht es nicht" loading="lazy" width="1600" height="1067" /><figcaption>Der eigene Platz für die Solozeit: Tarp, Schlafsack, Wasser – mehr braucht es nicht · Symbolbild (KI-generiert)</figcaption></figure>
+<figure class="fig"><div class="ki-wrap"><img src="/img/atmo/natur-tarp.jpg" alt="Eine grüne Plane ist zwischen zwei Kiefern auf einer Wiese gespannt, darunter liegt Ausrüstung" loading="lazy" width="1600" height="1066" /><span class="ki-tag">Symbolbild (KI)</span></div><figcaption>Der eigene Platz für die Solozeit: Tarp, Schlafsack, Wasser – mehr braucht es nicht · Symbolbild (KI-generiert)</figcaption></figure>
 
 ## In der Solozeit bist du allein, aber nicht unbegleitet
 
 Die vier Tage und Nächte allein sind das Herz der Visionssuche. Du bleibst an deinem Platz, meist mit Plane oder Tarp, Schlafsack, Isomatte, wetterfester Kleidung und genug Trinkwasser. Ein Anbieter nennt drei bis vier Liter Wasser pro Tag und betont, dass es kein Heilfasten im medizinischen Sinn ist.
 
-Allein heißt nicht schutzlos. Die Leitung bleibt in einem Basislager in der Nähe. Ein Beispiel für ein Sicherheitssystem: Du hinterlässt jeden Tag an einem verabredeten Ort ein Zeichen, dass es dir gut geht. Fehlt es, schaut das Team nach. Bei einem Anbieter heißt es ausdrücklich, dass du jederzeit abbrechen kannst.
+<div class="split rev"><figure><div class="ki-wrap"><img src="/img/atmo/thema-natur.jpg" alt="Ein Mensch, in eine Decke gehüllt, sitzt allein auf einem Felsen über einem nebligen Bergsee zwischen Fichten" loading="lazy" width="1600" height="1066" /><span class="ki-tag">Symbolbild (KI)</span></div><figcaption>Allein draußen – und doch weiß die Leitung, wo du bist. · Symbolbild (KI-generiert)</figcaption></figure><div><h3>Allein heißt nicht schutzlos</h3><p>Die Leitung bleibt in einem Basislager in der Nähe. Ein Beispiel für ein Sicherheitssystem: Du hinterlässt jeden Tag an einem verabredeten Ort ein Zeichen, dass es dir gut geht. Fehlt es, schaut das Team nach. Bei einem Anbieter heißt es ausdrücklich, dass du jederzeit abbrechen kannst.</p></div></div>
 
 Was du in diesen Tagen erlebst, lässt sich nicht vorhersagen. Langeweile, Hunger, Kälte, Angst, Weite, Klarheit, alles ist möglich. Eine Vision im Sinne einer Erscheinung ist nicht das Ziel und auch nicht garantiert.
 
@@ -76,6 +76,8 @@ Was du in diesen Tagen erlebst, lässt sich nicht vorhersagen. Langeweile, Hunge
 Nach der Rückkehr wird das Fasten gemeinsam gebrochen, oft mit einer kleinen Zeremonie. Dann erzählt jede und jeder im Kreis, was sie oder er erlebt hat. Gute Formate nehmen sich dafür mehrere Tage Zeit, denn die eigentliche Arbeit beginnt oft erst danach: Wie bringe ich das, was ich draußen erfahren habe, in meinen Alltag?
 
 Plane auch nach der Visionssuche ein paar ruhige Tage ein, bevor du wieder voll arbeitest.
+
+<figure class="fig"><img src="/img/frei/waldweg-licht.jpg" alt="Ein Schotterweg führt durch einen Laubwald auf helles, warmes Licht zu" loading="lazy" width="2400" height="1600" /><figcaption>Der Weg zurück in den Alltag gehört zur Visionssuche dazu. · Foto: Pascal Debrunner / Unsplash</figcaption></figure>
 
 ## Gesundheit geht vor: Für wen eine Visionssuche nicht passt
 
@@ -87,7 +89,7 @@ Mindestens genauso wichtig ist die Psyche. Ein Anbieter schließt Menschen in ak
 
 Eine Visionssuche ist also keine Therapie. Sie kann ein bedeutsamer Übergang sein, aber sie heilt keine Krankheit.
 
-<figure class="fig"><img src="/img/atmo/natur-steinkreis.jpg" alt="Ein Steinkreis als Schwelle: Hier beginnt und endet die Zeit allein" loading="lazy" width="1600" height="1067" /><figcaption>Ein Steinkreis als Schwelle: Hier beginnt und endet die Zeit allein · Symbolbild (KI-generiert)</figcaption></figure>
+<figure class="fig"><div class="ki-wrap"><img src="/img/atmo/natur-steinkreis.jpg" alt="Ein Kreis aus hellen Steinen auf einer Bergwiese, dahinter Gebirgszüge im Abendlicht" loading="lazy" width="1600" height="1066" /><span class="ki-tag">Symbolbild (KI)</span></div><figcaption>Ein Steinkreis als Schwelle: Hier beginnt und endet die Zeit allein · Symbolbild (KI-generiert)</figcaption></figure>
 
 ## Übernachten im Freien ist in DE, AT und CH nicht überall erlaubt
 
@@ -116,18 +118,20 @@ Für die Ausrüstung kommen Kosten hinzu, wenn du Tarp, Schlafsack oder Isomatte
 
 Bei kaum einem Format ist die Leitung so wichtig wie hier. Du bist körperlich und seelisch offen, und du bist allein draußen. Achte auf diese Punkte:
 
-- **Ausbildung und Erfahrung:** Wo hat die Person gelernt, Visionssuchen zu leiten, und seit wann tut sie es? Seriöse Anbieter nennen das offen, etwa die Ausbildung bei einer bekannten Schule und die Zahl der Jahre.
-- **Vorgespräch:** Gibt es ein persönliches Gespräch vor der Anmeldung, in dem auch Gesundheit und Lebenssituation zur Sprache kommen?
-- **Klare Ausschlusskriterien:** Ein guter Anbieter sagt deutlich, wann du nicht teilnehmen solltest.
-- **Sicherheitssystem:** Wie wird täglich geprüft, ob es dir gut geht? Wer ist im Basislager, und wie schnell ist Hilfe da?
-- **Genehmigtes Gelände:** Ist geklärt, dass ihr dort übernachten dürft?
-- **Gruppengröße:** Ein Anbieter nennt maximal zwölf Personen. Je größer die Gruppe, desto weniger Zeit bleibt für dein Erzählen.
-- **Genug Zeit für Vor- und Nachbereitung:** Wenn die Solozeit fast das ganze Programm ausmacht, fehlt etwas.
-- **Keine Heilversprechen:** Wer verspricht, dass du geheilt oder erleuchtet zurückkommst, ist kein guter Begleiter.
+<ul class="fact-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>Ausbildung und Erfahrung</strong><span>Wo hat die Person gelernt, Visionssuchen zu leiten, und seit wann tut sie es? Seriöse Anbieter nennen das offen, etwa die Ausbildung bei einer bekannten Schule und die Zahl der Jahre.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><strong>Vorgespräch</strong><span>Gibt es ein persönliches Gespräch vor der Anmeldung, in dem auch Gesundheit und Lebenssituation zur Sprache kommen?</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg></span><strong>Klare Ausschlusskriterien</strong><span>Ein guter Anbieter sagt deutlich, wann du nicht teilnehmen solltest.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>Sicherheitssystem</strong><span>Wie wird täglich geprüft, ob es dir gut geht? Wer ist im Basislager, und wie schnell ist Hilfe da?</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></svg></span><strong>Genehmigtes Gelände</strong><span>Ist geklärt, dass ihr dort übernachten dürft?</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><strong>Gruppengröße</strong><span>Ein Anbieter nennt maximal zwölf Personen. Je größer die Gruppe, desto weniger Zeit bleibt für dein Erzählen.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22h14M5 2h14"/><path d="M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22"/><path d="M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/></svg></span><strong>Genug Zeit für Vor- und Nachbereitung</strong><span>Wenn die Solozeit fast das ganze Programm ausmacht, fehlt etwas.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg></span><strong>Keine Heilversprechen</strong><span>Wer verspricht, dass du geheilt oder erleuchtet zurückkommst, ist kein guter Begleiter.</span></li>
+</ul>
 
 Weitere allgemeine Prüffragen findest du in unserem Ratgeber [Seriöses Retreat erkennen](/ratgeber/serioeses-retreat-erkennen/).
 
-Auf retreatwelt.de gibt es derzeit ausschließlich drei begleitete Pilgerreisen nach Südindien. Neue Angebote kommen laufend dazu. Schau unter [Reisen](/reisen/) oder lies weiter im [Ratgeber](/ratgeber/), etwa über das [Schweigeretreat in Deutschland](/ratgeber/schweigeretreat-deutschland/).
+Auf retreatwelt.de findest du eine kleine Auswahl an Reisen, von Pilgerreisen in Südindien bis zu einem Yoga-Retreat auf Mallorca. Neue Angebote kommen laufend dazu. Schau unter [Reisen](/reisen/) oder lies weiter im [Ratgeber](/ratgeber/), etwa über das [Schweigeretreat in Deutschland](/ratgeber/schweigeretreat-deutschland/).
 
 ## Häufige Fragen
 

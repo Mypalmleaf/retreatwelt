@@ -43,18 +43,35 @@ const ld: object[] = [{
 if (faq.length > 0) ld.push(faqSeite(faq));
 ---
 <Base title={t.titel} description={t.description} bild={passend[0]?.bilder[0]} jsonld={ld}>
-  <section class="section"><div class="wrap">
-    <div class="narrow prose">
-      <h1>{t.h1}</h1>
-      {t.intro.map((p) => <p>{p}</p>)}
-    </div>
-    <p class="muted count">{passend.length} {passend.length === 1 ? 'Reise' : 'Reisen'}</p>
-    <div class="grid">{passend.map((r) => <Card r={r} />)}</div>
+  <section class="section th-kopf"><div class="wrap">
+    {t.bild ? (
+      <div class="split wide th-split">
+        <div class="prose">
+          <h1>{t.h1}</h1>
+          {t.intro.map((p) => <p>{p}</p>)}
+        </div>
+        <figure class={t.bild.startsWith('atmo/') ? 'ki-wrap' : ''}>
+          <img src={`/img/${t.bild}.jpg`} alt={t.bildAlt ?? ''} width="1600" height="1067" fetchpriority="high" style={t.bildPos ? `--pos:${t.bildPos}` : undefined} />
+          {t.bild.startsWith('atmo/') && <span class="ki-tag">Symbolbild (KI)</span>}
+          {t.bildCap && <figcaption class="label">{t.bildCap}</figcaption>}
+        </figure>
+      </div>
+    ) : (
+      <div class="narrow prose">
+        <h1>{t.h1}</h1>
+        {t.intro.map((p) => <p>{p}</p>)}
+      </div>
+    )}
+  </div></section>
+
+  <section class="section sand th-reisen"><div class="wrap">
+    <h2 class="th-h2">{passend.length === 1 ? 'Die Reise mit festen Terminen' : `${passend.length} Reisen mit festen Terminen`}</h2>
+    <div class={`grid th-grid n${Math.min(passend.length, 4)}`}>{passend.map((r) => <Card r={r} />)}</div>
     <p class="muted" style="margin-top:20px">Neue Angebote kommen laufend dazu. <a href="/reisen/">Alle Reisen ansehen</a></p>
   </div></section>
 
   {t.passt && (
-    <section class="section soft"><div class="wrap narrow prose">
+    <section class="section"><div class="wrap narrow prose">
       <h2>Ist das was für dich?</h2>
       <div class="passt">
         <div><h3>Passt gut, wenn …</h3><ul>{t.passt.ja.map((x) => <li>{x}</li>)}</ul></div>
@@ -63,14 +80,21 @@ if (faq.length > 0) ld.push(faqSeite(faq));
     </div></section>
   )}
 
+  {t.band && (
+    <figure class="band-img">
+      <img src={`/img/${t.band.bild}.jpg`} alt={t.band.alt} loading="lazy" width="1600" height="900" />
+      <figcaption class="label">{t.band.cap}</figcaption>
+    </figure>
+  )}
+
   {t.abschnitte && (
-    <section class="section"><div class="wrap narrow prose">
+    <section class="section"><div class="wrap th-text prose">
       {t.abschnitte.map((a) => <><h2>{a.h2}</h2><Fragment set:html={a.html} /></>)}
     </div></section>
   )}
 
   {faq.length > 0 && (
-    <section class="section soft"><div class="wrap narrow prose">
+    <section class="section sand"><div class="wrap narrow prose">
       <h2>Häufige Fragen</h2>
       <div class="faq">{faq.map((f) => <details><summary>{f.frage}</summary><p>{f.antwort}</p></details>)}</div>
     </div></section>
@@ -79,14 +103,33 @@ if (faq.length > 0) ld.push(faqSeite(faq));
   {artikel.length > 0 && (
     <section class="section"><div class="wrap narrow prose">
       <h2>Gut vorbereitet reisen</h2>
-      <ul class="liste">{artikel.map((a) => <li><a href={a.url}><strong>{a.frontmatter.title}</strong></a><br /><span class="muted">{a.frontmatter.description}</span></li>)}</ul>
+    </div><div class="wrap">
+      <ul class="media-cards">{artikel.map((a) => (
+        <li><a href={a.url}>
+          {a.frontmatter.bild && <span class="ki-wrap"><img src={`/img/${a.frontmatter.bild}.jpg`} alt="" loading="lazy" width="800" height="533" />{a.frontmatter.bild.startsWith('atmo/') && <span class="ki-tag">Symbolbild (KI)</span>}</span>}
+          <p class="mc-eye">Ratgeber · {a.frontmatter.lesezeit} Min.</p>
+          <h3>{a.frontmatter.title.split(':')[0]}</h3>
+          <p>{a.frontmatter.description}</p>
+        </a></li>
+      ))}</ul>
     </div></section>
   )}
 </Base>
 <style>
-  .soft { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .liste { list-style: none; padding: 0; }
-  .liste li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .th-kopf { padding-bottom: clamp(40px, 5vw, 72px); }
+  .th-split .prose p { font-size: 1.0625rem; }
+  .th-split img { max-height: 560px; }
+  .th-h2 { margin-bottom: 28px; }
+  .th-grid.n1 { grid-template-columns: minmax(0, 560px); }
+  .th-grid.n4 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 760px) { .th-grid.n4 { grid-template-columns: 1fr; } }
+  .th-text { max-width: 1000px; }
+  .th-text > h2, .th-text > p, .th-text > ul:not(.media-cards):not(.fact-row) { max-width: 760px; }
+  .th-text > h2 { margin-top: 1.6em; }
+  .th-text > h2:first-child { margin-top: 0; }
+  .media-cards.zwei { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .media-cards > li { margin: 0; padding: 0; }
+  .media-cards .ki-wrap { display: block; }
   .passt { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; }
   .passt h3 { margin-top: 0; }
   @media (max-width: 700px) { .passt { grid-template-columns: 1fr; } }

@@ -56,6 +56,8 @@ Vielleicht hast du schon von den Palmblattbibliotheken in Südindien gehört: kl
 
 In einer Palmblattbibliothek wird nach der Nadi-Tradition dein persönliches Blatt gesucht und dir vorgelesen. Der Überlieferung nach haben Weise, oft wird der Weise Agastya genannt, das Leben vieler Menschen in altem Tamil auf Palmblätter geschrieben. Gefunden wird das Blatt über deinen Daumenabdruck und eine Reihe von Ja-Nein-Fragen. Was genau in einer Palmblattlesung steht und wie sie aufgebaut ist, erklärt MyPalmLeaf ausführlich auf [mypalmleaf.com/de](https://mypalmleaf.com/de/). Hinter MyPalmLeaf steht wie hinter Retreatwelt Stephan Oesterreicher. Hier geht es um die Reise.
 
+<figure class="fig"><img src="/img/chidambaram-leser-mit-palmblaettern.jpg" alt="Drei Palmblattleser in weißer Kleidung sitzen an einem Tisch voller verschnürter Palmblattbündel" loading="lazy" width="1600" height="900" /><figcaption>Die Blätter werden in verschnürten Bündeln aufbewahrt und von Hand durchgesehen. Leser in der Nadi-Bibliothek in Chidambaram (Foto: MyPalmLeaf)</figcaption></figure>
+
 ## Wo gibt es Palmblattbibliotheken in Indien?
 
 Das Zentrum der Tradition liegt in Tamil Nadu im Südosten Indiens. Der bekannteste Ort ist **Vaitheeswarankoil**. Das indische Tourismusministerium beschreibt den Tempel dort als bekannt für die Nadi-Astrologie auf Palmblättern. Der Ort liegt im Bezirk Mayiladuthurai, etwa 13 km von Mayiladuthurai und 27 km von Chidambaram entfernt. Der Tempel ist zugleich einer der [neun Planetentempel](/ratgeber/navagraha-tempel-kumbakonam/), er gehört zum Mars. Shiva wird hier als Vaidyanathar verehrt, als göttlicher Arzt.
@@ -64,17 +66,19 @@ Laut Wikipedia, dort allerdings ohne Beleg, wurden die Nadi-Blätter ursprüngli
 
 Auch in **Chidambaram** gibt es eine Nadi-Bibliothek. MyPalmLeaf arbeitet mit ihr und führt seine Gruppenreisen dorthin. Chidambaram ist außerdem die Stadt des Nataraja-Tempels, des Raum-Tempels unter den [fünf Elemente-Tempeln Südindiens](/ratgeber/fuenf-elemente-tempel-suedindien/). So kannst du die Palmblattlesung gut mit einem Tempelbesuch verbinden.
 
-| Ort | Lage | Was dich erwartet |
-|---|---|---|
-| Vaitheeswarankoil | Bezirk Mayiladuthurai, 27 km von Chidambaram | bekanntester Ort der Tradition, laut einem Reisebericht von 2011 Dutzende Nadi-Stände |
-| Chidambaram | Bezirk Cuddalore, gut 215 km südlich von Chennai | Nadi-Bibliothek, Nataraja-Tempel (Element Raum) |
-| Thanjavur | rund 2 Stunden von Vaitheeswarankoil | Saraswati-Mahal-Bibliothek, laut Wikipedia ursprünglicher Aufbewahrungsort der Blätter |
+<ul class="fact-row">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><strong>Vaitheeswarankoil</strong><p>Bezirk Mayiladuthurai, 27 km von Chidambaram. Bekanntester Ort der Tradition, laut einem Reisebericht von 2011 Dutzende Nadi-Stände.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><strong>Chidambaram</strong><p>Bezirk Cuddalore, gut 215 km südlich von Chennai. Nadi-Bibliothek, Nataraja-Tempel (Element Raum).</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><strong>Thanjavur</strong><p>Rund 2 Stunden von Vaitheeswarankoil. Saraswati-Mahal-Bibliothek, laut Wikipedia ursprünglicher Aufbewahrungsort der Blätter.</p></li>
+</ul>
 
 ## Anreise: so kommst du nach Vaitheeswarankoil und Chidambaram
 
 Der übliche Weg führt über **Chennai**. Der Flughafen dort ist einer der Flughäfen, über die du mit dem e-Visum einreisen darfst. In Tamil Nadu gilt das auch für Tiruchirappalli (Trichy), Madurai und Coimbatore. Das e-Visum beantragst du spätestens vier Tage vor der Einreise auf der offiziellen Regierungsseite.
 
 **Nach Chidambaram:** Die Stadt liegt laut Wikipedia gut 215 bis 223 km südlich von Chennai, je nach Strecke. Mit dem Auto bist du mehrere Stunden unterwegs, plan großzügig Puffer ein. Chidambaram hat einen Bahnhof an der Strecke von Viluppuram nach Mayiladuthurai. Der nächste Flughafen ist Puducherry, rund 66 km nördlich.
+
+<figure class="fig"><img src="/img/frei/chidambaram-nataraja-gopuram.jpg" alt="Hoher, reich verzierter Tempelturm des Nataraja-Tempels in Chidambaram im warmen Abendlicht" loading="lazy" width="2400" height="1652" /><figcaption>Chidambaram: Nadi-Bibliothek und Nataraja-Tempel liegen in derselben Stadt. · Foto: Giri / Unsplash</figcaption></figure>
 
 **Nach Vaitheeswarankoil:** Als nächste Flughäfen nennt das Tourismusministerium Trichy und Madurai, als Bahnhof Thanjavur, von dort sind es rund zwei Stunden. Wer ohnehin in Chidambaram übernachtet, hat nur 27 km vor sich und kann beide Orte gut verbinden.
 
@@ -98,6 +102,8 @@ Der Ablauf ist in den Berichten ähnlich, egal ob in Vaitheeswarankoil oder Chid
 4. **Übersetzung:** Gelesen wird auf Tamil, und nicht jeder Leser spricht Englisch. Ohne Übersetzer verstehst du also wenig. Kläre vorher, ob ein Übersetzer dabei ist und in welche Sprache übersetzt wird.
 5. **Aufnahme:** Frag vor der Lesung, ob du eine Audioaufnahme bekommst und ob sie extra kostet. Ein Kritiker berichtet, dass er für die Aufnahme einen Aufpreis zahlen sollte.
 
+<figure class="fig"><img src="/img/chidambaram-lesung-mit-uebersetzer.jpg" alt="Ein Palmblattleser hält ein Palmblatt, neben ihm sitzt der Übersetzer" loading="lazy" width="1600" height="900" /><figcaption>Lesung mit Übersetzer in Chidambaram. Ohne Übersetzer verstehst du wenig – kläre vorher, wer übersetzt. (Foto: MyPalmLeaf)</figcaption></figure>
+
 In vielen Lesungen wird auf Rituale hingewiesen, die nach der Überlieferung für deinen weiteren Weg empfohlen sind. Ob du so etwas machen möchtest, entscheidest du allein und ohne Eile.
 
 ## Wie viel Zeit du einplanen solltest
@@ -115,29 +121,30 @@ Verlässliche, aktuelle Preislisten für Lesungen vor Ort gibt es kaum. Die Zahl
 
 Dazu kommen Flug, Visum, Unterkünfte, Fahrer und Übersetzer. Zum Vergleich hier ein **Beispiel aus unserem eigenen Haus**, klar als solches gekennzeichnet: MyPalmLeaf bietet eine siebentägige Gruppenreise nach Chidambaram für **2.200 € im Doppelzimmer** und 2.500 € im Einzelzimmer an (Stand 10.12.2026). Enthalten sind die private Palmblattlesung mit Übersetzung, Audioaufnahme und Abschrift, Unterkunft, Mahlzeiten und Fahrten, nicht aber Flüge, Visagebühren und Reiseversicherung. Eine Palmblattlesung per Zoom ohne Reise kostet bei MyPalmLeaf 377 € (Suche und allgemeines Kapitel; weitere Kapitel ab 75 €, Abschrift 118 €).
 
-| | Allein vor Ort | Begleitete Gruppenreise | Online per Zoom |
-|---|---|---|---|
-| Organisation | alles selbst: Fahrer, Leser, Übersetzer | vom Veranstalter | kaum Aufwand |
-| Übersetzung | selbst suchen | meist enthalten | meist enthalten |
-| Preise | vor Ort verhandeln | vorher schriftlich fest | vorher fest |
-| Erlebnis | sehr frei, aber unübersichtlich | Ort und Tempel mit Begleitung | ohne Reise, von zu Hause |
+<ul class="fact-row">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span><strong>Allein vor Ort</strong><p><b>Organisation:</b> alles selbst – Fahrer, Leser, Übersetzer.<br /><b>Übersetzung:</b> selbst suchen.<br /><b>Preise:</b> vor Ort verhandeln.<br /><b>Erlebnis:</b> sehr frei, aber unübersichtlich.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><strong>Begleitete Gruppenreise</strong><p><b>Organisation:</b> vom Veranstalter.<br /><b>Übersetzung:</b> meist enthalten.<br /><b>Preise:</b> vorher schriftlich fest.<br /><b>Erlebnis:</b> Ort und Tempel mit Begleitung.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span><strong>Online per Zoom</strong><p><b>Organisation:</b> kaum Aufwand.<br /><b>Übersetzung:</b> meist enthalten.<br /><b>Preise:</b> vorher fest.<br /><b>Erlebnis:</b> ohne Reise, von zu Hause.</p></li>
+</ul>
 
 ## Allein oder in der Gruppe?
 
 Allein zu reisen gibt dir die meiste Freiheit. Du suchst dir selbst aus, zu welchem Leser du gehst. Dafür brauchst du Geduld, einen verlässlichen Übersetzer und einen klaren Kopf bei Preisgesprächen.
 
-Eine begleitete Reise nimmt dir die Organisation ab und sorgt dafür, dass Termine, Übersetzung und Aufnahme vorher geregelt sind. Achte bei der Auswahl auf schriftliche Leistungen und Bedingungen, bevor du zahlst. Worauf es dabei ankommt, liest du im Ratgeber [Seriöses Retreat erkennen](/ratgeber/serioeses-retreat-erkennen/).
+<div class="split rev"><figure class="bild"><img src="/img/chidambaram-gruppe-girlanden.jpg" alt="Reisegruppe mit Blumenketten steht mit gefalteten Händen in einer offenen Tempelhalle" loading="lazy" width="1600" height="900" /><figcaption>Reisegruppe von MyPalmLeaf bei einem Tempelbesuch, Januar 2025 (Foto: MyPalmLeaf)</figcaption></figure><div><p>Eine begleitete Reise nimmt dir die Organisation ab und sorgt dafür, dass Termine, Übersetzung und Aufnahme vorher geregelt sind. Achte bei der Auswahl auf schriftliche Leistungen und Bedingungen, bevor du zahlst. Worauf es dabei ankommt, liest du im Ratgeber <a href="/ratgeber/serioeses-retreat-erkennen/">Seriöses Retreat erkennen</a>.</p></div></div>
 
 ## Woran du unseriöse Angebote vor Ort erkennst
 
 Diese Warnzeichen tauchen in Berichten immer wieder auf:
 
-- **Druck zu teuren Ritualen:** Die Afar-Reporterin sollte 5.000 Rupien zahlen, damit Leser und Übersetzer für sie eine Puja, ein Ritual, durchführen. Erst auf Nachfrage räumten die beiden ein, dass sie es auch selbst machen könnte. Nimm dir Bedenkzeit, und zahl nichts, nur weil dir Angst gemacht wird.
-- **Schlepper und Vermittler:** Das Auswärtige Amt warnt, vor allem für New Delhi, vor Reiseveranstaltern mit aggressiven Verkaufsmethoden und vor Taxifahrern, die Reisende gezielt zu bestimmten Hotels bringen. Wenn dich jemand ungefragt zu „dem besten Leser“ bringen will, geh lieber weiter.
-- **Lockpreise:** Eine billige Lesung ist kein gutes Zeichen, wenn danach teure Zusatzkapitel oder Rituale folgen. Frag vorher nach dem Gesamtpreis.
-- **Keine Aufnahme, kein Übersetzer:** Ohne Aufnahme kannst du später nichts nachhören, ohne Übersetzer kaum etwas überprüfen.
-- **Unklare Regeln für den Fall, dass kein Blatt gefunden wird:** Lass dir vorher sagen, was du dann zahlst. DNA berichtet von Lesern, die nur bei einem Fund Geld nehmen.
-- **Versprechen:** Wer dir garantiert, dass ein Ritual dein Problem löst, verspricht mehr, als irgendjemand halten kann.
+<ul class="fact-row">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><strong>Druck zu teuren Ritualen</strong><p>Die Afar-Reporterin sollte 5.000 Rupien zahlen, damit Leser und Übersetzer für sie eine Puja, ein Ritual, durchführen. Erst auf Nachfrage räumten die beiden ein, dass sie es auch selbst machen könnte. Nimm dir Bedenkzeit, und zahl nichts, nur weil dir Angst gemacht wird.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><strong>Schlepper und Vermittler</strong><p>Das Auswärtige Amt warnt, vor allem für New Delhi, vor Reiseveranstaltern mit aggressiven Verkaufsmethoden und vor Taxifahrern, die Reisende gezielt zu bestimmten Hotels bringen. Wenn dich jemand ungefragt zu „dem besten Leser“ bringen will, geh lieber weiter.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><strong>Lockpreise</strong><p>Eine billige Lesung ist kein gutes Zeichen, wenn danach teure Zusatzkapitel oder Rituale folgen. Frag vorher nach dem Gesamtpreis.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><strong>Keine Aufnahme, kein Übersetzer</strong><p>Ohne Aufnahme kannst du später nichts nachhören, ohne Übersetzer kaum etwas überprüfen.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><strong>Unklare Regeln, wenn kein Blatt gefunden wird</strong><p>Lass dir vorher sagen, was du dann zahlst. DNA berichtet von Lesern, die nur bei einem Fund Geld nehmen.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><strong>Versprechen</strong><p>Wer dir garantiert, dass ein Ritual dein Problem löst, verspricht mehr, als irgendjemand halten kann.</p></li>
+</ul>
 
 ## Was die Wissenschaft zur Palmblattlesung sagt
 

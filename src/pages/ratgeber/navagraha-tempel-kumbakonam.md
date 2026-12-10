@@ -52,21 +52,19 @@ Wichtig für dich: Ob und wie Planeten auf das Leben wirken, ist eine Glaubensfr
 
 In den meisten der neun Tempel ist die Hauptgottheit Shiva in einer bestimmten Form. Der jeweilige Planet hat einen eigenen Schrein im Tempel. Eine Ausnahme ist Suryanar Kovil: Dort ist der Sonnengott selbst die Hauptgottheit.
 
-| Planet | Tamilischer Name | Tempel | Ort |
-|---|---|---|---|
-| Sonne | Suryan | Suryanar Kovil | Suryanar Kovil, zwischen Kumbakonam und Mayiladuthurai |
-| Mond | Chandran (Thingal) | Kailasanathar-Tempel | Thingalur |
-| Mars | Angarakan | Vaitheeswaran-Tempel | Vaitheeswaran Koil |
-| Merkur | Budhan | Swetharanyeswarar-Tempel | Thiruvenkadu |
-| Jupiter | Guru | Apatsahayesvarar-Tempel | Alangudi |
-| Venus | Sukran | Agniswarar-Tempel | Kanjanur |
-| Saturn | Sani | Dharbaranyeswarar-Tempel | Thirunallar |
-| Rahu | Rahu | Naganathaswamy-Tempel | Thirunageswaram |
-| Ketu | Ketu | Naganathaswamy-Tempel | Keezhperumpallam |
+<ul class="fact-row">
+<li><p class="fact-num">Sonne</p><strong>Suryan</strong><span>Suryanar Kovil, zwischen Kumbakonam und Mayiladuthurai</span></li>
+<li><p class="fact-num">Mond</p><strong>Chandran (Thingal)</strong><span>Kailasanathar-Tempel, Thingalur</span></li>
+<li><p class="fact-num">Mars</p><strong>Angarakan</strong><span>Vaitheeswaran-Tempel, Vaitheeswaran Koil</span></li>
+<li><p class="fact-num">Merkur</p><strong>Budhan</strong><span>Swetharanyeswarar-Tempel, Thiruvenkadu</span></li>
+<li><p class="fact-num">Jupiter</p><strong>Guru</strong><span>Apatsahayesvarar-Tempel, Alangudi</span></li>
+<li><p class="fact-num">Venus</p><strong>Sukran</strong><span>Agniswarar-Tempel, Kanjanur</span></li>
+<li><p class="fact-num">Saturn</p><strong>Sani</strong><span>Dharbaranyeswarar-Tempel, Thirunallar</span></li>
+<li><p class="fact-num">Rahu</p><strong>Rahu</strong><span>Naganathaswamy-Tempel, Thirunageswaram</span></li>
+<li><p class="fact-num">Ketu</p><strong>Ketu</strong><span>Naganathaswamy-Tempel, Keezhperumpallam</span></li>
+</ul>
 
 Die heutigen Steinbauten gehen auf die Zeit der Chola-Dynastie zurück, grob zwischen dem 7. und 11. Jahrhundert. Mehrere der Tempel wurden schon von den tamilischen Shiva-Dichtern des 7. und 8. Jahrhunderts besungen. Traditionell ist jedem der sieben sichtbaren Planeten auch ein Wochentag zugeordnet, ganz ähnlich wie bei uns: die Sonne dem Sonntag, der Mond dem Montag, Saturn dem Samstag.
-
-<figure class="fig"><img src="/img/13-temples26038.jpg" alt="Tempelturm in Tamil Nadu (Foto: MyPalmLeaf)" loading="lazy" width="1600" height="1067" /><figcaption>Tempelturm in Tamil Nadu (Foto: MyPalmLeaf)</figcaption></figure>
 
 ## Wo die Tempel liegen: drei Gruppen rund um Kumbakonam
 
@@ -91,18 +89,20 @@ Eine Besonderheit: Thirunallar liegt im Gebiet von Karaikal und gehört damit ni
 
 Die angegebenen Entfernungen sind gerundet und unterscheiden sich je nach Quelle und Strecke.
 
+<figure class="fig"><img src="/img/frei/kumbakonam-sarangapani.jpg" alt="Tempeltürme und ein kleiner Pavillon in der Mitte eines Tempelteichs, alles spiegelt sich im ruhigen Wasser" loading="lazy" width="2400" height="1653" /><figcaption>Der Sarangapani-Tempel in Kumbakonam am Tempelteich. Die Stadt eignet sich als Standort für mehrere Nächte. · Foto: Roman Saienko / Pexels</figcaption></figure>
+
 ## Gibt es eine richtige Reihenfolge?
 
 Eine allgemein verbindliche Reihenfolge haben wir in den Quellen nicht gefunden. In der Praxis bestimmt meist die Geografie die Route, damit du nicht unnötig hin und her fährst. Wer mit der Sonne beginnen möchte, startet in Suryanar Kovil: Es ist der einzige der neun Tempel, in dem jeder Planet einen eigenen Schrein hat.
 
 Alle neun an einem Tag sind theoretisch möglich, aber anstrengend: Du sitzt dann den größten Teil des Tages im Auto und musst die Mittagsschließung der Tempel einplanen. Angenehmer sind drei bis vier Tage. Eine mögliche Aufteilung:
 
-| Tag | Tempel | Planeten |
-|---|---|---|
-| 1 | Thingalur, Suryanar Kovil, Kanjanur | Mond, Sonne, Venus |
-| 2 | Thirunallar, Alangudi | Saturn, Jupiter |
-| 3 | Keezhperumpallam, Thirunageswaram, Thiruvenkadu | Ketu, Rahu, Merkur |
-| 4 | Vaitheeswaran Koil, danach weiter Richtung Chidambaram | Mars |
+<ol class="fact-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+<li><p class="fact-num">Tag 1</p><strong>Mond, Sonne, Venus</strong><span>Thingalur, Suryanar Kovil, Kanjanur</span></li>
+<li><p class="fact-num">Tag 2</p><strong>Saturn, Jupiter</strong><span>Thirunallar, Alangudi</span></li>
+<li><p class="fact-num">Tag 3</p><strong>Ketu, Rahu, Merkur</strong><span>Keezhperumpallam, Thirunageswaram, Thiruvenkadu</span></li>
+<li><p class="fact-num">Tag 4</p><strong>Mars</strong><span>Vaitheeswaran Koil, danach weiter Richtung Chidambaram</span></li>
+</ol>
 
 Wichtiger als die Reihenfolge ist, dass du an jedem Ort wirklich ankommst. Nimm dir in jedem Tempel ein paar Minuten, in denen du nichts tust, als zu sitzen.
 
@@ -110,26 +110,31 @@ Wichtiger als die Reihenfolge ist, dass du an jedem Ort wirklich ankommst. Nimm 
 
 An den Planetentempeln siehst du immer wieder dieselben Formen der Verehrung:
 
-- **Archana:** Ein Priester rezitiert die Namen der Gottheit und bringt deine Gaben dar, oft auch mit deinem Namen.
-- **Lampen:** Viele zünden kleine Öllampen vor dem Schrein des Planeten an.
-- **Umrundung:** Den Schrein der neun Planeten umrunden viele im Uhrzeigersinn, oft mehrmals.
-- **Farben und Gaben:** Jedem Planeten sind in der Tradition bestimmte Farben, Körner und Blumen zugeordnet. An den Ständen vor den Tempeln hilft man dir meist weiter.
+<ul class="fact-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><strong>Archana</strong><span>Ein Priester rezitiert die Namen der Gottheit und bringt deine Gaben dar, oft auch mit deinem Namen.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span><strong>Lampen</strong><span>Viele zünden kleine Öllampen vor dem Schrein des Planeten an.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></span><strong>Umrundung</strong><span>Den Schrein der neun Planeten umrunden viele im Uhrzeigersinn, oft mehrmals.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg></span><strong>Farben und Gaben</strong><span>Jedem Planeten sind in der Tradition bestimmte Farben, Körner und Blumen zugeordnet. An den Ständen vor den Tempeln hilft man dir meist weiter.</span></li>
+</ul>
 
 Ein besonderer Ort ist Vaitheeswaran Koil. Shiva wird hier als Vaidyanathar verehrt, als göttlicher Arzt (von *vaidya*, Arzt). In der Tradition kommen Menschen hierher, um für Gesundheit zu beten. Der Ort ist außerdem bekannt für die Palmblattlesung, die in Tamil Nadu eine lange Tradition hat.
 
 Samstag ist der Tag des Saturn. Wenn du Thirunallar an einem Samstag besuchst, plan mehr Zeit ein, weil dann besonders viele Gläubige kommen.
 
-<figure class="fig"><img src="/img/12-homa007.jpg" alt="Feuerritual (Homa) mit einem Priester (Foto: MyPalmLeaf)" loading="lazy" width="1600" height="1067" /><figcaption>Feuerritual (Homa) mit einem Priester (Foto: MyPalmLeaf)</figcaption></figure>
+<figure class="fig"><img src="/img/04-homa006.jpg" alt="Ein Priester gießt mit einer langen Kelle eine Gabe ins Feuer, davor Bananen und Früchte auf Blättern" loading="lazy" width="1600" height="900" /><figcaption>Feuerritual (Homa) mit einem Priester (Foto: MyPalmLeaf)</figcaption></figure>
 
 ## Praktische Tipps für deinen Besuch
 
+<div class="split arch"><figure><img src="/img/13-temples26038.jpg" alt="Bunt bemalter Tempelturm mit vielen Götterfiguren vor blauem Himmel" loading="lazy" width="900" height="1600" style="--pos:center 30%" /><figcaption>Jeder Tempel hat seinen eigenen Rhythmus. (Foto: MyPalmLeaf)</figcaption></figure><div><h3>Öffnungszeiten</h3><p>Viele Tempel öffnen früh morgens, schließen mittags für einige Stunden und öffnen am späten Nachmittag wieder. Ein Beispiel aus Kumbakonam: 6 bis 12.30 Uhr und 16 bis 21 Uhr. Die Zeiten unterscheiden sich von Tempel zu Tempel und an Festtagen.</p></div></div>
+
 - **Standort:** Kumbakonam eignet sich als Basis für mehrere Nächte. Die nächsten Flughäfen sind Trichy und Chennai. Trichy ist von Kumbakonam aus näher.
-- **Öffnungszeiten:** Viele Tempel öffnen früh morgens, schließen mittags für einige Stunden und öffnen am späten Nachmittag wieder. Ein Beispiel aus Kumbakonam: 6 bis 12.30 Uhr und 16 bis 21 Uhr. Die Zeiten unterscheiden sich von Tempel zu Tempel und an Festtagen.
 - **Kleidung:** Schultern und Knie bedeckt. Schuhe bleiben draußen.
 - **Handy:** In großen Tempeln Tamil Nadus darfst du seit September 2026 kein Handy mehr mitnehmen. Du gibst es am Eingang gegen eine kleine Gebühr ab.
 - **Zugang für Nicht-Hindus:** In Tamil Nadu können Tempelverwaltungen von Nicht-Hindus eine schriftliche Erklärung verlangen, dass sie an die Gottheit glauben bzw. ihr mit Ehrfurcht begegnen und die Bräuche achten. Ohne diese Erklärung endet der Weg in der Regel am Flaggenmast (Kodimaram) im Vorhof. Nach einem Urteil des Gerichts in Madurai vom Oktober 2026 dürfen Nicht-Hindus, die sichtbare Zeichen einer anderen Religion tragen und keine solche Erklärung abgeben, nicht einmal das Tempelgelände betreten. Wie streng das vor Ort umgesetzt wird, ist von Tempel zu Tempel verschieden.
 - **Reisezeit:** Von Oktober bis Dezember regnet es in Tamil Nadu am meisten, April bis Juni ist es sehr heiß. Dezember bis Februar ist meist am angenehmsten.
 - **Mehr sehen:** Ganz in der Nähe liegen die großen Chola-Tempel, die als UNESCO-Welterbe geschützt sind, etwa der Airavatesvara-Tempel in Darasuram nahe Kumbakonam und der Brihadisvara-Tempel in Thanjavur.
+
+<figure class="fig"><img src="/img/frei/thanjavur-brihadeeswarar.jpg" alt="Steinerner Schrein mit Kuppel im Hof des Brihadisvara-Tempels in Thanjavur, im goldenen Abendlicht" loading="lazy" width="2400" height="1600" /><figcaption>Ganz in der Nähe: der Brihadisvara-Tempel in Thanjavur, einer der großen Chola-Tempel und UNESCO-Welterbe. · Foto: Ramakrishnan Nataraj / Unsplash</figcaption></figure>
 
 Wenn du die Planetentempel mit den [fünf Elemente-Tempeln](/ratgeber/fuenf-elemente-tempel-suedindien/) verbinden möchtest: Chidambaram mit dem Raum-Tempel liegt nur etwa 27 km von Vaitheeswaran Koil entfernt. Allgemeine Tipps zu Visum, Sicherheit und Reisezeit findest du in unserem Ratgeber [Pilgerreise nach Indien](/ratgeber/pilgerreise-indien/).
 

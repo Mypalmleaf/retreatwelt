@@ -44,13 +44,14 @@ Erde, Wasser, Feuer, Luft und Raum: Nach indischer Vorstellung besteht alles, wa
 
 In jedem der fünf Tempel wird Shiva in Form eines Lingams verehrt, der für ein Element steht.
 
-| Element | Sanskrit | Tempel | Ort | Bundesstaat |
-|---|---|---|---|---|
-| Erde | Prithvi | Ekambareswarar-Tempel | Kanchipuram | Tamil Nadu |
-| Wasser | Jala (Appu) | Jambukeswarar-Tempel | Thiruvanaikaval bei Trichy | Tamil Nadu |
-| Feuer | Agni | Arunachaleswarar-Tempel (Annamalaiyar) | Tiruvannamalai | Tamil Nadu |
-| Luft | Vayu | Srikalahasteeswara-Tempel | Srikalahasti | Andhra Pradesh |
-| Raum | Akasha | Nataraja-Tempel | Chidambaram | Tamil Nadu |
+<ul class="fact-row">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></span><strong>Erde · Prithvi</strong><span>Ekambareswarar-Tempel in Kanchipuram, Tamil Nadu</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><strong>Wasser · Jala (Appu)</strong><span>Jambukeswarar-Tempel in Thiruvanaikaval bei Trichy, Tamil Nadu</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span><strong>Feuer · Agni</strong><span>Arunachaleswarar-Tempel (Annamalaiyar) in Tiruvannamalai, Tamil Nadu</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></span><strong>Luft · Vayu</strong><span>Srikalahasteeswara-Tempel in Srikalahasti, Andhra Pradesh</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10.5l-6.1 1.9L12 18.5l-1.9-6.1L4 10.5l6.1-1.7z"/><path d="M19 17v4M17 19h4"/></svg></span><strong>Raum · Akasha</strong><span>Nataraja-Tempel in Chidambaram, Tamil Nadu</span></li>
+<li><p class="fact-num">4 + 1</p><strong>Bundesstaaten</strong><span>Vier Tempel liegen in Tamil Nadu, einer im Nachbarstaat Andhra Pradesh.</span></li>
+</ul>
 
 Das fünfte Element wird im Deutschen auch als Äther oder Himmel übersetzt. Gemeint ist der Raum, in dem alles andere stattfindet.
 
@@ -60,7 +61,7 @@ Kanchipuram liegt südwestlich von Chennai und ist eine der alten Tempelstädte 
 
 Kanchipuram ist außerdem für seine Seidenweberei bekannt. Wenn du Zeit hast, plan einen ruhigen Nachmittag in der Stadt ein.
 
-<figure class="fig"><img src="/img/01-temples26009.jpg" alt="Der Berg Arunachala über Tiruvannamalai – hier wird das Element Feuer verehrt (Foto: MyPalmLeaf)" loading="lazy" width="1600" height="1067" /><figcaption>Der Berg Arunachala über Tiruvannamalai – hier wird das Element Feuer verehrt (Foto: MyPalmLeaf)</figcaption></figure>
+<figure class="fig"><img src="/img/frei/kanchipuram-tempelteich.jpg" alt="Heller Tempelturm hinter einem ummauerten Teich in Kanchipuram, der Turm spiegelt sich im Wasser" loading="lazy" width="2400" height="1543" /><figcaption>Kanchipuram, eine der alten Tempelstädte Südindiens: Hier wird das Element Erde verehrt. · Foto: Roman Saienko / Pexels</figcaption></figure>
 
 ## Wasser in Thiruvanaikaval: die Quelle im Allerheiligsten
 
@@ -72,6 +73,8 @@ Wasser fließt, nimmt jede Form an und bleibt doch Wasser. Vielleicht nimmst du 
 
 Der Arunachaleswarar-Tempel in Tiruvannamalai steht für das Feuer. Die Anlage ist gewaltig: Sie umfasst etwa zehn Hektar, der höchste Torturm im Osten ist rund 66 Meter hoch und hat elf Stockwerke. Hinter dem Tempel erhebt sich der Berg Arunachala, der in der Tradition selbst als Verkörperung Shivas gilt.
 
+<figure class="fig"><img src="/img/01-temples26009.jpg" alt="Weiße Tempeltürme vor einem bewaldeten Berg unter blauem Himmel" loading="lazy" width="1600" height="900" /><figcaption>Der heilige Berg Arunachala über den Tempeltürmen von Tiruvannamalai: Hier steht das Element Feuer im Mittelpunkt. (Foto: MyPalmLeaf)</figcaption></figure>
+
 Einmal im Jahr, zum Fest Karthigai Deepam im Tamil-Monat Karthigai (November/Dezember), wird auf dem Gipfel ein großes Feuer entzündet. Tiruvannamalai ist auch der Ort, an dem der Weise Ramana Maharshi lebte. Alles zum Ashram, zur Umrundung des Berges und zur Anreise liest du in unserem Ratgeber [Tiruvannamalai und Arunachala](/ratgeber/tiruvannamalai-arunachala/).
 
 ## Luft in Srikalahasti: der einzige Tempel außerhalb Tamil Nadus
@@ -80,11 +83,13 @@ Srikalahasti liegt in Andhra Pradesh, nördlich von Chennai und nicht weit von T
 
 Weil Srikalahasti in einem anderen Bundesstaat liegt, gelten hier teils andere Regeln als in Tamil Nadu, zum Beispiel beim Fotografieren und bei der Kleidung. Frag am Eingang, was erlaubt ist.
 
-<figure class="fig"><img src="/img/reise/gruppe-archana-mit-priester.jpg" alt="Gemeinsame Archana mit einem Priester, Reisegruppe im Januar 2026 (Foto: MyPalmLeaf)" loading="lazy" width="1600" height="1067" /><figcaption>Gemeinsame Archana mit einem Priester, Reisegruppe im Januar 2026 (Foto: MyPalmLeaf)</figcaption></figure>
+<figure class="fig"><img src="/img/reise/gruppe-archana-mit-priester.jpg" alt="Reisende mit Blumengirlanden sitzen auf dem Steinboden eines Tempels um einen Priester und eine Opferschale" loading="lazy" width="1600" height="1200" /><figcaption>Gemeinsame Archana mit einem Priester, Reisegruppe im Januar 2026 (Foto: MyPalmLeaf)</figcaption></figure>
 
 ## Raum in Chidambaram: das Geheimnis hinter dem Vorhang
 
 Der Nataraja-Tempel in Chidambaram ist Shiva als kosmischem Tänzer geweiht und steht für das Element Raum. Neben der bekannten Figur des tanzenden Nataraja gibt es hier eine Besonderheit: das sogenannte Chidambara Rahasyam, das „Geheimnis von Chidambaram“. Hinter einem Vorhang wird Shiva als formloser, leerer Raum verehrt.
+
+<figure class="fig"><img src="/img/frei/chidambaram-nataraja-gopuram.jpg" alt="Reich mit Götterfiguren verzierter Tempelturm des Nataraja-Tempels in Chidambaram im warmen Abendlicht" loading="lazy" width="2400" height="1652" /><figcaption>Im Nataraja-Tempel wird Shiva als kosmischer Tänzer verehrt – und als leerer Raum. · Foto: Giri / Unsplash</figcaption></figure>
 
 Nach vier Elementen, die man sehen, fühlen oder spüren kann, steht hier etwas, das sich nicht greifen lässt: der Raum selbst.
 
@@ -94,13 +99,14 @@ Die fünf Tempel liegen weit genug auseinander, dass du sie nicht an einem Tag s
 
 **Mögliche Reihenfolge mit ungefähren Straßenentfernungen:**
 
-| Etappe | Ungefähre Entfernung |
-|---|---|
-| Chennai → Srikalahasti (Luft) | etwa 115 km |
-| Srikalahasti → Kanchipuram (Erde) | etwa 110 bis 130 km |
-| Kanchipuram → Tiruvannamalai (Feuer) | grob 120 bis 150 km, je nach Strecke |
-| Tiruvannamalai → Chidambaram (Raum) | etwa 145 km |
-| Chidambaram → Thiruvanaikaval (Wasser) | grob 150 bis 170 km |
+<ol class="fact-row">
+<li><p class="fact-num">1</p><strong>Chennai → Srikalahasti</strong><span>Luft · etwa 115 km</span></li>
+<li><p class="fact-num">2</p><strong>Srikalahasti → Kanchipuram</strong><span>Erde · etwa 110 bis 130 km</span></li>
+<li><p class="fact-num">3</p><strong>Kanchipuram → Tiruvannamalai</strong><span>Feuer · grob 120 bis 150 km, je nach Strecke</span></li>
+<li><p class="fact-num">4</p><strong>Tiruvannamalai → Chidambaram</strong><span>Raum · etwa 145 km</span></li>
+<li><p class="fact-num">5</p><strong>Chidambaram → Thiruvanaikaval</strong><span>Wasser · grob 150 bis 170 km</span></li>
+<li><p class="fact-num">7–8</p><strong>Tage insgesamt</strong><span>angenehmes Tempo; mindestens sind es fünf bis sechs</span></li>
+</ol>
 
 Die Werte stammen aus Reiseplänen und schwanken je nach Strecke. Plan auf indischen Straßen mit deutlich mehr Zeit als zu Hause, oft drei Stunden oder mehr pro Etappe. Prüfe die konkrete Strecke kurz vorher in einer Navigations-App.
 
@@ -120,12 +126,14 @@ Die meisten Besucherinnen und Besucher aus Europa sind keine Hindus. Das ist an 
 
 ## Praktische Tipps für deinen Besuch
 
-- **Kleidung:** Schultern und Knie bedeckt, lockere, nicht durchsichtige Kleidung. Für Frauen eignen sich ein langes Kleid oder ein Salwar Kameez mit Schal, Männer lange Hosen und ein Hemd.
-- **Schuhe:** bleiben draußen. Die Tempelböden aus Stein werden mittags sehr heiß, morgens gehst du angenehmer.
-- **Handy:** In großen Tempeln Tamil Nadus darfst du seit September 2026 kein Handy mehr mitnehmen. Es gibt Abgabestellen am Eingang, die Gebühr liegt bei 5 Rupien pro Gerät. Plan also ohne Fotos aus dem Inneren.
-- **Öffnungszeiten:** Viele Tempel in Tamil Nadu schließen mittags für einige Stunden und öffnen am späten Nachmittag wieder. Die genauen Zeiten unterscheiden sich, an Festtagen ändern sie sich oft.
-- **Reisezeit:** Von Oktober bis Dezember bringt der Nordost-Monsun Tamil Nadu den meisten Regen des Jahres, April bis Juni ist es sehr heiß. Dezember bis Februar ist für viele die angenehmste Zeit.
-- **Opfergaben:** Vor großen Tempeln gibt es Stände mit Blumen, Kokosnüssen und Räucherwerk. Eine kleine Gabe ist eine schöne Geste, aber keine Pflicht.
+<div class="split arch"><figure><img src="/img/16-web009.jpg" alt="Ein Mann in weißem Hemd und Dhoti steht barfuß vor einem hohen Tempelturm, von hinten fotografiert" loading="lazy" width="900" height="1600" style="--pos:center 35%" /><figcaption>So betrittst du den Tempelbereich. (Foto: MyPalmLeaf)</figcaption></figure><div><h3>Barfuß und bedeckt</h3><p><strong>Kleidung:</strong> Schultern und Knie bedeckt, lockere, nicht durchsichtige Kleidung. Für Frauen eignen sich ein langes Kleid oder ein Salwar Kameez mit Schal, Männer tragen lange Hosen und ein Hemd.</p><p><strong>Schuhe:</strong> bleiben draußen. Die Tempelböden aus Stein werden mittags sehr heiß, morgens gehst du angenehmer.</p></div></div>
+
+<ul class="fact-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/><path d="m2 2 20 20"/></svg></span><strong>Handy</strong><span>In großen Tempeln Tamil Nadus darfst du seit September 2026 kein Handy mehr mitnehmen. Es gibt Abgabestellen am Eingang, die Gebühr liegt bei 5 Rupien pro Gerät. Plan also ohne Fotos aus dem Inneren.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><strong>Öffnungszeiten</strong><span>Viele Tempel in Tamil Nadu schließen mittags für einige Stunden und öffnen am späten Nachmittag wieder. Die genauen Zeiten unterscheiden sich, an Festtagen ändern sie sich oft.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><strong>Reisezeit</strong><span>Von Oktober bis Dezember bringt der Nordost-Monsun Tamil Nadu den meisten Regen des Jahres, April bis Juni ist es sehr heiß. Dezember bis Februar ist für viele die angenehmste Zeit.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><strong>Opfergaben</strong><span>Vor großen Tempeln gibt es Stände mit Blumen, Kokosnüssen und Räucherwerk. Eine kleine Gabe ist eine schöne Geste, aber keine Pflicht.</span></li>
+</ul>
 
 ## Häufige Fragen
 

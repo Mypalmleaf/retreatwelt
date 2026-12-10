@@ -15,7 +15,7 @@ const kacheln = [
   { titel: 'Pilgerreisen', bild: '13-temples26038', href: '/pilgerreisen/', sub: reiseText(anzahl('Pilgerreise')), n: anzahl('Pilgerreise') },
   { titel: 'Stille & Meditation', bild: 'atmo/stille-kreuzgang', href: '/reisen/?art=Meditation+%26+Stille', sub: `${reiseText(anzahl('Meditation & Stille'))} · Ratgeber`, n: 1 },
   { titel: 'Ayurveda', bild: 'frei/kerala-hausboot', href: '/reisen/?art=Ayurveda', sub: reiseText(anzahl('Ayurveda')), n: anzahl('Ayurveda') },
-  { titel: 'Yoga', bild: 'frei/mallorca-kueste', href: '/ratgeber/yogareise-mallorca/', sub: 'Ratgeber lesen', n: 1 },
+  { titel: 'Yoga', bild: 'frei/mallorca-kueste', href: anzahl('Yoga-Retreat') > 0 ? '/reisen/?art=Yoga-Retreat' : '/ratgeber/yogareise-mallorca/', sub: anzahl('Yoga-Retreat') > 0 ? reiseText(anzahl('Yoga-Retreat')) : 'Ratgeber lesen', n: 1 },
   { titel: 'Natur & Visionssuche', bild: 'frei/allgaeu-morgen', href: '/ratgeber/visionssuche/', sub: 'Ratgeber lesen', n: 1 },
 ].filter((k) => k.n > 0);
 const [haupt, ...weitere] = reisen;
@@ -38,7 +38,7 @@ const lead = site.buchungAktiv
       </div>
       <figure class="hero-fig">
         <img src="/img/atmo/hero-morgenstille.jpg" alt="" width="1600" height="1067" fetchpriority="high" />
-        <figcaption class="label ki">Stimmungsbild</figcaption>
+        <figcaption class="label ki">Symbolbild (KI-generiert)</figcaption>
       </figure>
     </div>
   </section>
@@ -60,6 +60,7 @@ const lead = site.buchungAktiv
         {kacheln.map((k) => (
           <a class="tile" href={k.href}>
             <img src={`/img/${k.bild}.jpg`} alt="" loading="lazy" width="800" height="1000" />
+            {k.bild.startsWith('atmo/') && <span class="ki-tag">Symbolbild (KI)</span>}
             <span class="tile-t">{k.titel}</span>
             <span class="tile-s">{k.sub} →</span>
           </a>
@@ -141,6 +142,7 @@ const lead = site.buchungAktiv
 
   <section class="band">
     <img src={`/img/${bandBild}.jpg`} alt="" loading="lazy" width="2400" height="1029" />
+    <span class="ki-tag">Symbolbild (KI)</span>
     <div class="wrap band-in">
       <div class="band-box">
         <h2>Noch unsicher, ob eine Reise zu dir passt?</h2>
@@ -165,7 +167,7 @@ const lead = site.buchungAktiv
     .hero-in { grid-template-columns: 1fr; padding: 0; gap: 24px; }
     .hero-text { padding: 0 var(--gutter); }
     .hero-fig { order: -1; }
-    .hero-fig img { height: 46vh; border-radius: 0; }
+    .hero-fig img { height: 32vh; min-height: 220px; border-radius: 0; }
     .hero-actions .btn { width: 100%; }
   }
 
@@ -240,6 +242,7 @@ const lead = site.buchungAktiv
   .rg-card h3 { font-size: 1.3rem; margin-bottom: .4em; }
 
   .band { position: relative; min-height: 520px; display: flex; align-items: center; overflow: hidden; background: #2a2018; }
+  .band > .ki-tag, .tile .ki-tag { z-index: 3; left: auto; right: 12px; bottom: auto; top: 12px; }
   .band > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .band::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(20,16,12,.78) 0%, rgba(20,16,12,.55) 40%, transparent 75%); }
   .band-in { position: relative; z-index: 2; width: 100%; color: #fff; }

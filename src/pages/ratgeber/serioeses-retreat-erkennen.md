@@ -45,6 +45,19 @@ Ein Retreat buchst du selten nebenbei. Du gibst Geld, Urlaubstage und oft auch e
 
 Hier sind zehn Prüffragen, die du jedem Veranstalter stellen kannst, egal ob es um eine Pilgerreise nach Indien, ein Schweigeretreat im Kloster oder eine Yogawoche am Meer geht. Die rechtlichen Hinweise beziehen sich auf deutsches Recht (Stand Dezember 2026). Sie ersetzen keine Rechtsberatung, helfen dir aber, die richtigen Unterlagen einzufordern.
 
+<ol class="fact-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))" aria-label="Die 10 Prüffragen auf einen Blick">
+<li style="display:flex;align-items:center;gap:16px;padding-block:14px"><p class="fact-num" style="margin:0;min-width:1.3em;font-size:2rem">1</p><strong><a href="#1-ein-seriöser-veranstalter-sagt-dir-klar-wer-er-ist">Wer ist dein Vertragspartner?</a></strong></li>
+<li style="display:flex;align-items:center;gap:16px;padding-block:14px"><p class="fact-num" style="margin:0;min-width:1.3em;font-size:2rem">2</p><strong><a href="#2-bei-einer-pauschalreise-gehören-formblatt-und-sicherungsschein-dazu">Formblatt und Sicherungsschein</a></strong></li>
+<li style="display:flex;align-items:center;gap:16px;padding-block:14px"><p class="fact-num" style="margin:0;min-width:1.3em;font-size:2rem">3</p><strong><a href="#3-vor-der-reise-darf-nur-kassiert-werden-wenn-dein-geld-abgesichert-ist">Zahlung erst mit Absicherung</a></strong></li>
+<li style="display:flex;align-items:center;gap:16px;padding-block:14px"><p class="fact-num" style="margin:0;min-width:1.3em;font-size:2rem">4</p><strong><a href="#4-die-stornoregeln-stehen-schriftlich-fest-bevor-du-buchst">Stornoregeln schriftlich</a></strong></li>
+<li style="display:flex;align-items:center;gap:16px;padding-block:14px"><p class="fact-num" style="margin:0;min-width:1.3em;font-size:2rem">5</p><strong><a href="#5-du-weißt-was-passiert-wenn-der-veranstalter-absagt">Was passiert bei Absage?</a></strong></li>
+<li style="display:flex;align-items:center;gap:16px;padding-block:14px"><p class="fact-num" style="margin:0;min-width:1.3em;font-size:2rem">6</p><strong><a href="#6-seriöse-angebote-versprechen-dir-keine-heilung">Keine Heilversprechen</a></strong></li>
+<li style="display:flex;align-items:center;gap:16px;padding-block:14px"><p class="fact-num" style="margin:0;min-width:1.3em;font-size:2rem">7</p><strong><a href="#7-die-gruppengröße-ist-genannt-und-passt-zum-programm">Gruppengröße genannt</a></strong></li>
+<li style="display:flex;align-items:center;gap:16px;padding-block:14px"><p class="fact-num" style="margin:0;min-width:1.3em;font-size:2rem">8</p><strong><a href="#8-du-kannst-nachvollziehen-wer-leitet-und-was-diese-person-gelernt-hat">Wer leitet, mit welcher Ausbildung?</a></strong></li>
+<li style="display:flex;align-items:center;gap:16px;padding-block:14px"><p class="fact-num" style="margin:0;min-width:1.3em;font-size:2rem">9</p><strong><a href="#9-der-preis-zeigt-was-enthalten-ist-und-was-nicht">Was der Preis enthält</a></strong></li>
+<li style="display:flex;align-items:center;gap:16px;padding-block:14px"><p class="fact-num" style="margin:0;min-width:1.3em;font-size:2rem">10</p><strong><a href="#10-der-veranstalter-fragt-nach-deiner-gesundheit-bevor-du-kommst">Fragen zur Gesundheit</a></strong></li>
+</ol>
+
 ## 1. Ein seriöser Veranstalter sagt dir klar, wer er ist
 
 Die erste Frage klingt banal: Mit wem schließt du eigentlich den Vertrag? Bei Retreats sind oft mehrere Menschen beteiligt, etwa eine Lehrerin, ein Seminarhaus, eine Agentur und manchmal ein Portal. Dein Vertragspartner muss eindeutig benannt sein, denn an ihn richtest du später Fragen, Reklamationen und Rückforderungen.
@@ -61,11 +74,11 @@ Ausnahmen gibt es unter anderem für Reisen, die nur gelegentlich, nicht zur Gew
 
 Wenn ja, steht dir einiges zu:
 
-- **Ein Formblatt vor Vertragsschluss.** Der Veranstalter muss dir vorher ein ausgefülltes Formblatt mit deinen wichtigsten Rechten geben (Art. 250 § 2 EGBGB).
-- **Eine Insolvenzabsicherung.** Der Veranstalter muss sicherstellen, dass du dein Geld zurückbekommst, wenn er zahlungsunfähig wird (§ 651r BGB). Das geht über einen Reisesicherungsfonds oder, bei kleineren Veranstaltern mit weniger als 10 Millionen Euro Vorjahresumsatz, auch über eine Versicherung oder eine Bank.
-- **Einen Sicherungsschein als Nachweis.** Er belegt, dass du einen direkten Anspruch gegen den Absicherer hast (§ 651r Abs. 4 BGB).
-
-<figure class="fig"><img src="/img/atmo/serioes-ankommen.jpg" alt="Ankommen ohne böse Überraschung: Wer vorher die richtigen Fragen stellt, reist entspannter" loading="lazy" width="1600" height="1067" /><figcaption>Ankommen ohne böse Überraschung: Wer vorher die richtigen Fragen stellt, reist entspannter · Symbolbild (KI-generiert)</figcaption></figure>
+<ul class="fact-row">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/></svg></span><strong>Ein Formblatt vor Vertragsschluss</strong><p>Der Veranstalter muss dir vorher ein ausgefülltes Formblatt mit deinen wichtigsten Rechten geben (Art. 250 § 2 EGBGB).</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>Eine Insolvenzabsicherung</strong><p>Der Veranstalter muss sicherstellen, dass du dein Geld zurückbekommst, wenn er zahlungsunfähig wird (§ 651r BGB). Das geht über einen Reisesicherungsfonds oder, bei kleineren Veranstaltern mit weniger als 10 Millionen Euro Vorjahresumsatz, auch über eine Versicherung oder eine Bank.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span><strong>Einen Sicherungsschein als Nachweis</strong><p>Er belegt, dass du einen direkten Anspruch gegen den Absicherer hast (§ 651r Abs. 4 BGB).</p></li>
+</ul>
 
 ## 3. Vor der Reise darf nur kassiert werden, wenn dein Geld abgesichert ist
 
@@ -75,6 +88,8 @@ Das ist der wichtigste Punkt dieser Liste. Nach § 651t BGB darf ein Veranstalte
 2. Dir wurden Name und Kontaktdaten des Absicherers klar, verständlich und hervorgehoben mitgeteilt.
 
 Praktisch heißt das: Erst Sicherungsschein, dann Überweisung. Wird eine Anzahlung verlangt, ohne dass du den Absicherer kennst, zahl nicht und frag nach.
+
+<figure class="fig"><img src="/img/atmo/pruefen-schreibtisch.jpg" alt="Aufgeschlagenes Notizbuch, Unterlagen, Lesebrille und eine Tasse Tee auf einem Holztisch" loading="lazy" width="2400" height="1600" /><figcaption>Formblatt und Sicherungsschein bekommst du, bevor du zahlst – nicht danach. · Symbolbild (KI-generiert)</figcaption></figure>
 
 Auch die Höhe spielt eine Rolle. Der Bundesgerichtshof hat 2014 entschieden, dass Veranstalter in ihren Geschäftsbedingungen nur in begründeten Ausnahmefällen mehr als 20 Prozent Anzahlung direkt nach der Buchung verlangen dürfen und den Restpreis nicht früher als 30 Tage vor Reisebeginn (Urteil vom 9.12.2014, X ZR 85/12). Wenn jemand bei Buchung schon die Hälfte oder alles will, frag nach dem Grund.
 
@@ -92,6 +107,8 @@ Frag deshalb vor der Buchung:
 - Kann ich eine Ersatzperson schicken?
 - Lohnt sich für mich eine Reiserücktrittsversicherung?
 
+<figure class="fig"><img src="/img/atmo/serioes-ankommen.jpg" alt="Offene Holztür zu einem Gartenweg, davor eine Reisetasche und Schuhe auf dem Boden" loading="lazy" width="1600" height="1066" /><figcaption>Ankommen ohne böse Überraschung: Wer vorher die richtigen Fragen stellt, reist entspannter. · Symbolbild (KI-generiert)</figcaption></figure>
+
 ## 5. Du weißt, was passiert, wenn der Veranstalter absagt
 
 Auch der Veranstalter kann zurücktreten, etwa wenn sich zu wenige Menschen anmelden. Das muss aber im Vertrag stehen, und es gelten Fristen: Bei Reisen über sechs Tage muss die Absage spätestens 20 Tage vor Beginn kommen, bei zwei bis sechs Tagen spätestens sieben Tage vorher (§ 651h Abs. 4 BGB). Zahlungen muss er dann unverzüglich, spätestens innerhalb von 14 Tagen, zurückerstatten.
@@ -108,7 +125,7 @@ Ein gutes Zeichen ist dagegen ein klarer Hinweis wie: Das Retreat ersetzt keine 
 
 Ob zwölf oder sechzig Menschen dabei sind, macht einen großen Unterschied. In einer kleinen Gruppe hat die Leitung Zeit für Einzelgespräche, in einer großen eher nicht. Manche Anbieter von Pilgerreisen, Visionssuchen oder Yogawochen nennen zum Beispiel eine Obergrenze von zwölf Personen. Eine feste Regel gibt es nicht.
 
-Frag nach der maximalen Teilnehmerzahl und danach, wie viele Begleitpersonen dabei sind. Steht nirgends eine Zahl, ist das zumindest eine Nachfrage wert.
+<div class="split rev"><figure class="bild"><div class="ki-wrap"><img src="/img/atmo/thema-mantra.jpg" alt="Eine kleine Gruppe sitzt im Kerzenlicht im Kreis auf dem Boden eines Holzraums" loading="lazy" width="1600" height="1066" /><span class="ki-tag">Symbolbild (KI)</span></div><figcaption>Wie viele sitzen im Kreis? Eine seriöse Ausschreibung nennt die Zahl. · Symbolbild (KI-generiert)</figcaption></figure><div><p>Frag nach der maximalen Teilnehmerzahl und danach, wie viele Begleitpersonen dabei sind. Steht nirgends eine Zahl, ist das zumindest eine Nachfrage wert.</p></div></div>
 
 ## 8. Du kannst nachvollziehen, wer leitet und was diese Person gelernt hat
 
@@ -120,13 +137,14 @@ Achte auch darauf, ob die angekündigte Person wirklich vor Ort ist. Manchmal le
 
 Versteckte Kosten sorgen leicht für Ärger. Ein „ab“-Preis sieht oft günstiger aus, als die Woche am Ende ist. Typische Posten, die nicht immer enthalten sind:
 
-- Flug und Flughafentransfer
-- Unterkunft und Verpflegung, die manche Seminarhäuser getrennt von der Kursgebühr abrechnen
-- Einzelzimmerzuschlag
-- nur ein Teil der Mahlzeiten, zum Beispiel Frühstück plus wenige Abendessen
-- Kurtaxe oder Übernachtungssteuer
-- Visum, Eintritte, Ausflüge, Trinkgelder
-- Spenden für die Lehrenden, die erwartet, aber nicht im Preis genannt werden
+<ul class="fact-row">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><strong>Flug und Flughafentransfer</strong></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></span><strong>Unterkunft</strong><p>Unterkunft und Verpflegung, die manche Seminarhäuser getrennt von der Kursgebühr abrechnen, dazu der Einzelzimmerzuschlag</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span><strong>Mahlzeiten</strong><p>nur ein Teil der Mahlzeiten, zum Beispiel Frühstück plus wenige Abendessen</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4Z"/></svg></span><strong>Kurtaxe</strong><p>oder Übernachtungssteuer</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span><strong>Unterwegs</strong><p>Visum, Eintritte, Ausflüge, Trinkgelder</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><strong>Spenden</strong><p>für die Lehrenden, die erwartet, aber nicht im Preis genannt werden</p></li>
+</ul>
 
 Bitte um eine Aufstellung, was im Preis steckt. Ein seriöser Veranstalter beantwortet das gern und schriftlich.
 

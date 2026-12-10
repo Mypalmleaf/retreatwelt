@@ -24,7 +24,7 @@ const kopf = existsSync(process.cwd() + '/public/img/atmo/ratgeber-lesen.jpg') ?
           {themen.map((t) => <button type="button" class="chip-btn" aria-pressed="false" data-thema={t}>{t}</button>)}
         </nav>
       </div>
-      <img src={`/img/${kopf}.jpg`} alt="" width="1600" height="1067" fetchpriority="high" />
+      <figure class="ki-wrap r-head-fig"><img src={`/img/${kopf}.jpg`} alt="" width="1600" height="1067" fetchpriority="high" /><span class="ki-tag">Symbolbild (KI)</span></figure>
     </div>
   </section>
 
@@ -44,6 +44,7 @@ const kopf = existsSync(process.cwd() + '/public/img/atmo/ratgeber-lesen.jpg') ?
         {rest.map((a) => (
           <a class="card r-card" href={a.url} data-thema={a.thema}>
             {a.bild && <img src={`/img/${a.bild}.jpg`} alt="" loading="lazy" width="800" height="533" />}
+            {a.bild?.startsWith('atmo/') && <span class="ki-tag r-ki">Symbolbild (KI)</span>}
             <div class="r-body">
               <p class="r-thema">{a.thema}</p>
               <h3>{a.title}</h3>
@@ -80,9 +81,10 @@ const kopf = existsSync(process.cwd() + '/public/img/atmo/ratgeber-lesen.jpg') ?
 <style>
   .r-head { padding-block: clamp(28px, 5vw, 64px) 8px; }
   .r-head-in { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
-  .r-head-in > img { border-radius: var(--r-lg); aspect-ratio: 4/3; object-fit: cover; width: 100%; height: auto; box-shadow: var(--shadow-1); }
+  .r-head-fig { margin: 0; }
+  .r-head-fig img { border-radius: var(--r-lg); aspect-ratio: 4/3; object-fit: cover; width: 100%; height: auto; box-shadow: var(--shadow-1); }
   .lead { font-size: var(--fs-lead); color: var(--ink-2); max-width: 46ch; }
-  @media (max-width: 860px) { .r-head-in { grid-template-columns: 1fr; } .r-head-in > img { order: -1; aspect-ratio: 16/9; } }
+  @media (max-width: 860px) { .r-head-in { grid-template-columns: 1fr; } .r-head-fig { order: -1; } .r-head-fig img { aspect-ratio: 16/9; } }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
   .chip-btn { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); font: 600 1rem var(--sans); color: var(--ink); cursor: pointer; }
   .chip-btn[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: #fff; }
@@ -93,6 +95,8 @@ const kopf = existsSync(process.cwd() + '/public/img/atmo/ratgeber-lesen.jpg') ?
   .f-body h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); }
   @media (max-width: 860px) { .feature { grid-template-columns: 1fr; } .feature img { min-height: 0; aspect-ratio: 3/2; } }
   .r-thema { font-size: .9rem; font-weight: 600; color: var(--gold-ink); margin-bottom: 8px; }
+  .r-card { position: relative; }
+  .r-card .r-ki { bottom: auto; top: 12px; }
   .r-card img { aspect-ratio: 3/2; object-fit: cover; width: 100%; height: auto; }
   .r-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
   .r-body h3 { font-size: 1.25rem; margin-bottom: .5em; }

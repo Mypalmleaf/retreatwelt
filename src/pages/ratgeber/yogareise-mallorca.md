@@ -63,10 +63,12 @@ Für eine Yogareise willst du es warm, aber nicht heiß. Die Klimawerte des span
 
 Was das für deine Yogawoche heißt:
 
-- **April bis Juni:** Tagsüber angenehm warm, nachts noch frisch. Im Mai liegen die Höchstwerte im Mittel knapp unter 24 °C. Eine angenehme Zeit, um draußen zu üben.
-- **Juli und August:** Im Mittel über 31 °C am Tag. Yoga im Freien geht dann eher früh am Morgen und spät am Abend.
-- **September und Oktober:** Noch warm, aber mehr Regen als im Frühjahr. Der Oktober ist laut den Mittelwerten der regenreichste Monat.
-- **November bis März:** Mild am Tag, kalt in der Nacht, mit Tiefstwerten im Mittel um 4 bis 8 °C. Frag bei Winterretreats unbedingt, ob Yogaraum und Zimmer geheizt sind.
+<ul class="fact-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+<li><p class="fact-num">Apr–Jun</p><strong>Angenehm zum Üben draußen</strong><span>Tagsüber angenehm warm, nachts noch frisch. Im Mai liegen die Höchstwerte im Mittel knapp unter 24 °C.</span></li>
+<li><p class="fact-num">Jul–Aug</p><strong>Heiß</strong><span>Im Mittel über 31 °C am Tag. Yoga im Freien geht dann eher früh am Morgen und spät am Abend.</span></li>
+<li><p class="fact-num">Sep–Okt</p><strong>Noch warm, mehr Regen</strong><span>Mehr Regen als im Frühjahr. Der Oktober ist laut den Mittelwerten der regenreichste Monat.</span></li>
+<li><p class="fact-num">Nov–Mär</p><strong>Mild am Tag, kalt in der Nacht</strong><span>Tiefstwerte im Mittel um 4 bis 8 °C. Frag bei Winterretreats unbedingt, ob Yogaraum und Zimmer geheizt sind.</span></li>
+</ul>
 
 Die Werte gelten für den Flughafen in Küstennähe. Im Gebirge und im Inselinneren kann es spürbar anders sein.
 
@@ -74,13 +76,16 @@ Die Werte gelten für den Flughafen in Küstennähe. Im Gebirge und im Inselinne
 
 Mallorca ist klein genug, um überall hinzukommen, aber die Landschaften sind sehr unterschiedlich. Für Yogareisen spielen vor allem diese Gegenden eine Rolle:
 
-- **Serra de Tramuntana im Nordwesten:** Das Gebirge entlang der Nordwestküste ist seit 2011 UNESCO-Welterbe, als Kulturlandschaft mit Terrassen, Trockenmauern und alten Bewässerungssystemen. Gut, wenn du Wandern und Yoga verbinden möchtest.
-- **Inselmitte (Pla de Mallorca):** Ländlich geprägt und ruhig. Die meisten Angebote, die wir uns für diesen Artikel angesehen haben, liegen hier, etwa in Montuïri und Sant Joan. Von Montuïri sind es laut den Anbietern etwa 30 Minuten mit dem Auto zum Flughafen und ähnlich weit zum Strand.
-- **Süden und Osten:** Buchten und Strände, dazu Orte wie Santanyí mit seinem Markt. Gut, wenn dir das Meer wichtig ist.
+<figure class="fig"><img src="/img/frei/tramuntana-morgenrot.jpg" alt="Dunkle Bergsilhouetten der Serra de Tramuntana vor orangem Morgenrot und tiefblauem Himmel" loading="lazy" width="2400" height="1600" /><figcaption>Die Serra de Tramuntana im Nordwesten: Hier lassen sich Wandern und Yoga gut verbinden. · Foto: Markus Voetter / Unsplash</figcaption></figure>
+
+<ul class="fact-row">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></span><strong>Serra de Tramuntana im Nordwesten</strong><span>Das Gebirge entlang der Nordwestküste ist seit 2011 UNESCO-Welterbe, als Kulturlandschaft mit Terrassen, Trockenmauern und alten Bewässerungssystemen. Gut, wenn du Wandern und Yoga verbinden möchtest.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><strong>Inselmitte (Pla de Mallorca)</strong><span>Ländlich geprägt und ruhig. Die meisten Angebote, die wir uns für diesen Artikel angesehen haben, liegen hier, etwa in Montuïri und Sant Joan. Von Montuïri sind es laut den Anbietern etwa 30 Minuten mit dem Auto zum Flughafen und ähnlich weit zum Strand.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg></span><strong>Süden und Osten</strong><span>Buchten und Strände, dazu Orte wie Santanyí mit seinem Markt. Gut, wenn dir das Meer wichtig ist.</span></li>
+</ul>
 
 Frag bei jeder Finca konkret: Wie weit ist das nächste Dorf? Gibt es Ausflüge, oder brauche ich einen Mietwagen, um vom Gelände wegzukommen?
 
-<figure class="fig"><img src="/img/atmo/yoga-finca.jpg" alt="Morgens auf der Terrasse einer Finca: Matten ausrollen, bevor der Tag beginnt" loading="lazy" width="1600" height="1067" /><figcaption>Morgens auf der Terrasse einer Finca: Matten ausrollen, bevor der Tag beginnt · Symbolbild (KI-generiert)</figcaption></figure>
 
 ## Eine Yogawoche auf Mallorca kostet etwa 1.400 bis 2.000 Euro ohne Flug
 
@@ -102,6 +107,8 @@ Zusätzlich erheben die Balearen eine Übernachtungssteuer, die sogenannte Ecota
 
 Die Programme ähneln sich in ihrem Grundgerüst. Bei mehreren der Angebote oben gibt es zwei Yogaeinheiten am Tag, eine am Morgen und eine am Nachmittag oder frühen Abend. Auf einer der Fincas dauern sie jeweils etwa anderthalb Stunden. Dazwischen liegt freie Zeit für Pool, Lesen, Spaziergänge oder einfach Ruhe.
 
+<figure class="fig"><div class="ki-wrap"><img src="/img/atmo/yoga-finca.jpg" alt="Gefliester Terrassenboden vor einem Steinhaus, darauf aufgerollte Yogamatten und ein Stuhl, dahinter Olivenbäume" loading="lazy" width="1600" height="1066" /><span class="ki-tag">Symbolbild (KI)</span></div><figcaption>Morgens auf der Terrasse einer Finca: Matten ausrollen, bevor der Tag beginnt · Symbolbild (KI-generiert)</figcaption></figure>
+
 Dazu kommen je nach Angebot:
 
 - **Gemeinsame Mahlzeiten,** in den Beispielen oben vegetarisch oder vegan, teils als Brunch und Abendessen.
@@ -116,24 +123,26 @@ Die Stornoregeln unterscheiden sich von Angebot zu Angebot erheblich. Bei einem 
 
 Ist die Yogawoche eine Pauschalreise, etwa weil Unterkunft und Yogaprogramm zusammen verkauft werden, darf der Veranstalter Geld vor Reiseende nur verlangen, wenn dein Geld gegen seine Insolvenz abgesichert ist und er dir Name und Kontaktdaten des Absicherers klar mitgeteilt hat (§ 651t BGB). Den Nachweis nennt man Sicherungsschein. Alle Details dazu findest du in unseren [10 Prüffragen vor der Buchung](/ratgeber/serioeses-retreat-erkennen/).
 
-<figure class="fig"><img src="/img/atmo/yoga-bucht.jpg" alt="Zwischen den Stunden: eine stille Bucht zum Durchatmen" loading="lazy" width="1600" height="1067" /><figcaption>Zwischen den Stunden: eine stille Bucht zum Durchatmen · Symbolbild (KI-generiert)</figcaption></figure>
+<figure class="fig"><div class="ki-wrap"><img src="/img/atmo/yoga-bucht.jpg" alt="Eine kleine Bucht mit türkisem Wasser und Kiefern, vorn auf einem Felsen eine aufgerollte Matte" loading="lazy" width="1600" height="1066" /><span class="ki-tag">Symbolbild (KI)</span></div><figcaption>Zwischen den Stunden: eine stille Bucht zum Durchatmen · Symbolbild (KI-generiert)</figcaption></figure>
 
 ## Diese Fragen solltest du der Finca oder Lehrerin stellen
 
-- **Wie viele Yogaeinheiten gibt es am Tag, und wie lang sind sie?** Bei mehreren der Angebote oben sind es zwei Einheiten täglich.
-- **Welcher Yogastil, welches Niveau?** Ein kraftvoller Vinyasa-Kurs fühlt sich anders an als Yin oder Iyengar.
-- **Wer unterrichtet, und mit welcher Ausbildung?**
-- **Wie groß ist die Gruppe?**
-- **Welche Zimmer gibt es?** Geteiltes Bad, Mehrbettzimmer oder eigenes Bad machen beim Preis viel aus.
-- **Was ist inklusive?** Mahlzeiten, Getränke, Ausflüge, Massagen, Transfer, Handtücher.
-- **Ist der Yogaraum geheizt oder klimatisiert?** Im Juli und im Winter ist das wichtig.
-- **Wie komme ich vom Flughafen hin?** Gibt es einen Transfer, eine Mitfahrgruppe oder brauche ich ein Taxi?
+<ul class="fact-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><strong>Wie viele Yogaeinheiten gibt es am Tag, und wie lang sind sie?</strong><span>Bei mehreren der Angebote oben sind es zwei Einheiten täglich.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><strong>Welcher Yogastil, welches Niveau?</strong><span>Ein kraftvoller Vinyasa-Kurs fühlt sich anders an als Yin oder Iyengar.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>Wer unterrichtet, und mit welcher Ausbildung?</strong></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><strong>Wie groß ist die Gruppe?</strong></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></span><strong>Welche Zimmer gibt es?</strong><span>Geteiltes Bad, Mehrbettzimmer oder eigenes Bad machen beim Preis viel aus.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><strong>Was ist inklusive?</strong><span>Mahlzeiten, Getränke, Ausflüge, Massagen, Transfer, Handtücher.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></span><strong>Ist der Yogaraum geheizt oder klimatisiert?</strong><span>Im Juli und im Winter ist das wichtig.</span></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><strong>Wie komme ich vom Flughafen hin?</strong><span>Gibt es einen Transfer, eine Mitfahrgruppe oder brauche ich ein Taxi?</span></li>
+</ul>
 
 ## Für wen sich eine Yogareise nach Mallorca eignet
 
 Mallorca passt gut, wenn du eine Woche Abstand willst, ohne lange zu reisen. Mit einem Pass oder Ausweis aus Deutschland, Österreich oder der Schweiz brauchst du kein Visum, und mehrere der Angebote, die wir uns angesehen haben, werden auf Deutsch geleitet. Wenn du dagegen eine Reise suchst, die dich innerlich und äußerlich weit wegführt, ist vielleicht eine Pilgerreise das Richtige. Mehr dazu im [Ratgeber zur Pilgerreise nach Indien](/ratgeber/pilgerreise-indien/).
 
-Auf retreatwelt.de gibt es derzeit ausschließlich drei begleitete Pilgerreisen nach Südindien. Neue Angebote kommen laufend dazu. Schau unter [Reisen](/reisen/) vorbei oder lies im [Ratgeber](/ratgeber/), [was ein Retreat in Deutschland, Europa und Indien kostet](/ratgeber/retreat-kosten/).
+Auf retreatwelt.de findest du ein [Jivamukti-Yoga-Retreat auf Mallorca](/reisen/jivamukti-yoga-retreat-mallorca/) und weitere ausgewählte Reisen, neue Angebote kommen laufend dazu. Schau unter [Reisen](/reisen/) vorbei oder lies im [Ratgeber](/ratgeber/), [was ein Retreat in Deutschland, Europa und Indien kostet](/ratgeber/retreat-kosten/).
 
 ## Häufige Fragen
 

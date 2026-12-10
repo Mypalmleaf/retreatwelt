@@ -8,6 +8,8 @@ lesezeit: 9
 reihenfolge: 5
 reisenArt: "Meditation & Stille"
 thema: "Stille & Natur"
+bild: "atmo/stille-kreuzgang"
+bildAlt: "Leerer Kreuzgang mit Rundbögen, Bank und kahlem Baum im Morgenlicht"
 quellen:
   - "Abtei Niederaltaich, Kloster auf Zeit (abgerufen 10.12.2026) – https://www.abtei-niederaltaich.de/gaeste-tagungshaus/kloster-auf-zeit"
   - "Abtei Niederaltaich, Kloster auf Zeit: Tagesablauf an einem Werktag (abgerufen 10.12.2026) – https://www.abtei-niederaltaich.de/gaeste-tagungshaus/kloster-auf-zeit/tagesablauf"
@@ -57,9 +59,11 @@ Hier erfährst du, wie so ein Aufenthalt abläuft, wer mitleben darf, was er kos
 
 Kloster auf Zeit heißt: Du lebst für eine begrenzte Zeit im Rhythmus einer Ordensgemeinschaft mit. Mitglied der Gemeinschaft wirst du dadurch nicht. Im Alltag unterscheiden die Klöster grob drei Formen:
 
-- **Mitleben:** Du nimmst an allen Gebetszeiten teil, isst mit der Gemeinschaft und arbeitest meist mit. In der Abtei Königsmünster wohnst du dafür sogar in der Klausur, dem inneren Bereich des Klosters. In Niederaltaich bekommst du einen Chormantel, der dem Mönchsgewand ähnelt.
-- **Gästehaus und Einkehr:** Du übernachtest im Gästehaus und gestaltest deine Tage selbst. Die Gebetszeiten sind ein Angebot, keine Pflicht.
-- **Kurs mit Klosterprogramm:** zum Beispiel ein Wochenende „Kloster auf Zeit – Mönch auf Zeit“ mit Einführungen durch die Mönche.
+<ul class="fact-row">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><strong>Mitleben</strong><p>Du nimmst an allen Gebetszeiten teil, isst mit der Gemeinschaft und arbeitest meist mit. In der Abtei Königsmünster wohnst du dafür sogar in der Klausur, dem inneren Bereich des Klosters. In Niederaltaich bekommst du einen Chormantel, der dem Mönchsgewand ähnelt.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></span><strong>Gästehaus und Einkehr</strong><p>Du übernachtest im Gästehaus und gestaltest deine Tage selbst. Die Gebetszeiten sind ein Angebot, keine Pflicht.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><strong>Kurs mit Klosterprogramm</strong><p>Zum Beispiel ein Wochenende „Kloster auf Zeit – Mönch auf Zeit“ mit Einführungen durch die Mönche.</p></li>
+</ul>
 
 Und der Unterschied zum Schweigeretreat? Dort steht meist eine Meditationspraxis mit festem Kursprogramm im Mittelpunkt, und Schweigen ist die Regel. Im Kloster auf Zeit gibt das gemeinsame Gebet den Takt vor. Stille gehört dazu, Gespräche aber auch: In Niederaltaich etwa gibt es Gesprächsrunden und die Möglichkeit zum Einzelgespräch. Wenn dich eher das Schweigen reizt, lies unseren Ratgeber zum [Schweigeretreat in Deutschland](/ratgeber/schweigeretreat-deutschland/).
 
@@ -67,13 +71,11 @@ Und der Unterschied zum Schweigeretreat? Dort steht meist eine Meditationspraxis
 
 Der Tag folgt den Gebetszeiten der Gemeinschaft, dazwischen liegen Arbeit, Vorträge oder freie Zeit. Die Abtei Niederaltaich veröffentlicht einen Musterablauf für einen Werktag:
 
-- **6.00 Uhr:** Morgengebet, danach stille Zeit für dich
-- **8.00 Uhr:** Frühstück
-- **9.30 Uhr:** geistlicher Vortrag (etwa eine Stunde), danach freie Zeit
-- **12.00 Uhr:** Mittagsgebet, um 12.15 Uhr Mittagessen im Refektorium
-- **15.30 Uhr:** zweiter Vortrag (etwa eine Stunde)
-- **17.20 oder 17.40 Uhr:** Vesper, um 18.15 Uhr Abendessen
-- **19.30 Uhr:** Komplet, das Nachtgebet, bis etwa 20 Uhr
+<ol class="photo-steps">
+<li><figure class="ki-wrap"><img src="/img/atmo/stille-gehmeditation.jpg" alt="Eine Person geht im Morgenlicht langsam über einen Kiesweg in einem Klostergarten" loading="lazy" width="1600" height="1066" /><span class="ki-tag" style="top:10px;bottom:auto">Symbolbild (KI)</span></figure><span class="ps-num">6.00</span><h3>Morgen</h3><p><strong>6.00 Uhr</strong> Morgengebet, danach stille Zeit für dich. <strong>8.00 Uhr</strong> Frühstück. <strong>9.30 Uhr</strong> geistlicher Vortrag (etwa eine Stunde), danach freie Zeit.</p></li>
+<li><figure class="ki-wrap"><img src="/img/atmo/stille-mahlzeit.jpg" alt="Schlichter Holztisch mit Schalen, Brot, Obst und einer brennenden Kerze in einem hellen Raum" loading="lazy" width="1600" height="1066" /><span class="ki-tag" style="top:10px;bottom:auto">Symbolbild (KI)</span></figure><span class="ps-num">12.00</span><h3>Mittag</h3><p><strong>12.00 Uhr</strong> Mittagsgebet, um 12.15 Uhr Mittagessen im Refektorium. <strong>15.30 Uhr</strong> zweiter Vortrag (etwa eine Stunde).</p></li>
+<li><figure class="ki-wrap"><img src="/img/atmo/brief-schreiben.jpg" alt="Eine Hand schreibt mit dem Füller auf Papier, daneben eine Tasse und eine kleine Vase" loading="lazy" width="1600" height="1066" /><span class="ki-tag" style="top:10px;bottom:auto">Symbolbild (KI)</span></figure><span class="ps-num">17.20</span><h3>Abend</h3><p><strong>17.20 oder 17.40 Uhr</strong> Vesper, um 18.15 Uhr Abendessen. <strong>19.30 Uhr</strong> Komplet, das Nachtgebet, bis etwa 20 Uhr.</p></li>
+</ol>
 
 Woanders ist mehr Arbeit dabei. Im evangelischen Kloster Schwanberg arbeiten die Gäste im Südflügel zwei bis höchstens 4,5 Stunden täglich in Gästehaus und Garten mit. Die Schwestern beten in der Regel viermal am Tag, um 6.30, 12, 18 und 20 Uhr. Beim Freiwilligen Ordensjahr wird erwartet, dass du an allen Gebetszeiten teilnimmst.
 
@@ -94,6 +96,12 @@ Das legt jedes Kloster selbst fest. Entscheidend sind drei Fragen: Geschlecht, A
 ## Was kostet Kloster auf Zeit?
 
 Die Spanne ist groß. Das Verzeichnis stillefinden.org nennt für Mitleben mit Mitarbeit als Größenordnung 20 bis 40 Euro pro Tag oder Spendenbasis. Hier echte Beispiele, jeweils mit Unterkunft. Welche Mahlzeiten enthalten sind, unterscheidet sich, frag beim Haus nach:
+
+<ul class="fact-row">
+<li><p class="fact-num">80&nbsp;€</p><strong>Wochenende</strong><p>2 Nächte in der Abtei Münsterschwarzach</p></li>
+<li><p class="fact-num">1.480&nbsp;€</p><strong>Zwei Wochen</strong><p>Einzelzimmer in der Abtei Niederaltaich</p></li>
+<li><p class="fact-num">Spende</p><strong>Richtwert statt Preis</strong><p>Metta Vihara, 280–720 € pro Woche</p></li>
+</ul>
 
 | Kloster | Ort | Angebot | Preis | Quelle, Stand |
 |---|---|---|---|---|
@@ -117,12 +125,14 @@ Bedenke dabei: Gästehäuser müssen sich meist selbst tragen. Niederaltaich etw
 
 Vom Wochenende bis zu einem Jahr:
 
-- **Wochenende bis eine Woche:** Münsterschwarzach bietet Kurse mit zwei bis sechs Nächten an.
-- **Zwei Wochen:** So lange dauert der Erstkurs in Niederaltaich. Danach steht dir mehrmals im Jahr eine „Woche der Wiederkehr“ offen. Auch die Metta Vihara erwartet in der Regel mindestens zwei Wochen.
-- **Etwa zwei Monate:** In Königsmünster ist der Beginn fast das ganze Jahr über möglich.
-- **Drei bis zwölf Monate:** das Freiwillige Ordensjahr. Es kann jederzeit beginnen.
+<ul class="fact-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">
+<li><p class="fact-num">2–6</p><strong>Nächte</strong><p>Wochenende bis eine Woche: Münsterschwarzach bietet Kurse mit zwei bis sechs Nächten an.</p></li>
+<li><p class="fact-num">2</p><strong>Wochen</strong><p>Erstkurs in Niederaltaich. Auch die Metta Vihara erwartet in der Regel mindestens zwei Wochen.</p></li>
+<li><p class="fact-num">≈ 2</p><strong>Monate</strong><p>Etwa zwei Monate in Königsmünster. Der Beginn ist dort fast das ganze Jahr über möglich.</p></li>
+<li><p class="fact-num">3–12</p><strong>Monate</strong><p>Das Freiwillige Ordensjahr. Es kann jederzeit beginnen.</p></li>
+</ul>
 
-Wenn du zum ersten Mal allein ins Kloster gehst, empfiehlt stillefinden.org drei bis fünf Tage.
+Nach dem Erstkurs in Niederaltaich steht dir mehrmals im Jahr eine „Woche der Wiederkehr“ offen. Wenn du zum ersten Mal allein ins Kloster gehst, empfiehlt stillefinden.org drei bis fünf Tage.
 
 ## Wie findest du das passende Kloster?
 
@@ -134,6 +144,8 @@ Drei Anlaufstellen helfen beim Suchen:
 
 Auf den Websites der Klöster heißt das Angebot oft „Mitleben“, „Kloster auf Zeit“ oder „Ora et labora“. Regional findest du in diesem Artikel Beispiele aus Niederbayern (Niederaltaich), Unterfranken (Münsterschwarzach, Schwanberg), dem Allgäu (Metta Vihara) und NRW (Königsmünster in Meschede, EIAB in Waldbröl).
 
+<figure class="fig"><img src="/img/frei/kloster-andechs.jpg" alt="Klosterkirche mit hohem Turm auf einem Hügel, davor eine Wiese mit Löwenzahn" loading="lazy" width="1600" height="1066" /><figcaption>Das Benediktinerkloster Andechs in Oberbayern. Ob ein Kloster Gäste zum Mitleben aufnimmt, steht auf seiner Website oder lässt sich direkt erfragen. · Foto: Niko Lewman / Unsplash</figcaption></figure>
+
 Frag vor der Anmeldung nach: Wird erwartet, dass ich alle Gebetszeiten mitfeiere? Wie viele Stunden arbeite ich mit? Habe ich ein Einzelzimmer? Was kostet es, und gibt es eine Ermäßigung? Weitere Prüffragen findest du in unserem Ratgeber [Seriöses Retreat erkennen](/ratgeber/serioeses-retreat-erkennen/).
 
 ## Gibt es buddhistische Klöster in Deutschland?
@@ -143,17 +155,22 @@ Ja, auch wenn sie das Angebot meist nicht „Kloster auf Zeit“ nennen. Zwei Be
 - **Metta Vihara, Buchenberg (Allgäu):** 1997 von Ayya Khema und Bhante Nyanabodhi gegründet. Auf dem Tagesplan stehen dreimal eine Stunde Gruppenmeditation. Voraussetzung ist mindestens ein Schweigekurs von sieben Tagen oder länger und eine regelmäßige Meditationspraxis. Du lebst nach den fünf Übungsregeln, möglichst im Schweigen und ohne Handy und Internet. Es gibt nur Einzelzimmer und einige Hütten, die Verpflegung ist vegetarisch.
 - **EIAB, Waldbröl (NRW):** Das Europäische Institut für Angewandten Buddhismus beschreibt sich als buddhistisches Institut und Kloster zugleich. Du nimmst an einem Retreat teil, und zwar am ganzen Kurs.
 
+<figure class="fig"><img src="/img/atmo/thema-stille.jpg" alt="Dunkle Sitzkissen auf dem Holzboden eines hellen Raums mit Bogenfenster" loading="lazy" width="1600" height="1066" /><figcaption>In der Metta Vihara stehen dreimal täglich eine Stunde Gruppenmeditation auf dem Tagesplan. · Symbolbild (KI-generiert)</figcaption></figure>
+
 ## Anreise, Packliste und Etikette
 
 **Anreise:** Klöster haben feste Zeiten. In Niederaltaich beginnt der nächste Erstkurs am Samstag, 20. Februar 2027, um 17 Uhr und endet am 6. März um 9 Uhr. In der Metta Vihara reist du immer samstags an und ab. Bezahlt wird in Niederaltaich bei der Ankunft bar oder mit deutscher EC-Karte, Gaben in der Metta Vihara gehen nicht per Karte.
 
 **Packliste:**
 
-- bequeme, schlichte Kleidung in Schichten
-- Arbeitskleidung, wenn du mitarbeitest (Münsterschwarzach bittet darum, außer bei Wochenendkursen)
-- feste Schuhe für Spaziergänge
-- in der Metta Vihara: eigene Bettwäsche, Spannbetttuch, Handtücher und biologisch abbaubares Duschgel
-- einen Wecker, damit das Handy ausbleiben kann
+<ul class="fact-row">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span><strong>Kleidung in Schichten</strong><p>bequem und schlicht</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 12-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/></svg></span><strong>Arbeitskleidung</strong><p>wenn du mitarbeitest (Münsterschwarzach bittet darum, außer bei Wochenendkursen)</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></svg></span><strong>Feste Schuhe</strong><p>für Spaziergänge</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></span><strong>Bettwäsche</strong><p>in der Metta Vihara: eigene Bettwäsche und Spannbetttuch</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><strong>Handtücher und Duschgel</strong><p>in der Metta Vihara: eigene Handtücher und biologisch abbaubares Duschgel</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg></span><strong>Wecker</strong><p>damit das Handy ausbleiben kann</p></li>
+</ul>
 
 **Etikette:** Du bist Gast in einem Zuhause. Bereiche mit dem Schild „Klausur“ betrittst du nicht, außer du bist ausdrücklich eingeladen. Komm pünktlich zu den Gebetszeiten und verhalte dich in Kirche und Speisesaal ruhig. Handys sind in christlichen Klöstern laut stillefinden.org nicht grundsätzlich verboten. Die Metta Vihara bittet dagegen ausdrücklich, auf Handy und Internet zu verzichten.
 

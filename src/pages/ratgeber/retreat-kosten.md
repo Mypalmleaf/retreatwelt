@@ -51,13 +51,16 @@ Wir haben uns echte Angebote in Deutschland, im europäischen Ausland und in Ind
 
 Bevor du Zahlen vergleichst, lohnt ein Blick darauf, was überhaupt bezahlt wird:
 
-1. **Programm und Leitung:** Kursgebühr oder Seminarbeitrag. Manchmal auf Spendenbasis, manchmal nach Selbsteinschätzung.
-2. **Unterkunft:** vom Mehrbettzimmer bis zum Einzelzimmer mit eigenem Bad. Hier liegen oft die größten Unterschiede.
-3. **Verpflegung:** Vollpension, Halbpension oder nur Frühstück.
-4. **Anreise:** Bahn, Flug, Flughafentransfer, bei Fernreisen auch Visum.
-5. **Extras:** Ausflüge, Behandlungen, Eintritte, Trinkgelder, Übernachtungssteuern.
+<ol class="fact-row">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span><strong>1 · Programm und Leitung</strong><p>Kursgebühr oder Seminarbeitrag. Manchmal auf Spendenbasis, manchmal nach Selbsteinschätzung.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></span><strong>2 · Unterkunft</strong><p>Vom Mehrbettzimmer bis zum Einzelzimmer mit eigenem Bad. Hier liegen oft die größten Unterschiede.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span><strong>3 · Verpflegung</strong><p>Vollpension, Halbpension oder nur Frühstück.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><path d="M8 15h.01"/><path d="M16 15h.01"/></svg></span><strong>4 · Anreise</strong><p>Bahn, Flug, Flughafentransfer, bei Fernreisen auch Visum.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span><strong>5 · Extras</strong><p>Ausflüge, Behandlungen, Eintritte, Trinkgelder, Übernachtungssteuern.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><strong>Achtung, „ab“-Preis</strong><p>Manche Angebote nennen einen „ab“-Preis, der nur einen Teil davon enthält.</p></li>
+</ol>
 
-Manche Angebote nennen einen „ab“-Preis, der nur einen Teil davon enthält. Deshalb sind die Beispiele unten so aufgeschlüsselt, wie die Anbieter sie angeben.
+Deshalb sind die Beispiele unten so aufgeschlüsselt, wie die Anbieter sie angeben.
 
 ## In Deutschland zahlst du für fünf Tage Stille etwa 660 bis 1.080 Euro
 
@@ -73,7 +76,7 @@ In Deutschland rechnen manche Seminarhäuser Kursgebühr und Unterkunft getrennt
 
 Dazu kommt deine Anreise, die innerhalb Deutschlands meist überschaubar bleibt. Wenn du mehr darüber wissen willst, wie solche Tage ablaufen, lies unseren Ratgeber zum [Schweigeretreat in Deutschland](/ratgeber/schweigeretreat-deutschland/).
 
-<figure class="fig"><img src="/img/atmo/kosten-zimmer.jpg" alt="Einzelzimmer oder Mehrbettzimmer? Die Unterkunft macht oft den größten Preisunterschied" loading="lazy" width="1600" height="1067" /><figcaption>Einzelzimmer oder Mehrbettzimmer? Die Unterkunft macht oft den größten Preisunterschied · Symbolbild (KI-generiert)</figcaption></figure>
+<figure class="fig"><img src="/img/atmo/kosten-zimmer.jpg" alt="Schlichtes Einzelzimmer mit Bett, Holzschreibtisch und offenem Fenster zum Garten" loading="lazy" width="1600" height="1066" /><figcaption>Einzelzimmer oder Mehrbettzimmer? Die Unterkunft macht oft den größten Preisunterschied · Symbolbild (KI-generiert)</figcaption></figure>
 
 ## Eine Yogawoche im europäischen Ausland kostet etwa 1.400 bis 2.000 Euro plus Flug
 
@@ -92,6 +95,8 @@ Für eine Woche Yoga auf Mallorca kannst du also mit etwa 1.400 bis 2.000 Euro o
 ## In Indien reicht die Spanne vom Ashram für 12 Dollar bis zur begleiteten Pilgerreise
 
 Indien ist das Land mit den größten Preisunterschieden. Vor Ort kann ein Aufenthalt sehr günstig sein, eine begleitete Gruppenreise kostet dagegen ähnlich viel wie in Europa oder mehr. Drei Beispiele:
+
+<figure class="fig"><img src="/img/ayurveda-cottage.jpg" alt="Kerala-Cottage mit Ziegeldach und Veranda zwischen tropischen Bäumen" loading="lazy" width="1600" height="900" /><figcaption>Cottage in einem Ayurveda-Zentrum am See bei Trivandrum, Kerala (Foto: MyPalmLeaf)</figcaption></figure>
 
 **Aufenthalt im Ashram.** Im Sivananda-Ashram in Neyyar Dam in Kerala kostet eine Nacht im sogenannten Yoga Vacation Programm für ausländische Gäste je nach Unterkunft etwa 12 US-Dollar (Zelt oder Schlafsaal) bis 23 US-Dollar (Zweibettzimmer mit Klimaanlage). Enthalten sind laut Ashram zwei vegetarische Mahlzeiten am Tag, zweimal täglich Asana-Unterricht, Meditation und Satsang. Über Weihnachten sind die Preise etwas höher. Du organisierst aber alles selbst, von Flug und Visum bis zur Anreise, und lebst nach den Regeln des Ashrams, mit Wecken um 5:30 Uhr.
 
@@ -121,6 +126,12 @@ Das ist eine grobe Rechnung, keine Wertung. Ein Ashram und eine begleitete Pilge
 
 Nimm die Zen-Sesshin am Benediktushof im Januar 2027. Die Ausschreibung nennt 340 Euro Kursgebühr. Das klingt günstig, ist aber nur ein Teil. Für fünf Nächte im Einzelzimmer mit Vollpension kommen nach der Preisliste 2027 noch 5 × 96,50 Euro dazu, also 482,50 Euro. Zusammen sind das 822,50 Euro, plus Anreise.
 
+<ul class="fact-row">
+<li><p class="fact-num" style="font-size:clamp(1.8rem,1.5rem + 1vw,2.3rem)">340&nbsp;€</p><strong>Kursgebühr</strong><p>laut Ausschreibung</p></li>
+<li><p class="fact-num" style="font-size:clamp(1.8rem,1.5rem + 1vw,2.3rem)"><span>+</span> 482,50&nbsp;€</p><strong>Unterkunft und Vollpension</strong><p>5 × 96,50 € im Einzelzimmer</p></li>
+<li><p class="fact-num" style="font-size:clamp(1.8rem,1.5rem + 1vw,2.3rem)"><span>=</span> 822,50&nbsp;€</p><strong>Endpreis</strong><p>plus Anreise</p></li>
+</ul>
+
 Umgekehrt kann ein Paketpreis teurer wirken, als er ist. Bei der Winterwoche auf der Finca in Montuïri sind für ab 1.590 Euro Unterkunft, vegetarisch-vegane Vollpension, das Yogaprogramm und ein gemeinsamer Flughafentransfer enthalten. Musst du dort nur noch den Flug zahlen, ist der Abstand zu einem Retreat in Deutschland kleiner, als die beiden Zahlen nahelegen.
 
 Vergleiche deshalb immer den Preis, den du am Ende wirklich bezahlst: mit Unterkunft, allen Mahlzeiten, Anreise und den Extras, die du tatsächlich nutzen willst.
@@ -133,16 +144,20 @@ Vergleiche deshalb immer den Preis, den du am Ende wirklich bezahlst: mit Unterk
 - **Nähe:** Ein Retreat in Deutschland spart Flug und Reisezeit.
 - **Spendenbasis:** Formate wie die Vipassana-Kurse finanzieren sich über freiwillige Spenden.
 
+<figure class="fig"><img src="/img/atmo/thema-yoga.jpg" alt="Drei Yogamatten auf einer Terrasse zwischen Olivenbäumen, im Hintergrund das Meer" loading="lazy" width="1600" height="1066" /><figcaption>Doppelzimmer, Nebensaison, Frühbucherpreis: An diesen Stellen lässt sich sparen. · Symbolbild (KI-generiert)</figcaption></figure>
+
 Sparen solltest du dagegen nicht bei der Absicherung deines Geldes. Bei einer Pauschalreise darf ein Veranstalter vor Reiseende nur Geld verlangen, wenn eine Insolvenzabsicherung besteht und er dir Name und Kontaktdaten des Absicherers klar mitgeteilt hat. Was du vor der Buchung noch prüfen solltest, steht in unseren [10 Prüffragen vor der Buchung](/ratgeber/serioeses-retreat-erkennen/).
 
 ## Frag immer nach diesen versteckten Kosten
 
-- Ist der Flughafentransfer enthalten?
-- Sind alle Mahlzeiten enthalten oder nur ein Teil?
-- Werden Unterkunft und Verpflegung getrennt vom Kurs abgerechnet?
-- Gibt es Kurtaxe oder Übernachtungssteuer vor Ort?
-- Kommen Visum, Eintritte, Ausflüge oder Behandlungen dazu?
-- Wird am Ende eine Spende für die Lehrenden erwartet?
+<ul class="fact-row">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><strong>Transfer</strong><p>Ist der Flughafentransfer enthalten?</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span><strong>Mahlzeiten</strong><p>Sind alle Mahlzeiten enthalten oder nur ein Teil?</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></span><strong>Getrennte Rechnung</strong><p>Werden Unterkunft und Verpflegung getrennt vom Kurs abgerechnet?</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4Z"/></svg></span><strong>Kurtaxe</strong><p>Gibt es Kurtaxe oder Übernachtungssteuer vor Ort?</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span><strong>Zusatzposten</strong><p>Kommen Visum, Eintritte, Ausflüge oder Behandlungen dazu?</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><strong>Spende</strong><p>Wird am Ende eine Spende für die Lehrenden erwartet?</p></li>
+</ul>
 
 Wer diese Fragen klar beantwortet, macht dir das Vergleichen leicht. Aktuelle Angebote findest du unter [Reisen](/reisen/), weitere Beiträge im [Ratgeber](/ratgeber/).
 

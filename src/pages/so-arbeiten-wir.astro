@@ -3,6 +3,7 @@
 // ENTWURF (Paket 2–9, Stephan „Ja, umsetzen“ 10.12.2026) – vor dem Livegang Stephans OK.
 import Base from '../layouts/Base.astro';
 import Orn from '../components/Orn.astro';
+import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 import { brotkrumen } from '../lib/seo';
 const b = site.betreiber, v1 = site.veranstalterEigen, v2 = site.veranstalterEigenNeu;
@@ -10,11 +11,30 @@ const wechsel = site.wechselAb.split('-').reverse().join('.');
 const ld = [brotkrumen([{ name: 'So arbeiten wir', pfad: '/so-arbeiten-wir/' }])];
 ---
 <Base title="Ist Retreatwelt seriös? So arbeiten wir" description="Wer hinter Retreatwelt steht, wie wir Angebote prüfen, wie die Reihenfolge entsteht und wie wir Geld verdienen – offen erklärt." jsonld={ld}>
-  <section class="section">
+  <section class="section kopf-sw">
+    <div class="wrap">
+      <div class="split rev arch text-zuerst">
+        <figure>
+          <img src="/img/08-best091.jpg" alt="Stephan Oesterreicher sitzt in einer bemalten Tempelhalle in Südindien" width="1200" height="1600" fetchpriority="high" style="--pos:center 35%" />
+          <figcaption class="label">Stephan auf einer Pilgerreise in Südindien · echtes Foto</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">Ist Retreatwelt seriös?</p>
+          <h1>So arbeiten wir</h1>
+          <p class="lead">Du sollst wissen, mit wem du es zu tun hast. Deshalb steht hier alles, was du für eine gute Entscheidung brauchst – auch das, was nicht für uns spricht.</p>
+        </div>
+      </div>
+      <ul class="fact-row" aria-label="Das Wichtigste in Kürze">
+        <li><span class="fact-ic"><Icon n="markiert" /></span><strong>Eigene Angebote gekennzeichnet</strong><span>Du siehst immer, wer Veranstalter ist.</span></li>
+        <li><span class="fact-ic"><Icon n="geprueft" /></span><strong>Jedes Angebot angesehen</strong><span>Feste Termine, klarer Preis, keine Heilversprechen.</span></li>
+        <li><span class="fact-ic"><Icon n="sortiert" /></span><strong>Sortiert nur nach Datum</strong><span>Niemand kann sich einen besseren Platz kaufen.</span></li>
+        <li><span class="fact-ic"><Icon n="geld" /></span><strong>{site.provision} % zahlt der Anbieter</strong><span>Für dich bleibt die Anfrage kostenlos.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section sw-text">
     <div class="wrap narrow txt">
-      <p class="eyebrow">Ist Retreatwelt seriös?</p>
-      <h1>So arbeiten wir</h1>
-      <p class="lead">Du sollst wissen, mit wem du es zu tun hast. Deshalb steht hier alles, was du für eine gute Entscheidung brauchst – auch das, was nicht für uns spricht.</p>
 
       <h2>Wer hinter Retreatwelt steht</h2>
       <p>{site.name} betreibt die {b.firma}, {b.strasse}, {b.ort}. Geschäftsführer ist Stephan Oesterreicher, der auch MyPalmLeaf gegründet hat und selbst Gruppen auf Pilgerreisen in Südindien begleitet. <a href="/ueber-uns/">Mehr über Stephan</a> · <a href="/impressum/">Impressum</a></p>
@@ -23,13 +43,21 @@ const ld = [brotkrumen([{ name: 'So arbeiten wir', pfad: '/so-arbeiten-wir/' }])
       <p>Einige Reisen kommen von MyPalmLeaf, also von uns selbst. Sie tragen den Hinweis „Eigenes Angebot“. Veranstalter dieser Reisen ist bei Reisebeginn vor dem {wechsel} die {v1.firma} ({v1.ort}, {v1.land}), bei späteren Terminen die {v2.firma} ({v2.ort}). Bei jeder Reise steht, wer Veranstalter ist und damit dein Vertragspartner.</p>
       <p>Bei allen anderen Angeboten ist der jeweilige Anbieter Veranstalter. {site.name} stellt den Kontakt her und ist nicht Vertragspartner der Reise.</p>
 
-      <h2>Wie wir Angebote prüfen</h2>
-      <p>Wir sehen uns jedes Angebot an, bevor es erscheint:</p>
-      <ul>
-        <li>Gibt es feste Termine und einen klaren Gesamtpreis?</li>
-        <li>Ist beschrieben, was inklusive ist – und was nicht?</li>
-        <li>Steht da, in welcher Sprache die Reise begleitet wird?</li>
-      </ul>
+      <div class="split">
+        <figure class="ki-wrap">
+          <img src="/img/atmo/pruefen-schreibtisch.jpg" alt="Reiseprogramm, Notizbuch und Lesebrille auf einem Holztisch im Morgenlicht" width="1600" height="1067" loading="lazy" />
+          <span class="ki-tag">Symbolbild (KI)</span>
+        </figure>
+        <div>
+          <h2>Wie wir Angebote prüfen</h2>
+          <p>Wir sehen uns jedes Angebot an, bevor es erscheint:</p>
+          <ul class="haken">
+            <li>Gibt es feste Termine und einen klaren Gesamtpreis?</li>
+            <li>Ist beschrieben, was inklusive ist – und was nicht?</li>
+            <li>Steht da, in welcher Sprache die Reise begleitet wird?</li>
+          </ul>
+        </div>
+      </div>
       <p>Angebote mit Heilversprechen veröffentlichen wir nicht. Was wir nicht prüfen können, ist die Qualität vor Ort – deshalb sagen wir offen, was wir wissen und was nicht.</p>
 
       <h2>Wie die Reihenfolge entsteht</h2>
@@ -39,7 +67,7 @@ const ld = [brotkrumen([{ name: 'So arbeiten wir', pfad: '/so-arbeiten-wir/' }])
       <p>Anbieter zahlen uns eine Provision von {site.provision} %, wenn über uns eine Buchung zustande kommt. Für dich wird die Reise dadurch nicht teurer: Der Preis bei uns ist nicht höher als auf der Website des Anbieters – dazu verpflichten sich alle Anbieter.</p>
 
       <h2>Anfrage, Anzahlung und Vorauszahlung</h2>
-      <p>Eine Anfrage über {site.name} ist kostenlos und unverbindlich – wir nehmen dafür kein Geld. Wer bei einer Pauschalreise schon vor der Reise Geld annimmt, muss es nach deutschem Recht gegen eine Pleite absichern. Bei Reisen mit dem Hinweis „Keine Vorauszahlung“ zahlst du deshalb erst nach der Reise – so trägst du kein Risiko, falls etwas schiefgeht. Bei anderen Reisen bekommst du Anzahlung und Fristen schriftlich vom Veranstalter, bevor du verbindlich buchst.</p>
+      <div class="note sw-note"><span class="fact-ic"><Icon n="schild" /></span><p>Eine Anfrage über {site.name} ist kostenlos und unverbindlich – wir nehmen dafür kein Geld. Wer bei einer Pauschalreise schon vor der Reise Geld annimmt, muss es nach deutschem Recht gegen eine Pleite absichern. Bei Reisen mit dem Hinweis „Keine Vorauszahlung“ zahlst du deshalb erst nach der Reise – so trägst du kein Risiko, falls etwas schiefgeht. Bei anderen Reisen bekommst du Anzahlung und Fristen schriftlich vom Veranstalter, bevor du verbindlich buchst.</p></div>
       {site.buchungAktiv && <p>Manche Partnerreisen kannst du direkt online buchen. Dann zahlst du online nur eine Buchungsgebühr von {site.provision} % an uns; sie wird voll auf den Reisepreis angerechnet, den Rest zahlst du direkt an den Anbieter.</p>}
 
       <h2>Bewertungen</h2>
@@ -49,12 +77,34 @@ const ld = [brotkrumen([{ name: 'So arbeiten wir', pfad: '/so-arbeiten-wir/' }])
       <p>Deine Anfrage geht an den Anbieter der Reise und in Kopie an uns, damit wir die Vermittlung nachvollziehen können. Wir verkaufen keine Daten. Google Analytics und das Meta-Pixel laufen nur, wenn du beim Besuch zustimmst. Details: <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
 
       <Orn />
-      <p>Fragen? Schreib uns: <a href={`mailto:${b.email}`}>{b.email}</a></p>
+      <div class="voice dark sw-kontakt">
+        <img src="/img/stephan.jpg" alt="Stephan Oesterreicher" width="96" height="96" loading="lazy" />
+        <div>
+          <p class="sw-k-t">Noch eine Frage offen?</p>
+          <p class="sw-k-s">Ich antworte persönlich: <a href={`mailto:${b.email}`}>{b.email}</a></p>
+        </div>
+      </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .txt h2 { margin-top: 1.8em; }
+  .kopf-sw { padding-bottom: 0; }
+  .kopf-sw .split img { max-height: 620px; }
+  @media (max-width: 860px) { .kopf-sw .split img { max-height: 40vh; } }
+  .kopf-sw .fact-row { margin-bottom: 0; }
+  .sw-text { padding-top: clamp(40px, 5vw, 64px); }
+  .txt h2 { margin-top: 1.8em; font-size: clamp(1.45rem, 1.3rem + .6vw, 1.75rem); }
+  .txt > h2:first-child { margin-top: 0; }
+  .txt .split h2 { margin-top: 0; }
   .txt ul { padding-left: 1.2em; }
+  .txt ul.haken { list-style: none; padding: 0; }
+  .txt ul.haken li { position: relative; padding-left: 30px; margin-bottom: .5em; }
+  .txt ul.haken li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+  .sw-note { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; border-left: 0; padding: 20px 22px; }
+  .sw-note .fact-ic { margin: 0; background: #fff; }
+  .sw-note p { margin: 0; }
+  .sw-kontakt { margin-top: 28px; }
+  .sw-k-t { font: 500 clamp(1.3rem, 1.15rem + .6vw, 1.6rem)/1.3 var(--serif); color: #fff; margin: 0 0 4px; }
+  .sw-k-s { margin: 0; color: var(--footer-ink); }
 </style>

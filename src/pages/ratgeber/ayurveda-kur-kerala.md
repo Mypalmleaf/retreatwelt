@@ -58,9 +58,11 @@ Vorab ein offenes Wort: Hinter Retreatwelt und der Marke MyPalmLeaf steht diesel
 
 Der Name verweist auf die fünf klassischen ausleitenden Verfahren. Nach ayurvedischem Verständnis soll die Kur den Körper reinigen und aus dem Gleichgewicht geratene Doshas ausleiten. Die Techniker Krankenkasse beschreibt drei Teile:
 
-1. **Vorbereitung:** Ölanwendungen, Massagen, Bäder und Schwitzbehandlungen. In der indischen Fachausbildung heißen diese Schritte Snehana (Ölen) und Swedana (Schwitzen). Bei manchen Verfahren nimmst du dafür über einige Tage steigende Mengen an Ghee oder Öl ein.
-2. **Ausleitung:** der Hauptteil mit den fünf klassischen Verfahren. Das sind therapeutisches Erbrechen (Vamana), Abführen (Virechana), Einläufe (Basti), Anwendungen über die Nase (Nasya) und Aderlass (Raktamokshana).
-3. **Nachsorge:** Nach einem ausleitenden Verfahren folgt eine aufbauende Kost. Laut einem indischen Lehrbuch für Panchakarma-Assistenz beginnt sie mit dünnem Reiswasser und Reisbrei und dauert je nach Verlauf drei bis sieben Tage. Anfangs gibt es meist nur zwei Mahlzeiten am Tag.
+<ol class="fact-row">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><strong>1 · Vorbereitung</strong><p>Ölanwendungen, Massagen, Bäder und Schwitzbehandlungen. In der indischen Fachausbildung heißen diese Schritte Snehana (Ölen) und Swedana (Schwitzen). Bei manchen Verfahren nimmst du dafür über einige Tage steigende Mengen an Ghee oder Öl ein.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></span><strong>2 · Ausleitung</strong><p>Der Hauptteil mit den fünf klassischen Verfahren. Das sind therapeutisches Erbrechen (Vamana), Abführen (Virechana), Einläufe (Basti), Anwendungen über die Nase (Nasya) und Aderlass (Raktamokshana).</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M7 21h10"/><path d="M19.5 12 22 6"/></svg></span><strong>3 · Nachsorge</strong><p>Nach einem ausleitenden Verfahren folgt eine aufbauende Kost. Laut einem indischen Lehrbuch für Panchakarma-Assistenz beginnt sie mit dünnem Reiswasser und Reisbrei und dauert je nach Verlauf drei bis sieben Tage. Anfangs gibt es meist nur zwei Mahlzeiten am Tag.</p></li>
+</ol>
 
 Du bekommst also nicht automatisch alle fünf Verfahren. Welche Anwendungen in Frage kommen, entscheidet laut demselben Lehrbuch allein der Arzt, nach einer gründlichen Untersuchung.
 
@@ -76,17 +78,25 @@ Rechne außerdem die Anreisetage zur Kurdauer dazu. Beim Retreat von MyPalmLeaf 
 
 Die Tage verlaufen in den meisten Zentren ruhig und wiederholen sich. Das ist gewollt. Typische Bausteine, wie die Anbieter sie beschreiben:
 
-- **Arztgespräch:** In manchen Häusern, etwa im Somatheeram, gibt es jeden Tag eine ärztliche Konsultation. Andere planen ein Eingangs-, Verlaufs- und Abschlussgespräch.
-- **Anwendungen:** Je nach Haus etwa zwei bis drei Stunden am Tag.
-- **Yoga und Meditation:** oft morgens und abends, in der Gruppe.
-- **Essen:** vegetarische ayurvedische Vollpension, in manchen Häusern nach einem individuellen Ernährungsplan.
-- **Viel Ruhe:** Ausflüge sind während der Kur in manchen Häusern bewusst nicht vorgesehen.
+<div class="split"><figure class="bild"><img src="/img/ayurveda-innenhof.jpg" alt="Schattiger Innenhof mit Pflanzen und einer großen Messingschale voller Blüten" loading="lazy" width="1600" height="900" /><figcaption>Innenhof im Ayurveda-Zentrum am See bei Trivandrum, in dem das Retreat von MyPalmLeaf stattfindet (Foto: MyPalmLeaf)</figcaption></figure><div><ul>
+<li><strong>Arztgespräch:</strong> In manchen Häusern, etwa im Somatheeram, gibt es jeden Tag eine ärztliche Konsultation. Andere planen ein Eingangs-, Verlaufs- und Abschlussgespräch.</li>
+<li><strong>Anwendungen:</strong> Je nach Haus etwa zwei bis drei Stunden am Tag.</li>
+<li><strong>Yoga und Meditation:</strong> oft morgens und abends, in der Gruppe.</li>
+<li><strong>Essen:</strong> vegetarische ayurvedische Vollpension, in manchen Häusern nach einem individuellen Ernährungsplan.</li>
+<li><strong>Viel Ruhe:</strong> Ausflüge sind während der Kur in manchen Häusern bewusst nicht vorgesehen.</li>
+</ul></div></div>
 
 Beim Retreat von MyPalmLeaf am See bei Trivandrum sieht das so aus: Am zweiten Tag stellt der Ayurveda-Arzt nach einer Pulsdiagnose das persönliche Panchakarma-Programm zusammen. Danach gibt es täglich ein Arztgespräch, in der zweiten Hälfte kommen Yoga und Pranayama dazu. Ob das Programm zu dir passt, klärt der Ayurveda-Arzt vor Ort. Ob das Zentrum eine aktuelle Klassifizierung von Kerala Tourism hat, haben wir für diesen Artikel nicht geprüft.
 
 ## Was kostet eine Ayurveda-Kur in Kerala? Ab etwa 1.755 bis ab 7.490 Euro ohne Flug
 
 Die Preise reichen weit auseinander. Entscheidend sind Dauer, Zimmer, Saison und das Niveau des Hauses. Drei Beispiele, alle pro Person und ohne internationalen Flug, Stand Dezember 2026:
+
+<ul class="fact-row">
+<li><p class="fact-num"><span>ab</span> 1.755&nbsp;€</p><strong>13 Nächte</strong><p>Somatheeram, Doppelzimmer, Mai bis September 2027</p></li>
+<li><p class="fact-num">4.500&nbsp;€</p><strong>15 Nächte</strong><p>Retreat am See bei Trivandrum (MyPalmLeaf)</p></li>
+<li><p class="fact-num"><span>ab</span> 7.490&nbsp;€</p><strong>14 Nächte</strong><p>Kalari Rasayana, Februar/März 2027</p></li>
+</ul>
 
 | Beispiel | Dauer | Preis | Enthalten laut Anbieter | Pro Nacht etwa |
 |---|---|---|---|---|
@@ -104,9 +114,17 @@ Von der Krankenkasse bekommst du für die Kur in der Regel nichts. Bei der Techn
 
 Hier gibt es zwei Antworten, und beide sind ehrlich.
 
+<ul class="fact-row">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></span><strong>Oktober bis Januar</strong><p>kühlere Zeit, etwa 18 bis 28 Grad; im Oktober noch kräftiger Regen, im Dezember deutlich weniger</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><strong>Februar bis Mai</strong><p>Sommer, etwa 24 bis 34 Grad</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M16 14v6M8 14v6M12 16v6"/></svg></span><strong>Juni bis September</strong><p>Monsun; nach der Tradition die ideale Kurzeit, besonders Karkidakam (meist Juli bis August)</p></li>
+</ul>
+
 **Die Sicht der Reisenden:** Kerala Tourism teilt das Jahr grob in drei Jahreszeiten. Februar bis Mai ist Sommer mit etwa 24 bis 34 Grad, Juni bis September Monsun, Oktober bis Januar die kühlere Zeit mit etwa 18 bis 28 Grad. Der Südwest-Monsun erreicht Kerala laut indischem Wetterdienst normalerweise um den 1. Juni, im Jahr 2026 kam er am 4. Juni. Im Oktober regnet es noch einmal kräftig: Der Nordost-Monsun bringt Kerala von Oktober bis Dezember etwa 17 Prozent des Jahresniederschlags, am meisten im Oktober. Im Dezember lässt der Regen deutlich nach. Für viele ist die Zeit ab Dezember deshalb angenehmer; für Januar und Februar nennen unsere Quellen keine Regenmengen.
 
 **Die Sicht der Tradition:** Nach ayurvedischer Überlieferung gilt der Monsun als ideale Kurzeit. Kerala Tourism schreibt, alte Texte nennten Juni bis August, und hebt besonders den Monat Karkidakam hervor, meist Juli bis August. Die Luft sei dann kühl und staubfrei, der Körper besonders empfänglich für die Anwendungen. Das ist eine traditionelle Begründung, kein wissenschaftlicher Befund. Praktisch heißt Monsun aber auch: viel Regen. Dafür sind manche Häuser in dieser Zeit günstiger, das Somatheeram zum Beispiel von Mai bis September.
+
+<figure class="fig"><img src="/img/frei/kerala-hausboot.jpg" alt="Hausboot auf einem ruhigen, palmengesäumten Kanal in den Backwaters von Kerala" loading="lazy" width="1600" height="1068" /><figcaption>Ab Dezember lässt der Regen in Kerala deutlich nach. · Foto: Abhishek Prasad / Unsplash</figcaption></figure>
 
 ## Woran du ein gutes Ayurveda-Zentrum erkennst
 
@@ -130,6 +148,8 @@ Wer nach Erfahrungen mit einer Ayurveda-Kur sucht, findet viel Begeisterung. Die
 - **Große Qualitätsunterschiede:** Die Gesundheitsbehörde des australischen Bundesstaats Victoria warnt, Panchakarma könne schaden, wenn es von unerfahrenen Behandlern durchgeführt wird.
 - **Schwermetalle in manchen Präparaten:** Laut NCCIH können manche ayurvedischen Präparate Blei, Quecksilber oder Arsen in giftigen Mengen enthalten. Eine Studie im Fachblatt JAMA fand 2004 potenziell schädliche Mengen in jedem fünften untersuchten Präparat aus südasiatischen Lebensmittelläden in Boston. Die Verbraucherzentrale rät, sicherheitshalber keine Produkte aus dem Urlaub mitzubringen.
 
+<figure class="fig"><img src="/img/atmo/thema-ayurveda.jpg" alt="Frische Kräuter, Gewürze und Messingschalen auf einem Bananenblatt auf einem Holztisch" loading="lazy" width="1600" height="1066" /><figcaption>Frag bei jedem Präparat, was drin ist und woher es kommt. · Symbolbild (KI-generiert)</figcaption></figure>
+
 Und noch etwas gehört zur Ehrlichkeit: Die wissenschaftliche Grundlage ist dünn. Laut NCCIH zeigen nur wenige gut gemachte Studien, dass ayurvedische Ansätze wirken. Die Techniker Krankenkasse schreibt, aussagekräftige Studien gebe es kaum, und in Deutschland sei Ayurveda keine anerkannte medizinische Therapie.
 
 ## Vor der Abreise: Gesundheit klären und das richtige Visum wählen
@@ -140,4 +160,4 @@ Und noch etwas gehört zur Ehrlichkeit: Die wissenschaftliche Grundlage ist dün
 
 ## Eine begleitete Ayurveda-Kur am See
 
-Wenn du nicht allein suchen möchtest: Im Januar und Februar 2027 veranstaltet die Conscious Innovation Lab OÜ (Angebot von MyPalmLeaf) eine Reise für eine kleine Gruppe von höchstens acht Gästen ins Sarvaram Ayurveda Centre bei Trivandrum, ein rund 100 Jahre altes Kerala-Haus an einem See. Zum Programm gehören ein eigener Ayurveda-Arzt, ein persönliches Panchakarma-Programm und zum Abschluss eine Nacht im Amritapuri-Ashram von Amma. Alle Leistungen und Termine findest du beim [Ayurveda-Retreat in Kerala](/reisen/ayurveda-retreat-kerala-panchakarma/).
+<div class="split"><figure class="bild"><img src="/img/ayurveda-sitzplatz-am-see.jpg" alt="Steinbänke unter Bäumen am Ufer eines Sees" loading="lazy" width="1600" height="900" /><figcaption>Der Sitzplatz am See im Sarvaram Ayurveda Centre (Foto: MyPalmLeaf)</figcaption></figure><div><p>Wenn du nicht allein suchen möchtest: Im Januar und Februar 2027 veranstaltet die Conscious Innovation Lab OÜ (Angebot von MyPalmLeaf) eine Reise für eine kleine Gruppe von höchstens acht Gästen ins Sarvaram Ayurveda Centre bei Trivandrum, ein rund 100 Jahre altes Kerala-Haus an einem See. Zum Programm gehören ein eigener Ayurveda-Arzt, ein persönliches Panchakarma-Programm und zum Abschluss eine Nacht im Amritapuri-Ashram von Amma. Alle Leistungen und Termine findest du beim <a href="/reisen/ayurveda-retreat-kerala-panchakarma/">Ayurveda-Retreat in Kerala</a>.</p></div></div>

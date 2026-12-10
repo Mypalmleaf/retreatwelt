@@ -1,9 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import FormScript from '../components/FormScript.astro';
+import Card from '../components/Card.astro';
+import Icon from '../components/Icon.astro';
+import { reisen } from '../data/reisen';
 import { site, arten } from '../data/site';
 import { TAG } from '../i18n';
 const beispiel = 2000;
+// Beispielkarte: eine eigene Reise (keine Partnerreise ohne deren OK)
+const muster = reisen.find((x) => x.anbieter.eigenesAngebot) ?? reisen[0];
 ---
 <Base title="Für Anbieter: Angebot eintragen" description={`Trag deine spirituelle Reise oder dein Retreat kostenlos ein. Keine Grundgebühr – nur ${site.provision} % Provision bei Buchung.`}>
   <section class="section">
@@ -16,7 +21,7 @@ const beispiel = 2000;
       </div>
       <figure class="b2b-fig">
         <img src="/img/reise/gruppe-einfuehrung-innen.jpg" alt="Reisegruppe bei einer Einführung im Tempel" width="1600" height="1067" fetchpriority="high" />
-        <figcaption class="label">So präsentieren wir Reisen: echte Fotos, klare Fakten</figcaption>
+        <figcaption class="label">So präsentieren wir Reisen: echte Fotos, klare Fakten · <a href={`/reisen/${muster.slug}/`}>Beispiel ansehen</a></figcaption>
       </figure>
     </div>
   </section>
@@ -36,27 +41,52 @@ const beispiel = 2000;
     <div class="wrap">
       <h2>So läuft es</h2>
       <ol class="steps4">
-        <li><span class="num">1</span><h3>Angebot einreichen</h3><p class="muted">Über das Formular unten – mit Beschreibung, Terminen, Preisen und ein paar Fotos.</p></li>
-        <li><span class="num">2</span><h3>Wir prüfen und veröffentlichen</h3><p class="muted">Innerhalb weniger Tage. Wenn etwas fehlt, melden wir uns.</p></li>
-        <li><span class="num">3</span><h3>Anfragen kommen direkt zu dir</h3><p class="muted">Interessierte schreiben dir über dein Inserat. Du antwortest und buchst wie gewohnt.</p></li>
-        <li><span class="num">4</span><h3>Provision nach der Reise</h3><p class="muted">Wir fragen kurz nach, ob gebucht wurde, und schicken dir danach eine Rechnung.</p></li>
+        <li><span class="s-kopf"><span class="num">1</span><span class="fact-ic"><Icon n="mail" /></span></span><h3>Angebot einreichen</h3><p class="muted">Über das Formular unten – mit Beschreibung, Terminen, Preisen und ein paar Fotos.</p></li>
+        <li><span class="s-kopf"><span class="num">2</span><span class="fact-ic"><Icon n="geprueft" /></span></span><h3>Wir prüfen und veröffentlichen</h3><p class="muted">Innerhalb weniger Tage. Wenn etwas fehlt, melden wir uns.</p></li>
+        <li><span class="s-kopf"><span class="num">3</span><span class="fact-ic"><Icon n="eingang" /></span></span><h3>Anfragen kommen direkt zu dir</h3><p class="muted">Interessierte schreiben dir über dein Inserat. Du antwortest und buchst wie gewohnt.</p></li>
+        <li><span class="s-kopf"><span class="num">4</span><span class="fact-ic"><Icon n="beleg" /></span></span><h3>Provision nach der Reise</h3><p class="muted">Wir fragen kurz nach, ob gebucht wurde, und schicken dir danach eine Rechnung.</p></li>
       </ol>
     </div>
-    <div class="wrap narrow">
+  </section>
+
+  <section class="section alt">
+    <div class="wrap split muster">
+      <div class="muster-karte"><Card r={muster} /></div>
+      <div>
+        <p class="eyebrow">So sieht dein Angebot aus</p>
+        <h2>Eine ruhige Seite für deine Reise</h2>
+        <ul class="haken">
+          <li>Deine echten Fotos groß und ohne fremde Werbung daneben</li>
+          <li>Termine, Preis und Begleitsprache auf einen Blick</li>
+          <li>Anfragen gehen an dich, wir stellen nur den Kontakt her</li>
+        </ul>
+        <p><a class="link-arrow" href={`/reisen/${muster.slug}/`}>Beispielseite ansehen</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split rev">
+      <figure>
+        <img src="/img/reise/gruppe-feuerzeremonie.jpg" alt="Reisegruppe sitzt bei einer Feuerzeremonie im Tempel" width="1600" height="1200" loading="lazy" />
+        <figcaption class="label">Feuerzeremonie auf einer unserer Pilgerreisen · echtes Foto</figcaption>
+      </figure>
+      <div>
       <h2>Wer passt zu uns?</h2>
-      <ul>
+      <ul class="haken">
         <li>Du leitest Pilgerreisen, Yoga-, Meditations-, Ayurveda- oder Naturretreats – in Deutschland oder weltweit.</li>
-        <li>Deine Reisen werden auf Deutsch begleitet.</li>
+        <li>Deine Reisen werden auf Deutsch begleitet – oder die Begleitsprache steht klar dabei.</li>
         <li>Du hast feste Termine, klare Preise und bist als Veranstalter rechtlich abgesichert (z. B. Sicherungsschein bei Pauschalreisen).</li>
         <li>Keine Heilversprechen. Wir veröffentlichen nur Angebote, die ehrlich beschreiben, was passiert.</li>
       </ul>
       <p class="muted">Die genauen Regeln stehen in den <a href="/partnerbedingungen/">Partnerbedingungen</a>.</p>
+      </div>
     </div>
   </section>
 
   <section class="section alt" id="eintragen">
     <div class="wrap narrow">
-      <h2>Angebot einreichen</h2>
+      <h2>Angebot eintragen</h2>
       <p class="muted">Dauert etwa 10 Minuten. Fotos und längere Texte kannst du auch als Link schicken (z. B. zu deiner Website oder einem Ordner).</p>
       <form class="form" data-formular="anbieter" data-endpoint={site.endpoints.anbieter} data-mail={site.betreiber.email} data-subject="Neues Angebot für Retreatwelt" data-ok="Danke! Wir sehen uns dein Angebot an und melden uns innerhalb weniger Tage.">
         <h3>Über dich</h3>
@@ -69,7 +99,7 @@ const beispiel = 2000;
           <label>Telefon<input type="tel" name="telefon" autocomplete="tel" /></label>
         </div>
         <div class="row">
-          <label>Website<input type="url" name="web" placeholder="https://" /></label>
+          <label>Website<input type="text" inputmode="url" autocomplete="url" name="web" placeholder="www.deine-seite.de" /></label>
           <label>Rechtsform / Veranstalter laut Impressum<input name="rechtsform" placeholder="z. B. Einzelunternehmen, GmbH" /></label>
         </div>
 
@@ -84,12 +114,12 @@ const beispiel = 2000;
           <label>Preis pro Person<input name="preis" required placeholder="z. B. 1.450 € im DZ, 1.650 € im EZ" /></label>
         </div>
         <label>Beschreibung<textarea name="beschreibung" required placeholder="Was erleben die Gäste? Wie sieht ein typischer Tag aus? Was ist inklusive?"></textarea></label>
-        <label>Link zu Fotos und weiteren Infos<input type="url" name="fotos" placeholder="https://" /></label>
+        <label>Link zu Fotos und weiteren Infos<input type="text" inputmode="url" name="fotos" placeholder="Link zu Website, Dropbox, Google Drive …" /></label>
         <label class="check"><input type="checkbox" name="sicherung" /> <span>Für Pauschalreisen habe ich eine Insolvenzabsicherung (Sicherungsschein).</span></label>
         <label class="check"><input type="checkbox" name="rechte" required /> <span>Ich habe die Rechte an den Texten und Fotos, die ich einreiche.</span></label>
         <label class="check"><input type="checkbox" name="bedingungen" required /> <span>Ich akzeptiere die <a href="/partnerbedingungen/">Partnerbedingungen</a> mit {site.provision} % Provision auf Buchungen, die über {site.name} zustande kommen, und die <a href="/datenschutz/">Datenschutzhinweise</a>.</span></label>
         <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
-        <button class="btn" type="submit">Angebot einreichen</button>
+        <button class="btn" type="submit">Angebot eintragen</button>
         <p class="form-status" hidden></p>
       </form>
     </div>
@@ -106,8 +136,17 @@ const beispiel = 2000;
   @media (max-width: 860px) { .hero-b2b { grid-template-columns: 1fr; } }
   .steps4 { list-style: none; padding: 0; margin: 24px 0 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
   .steps4 li { border-top: 1px solid var(--line); padding-top: 20px; }
+  .s-kopf { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .s-kopf .fact-ic { margin: 0; }
   .steps4 .num { display: block; font: 400 3rem/1 var(--serif); color: var(--gold); margin-bottom: 12px; }
   .steps4 h3 { font-size: 1.2rem; margin-bottom: .3em; }
+  .steps4 .num { margin-bottom: 0; }
+  .muster-karte { max-width: 440px; justify-self: center; width: 100%; transform: rotate(-1.5deg); }
+  .muster-karte :global(.card) { box-shadow: var(--shadow-2); }
+  ul.haken { list-style: none; padding: 0; }
+  ul.haken li { position: relative; padding-left: 30px; margin-bottom: .6em; }
+  ul.haken li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+  @media (max-width: 860px) { .muster-karte { transform: none; } }
   @media (max-width: 860px) { .steps4 { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .steps4 { grid-template-columns: 1fr; } }
   .form { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: clamp(22px, 4vw, 40px); }
