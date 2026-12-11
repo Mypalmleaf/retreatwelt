@@ -30,10 +30,10 @@ const muster = reisen.find((x) => x.anbieter.eigenesAngebot) ?? reisen[0];
     <div class="wrap">
       <div class="facts">
         <div><p class="big">0 €</p><p>Grundgebühr, Einrichtung oder Laufzeit</p></div>
-        <div><p class="big">{site.provision} %</p><p>Provision vom Reisepreis – nur bei einer Buchung über uns</p></div>
-        <div><p class="big">100 %</p><p>der Zahlung geht direkt an dich. Wir rechnen die Provision nach der Reise ab.</p></div>
+        <div><p class="big">{site.provision} %</p><p>Provision vom Reisepreis, inkl. Umsatzsteuer – nur bei einer Buchung über uns</p></div>
+        <div><p class="big">100 %</p><p>der Zahlung geht direkt an dich. Die Provision stellen wir ab Reisebeginn monatlich in Rechnung.</p></div>
       </div>
-      <p class="muted center">Beispiel: Ein Gast bucht über uns eine Reise für {beispiel.toLocaleString(TAG)} €. Du zahlst {(beispiel * site.provision / 100).toLocaleString(TAG)} € Provision. Große internationale Portale nehmen meist 15 % und mehr.</p>
+      <p class="muted center">Beispiel: Ein Gast bucht über uns eine Reise für {beispiel.toLocaleString(TAG)} €. Du zahlst {(beispiel * site.provision / 100).toLocaleString(TAG)} € Provision, Umsatzsteuer inklusive. Große internationale Portale nehmen meist 15 % und mehr.</p>
     </div>
   </section>
 
@@ -44,7 +44,7 @@ const muster = reisen.find((x) => x.anbieter.eigenesAngebot) ?? reisen[0];
         <li><span class="s-kopf"><span class="num">1</span><span class="fact-ic"><Icon n="mail" /></span></span><h3>Angebot einreichen</h3><p class="muted">Über das Formular unten – mit Beschreibung, Terminen, Preisen und ein paar Fotos.</p></li>
         <li><span class="s-kopf"><span class="num">2</span><span class="fact-ic"><Icon n="geprueft" /></span></span><h3>Wir prüfen und veröffentlichen</h3><p class="muted">Innerhalb weniger Tage. Wenn etwas fehlt, melden wir uns.</p></li>
         <li><span class="s-kopf"><span class="num">3</span><span class="fact-ic"><Icon n="eingang" /></span></span><h3>Anfragen kommen direkt zu dir</h3><p class="muted">Interessierte schreiben dir über dein Inserat. Du antwortest und buchst wie gewohnt.</p></li>
-        <li><span class="s-kopf"><span class="num">4</span><span class="fact-ic"><Icon n="beleg" /></span></span><h3>Provision nach der Reise</h3><p class="muted">Wir fragen kurz nach, ob gebucht wurde, und schicken dir danach eine Rechnung.</p></li>
+        <li><span class="s-kopf"><span class="num">4</span><span class="fact-ic"><Icon n="beleg" /></span></span><h3>Provision ab Reisebeginn</h3><p class="muted">Wir fragen kurz nach, ob gebucht wurde. Sobald die Reise begonnen hat, kommt die Provision auf unsere Monatsrechnung.</p></li>
       </ol>
     </div>
   </section>
