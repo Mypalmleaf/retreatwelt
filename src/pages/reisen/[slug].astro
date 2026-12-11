@@ -168,6 +168,7 @@ const passt = passtZuDir(r);
 
     <aside class="side" id="buchen" aria-label={buchbar ? 'Buchen' : 'Anfragen'}>
       <div class="box">
+        <div class="sheet-kopf"><p class="sheet-titel">{r.titel}</p><button type="button" class="sheet-zu" aria-label="Schließen">✕</button></div>
         <p class="price">ab <strong>{euro(preisAb(r))}</strong> <span class="muted">p. P. im Doppelzimmer</span></p>
         <p class="zeile">{zeile}</p>
 
@@ -252,6 +253,29 @@ const passt = passtZuDir(r);
   if (bar && box && 'IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => bar.classList.toggle('weg', e.isIntersecting)).observe(box);
   }
+  // Handy: „Anfragen“ öffnet das Formular als Blatt über der Seite, statt ans Seitenende zu springen.
+  // Ohne JavaScript bleibt der normale Sprung zu #buchen.
+  const handy = matchMedia('(max-width: 919px)');
+  let vorher: HTMLElement | null = null;
+  const zu = () => {
+    if (!box?.classList.contains('sheet')) return;
+    box.classList.remove('sheet'); box.removeAttribute('role'); box.removeAttribute('aria-modal');
+    document.documentElement.classList.remove('noscroll');
+    vorher?.focus({ preventScroll: true });
+  };
+  document.querySelectorAll<HTMLAnchorElement>('a[href="#buchen"]').forEach((a) => a.addEventListener('click', (e) => {
+    if (!box || !handy.matches) return;
+    e.preventDefault();
+    vorher = a;
+    box.classList.add('sheet'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    document.documentElement.classList.add('noscroll');
+    box.scrollTop = 0;
+    box.querySelector<HTMLElement>('.sheet-zu')?.focus();
+  }));
+  box?.querySelector('.sheet-zu')?.addEventListener('click', zu);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zu(); });
+  handy.addEventListener('change', () => { if (!handy.matches) zu(); });
+
   // "Unverbindlich fragen" klappt das Anfrageformular auf.
   document.querySelector('.toggle-anfrage')?.addEventListener('click', () => document.getElementById('anfrage')?.classList.remove('zu'));
 
@@ -347,6 +371,15 @@ const passt = passtZuDir(r);
   /* kein Scrollbereich im Kasten: der Senden-Knopf war sonst versteckt */
   .side .box { position: sticky; top: 92px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; box-shadow: var(--shadow-2); }
   @media (max-width: 919px), (max-height: 1100px) { .side .box { position: static; } }
+  /* Handy-Blatt (siehe Script): Formular über der Seite statt am Seitenende */
+  .sheet-kopf { display: none; }
+  @media (max-width: 919px) {
+    .side.sheet { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--gutter) calc(24px + env(safe-area-inset-bottom)); }
+    .side.sheet .box { border: 0; box-shadow: none; padding: 0; background: transparent; }
+    .side.sheet .sheet-kopf { display: flex; position: sticky; top: 0; z-index: 1; align-items: center; justify-content: space-between; gap: 12px; margin: 0 calc(-1 * var(--gutter)) 16px; padding: 10px var(--gutter); background: var(--bg); border-bottom: 1px solid var(--line); }
+    .sheet-titel { margin: 0; font: 600 1.05rem/1.3 var(--serif); }
+    .sheet-zu { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+  }
   .price { font-size: 1.05rem; margin: 0; }
   .price strong { font: 600 1.7rem var(--serif); }
   .zeile { color: var(--teal); font-weight: 600; margin: 4px 0 18px; }
