@@ -10,11 +10,15 @@ export function reiseFaq(r: Reise): Frage[] {
   const f: Frage[] = [];
   const t0 = r.termine[0];
   const ezGleich = r.termine.every((t) => !t.preisEZ || t.preisEZ === t.preisDZ);
+  // „je Termin“ nur, wenn alle Termine gleich viel kosten – sonst „ab“ (z. B. Mallorca Frühling/Herbst).
+  const preiseGleich = r.termine.every((t) => t.preisDZ === t0.preisDZ && t.preisEZ === t0.preisEZ);
+  const ab = preiseGleich ? '' : 'ab ';
+  const jeTermin = r.termine.length > 1 && preiseGleich ? ' (je Termin)' : '';
   f.push({
     frage: `Was kostet die Reise „${r.titel}“?`,
     antwort: ezGleich
-      ? `${euro(t0.preisDZ)} pro Person${r.termine.length > 1 ? ' (je Termin)' : ''}, im Einzel- und im Doppelzimmer gleich. Nicht im Preis enthalten: ${liste(r.exklusive)}.`
-      : `${euro(t0.preisDZ)} pro Person im Doppelzimmer, ${euro(t0.preisEZ!)} im Einzelzimmer${r.termine.length > 1 ? ' (je Termin)' : ''}. Nicht im Preis enthalten: ${liste(r.exklusive)}.`,
+      ? `${ab}${euro(Math.min(...r.termine.map((t) => t.preisDZ)))} pro Person${jeTermin}, im Einzel- und im Doppelzimmer gleich. Nicht im Preis enthalten: ${liste(r.exklusive)}.`
+      : `${ab}${euro(Math.min(...r.termine.map((t) => t.preisDZ)))} pro Person im Doppelzimmer, ${ab}${euro(Math.min(...r.termine.filter((t) => t.preisEZ).map((t) => t.preisEZ!)))} im Einzelzimmer${jeTermin}. Nicht im Preis enthalten: ${liste(r.exklusive)}.`,
   });
   f.push({
     frage: 'Wann findet die Reise statt?',
@@ -37,7 +41,8 @@ export function reiseFaq(r: Reise): Frage[] {
   });
   f.push({
     frage: 'Muss ich bei der Anfrage schon etwas bezahlen?',
-    antwort: r.bedingungen[0],
+    // Nicht blind bedingungen[0]: bei Partnerreisen steht dort z. B. die Gruppengröße.
+    antwort: r.bedingungen.find((b) => b.startsWith('Du fragst')) ?? `Nein. Deine Anfrage ist kostenlos und unverbindlich. Bezahlt wird erst, wenn du verbindlich buchst – direkt an ${r.anbieter.name}.`,
   });
   if (r.hinweis) {
     if (/Palmblattlesung ist nicht Teil/.test(r.hinweis)) f.push({ frage: 'Ist eine Palmblattlesung in der Reise enthalten?', antwort: r.hinweis });

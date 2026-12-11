@@ -21,11 +21,15 @@ export function passtZuDir(r: Reise) {
   const ja: string[] = [];
   const t = r.termine[0];
   const inkl = r.inklusive.join(' ');
-  if (t.preisEZ && t.preisEZ > t.preisDZ) ja.push(`Du reist allein? Ein Einzelzimmer ist buchbar (Aufpreis ${euro(t.preisEZ - t.preisDZ)}).`);
+  const aufpreise = r.termine.filter((x) => x.preisEZ).map((x) => x.preisEZ! - x.preisDZ);
+  const minAuf = aufpreise.length ? Math.min(...aufpreise) : 0;
+  const abAuf = aufpreise.some((a) => a !== minAuf) ? 'ab ' : '';
+  if (t.preisEZ && minAuf > 0) ja.push(`Du reist allein? Ein Einzelzimmer ist buchbar (Aufpreis ${abAuf}${euro(minAuf)}).`);
   else if (t.preisEZ) ja.push('Du reist allein? Das Einzelzimmer kostet nicht mehr als das Doppelzimmer.');
   if (r.ziel === 'Indien' && /Flughafentransfer/.test(inkl))
     ja.push(`Zum ersten Mal in Indien? Du wirst am Flughafen abgeholt und wieder hingebracht${/Begleitung|Reisebegleitung/.test(inkl) ? ', und eine Begleitung ist die ganze Zeit dabei' : ''}.`);
-  ja.push(r.sprachen.includes('Deutsch') ? 'Dir ist Begleitung auf Deutsch wichtig? Diese Reise wird auf Deutsch begleitet.' : `Die Begleitung ist auf ${r.sprachen.join(' und ')}.`);
+  // Nur zusagen, wenn Deutsch die Hauptsprache ist (z. B. Mallorca: Klassen auf Englisch, Erklärungen auf Deutsch).
+  ja.push(r.sprachen[0] === 'Deutsch' ? 'Dir ist Begleitung auf Deutsch wichtig? Diese Reise wird auf Deutsch begleitet.' : `Die Begleitung ist auf ${r.sprachen.join(' und ')}${r.sprachen.includes('Deutsch') ? ' – frag gern nach, was genau auf Deutsch läuft' : ''}.`);
   if (r.gruppeMax && r.gruppeMax <= 12) ja.push(`Du magst kleine Gruppen? Höchstens ${r.gruppeMax} Personen reisen mit.`);
   return { ja: [...ja, ...(r.passt ?? [])], nein: r.nichtFuer ?? [] };
 }

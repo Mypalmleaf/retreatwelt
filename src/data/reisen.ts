@@ -352,7 +352,7 @@ alleReisen.push({
   bedingungen: [
     'Höchstens 16 Teilnehmende; grundlegende Yogaerfahrung wird empfohlen',
     'Anzahlung CHF 200 direkt nach der Anmeldung (nicht rückerstattbar), Gesamtbetrag spätestens 31 Tage vor Retreatbeginn – gezahlt wird direkt an die Anbieterin',
-    'Storno: bis 90 Tage vorher volle Rückerstattung, 89–40 Tage vorher 40 % Rückerstattung, ab 40 Tagen keine Rückerstattung (die Anzahlung ist in jedem Fall nicht rückerstattbar)',
+    'Storno: bis 90 Tage vorher volle Rückerstattung, 89–40 Tage vorher 40 % Rückerstattung, weniger als 40 Tage vorher keine Rückerstattung (die Anzahlung ist in jedem Fall nicht rückerstattbar)',
   ],
   essen: 'Vegetarisch-vegane Vollpension',
   unterkunft: 'Holistic Resort Cal Reiet, Einzel- oder Doppelzimmer mit eigenem Bad',

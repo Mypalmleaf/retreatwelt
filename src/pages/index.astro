@@ -82,6 +82,7 @@ const lead = site.buchungAktiv
           <h3>{haupt.titel}</h3>
           <p class="muted">{haupt.kurz}</p>
           <p class="big-facts">{haupt.dauerTage} Tage · {haupt.region}, {haupt.ziel}{haupt.gruppeMax && ` · max. ${haupt.gruppeMax} Personen`}</p>
+          <p class="big-facts">Begleitung auf {haupt.sprachen.join(' und ')} · {haupt.anbieter.eigenesAngebot ? `Eigenes Angebot · ${haupt.anbieter.name}` : `Veranstalter: ${haupt.anbieter.name}`}</p>
           <p class="big-price">ab {euro(preisAb(haupt))} <small>p. P.</small></p>
           <span class="btn secondary">Reise ansehen</span>
         </div>
