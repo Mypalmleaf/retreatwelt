@@ -5,8 +5,6 @@ import Orn from '../components/Orn.astro';
 import { reisen, preisAb, euro, zeitraum } from '../data/reisen';
 import { site } from '../data/site';
 import { artikel } from '../data/ratgeber';
-import { existsSync } from 'node:fs';
-const bandBild = existsSync(process.cwd() + '/public/img/atmo/band-lichter.jpg') ? 'atmo/band-lichter' : 'atmo/band-abendlicht';
 
 // Themen-Kacheln: nur zeigen, wenn es dazu eine Reise oder einen Ratgeber gibt.
 const anzahl = (art: string) => reisen.filter((r) => r.arten.includes(art)).length;
@@ -24,7 +22,7 @@ const lead = site.buchungAktiv
   ? 'Ausgewählte Pilgerreisen und Retreats – ehrlich beschrieben, mit klarer Angabe der Begleitsprache. Frag in Ruhe nach oder buche direkt online.'
   : 'Ausgewählte Pilgerreisen und Retreats – ehrlich beschrieben, mit klarer Angabe der Begleitsprache. Du fragst direkt beim Veranstalter an, kostenlos und unverbindlich.';
 ---
-<Base bild="atmo/hero-morgenstille">
+<Base bild="reise/gruppe-tempelhof-girlanden">
   <section class="hero">
     <div class="hero-in">
       <div class="hero-text">
@@ -37,8 +35,8 @@ const lead = site.buchungAktiv
         </div>
       </div>
       <figure class="hero-fig">
-        <img src="/img/atmo/hero-morgenstille.jpg" alt="" width="1600" height="1067" fetchpriority="high" />
-        <figcaption class="label ki">Symbolbild (KI-generiert)</figcaption>
+        <img src="/img/reise/gruppe-tempelhof-girlanden.jpg" alt="Reisegruppe mit Blumengirlanden im Hof eines Tempels in Südindien" width="1600" height="1200" fetchpriority="high" />
+        <figcaption class="label">Echtes Foto · Südindien, Januar 2026</figcaption>
       </figure>
     </div>
   </section>
@@ -142,8 +140,8 @@ const lead = site.buchungAktiv
   </section>
 
   <section class="band">
-    <img src={`/img/${bandBild}.jpg`} alt="" loading="lazy" width="2400" height="1029" />
-    <span class="ki-tag">Symbolbild (KI)</span>
+    <img src="/img/frei/meditation-kissen-kerzen.jpg" alt="" loading="lazy" width="2400" height="1602" />
+    <span class="ki-tag credit">Foto: Pavel Danilyuk / Pexels</span>
     <div class="wrap band-in">
       <div class="band-box">
         <h2>Noch unsicher, ob eine Reise zu dir passt?</h2>
