@@ -23,7 +23,7 @@ quellen:
 kurz:
   - "Allein ins Retreat zu fahren ist ganz normal. Retreats sind so aufgebaut, dass du als Einzelperson dazukommst: mit gemeinsamem Programm, gemeinsamen Mahlzeiten und einer Leitung, die sich um die Gruppe kümmert."
   - "Achte bei der Auswahl auf <strong>Gruppengröße, Leitung, Begleitsprache und Zimmer</strong>. Bei den Reisen auf Retreatwelt reicht die Gruppe von höchstens sechs bis höchstens 16 Personen."
-  - "Der Aufpreis fürs Einzelzimmer liegt bei unseren Beispielen zwischen <strong>0 und etwa 580 Euro</strong> (Stand Dezember 2026). Manche Anbieter geben jeder Person ohnehin ein eigenes Zimmer."
+  - "Der Aufpreis fürs Einzelzimmer liegt bei unseren Beispielen zwischen <strong>0 und etwa 570 Euro</strong> (Stand Dezember 2026). Manche Anbieter geben jeder Person ohnehin ein eigenes Zimmer."
   - "Für Indien und Nepal nennt das Auswärtige Amt ausdrücklich Übergriffe auf allein reisende Frauen. Lies vor jeder Reise die Reise- und Sicherheitshinweise und trag dich in die Krisenvorsorgeliste ELEFAND ein."
   - "Frag den Veranstalter vor der Buchung nach Abholung, Notfallkontakt, Zimmer und Gruppe. Ein seriöser Anbieter antwortet dir darauf gern und konkret."
 faq:
@@ -34,7 +34,7 @@ faq:
   - frage: "Muss ich im Retreat ein Zimmer teilen?"
     antwort: "Nicht unbedingt. Viele Anbieter haben Einzelzimmer gegen Aufpreis, manche geben jeder Person ein eigenes Zimmer. Frag vor der Buchung, ob das Einzelzimmer garantiert ist und ob Bad und Küche geteilt werden."
   - frage: "Was kostet ein Einzelzimmer im Retreat?"
-    antwort: "Bei den Reisen auf Retreatwelt reicht der Aufpreis von 0 Euro (Ayurveda-Retreat in Kerala, Frauenwoche in Ferragudo) über 300 bis 500 Euro (Südindien-Pilgerreisen) und 350 Euro (Nepal) bis etwa 550 bis 580 Euro (Mallorca, umgerechnet aus Schweizer Franken). Stand Dezember 2026."
+    antwort: "Bei den Reisen auf Retreatwelt reicht der Aufpreis von 0 Euro (Ayurveda-Retreat in Kerala, Frauenwoche in Ferragudo) über 300 bis 500 Euro (Südindien-Pilgerreisen) und 350 Euro (Nepal) bis CHF 500 bis 530, etwa 540 bis 570 Euro (Mallorca). Stand Dezember 2026."
   - frage: "Ist es als Frau sicher, allein in ein Retreat zu reisen?"
     antwort: "Das hängt vor allem vom Reiseland ab. Für Portugal und Spanien nennt das Auswärtige Amt keine besonderen Hinweise für Frauen, für Indien und Nepal schon. Lies die Reise- und Sicherheitshinweise, trag dich in die Krisenvorsorgeliste ELEFAND ein und wähle bei Fernreisen gern eine begleitete Gruppe mit Abholung am Flughafen."
 ---
@@ -64,8 +64,8 @@ So sieht das bei den Reisen aus, die du derzeit auf Retreatwelt findest:
 
 | Reise | Gruppe | Einzelzimmer | Abholung am Flughafen | Sprache |
 |---|---|---|---|---|
-| [Frauenwoche in Ferragudo, Algarve](/reisen/frauenwoche-ferragudo-algarve/) | 3 bis 6 Frauen | jede Frau hat ihr eigenes Schlafzimmer, 1.049 € (Bad und Küche werden geteilt) | nein | Deutsch |
-| [Jivamukti Yoga auf Mallorca](/reisen/jivamukti-yoga-retreat-mallorca/) | höchstens 16 | etwa 550 bis 580 € Aufpreis (Preise in Schweizer Franken, umgerechnet) | nein, Mietauto oder Taxi ab Palma | Englisch, mit Erklärungen auf Deutsch |
+| [Frauenwoche in Ferragudo, Algarve](/reisen/frauenwoche-ferragudo-algarve/) | 3 bis 6 Frauen | jede Frau hat ihr eigenes Schlafzimmer, 1.049 € (je Haus 3 Zimmer, 2 Bäder, Wohnzimmer und Küche zum Teilen) | nein | Deutsch |
+| [Jivamukti Yoga auf Mallorca](/reisen/jivamukti-yoga-retreat-mallorca/) | höchstens 16 | CHF 500 bis 530 Aufpreis (etwa 540 bis 570 €) | nein, Mietauto oder Taxi ab Palma | Englisch, mit Erklärungen auf Deutsch |
 | [Yogareise Nepal](/reisen/yogareise-nepal-kathmandu-pokhara/) | keine Angabe | 350 € Aufpreis | ja, alle Transfers von und nach Kathmandu | Deutsch |
 | [Südindien-Pilgerreisen von MyPalmLeaf](/pilgerreise-suedindien/) | höchstens 12 | 300 € Aufpreis (7 oder 8 Tage), 500 € (13 Tage) | ja | Deutsch und Englisch, die Chidambaram-Reise auf Englisch |
 | [Ayurveda-Retreat in Kerala](/reisen/ayurveda-retreat-kerala-panchakarma/) | höchstens 8 | kein Aufpreis, gleicher Preis im Einzel- und Doppelzimmer | ja | Englisch |

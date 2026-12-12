@@ -35,8 +35,8 @@ quellen:
 kurz:
   - "Ein Retreat als Ganzes zahlt die gesetzliche Krankenkasse in der Regel nicht. Bezuschusst wird höchstens ein <strong>zertifizierter Präventionskurs</strong> nach § 20 SGB V, und zwar nur der Kursanteil, nicht Unterkunft und Verpflegung."
   - "Zwei Beispiele (Stand Dezember 2026): Die TK zahlt 80 Prozent, höchstens <strong>150 Euro</strong> je Kurs, die Barmer bis 75 Euro je Präsenzkurs. Beide zahlen für höchstens zwei Kurse im Jahr."
-  - "Ayurveda- und Panchakarma-Kuren gehören bei der gesetzlichen Krankenkasse nicht zum Leistungskatalog. Bei einer privaten Versicherung hängt es vom Tarif ab."
-  - "Bildungsurlaub gibt es in 14 Bundesländern, Sachsen folgt am 1. Januar 2027, Bayern hat kein Gesetz. Er gilt nur für anerkannte Veranstaltungen. Veranstaltungen zur <strong>Erholung</strong> sind ausgeschlossen."
+  - "Ayurveda- und Panchakarma-Kuren zahlt die gesetzliche Krankenkasse in der Regel nicht, bei der TK etwa gehören sie nicht zum Leistungskatalog. Bei einer privaten Versicherung hängt es von deinem Vertrag ab, frag vorher nach."
+  - "Bildungsurlaub gibt es in 14 Bundesländern, Sachsen folgt am 1. Januar 2027, Bayern hat kein Gesetz. Er gilt nur für anerkannte Veranstaltungen. Veranstaltungen zur <strong>Erholung</strong> sind in der Regel ausgeschlossen."
   - "Steuerlich ist ein Retreat meist private Lebensführung. Das hier ist keine Steuer- oder Rechtsberatung: Frag vor der Buchung deine Krankenkasse und bei Steuerfragen eine Steuerberatung."
 faq:
   - frage: "Wird ein Retreat von der Krankenkasse bezahlt?"
@@ -44,13 +44,13 @@ faq:
   - frage: "Gibt es einen Krankenkassenzuschuss für ein Yoga-Retreat?"
     antwort: "Nur, wenn der Yogakurs im Retreat von der Zentralen Prüfstelle Prävention zertifiziert ist, zum Beispiel als Kompaktkurs. Die Kosten für Kurs, Unterkunft und Verpflegung muss der Anbieter dann getrennt ausweisen. Die TK zahlt zum Beispiel 80 Prozent der Kursgebühr, höchstens 150 Euro (Stand Dezember 2026)."
   - frage: "Übernimmt die Krankenkasse eine Ayurveda-Kur?"
-    antwort: "Die gesetzlichen Kassen in der Regel nicht. Die TK schreibt, dass Massagen oder Panchakarma-Kuren nicht zu ihrem Leistungskatalog gehören, weil Ayurveda in Deutschland wissenschaftlich nicht als medizinische Therapie anerkannt ist. Bei privaten Krankenversicherungen hängt die Kostenübernahme vom Tarif ab."
+    antwort: "Die gesetzlichen Kassen in der Regel nicht. Die TK schreibt, dass Massagen oder Panchakarma-Kuren nicht zu ihrem Leistungskatalog gehören, weil Ayurveda in Deutschland wissenschaftlich nicht als medizinische Therapie anerkannt ist. Bei privaten Krankenversicherungen hängt es von deinem Vertrag ab, frag vorher nach."
   - frage: "Kann ich ein Retreat als Bildungsurlaub nehmen?"
     antwort: "Nur, wenn die Veranstaltung in deinem Bundesland als Bildungsurlaub anerkannt ist. Das sind Angebote der beruflichen oder politischen Weiterbildung, in manchen Ländern auch der ehrenamtlichen oder allgemeinen Weiterbildung. Veranstaltungen zur Erholung und Freizeitgestaltung sind in der Regel ausgeschlossen. In Bayern gibt es keinen Bildungsurlaub."
   - frage: "Gibt es Schweigeretreats als Bildungsurlaub?"
     antwort: "Selten. Ein Retreat, das vor allem der Erholung oder der spirituellen Praxis dient, wird kaum anerkannt. In Hessen müssen Programme zu Stressbewältigung oder Achtsamkeit zum Beispiel einen Bezug zur Arbeit zeigen. Frag den Anbieter nach der Anerkennung für dein Bundesland."
   - frage: "Kann ich ein Retreat von der Steuer absetzen?"
-    antwort: "Meist nicht, denn es gilt als private Lebensführung. Ausnahmen sind eine Kur, für die du vor Beginn ein amtsärztliches Gutachten oder eine Bescheinigung des Medizinischen Dienstes hast, und eine Fortbildung mit klarem Bezug zu deinem Beruf. Lass dich dazu steuerlich beraten."
+    antwort: "Meist nicht, denn es gilt als private Lebensführung. Ausnahmen sind Krankheitskosten wie eine Kur, für die du vor Beginn ein amtsärztliches Gutachten oder eine Bescheinigung des Medizinischen Dienstes hast; abziehbar ist dann nur der Teil über deiner zumutbaren Belastung. Eine weitere Ausnahme ist eine Fortbildung mit klarem Bezug zu deinem Beruf. Lass dich dazu steuerlich beraten."
 ---
 Eine gesetzliche Krankenkasse zahlt ein Retreat in der Regel nicht als Ganzes. Sie bezuschusst höchstens einen zertifizierten Präventionskurs, der in einem Retreat enthalten sein kann, und auch dann nur den Kursanteil. Unterkunft, Verpflegung und Anreise bezahlst du selbst.
 
@@ -89,25 +89,25 @@ Wie viel du zurückbekommst, legt jede Kasse in ihrer Satzung fest. Hier zwei gr
 | Präventionskurs bei der TK | 80 % der Kursgebühr, höchstens 150 € (Kombinationskurs 300 €), zwei Kurse im Kalenderjahr | zertifiziert, mindestens 80 % der Termine besucht |
 | Präventionskurs bei der Barmer | bis 75 € je Präsenzkurs, bis 100 € je Online-Kurs, höchstens zwei Kurse im Kalenderjahr | zertifiziert |
 | Ambulante Vorsorge im anerkannten Kurort (§ 23 SGB V) | ärztliche Behandlung und Heilmittel; die Satzung kann für die übrigen Kosten bis 16 € am Tag vorsehen | aus medizinischen Gründen erforderlich, ärztlich verordnet |
-| Ayurveda-Kur, Panchakarma | gesetzliche Kasse: nicht im Leistungskatalog; private Versicherung: je nach Tarif | – |
+| Ayurveda-Kur, Panchakarma | gesetzliche Kasse: in der Regel nicht (TK: nicht im Leistungskatalog); private Versicherung: je nach Vertrag | – |
 | Zuschuss vom Arbeitgeber (§ 3 Nr. 34 EStG) | bis 600 € im Kalenderjahr steuerfrei | zertifiziert nach §§ 20, 20b SGB V, zusätzlich zum Lohn |
-| Bildungsurlaub | bezahlte Freistellung, je nach Land 3 bis 5 Arbeitstage im Jahr; den Kurs zahlst du | im Bundesland anerkannte Veranstaltung |
+| Bildungsurlaub | bezahlte Freistellung, je nach Land 3 bis 5 Arbeitstage im Jahr (Sachsen ab 2027, Bayern keine); den Kurs zahlst du | im Bundesland anerkannte Veranstaltung |
 
 Die Kur ist übrigens etwas anderes als ein Retreat. Damit die Kasse zahlt, muss eine Kur laut dem Gesundheitsportal des Bundes von einer Ärztin oder einem Arzt verordnet und begründet werden. Es gibt auch im europäischen Ausland anerkannte Kurorte. Was dort gilt, klärst du vorher mit deiner Kasse.
 
 <figure class="fig"><img src="/img/atmo/thema-yoga.jpg" alt="Drei Yogamatten auf einer Terrasse zwischen Olivenbäumen, im Hintergrund das Meer" loading="lazy" width="1600" height="1066" /><figcaption>Bezuschusst wird der zertifizierte Yogakurs, nicht die Terrasse am Meer · Symbolbild (KI-generiert)</figcaption></figure>
 
-## Ayurveda und Panchakarma zahlt die gesetzliche Kasse nicht
+## Ayurveda und Panchakarma zahlt die gesetzliche Kasse in der Regel nicht
 
 Bei Ayurveda-Kuren ist die Antwort klarer, als viele hoffen. Die Techniker Krankenkasse schreibt, dass Massagen oder Panchakarma-Kuren nicht zu ihrem Leistungskatalog gehören. Als gesetzliche Kasse sei sie an rechtliche Vorgaben gebunden, weil Ayurveda in Deutschland wissenschaftlich nicht als medizinische Therapie anerkannt ist.
 
-Zwei kleine Wege nennt die TK trotzdem: einen zertifizierten Hatha-Yoga-Kurs, der wie jeder Präventionskurs bezuschusst wird, und ihr Bonusprogramm. Wer dort Bonus angespart hat, kann ihn als „Gesundheitsdividende“ auch für Ayurveda-Behandlungen nutzen. Andere Kassen haben eigene Regeln, frag deshalb bei deiner nach. Bei privaten Krankenversicherungen hängt die Kostenübernahme vom gewählten Tarif ab.
+Zwei kleine Wege nennt die TK trotzdem: einen zertifizierten Hatha-Yoga-Kurs, der wie jeder Präventionskurs bezuschusst wird, und ihr Bonusprogramm. Wer dort Bonus angespart hat, kann ihn als „Gesundheitsdividende“ auch für Ayurveda-Behandlungen nutzen. Andere Kassen haben eigene Regeln, frag deshalb bei deiner nach. Bei einer privaten Krankenversicherung hängt es von deinem Vertrag ab, frag vorher nach.
 
 Eine Ayurveda-Kur in Indien wirst du also in aller Regel selbst bezahlen. Was so eine Kur kostet und wie sie abläuft, steht in unserem Ratgeber zur [Ayurveda-Kur in Kerala](/ratgeber/ayurveda-kur-kerala/). Ein Beispiel mit festen Terminen ist das [Ayurveda-Retreat in Kerala](/reisen/ayurveda-retreat-kerala-panchakarma/).
 
 ## Bildungsurlaub geht nur mit anerkannter Weiterbildung
 
-Bildungsurlaub, je nach Land auch Bildungszeit oder Bildungsfreistellung genannt, ist bezahlte Freistellung von der Arbeit für Weiterbildung. Die Kosten der Veranstaltung trägst du selbst. Welches Gesetz gilt, richtet sich nach dem Land, in dem dein Arbeitsverhältnis seinen Schwerpunkt hat. Laut der Übersicht der Kultusministerkonferenz (Stand Oktober 2025) gilt:
+Bildungsurlaub, je nach Land auch Bildungszeit oder Bildungsfreistellung genannt, ist bezahlte Freistellung von der Arbeit für Weiterbildung. Die Kosten der Veranstaltung trägst du selbst. Welches Gesetz gilt, richtet sich nach dem Land, in dem dein Arbeitsverhältnis seinen Schwerpunkt hat. Laut der Übersicht der Kultusministerkonferenz (Stand Oktober 2025) und, für Sachsen, dem Sächsischen Qualifizierungszeitgesetz gilt:
 
 | Bundesland | Anspruch |
 |---|---|
