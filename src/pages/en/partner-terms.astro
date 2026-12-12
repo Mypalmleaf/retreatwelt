@@ -1,0 +1,42 @@
+---
+// English version of src/pages/partnerbedingungen.astro (Stephan 12.12.2026: site bilingual DE + EN).
+// Convenience translation – only the German version is legally binding.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+const p = site.provision;
+---
+<Base title="Partner terms" description={`Partner terms for providers on Retreatwelt: ${p} % commission, no basic fee.`}>
+  <section class="section"><div class="wrap narrow prose">
+    <p class="note">This is a translation for your convenience. Only the <a href="/partnerbedingungen/" hreflang="de">German version</a> is legally binding.</p>
+    <p class="note">Version: 11 December 2026 · Test phase. This version is still undergoing legal review.</p>
+    <h1>Partner terms for providers</h1>
+    <h2>1. Contracting party and service</h2>
+    <p>Your contracting party is {site.betreiber.firma}, {site.betreiber.strasse}, {site.betreiber.ort} (“we”). We publish your offer on {site.name} and forward enquiries from interested people to you. This contract is concluded when you submit an offer and we approve it.</p>
+    <h2>2. Your obligations as a provider</h2>
+    <ul>
+      <li>You are the organiser of your trips and fulfil all legal obligations, in particular, for package holidays, the insolvency protection and the pre-contractual information.</li>
+      <li>Your details (dates, prices, services, terms) are correct and up to date. You inform us of any changes without delay.</li>
+      <li>You hold the rights to all texts and photos and permit us to use and translate them for your listing and for promoting {site.name}.</li>
+      <li>No healing promises and no misleading information.</li>
+      <li>The price on {site.name} is not higher than on your own website.</li>
+    </ul>
+    <h2>3. Commission</h2>
+    <ul>
+      <li>For every booking that results from an enquiry via {site.name}, you pay {p} % of the trip price paid (excluding flights that you do not sell yourself). Statutory VAT is already included in this {p} %.</li>
+      <li>A booking counts as made “via {site.name}” if the person books with you within 12 months of their enquiry.</li>
+      <li>After every enquiry we check whether a booking was made. You report bookings truthfully.</li>
+      <li>The commission becomes due when the trip starts. We invoice it monthly, payable within 14 days.</li>
+      <li>If a trip is cancelled, commission is only due on the amount you retain.</li>
+    </ul>
+    <h2>4. Publication and order</h2>
+    <p>We review every offer before publication and may reject offers that do not fit {site.name}. Offers are sorted by travel date; there are no paid placements. {site.betreiber.firma} also publishes its own trips; these are sorted according to the same rules and labelled “Our own trip”.</p>
+    <h2>5. Term and termination</h2>
+    <p>The contract runs for an indefinite period. You can terminate it at any time; your offer will then be removed within 7 days. We can terminate with 30 days’ notice and will tell you the reason. In the event of serious breaches (e.g. false information, concealed bookings), we can remove your offer immediately. Commission for bookings already arranged remains due.</p>
+    <h2>6. Complaints</h2>
+    <p>You can send complaints at any time by email to {site.betreiber.email}. We reply within 14 days.</p>
+    <h2>7. Liability</h2>
+    <p>We do not owe any particular number of enquiries or bookings. We are liable without limitation for intent and gross negligence; otherwise only for breach of material obligations and limited to the foreseeable damage. You indemnify us against third-party claims based on your information or your trips.</p>
+    <h2>8. Final provisions</h2>
+    <p>German law applies. The place of jurisdiction, to the extent permitted, is Ludwigsburg. We will announce changes to these terms at least 15 days in advance.</p>
+  </div></section>
+</Base>

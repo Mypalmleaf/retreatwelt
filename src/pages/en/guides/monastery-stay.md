@@ -1,0 +1,188 @@
+---
+layout: ../../../layouts/en/Guide.astro
+de: "kloster-auf-zeit"
+title: "Monastery stay: how it works, what it costs and how to find the right monastery"
+description: "Monastery stay (“Kloster auf Zeit”): daily routine, who can join, real prices from donation to €1,480 for two weeks and how to find the right monastery."
+datum: "2026-12-10"
+geaendert: "2026-12-10"
+lesezeit: 9
+reihenfolge: 5
+reisenArt: "Meditation & Stille"
+thema: "Silence & nature"
+bild: "atmo/stille-kreuzgang"
+bildAlt: "Empty cloister with round arches, a bench and a bare tree in the morning light"
+quellen:
+  - "Abtei Niederaltaich, Kloster auf Zeit (abgerufen 10.12.2026) – https://www.abtei-niederaltaich.de/gaeste-tagungshaus/kloster-auf-zeit"
+  - "Abtei Niederaltaich, Kloster auf Zeit: Tagesablauf an einem Werktag (abgerufen 10.12.2026) – https://www.abtei-niederaltaich.de/gaeste-tagungshaus/kloster-auf-zeit/tagesablauf"
+  - "Abtei Niederaltaich, Kloster auf Zeit – für Erstteilnehmer, 20.02.–06.03.2027 (abgerufen 10.12.2026) – https://www.abtei-niederaltaich.de/veranstaltungen?tx_calendarize_calendar%5Baction%5D=detail&tx_calendarize_calendar%5Bcontroller%5D=Calendar&tx_calendarize_calendar%5Bindex%5D=1136&cHash=120aa705376553d1d4873aa360a561a5e3d87e89fef8c2a331eca8851a366263"
+  - "Abtei Niederaltaich, Preise | Tagessätze (abgerufen 10.12.2026) – https://www.abtei-niederaltaich.de/gaeste-tagungshaus/preise"
+  - "Abtei Münsterschwarzach, Kursprogramm 2027 des Gästehauses, PDF (abgerufen 10.12.2026) – https://www.gaestehaus.abtei-muensterschwarzach.de/images/Dokumente-Downloads/2027_Abtei-Gaesthaus-Kursprogramm_web.pdf"
+  - "Abtei Königsmünster, Kloster auf Zeit (abgerufen 10.12.2026) – https://koenigsmuenster.de/kloster-auf-zeit/"
+  - "Evangelisches Kloster Schwanberg, Kloster auf Zeit im Südflügel (abgerufen 10.12.2026) – https://kloster-schwanberg.de/geistliches-leben/kloster-auf-zeit-im-suedfluegel/"
+  - "Evangelisches Kloster Schwanberg, Teilnahme an Gebet und Gottesdienst (abgerufen 10.12.2026) – https://kloster-schwanberg.de/geistliches-leben/gottesdienste-stundengebete/"
+  - "Buddha-Haus e.V., Die Metta Vihara (abgerufen 10.12.2026) – https://www.buddha-haus.de/waldkloster-metta-vihara/"
+  - "Buddha-Haus e.V., Metta Vihara: Aufenthalt (abgerufen 10.12.2026) – https://www.buddha-haus.de/metta-vihara/aufenthalt/"
+  - "Buddha-Haus e.V., Metta Vihara: Unterstützung & Dana (abgerufen 10.12.2026) – https://www.buddha-haus.de/metta-vihara/unterstuetzung-dana/"
+  - "Buddha-Haus e.V., Kontakt (abgerufen 10.12.2026) – https://www.buddha-haus.de/kontakt/"
+  - "Europäisches Institut für Angewandten Buddhismus (EIAB), Details zur Anmeldung (abgerufen 10.12.2026) – https://www.eiab.eu/details-anmeldung"
+  - "Deutsche Ordensobernkonferenz, Das Freiwillige Ordensjahr (abgerufen 10.12.2026) – https://www.ordensjahr.de/"
+  - "Deutsche Ordensobernkonferenz, Freiwilliges Ordensjahr: Fragen und Antworten (abgerufen 10.12.2026) – https://www.ordensjahr.de/fragen-und-antworten/"
+  - "Deutsche Ordensobernkonferenz, Über die DOK (abgerufen 10.12.2026) – https://www.orden.de/ueber-die-dok/"
+  - "Deutsche Ordensobernkonferenz, Zu Gast im Kloster – Geistliche Landkarte (abgerufen 10.12.2026) – https://www.orden.de/ordensleben/zu-gast-im-kloster/"
+  - "stillefinden.org, Kloster auf Zeit (abgerufen 10.12.2026) – https://stillefinden.org/kloster-auf-zeit/"
+  - "stillefinden.org, Über diese Seite (abgerufen 10.12.2026) – https://stillefinden.org/ueber-diese-seite/"
+  - "stillefinden.org, Fragen und Bedenken zur Auszeit im Kloster (abgerufen 10.12.2026) – https://stillefinden.org/fragen-und-bedenken/"
+kurz:
+  - "A monastery stay means: for a limited time you live along with the rhythm of a religious community, praying, eating and working with them."
+  - "The examples range from <strong>€80</strong> for a weekend to €1,480 for two weeks (as of December 2026). Some houses work on a donation basis."
+  - "The length ranges from a weekend through two weeks to the Voluntary Year in a Religious Order, which lasts three to twelve months."
+  - "In the Christian monasteries in this article, living along with the community is separated by gender. You can apply for the Voluntary Year in a Religious Order from 18 to 75, even if you are not Catholic."
+  - "Several monasteries advise people in an acute mental health crisis or in treatment against coming. A monastery stay does not replace therapy."
+faq:
+  - frage: "What does a monastery stay cost?"
+    antwort: "The examples in this article range from €80 for a weekend at Münsterschwarzach to €1,480 for two weeks in a single room at Niederaltaich (as of December 2026). The Buddhist Metta Vihara works with suggested donations, the EIAB in Waldbröl with fixed prices."
+  - frage: "Can you do a monastery stay without being religious?"
+    antwort: "Often, yes. The Voluntary Year in a Religious Order, for example, is not tied to being Catholic. But the organisers also say that without joy in praying together it will not be a meaningful time."
+  - frage: "Are there free monastery stays?"
+    antwort: "In our examples we did not find any offer that is explicitly free. But several houses write that nobody should be excluded for financial reasons, and offer reductions or helping out instead of paying in full. Ask directly."
+  - frage: "How long does a monastery stay last?"
+    antwort: "From a weekend to a year. At Niederaltaich the first-time course lasts two weeks, at Königsmünster you live with the community for about two months, and the Voluntary Year in a Religious Order lasts three to twelve months."
+  - frage: "Are there monastery stays for women?"
+    antwort: "Yes, for example at the Protestant Schwanberg monastery in Lower Franconia. There, women aged roughly 18 to 65 can live along with the community in the south wing for shorter or longer periods."
+  - frage: "Are there Buddhist monasteries for a temporary stay?"
+    antwort: "Yes, for example the Metta Vihara in Buchenberg in the Allgäu, which works on a donation basis and usually expects a stay of at least two weeks, or the EIAB in Waldbröl."
+---
+Living behind monastery walls for a few days or weeks, praying, eating and working with monks or sisters: in German this is called “Kloster auf Zeit”, a monastery stay. The idea is older than many people think. The Benedictine abbey of Niederaltaich in Lower Bavaria has offered it since March 1962. It was suggested by a businessman who had come across temporary monasticism in Buddhism on business trips.
+
+Here you will find out how such a stay works, who can join, what it costs and how to find a monastery that suits you. All prices come from the houses’ own websites, as of December 2026.
+
+## What exactly does “monastery stay” mean?
+
+A monastery stay means: for a limited time you live along with the rhythm of a religious community. It does not make you a member of the community. In everyday practice, the monasteries roughly distinguish three forms:
+
+<ul class="fact-row">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><strong>Living along with the community</strong><p>You take part in all prayer times, eat with the community and usually work with them. At Königsmünster Abbey you even live in the enclosure, the inner area of the monastery. At Niederaltaich you are given a choir robe that resembles the monastic habit.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></span><strong>Guest house and retreat</strong><p>You stay in the guest house and shape your days yourself. The prayer times are an offer, not an obligation.</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><strong>Course with a monastery programme</strong><p>For example a weekend called “Kloster auf Zeit – Mönch auf Zeit” (“monastery for a while – monk for a while”) with introductions by the monks.</p></li>
+</ul>
+
+And the difference from a silent retreat? There, the focus is usually on a meditation practice with a fixed course programme, and silence is the rule. In a monastery stay, praying together sets the pace. Silence is part of it, but so are conversations: at Niederaltaich, for example, there are discussion groups and the chance of a one-to-one talk. If silence appeals to you more, read our guide to [silent retreats in Germany](/en/guides/silent-retreat-germany/).
+
+## What does a day on a monastery stay look like?
+
+The day follows the community’s prayer times, with work, talks or free time in between. Niederaltaich Abbey publishes a sample schedule for a weekday:
+
+<ol class="photo-steps">
+<li><figure class="ki-wrap"><img src="/img/atmo/stille-gehmeditation.jpg" alt="A person walks slowly along a gravel path in a monastery garden in the morning light" loading="lazy" width="1600" height="1066" /><span class="ki-tag" style="top:10px;bottom:auto">Illustrative image (AI)</span></figure><span class="ps-num">6.00</span><h3>Morning</h3><p><strong>6.00 am</strong> morning prayer, then quiet time for yourself. <strong>8.00 am</strong> breakfast. <strong>9.30 am</strong> spiritual talk (about an hour), then free time.</p></li>
+<li><figure class="ki-wrap"><img src="/img/atmo/stille-mahlzeit.jpg" alt="Simple wooden table with bowls, bread, fruit and a lit candle in a bright room" loading="lazy" width="1600" height="1066" /><span class="ki-tag" style="top:10px;bottom:auto">Illustrative image (AI)</span></figure><span class="ps-num">12.00</span><h3>Midday</h3><p><strong>12.00 noon</strong> midday prayer, lunch in the refectory at 12.15 pm. <strong>3.30 pm</strong> second talk (about an hour).</p></li>
+<li><figure class="ki-wrap"><img src="/img/atmo/brief-schreiben.jpg" alt="A hand writes on paper with a fountain pen, next to it a cup and a small vase" loading="lazy" width="1600" height="1066" /><span class="ki-tag" style="top:10px;bottom:auto">Illustrative image (AI)</span></figure><span class="ps-num">17.20</span><h3>Evening</h3><p><strong>5.20 or 5.40 pm</strong> Vespers, supper at 6.15 pm. <strong>7.30 pm</strong> Compline, the night prayer, until about 8 pm.</p></li>
+</ol>
+
+Elsewhere there is more work involved. At the Protestant Schwanberg monastery, guests in the south wing help out in the guest house and garden for two to at most 4.5 hours a day. The sisters usually pray four times a day, at 6.30 am, 12 noon, 6 pm and 8 pm. On the Voluntary Year in a Religious Order you are expected to take part in all prayer times.
+
+How it feels is described in an experience report from Königsmünster Abbey: a 24-year-old student lived with the monks for two months. In his own words, he did not feel like just a guest there. What he found hardest was getting up early.
+
+## Who can do a monastery stay?
+
+Each monastery decides that for itself. Three questions matter: gender, age and your attitude to prayer.
+
+**Men and women:** In the Christian examples in this article, living along with the community is separated by gender. On the Voluntary Year in a Religious Order, with few exceptions, women live in women’s communities and men in men’s communities. The offers at Niederaltaich, Königsmünster and Münsterschwarzach are aimed at men.
+
+**Monastery stays for women:** At the Schwanberg in Lower Franconia, women between 18 and 65 can live along with the community in the south wing for shorter or longer periods. The age limits there are explicitly given as a guide. There are eight single rooms; the living area and bathrooms are shared. For women between 18 and 47 there is also “Kloster auf Zeit intensiv” (intensive monastery stay) in a group of at most seven, next date: 27 July to 1 August 2027.
+
+**Age, including 50 and over:** Some offers are aimed at younger people, for example Münsterschwarzach at men aged 18 to 40 and Königsmünster at men aged 18 to 45. More open are the Voluntary Year in a Religious Order, which you can apply for between 18 and 75, and the south wing at the Schwanberg. Niederaltaich gives no age limit and describes its participants as very varied in age, profession and denomination.
+
+**Without faith:** Often possible, but with openness. The Voluntary Year in a Religious Order is not tied to being Catholic. But the organisers say clearly: without joy in praying together, it will not be a meaningful time. Everyone is invited to the Liturgy of the Hours at the Schwanberg, whether they belong to a church or not. If prayer means nothing at all to you, a quiet stay in the guest house might suit you better.
+
+## What does a monastery stay cost?
+
+The range is wide. The directory stillefinden.org gives €20 to €40 a day or a donation basis as a rough guide for living along with a community and helping out. Here are real examples, each including accommodation. Which meals are included varies, so ask the house:
+
+<ul class="fact-row">
+<li><p class="fact-num">€80</p><strong>Weekend</strong><p>2 nights at Münsterschwarzach Abbey</p></li>
+<li><p class="fact-num">€1,480</p><strong>Two weeks</strong><p>Single room at Niederaltaich Abbey</p></li>
+<li><p class="fact-num">Donation</p><strong>Suggested amount instead of a price</strong><p>Metta Vihara, €280–720 per week</p></li>
+</ul>
+
+| Monastery | Location | Offer | Price | Source, as of |
+|---|---|---|---|---|
+| Münsterschwarzach Abbey | Schwarzach am Main, Lower Franconia | “Kloster auf Zeit – Mönch auf Zeit”, men 18–40, 2 to 6 nights | €80 (2 nights) to €200 (6 nights), so about €33–40 per night | 2027 course programme, Dec. 2026 |
+| Niederaltaich Abbey | Niederalteich, Lower Bavaria | Monastery stay for first-time participants, men, 14 nights in a single room | €1,480, about €106 per night | 2027 course page, Dec. 2026 |
+| Protestant Schwanberg monastery | Rödelsee, Lower Franconia | Monastery stay for students, 4 nights | €125–205 by self-assessment, about €31–51 per night | Website, Dec. 2026 |
+| Metta Vihara (Buddhist) | Buchenberg, Allgäu | Self-retreat with 1.5 or 3.5 hours of helping out daily, usually at least 2 weeks | Suggested donation €280–720 per week, about €40–103 per night | Website, Dec. 2026 |
+| EIAB (Buddhist) | Waldbröl, North Rhine-Westphalia | Retreat including course fee | €100–150 per night (prices for 2026; check prices for 2027 before registering) | Website, Dec. 2026 |
+
+“By self-assessment” means: you choose within the range what you can pay. The Metta Vihara works in a similar way on a dana basis, meaning voluntary gifts in the old Buddhist tradition. The suggested amounts there are explicitly a guide, not a binding requirement. The teachers who accompany you receive no fee; they are glad of an additional donation.
+
+Reductions are common. Münsterschwarzach gives separate prices for people without an income, for example €130 instead of €200 for six nights. Niederaltaich gives school pupils and students a 25 per cent discount and a further reduction if needed. Königsmünster gives no price on its website; you clarify that in the preliminary conversation. Travel comes on top in each case. How retreat prices are generally made up is explained in the guide [What does a retreat cost?](/en/guides/retreat-costs/).
+
+## Are there free monastery stays?
+
+In our examples we did not find any offer that is explicitly free, but money is usually not meant to be the obstacle. Niederaltaich writes that nobody should feel excluded for financial reasons. The Metta Vihara asks you to get in touch if the lowest suggested amount is a hurdle. On the Voluntary Year in a Religious Order the rule is “break-even for both sides”: if you have an income, you pay an agreed contribution. Students, for example, can contribute by helping with the housework.
+
+Bear in mind: guest houses usually have to pay for themselves. Niederaltaich, for example, says it receives no subsidies for its guest house and is glad when those who earn more voluntarily give a little extra.
+
+## How long does a monastery stay last?
+
+From a weekend to a year:
+
+<ul class="fact-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">
+<li><p class="fact-num">2–6</p><strong>Nights</strong><p>A weekend to a week: Münsterschwarzach offers courses of two to six nights.</p></li>
+<li><p class="fact-num">2</p><strong>Weeks</strong><p>First-time course at Niederaltaich. The Metta Vihara also usually expects at least two weeks.</p></li>
+<li><p class="fact-num">≈ 2</p><strong>Months</strong><p>About two months at Königsmünster. You can start there almost all year round.</p></li>
+<li><p class="fact-num">3–12</p><strong>Months</strong><p>The Voluntary Year in a Religious Order. It can start at any time.</p></li>
+</ul>
+
+After the first-time course at Niederaltaich, a “Woche der Wiederkehr” (week of return) is open to you several times a year. If you are going to a monastery on your own for the first time, stillefinden.org recommends three to five days.
+
+## How do you find the right monastery?
+
+Three places help with your search:
+
+- **orden.de:** The German Conference of Major Superiors (Deutsche Ordensobernkonferenz, DOK), the association of the leaders of Catholic orders and monasteries in Germany, offers a “Geistliche Landkarte” (spiritual map) and the brochure “Atem Holen” (“Catching your breath”) under “Zu Gast im Kloster” (“A guest in the monastery”).
+- **ordensjahr.de:** The Voluntary Year in a Religious Order is arranged by the general secretariat of the Conference of Major Superiors. An initial conversation is followed by a visit to get to know the monastery, then a written agreement. Very good German is a requirement.
+- **stillefinden.org:** an independent directory of Protestant, Catholic and ecumenical houses with a filter “Praktische Mitarbeit möglich” (“practical help possible”). Note: the results do not distinguish between open offers and those aimed at potential new members of the order.
+
+On monastery websites, the offer is often called “Mitleben” (living along with the community), “Kloster auf Zeit” or “Ora et labora”. By region, this article gives examples from Lower Bavaria (Niederaltaich), Lower Franconia (Münsterschwarzach, Schwanberg), the Allgäu (Metta Vihara) and North Rhine-Westphalia (Königsmünster in Meschede, EIAB in Waldbröl).
+
+<figure class="fig"><img src="/img/frei/kloster-andechs.jpg" alt="Monastery church with a tall tower on a hill, in front of it a meadow with dandelions" loading="lazy" width="1600" height="1066" /><figcaption>The Benedictine monastery of Andechs in Upper Bavaria. Whether a monastery takes in guests to live along with the community is stated on its website or can be asked directly. · Photo: Niko Lewman / Unsplash</figcaption></figure>
+
+Ask before registering: Am I expected to join in all prayer times? How many hours do I work? Do I have a single room? What does it cost, and is there a reduction? You will find more checking questions in our guide [How to spot a trustworthy retreat](/en/guides/how-to-spot-a-trustworthy-retreat/).
+
+## Are there Buddhist monasteries in Germany?
+
+Yes, even if they usually do not call their offer “Kloster auf Zeit”. Two examples:
+
+- **Metta Vihara, Buchenberg (Allgäu):** founded in 1997 by Ayya Khema and Bhante Nyanabodhi. The daily schedule includes three one-hour sessions of group meditation. The requirement is at least one silent course of seven days or longer and a regular meditation practice. You live by the five precepts, in silence as far as possible and without a mobile phone or internet. There are only single rooms and a few huts, and the food is vegetarian.
+- **EIAB, Waldbröl (North Rhine-Westphalia):** The European Institute of Applied Buddhism describes itself as both a Buddhist institute and a monastery. You take part in a retreat, and you attend the whole course.
+
+<figure class="fig"><img src="/img/atmo/thema-stille.jpg" alt="Dark meditation cushions on the wooden floor of a bright room with an arched window" loading="lazy" width="1600" height="1066" /><figcaption>At the Metta Vihara, the daily schedule includes three one-hour sessions of group meditation. · Illustrative image (AI-generated)</figcaption></figure>
+
+## Getting there, packing list and etiquette
+
+**Getting there:** Monasteries have fixed times. At Niederaltaich, the next first-time course begins on Saturday, 20 February 2027, at 5 pm and ends on 6 March at 9 am. At the Metta Vihara you always arrive and leave on a Saturday. At Niederaltaich you pay on arrival in cash or with a German EC debit card; gifts at the Metta Vihara cannot be made by card.
+
+**Packing list:**
+
+<ul class="fact-row">
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span><strong>Clothes in layers</strong><p>comfortable and simple</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 12-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/></svg></span><strong>Work clothes</strong><p>if you help out (Münsterschwarzach asks for them, except on weekend courses)</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></svg></span><strong>Sturdy shoes</strong><p>for walks</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></span><strong>Bed linen</strong><p>at the Metta Vihara: your own bed linen and fitted sheet</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><strong>Towels and shower gel</strong><p>at the Metta Vihara: your own towels and biodegradable shower gel</p></li>
+<li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg></span><strong>Alarm clock</strong><p>so your phone can stay off</p></li>
+</ul>
+
+**Etiquette:** You are a guest in someone’s home. Do not enter areas marked “Klausur” (enclosure) unless you have been explicitly invited. Be on time for prayer times and keep quiet in the church and dining hall. According to stillefinden.org, mobile phones are not banned in principle in Christian monasteries. The Metta Vihara, on the other hand, explicitly asks you to do without your phone and the internet.
+
+## Who is a monastery stay not right for?
+
+A monastery stay is a time of spiritual practice and does not replace medical or psychotherapeutic treatment. Several houses say so clearly:
+
+- Niederaltaich advises people in psychiatric or psychotherapeutic treatment against taking part. Services, talks, meditation and times of solitude make considerable emotional demands.
+- Münsterschwarzach and the Voluntary Year in a Religious Order require mental stability.
+- The EIAB calls its retreats unsuitable for people in acute mental health crises.
+
+A monastery stay is also less suitable if you want a wellness holiday, if praying together bothers you, or if you want to live along with the community together as a couple. For couples, a joint stay in the guest house is the better choice.
+
+Retreatwelt currently has no monastery offer of its own. If you would like to read on, take a look at the [guides](/en/guides/).

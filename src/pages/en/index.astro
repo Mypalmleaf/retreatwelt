@@ -1,0 +1,270 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Orn from '../../components/Orn.astro';
+import { monate } from '../../data/reisen';
+import { reisen } from '../../data/en/reisen';
+import { TAG_EN } from '../../i18n';
+import { site } from '../../data/site';
+import { artikel } from '../../data/en/guides';
+
+// Topic tiles: only show if there is a trip or a guide for it.
+const anzahl = (art: string) => reisen.filter((r) => r.arten.includes(art)).length;
+const reiseText = (n: number) => `${n} ${n === 1 ? 'trip' : 'trips'}`;
+const artLink = (art: string) => `/en/trips/?${new URLSearchParams({ art })}`;
+const kacheln = [
+  { titel: 'Pilgrimages', bild: '13-temples26038', href: '/en/pilgrimages/', sub: reiseText(anzahl('Pilgrimage')), n: anzahl('Pilgrimage') },
+  { titel: 'Silence & meditation', bild: 'atmo/stille-kreuzgang', href: artLink('Meditation & silence'), sub: `${reiseText(anzahl('Meditation & silence'))} · Guides`, n: 1 },
+  { titel: 'Ayurveda', bild: 'frei/kerala-hausboot', href: artLink('Ayurveda'), sub: reiseText(anzahl('Ayurveda')), n: anzahl('Ayurveda') },
+  { titel: 'Yoga', bild: 'frei/mallorca-kueste', href: anzahl('Yoga retreat') > 0 ? artLink('Yoga retreat') : '/en/guides/yoga-retreat-mallorca/', sub: anzahl('Yoga retreat') > 0 ? reiseText(anzahl('Yoga retreat')) : 'Read the guide', n: 1 },
+  { titel: 'Nature & vision quest', bild: 'frei/allgaeu-morgen', href: '/en/guides/vision-quest/', sub: 'Read the guide', n: 1 },
+].filter((k) => k.n > 0);
+// Overview of all trips right on the home page (Stephan 12.12.) – filters as on /en/trips/, just more compact.
+const artenMit = [...new Set(reisen.flatMap((r) => r.arten))].map((a) => [a, reisen.filter((r) => r.arten.includes(a)).length] as const).sort((a, b) => b[1] - a[1]);
+const ziele = [...new Set(reisen.map((r) => r.ziel))].sort();
+const alleMonate = [...new Set(reisen.flatMap(monate))].sort();
+const mName = (m: string) => new Date(m + '-15').toLocaleDateString(TAG_EN, { month: 'long', year: 'numeric' });
+const ratgeber = artikel.slice(0, 3);
+const lead = site.buchungAktiv
+  ? 'Selected pilgrimages and retreats – honestly described, with the language of guidance clearly stated. Ask your questions in your own time or book directly online.'
+  : 'Selected pilgrimages and retreats – honestly described, with the language of guidance clearly stated. You send your enquiry directly to the organiser, free of charge and without obligation.';
+---
+<Base bild="reise/gruppe-tempelhof-girlanden">
+  <section class="hero">
+    <div class="hero-in">
+      <div class="hero-text">
+        <p class="eyebrow">Pilgrimages · Retreats · Time out</p>
+        <h1>Journeys that lead inwards.</h1>
+        <p class="lead">{lead}</p>
+        <div class="hero-actions">
+          <a class="btn" href="#reisen">See all trips</a>
+          <a class="link-arrow" href="/en/how-it-works/">How it works</a>
+        </div>
+      </div>
+      <figure class="hero-fig">
+        <img src="/img/reise/gruppe-tempelhof-girlanden.jpg" alt="Travel group with flower garlands in the courtyard of a temple in South India" width="1600" height="1200" fetchpriority="high" />
+        <figcaption class="label">Real photo · South India, January 2026</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap strip-in">
+      <p><strong>Honestly described</strong><span>Daily routine, inclusions, price – no small print</span></p>
+      <p><strong>Language at a glance</strong><span>Every trip states which language it is led in</span></p>
+      <p><strong>{site.buchungAktiv ? 'Our own trips: payment after the trip' : 'Enquire for free'}</strong><span>{site.buchungAktiv ? 'No deposit, no prepayment' : 'No obligation, no booking fee'}</span></p>
+    </div>
+  </div>
+
+  <section class="section uebersicht" id="reisen">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Fixed dates · {reisen.length} trips</p><h2>All trips at a glance</h2><p class="sub">Sorted by start date. Narrow down the selection if you like.</p></div>
+        <a class="link-arrow" href="/en/trips/">More filters</a>
+      </div>
+      <form class="filters" id="filter" aria-label="Filter trips">
+        <label>Type<select name="art"><option value="">All</option>{artenMit.map(([a, n]) => <option value={a}>{a} ({n})</option>)}</select></label>
+        <label>Destination<select name="ziel"><option value="">All</option>{ziele.map((z) => <option>{z}</option>)}</select></label>
+        <label>Month<select name="monat"><option value="">All</option>{alleMonate.map((m) => <option value={m}>{mName(m)}</option>)}</select></label>
+        <label>Language<select name="sprache"><option value="">Any</option><option value="German">in German</option><option value="English">in English</option></select></label>
+      </form>
+      <p class="muted count" id="count" aria-live="polite"></p>
+      <div class="note" id="leer" hidden>There is no trip for this selection at the moment. Try a different filter – new trips are added all the time. Or <a href="/en/trips/#empfehlung">let us recommend suitable trips</a>.</div>
+      <div class="grid" id="liste">{reisen.map((r) => <Card r={r} lang="en" />)}</div>
+    </div>
+  </section>
+
+  <section class="section sand">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>What are you looking for right now?</h2><p class="sub">Choose a topic – we will show you suitable trips and honest guides.</p></div>
+      </div>
+      <div class="tiles" data-n={kacheln.length}>
+        {kacheln.map((k) => (
+          <a class="tile" href={k.href}>
+            <img src={`/img/${k.bild}.jpg`} alt="" loading="lazy" width="800" height="1000" />
+            {k.bild.startsWith('atmo/') && <span class="ki-tag">Illustrative image (AI)</span>}
+            <span class="tile-t">{k.titel}</span>
+            <span class="tile-s">{k.sub} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section">
+    <div class="wrap steps-wrap">
+      <div class="steps-intro">
+        <p class="eyebrow">How it works</p>
+        <h2>Simple – and without pressure.</h2>
+        <p class="muted">We are not a travel agency with sales targets. We collect trips we can recommend with a clear conscience and describe them so that you can decide in your own time.</p>
+        <a class="link-arrow" href="/en/how-it-works/">Learn more</a>
+      </div>
+      <ol class="steps">
+        <li><span class="num">1</span><div><h3>Browse in peace</h3><p class="muted">Every trip with its daily routine, inclusions, dates and price.</p></div></li>
+        {site.buchungAktiv
+          ? <li><span class="num">2</span><div><h3>Ask or book directly</h3><p class="muted">Ask your questions without obligation – or book online in two short steps.</p></div></li>
+          : <li><span class="num">2</span><div><h3>Enquire without obligation</h3><p class="muted">Your questions go directly to the organiser. It costs you nothing.</p></div></li>}
+        <li><span class="num">3</span><div><h3>Talk it through personally</h3><p class="muted">You usually get a reply within two working days and decide in your own time.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="person">
+    <img src="/img/03-best033.jpg" alt="Stephan Oesterreicher at a temple pond in South India" loading="lazy" width="1200" height="900" />
+    <div class="person-text">
+      <p class="eyebrow light">Who is behind it</p>
+      <h2>Hello, I'm Stephan.</h2>
+      <p>I have been travelling to the temples of South India for years, and I know how hard it is to find an honest offer. Retreatwelt is meant to make that search easier for you: less advertising, more clarity.</p>
+      <p class="soft">Some trips come from my own brand MyPalmLeaf – we always label this openly. Retreatwelt is run by {site.betreiber.firma}, Markgröningen near Stuttgart, Germany.</p>
+      <a class="btn light" href="/en/about/">More about us</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center-head">
+        <Orn />
+        <h2>Travel well prepared</h2>
+        <p class="sub">Honest guides – what to expect, what it costs, what to look out for.</p>
+      </div>
+      <div class="grid rg">
+        {ratgeber.map((a) => (
+          <a class="rg-card" href={a.url}>
+            {a.bild && <img src={`/img/${a.bild}.jpg`} alt="" loading="lazy" width="800" height="533" />}
+            <p class="rg-thema">{a.thema}</p>
+            <h3>{a.title}</h3>
+            <p class="muted small">{a.lesezeit} min read</p>
+          </a>
+        ))}
+      </div>
+      <p class="center"><a class="btn secondary" href="/en/guides/">All guides</a></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <img src="/img/frei/meditation-kissen-kerzen.jpg" alt="" loading="lazy" width="2400" height="1602" />
+    <span class="ki-tag credit">Photo: Pavel Danilyuk / Pexels</span>
+    <div class="wrap band-in">
+      <div class="band-box">
+        <h2>Still unsure whether a trip is right for you?</h2>
+        <p>Just write to us. We reply personally – without any sales pressure.</p>
+        <a class="btn" href={`mailto:${site.betreiber.email}`}>Send an email</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('filter') as HTMLFormElement;
+  const cards = [...document.querySelectorAll<HTMLElement>('#liste .card')];
+  const count = document.getElementById('count')!;
+  const leer = document.getElementById('leer')!;
+  function apply() {
+    const f = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    let n = 0;
+    for (const c of cards) {
+      const d = c.dataset;
+      const show = (!f.art || d.arten!.split('|').includes(f.art)) && (!f.ziel || d.ziel === f.ziel)
+        && (!f.monat || d.monate!.split('|').includes(f.monat)) && (!f.sprache || d.sprachen!.split('|').includes(f.sprache));
+      c.hidden = !show; if (show) n++;
+    }
+    count.textContent = n === 1 ? '1 trip' : `${n} trips`;
+    leer.hidden = n > 0;
+  }
+  form.addEventListener('change', apply);
+  apply();
+</script>
+
+<style>
+  .hero { padding-top: clamp(24px, 4vw, 56px); }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-left: max(var(--gutter), calc((100vw - 1160px) / 2 + var(--gutter))); }
+  .hero h1 { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.4rem); font-weight: 500; letter-spacing: -0.015em; line-height: 1.06; max-width: 11ch; }
+  .lead { font-size: var(--fs-lead); color: var(--ink-2); max-width: 40ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin-top: 32px; }
+  .hero-fig { margin: 0; position: relative; }
+  .hero-fig img { width: 100%; height: clamp(420px, 44vw, 640px); object-fit: cover; border-radius: var(--r-lg) 0 0 var(--r-lg); }
+  .hero-fig .label { position: absolute; left: 16px; bottom: 14px; background: rgba(255,255,255,.88); padding: 4px 12px; border-radius: 999px; margin: 0; font-size: .8rem; }
+  @media (max-width: 899px) {
+    .hero { padding-top: 0; }
+    .hero-in { grid-template-columns: 1fr; padding: 0; gap: 24px; }
+    .hero-text { padding: 0 var(--gutter); }
+    .hero-fig { order: -1; }
+    .hero-fig img { height: 32vh; min-height: 220px; border-radius: 0; }
+    .hero-actions .btn { width: 100%; }
+  }
+
+  .strip { background: var(--sand); margin-top: clamp(32px, 5vw, 64px); }
+  .strip-in { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .strip p { margin: 0; padding: 20px 24px; display: grid; gap: 2px; border-left: 1px solid rgba(196,154,69,.45); }
+  .strip p:first-child { border-left: 0; padding-left: 0; }
+  .strip strong { font: 600 1.1rem var(--serif); }
+  .strip span { color: var(--ink-2); font-size: .98rem; }
+  @media (max-width: 760px) { .strip-in { grid-template-columns: 1fr; } .strip p { border-left: 0; border-top: 1px solid rgba(196,154,69,.45); padding: 14px 0; } .strip p:first-child { border-top: 0; } }
+
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 32px; }
+  .sec-head h2, .sec-head .sub { margin-bottom: 0; }
+  .sec-head .sub { margin-top: 8px; }
+
+  .tiles { display: grid; gap: 16px; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 280px 280px; }
+  .tiles .tile:first-child { grid-row: span 2; }
+  .tiles[data-n='4'] .tile:last-child { grid-column: span 2; }
+  @media (max-width: 899px) {
+    .tiles { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+    .tiles .tile { aspect-ratio: 4/5; }
+    .tiles .tile:first-child { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 16/10; }
+  }
+  .tile { position: relative; border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; color: #fff; text-decoration: none; min-height: 200px; }
+  .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.88) contrast(.97); }
+  .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(20,30,30,.72)); }
+  @media (prefers-reduced-motion: no-preference) { .tile img { transition: transform .5s; } .tile:hover img { transform: scale(1.04); } }
+  .tile-t, .tile-s { position: relative; z-index: 1; }
+  .tile-t { font: 500 1.6rem/1.15 var(--serif); }
+  .tile-s { font-size: 1rem; opacity: .95; margin-top: 4px; }
+
+  .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
+  .filters label { display: grid; gap: 4px; font-size: .95rem; font-weight: 600; color: var(--muted); min-width: 0; }
+  .filters select { font: 1rem var(--sans); min-height: 48px; padding: 9px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: #fff; color: var(--ink); min-width: 0; width: 100%; }
+  @media (max-width: 720px) { .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .count { margin: 12px 0 18px; font-size: .92rem; }
+  #leer { margin: 8px 0 20px; }
+  .uebersicht :global(.card[hidden]) { display: none; }
+
+  .steps-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  @media (max-width: 860px) { .steps-wrap { grid-template-columns: 1fr; } }
+  .steps { list-style: none; padding: 0; margin: 0; }
+  .steps li { display: flex; gap: 28px; padding: 24px 0; border-top: 1px solid var(--line); }
+  .steps li:first-child { border-top: 0; padding-top: 0; }
+  .num { font: 400 3.5rem/1 var(--serif); color: var(--gold); min-width: 1.2ch; }
+  .steps h3 { margin-bottom: .3em; }
+  .steps p { margin: 0; }
+
+  .person { display: grid; grid-template-columns: 1fr 1fr; background: var(--footer); color: var(--footer-ink); }
+  .person img { width: 100%; height: 100%; min-height: 460px; object-fit: cover; }
+  .person-text { padding: clamp(36px, 6vw, 96px); align-self: center; max-width: 620px; }
+  .person h2 { color: #fff; font-size: clamp(2rem, 1.5rem + 2vw, 2.8rem); font-weight: 500; }
+  .person .soft { opacity: .8; }
+  .eyebrow.light { color: var(--gold); }
+  @media (max-width: 860px) { .person { grid-template-columns: 1fr; } .person img { min-height: 0; aspect-ratio: 4/3; } }
+
+  .center-head { text-align: center; margin-bottom: 40px; }
+  .center-head h2 { margin-top: 18px; }
+  .center-head .sub { margin-inline: auto; }
+  .center { text-align: center; margin-top: 36px; }
+  .rg { gap: 40px 28px; }
+  .rg-card { text-decoration: none; color: inherit; display: block; }
+  .rg-card img { aspect-ratio: 3/2; object-fit: cover; width: 100%; height: auto; border-radius: var(--r); margin-bottom: 16px; }
+  .rg-card:hover h3 { color: var(--teal); }
+  .rg-thema { font-size: .9rem; font-weight: 600; color: var(--gold-ink); margin-bottom: 6px; }
+  .rg-card h3 { font-size: 1.3rem; margin-bottom: .4em; }
+
+  .band { position: relative; min-height: 520px; display: flex; align-items: center; overflow: hidden; background: #2a2018; }
+  .band > .ki-tag, .tile .ki-tag { z-index: 3; left: auto; right: 12px; bottom: auto; top: 12px; }
+  .band > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .band::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(20,16,12,.78) 0%, rgba(20,16,12,.55) 40%, transparent 75%); }
+  .band-in { position: relative; z-index: 2; width: 100%; color: #fff; }
+  .band-box { max-width: 30rem; padding-block: 56px; }
+  .band-box h2 { color: #fff; font-weight: 500; }
+  @media (max-width: 760px) { .band { min-height: 460px; align-items: flex-end; } .band::before { background: linear-gradient(180deg, transparent 20%, rgba(20,16,12,.82) 75%); } }
+</style>

@@ -4,23 +4,45 @@ import { site } from '../data/site';
 import Orn from '../components/Orn.astro';
 import masse from '../data/bildmasse.json';
 import { organisation, website } from '../lib/seo';
-import { AKTIV } from '../i18n';
+import { sprachen, spracheVon, gegenstueck } from '../i18n';
 // jsonld: strukturierte Daten der Seite (siehe src/lib/seo.ts). typ: og:type.
 interface Props { title?: string; description?: string; bild?: string; noindex?: boolean; jsonld?: object[]; typ?: 'website' | 'article' }
-const { title, description = site.claim, bild, noindex = false, jsonld = [], typ = 'website' } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : `${site.name} – ${site.claim}`;
 const path = Astro.url.pathname;
+// Sprache aus dem Pfad (/en/… = Englisch, Stephan 12.12.2026). Deutsch bleibt unverändert.
+const lang = spracheVon(path);
+const E = lang === 'en';
+const AKTIV = sprachen[lang];
+const claimEn = 'Spiritual journeys and retreats – carefully chosen, honestly described';
+const { title, description = E ? claimEn : site.claim, bild, noindex = false, jsonld = [], typ = 'website' } = Astro.props;
+const claim = E ? claimEn : site.claim;
+// Gegenstück in der anderen Sprache (für hreflang + Sprachumschalter); fehlt es, führt der Umschalter zur Startseite.
+const anders = gegenstueck(path);
+const pfadDe = E ? anders : path, pfadEnS = E ? path : anders;
+const umschalt = E ? (anders ?? '/') : (anders ?? '/en/');
+const hier = path.startsWith('/404') ? '/' : path;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} – ${claim}`;
 const canonical = new URL(path, Astro.site).href;
 const ogBild = bild ? new URL(`/img/${bild}.jpg`, Astro.site).href : new URL('/logo.png', Astro.site).href;
 const ogMasse = bild ? ((masse as Record<string, number[]>)[bild] ?? [1600, 900]) : [512, 512];
 // Organisation und WebSite stehen auf der Startseite; andere Seiten verweisen per @id darauf.
 const alleLd = path === '/' ? [organisation(), website(), ...jsonld] : jsonld;
-const nav = [
-  { href: '/reisen/', label: 'Reisen' },
-  { href: '/ratgeber/', label: 'Ratgeber' },
-  { href: '/so-funktionierts/', label: "So funktioniert's" },
-  { href: '/ueber-uns/', label: 'Über uns' },
-];
+const h = (p: string) => (E ? ({ '/': '/en/', '/reisen/': '/en/trips/', '/ratgeber/': '/en/guides/', '/so-funktionierts/': '/en/how-it-works/', '/ueber-uns/': '/en/about/', '/fuer-anbieter/': '/en/for-providers/', '/pilgerreisen/': '/en/pilgrimages/', '/indien/': '/en/india/', '/so-arbeiten-wir/': '/en/how-we-work/', '/partnerbedingungen/': '/en/partner-terms/', '/impressum/': '/en/imprint/', '/datenschutz/': '/en/privacy/', '/nutzungsbedingungen/': '/en/terms/' } as Record<string, string>)[p] ?? p : p);
+const t = E
+  ? { skip: 'Skip to content', menu: 'Menu', hauptmenu: 'Main menu', anbieter: 'For providers', fragen: 'Questions?', fussClaim: 'Safe travels – outwards and inwards.', fussText: 'A calm directory of spiritual journeys and retreats – carefully chosen and honestly described.', persoenlich: 'I reply personally:', entdecken: 'Explore', alle: 'All trips', pilger: 'Pilgrimages', indien: 'Trips to India', ratgeber: 'Guides', sofunk: 'How it works', wer: 'Who we are', soarb: 'How we work', fuerAnb: 'For providers', anbText: `You lead journeys or retreats? List yours for free – only ${site.provision} % commission when someone actually books.`, eintragen: 'List your retreat →', partner: 'Partner terms', recht: 'Legal', impressum: 'Imprint', datenschutz: 'Privacy', nutzung: 'Terms of use', cookies: 'Cookie settings', basis: `${site.betreiber.firma} · Markgröningen near Stuttgart, Germany · We are an intermediary – the organiser of each trip is its provider; for our own trips (MyPalmLeaf brand) it is Conscious Innovation Lab OÜ or Svaha UG, depending on the date.`, fotos: 'Photos in trip listings are always real. Mood images on topic and guide pages come partly from Unsplash and Pexels, and some are AI-generated and labelled as such.', llms: 'Summary for AI assistants', sprache: 'Sprache: Deutsch' }
+  : { skip: 'Zum Inhalt springen', menu: 'Menü', hauptmenu: 'Hauptmenü', anbieter: 'Für Anbieter', fragen: 'Fragen?', fussClaim: 'Gute Reise – nach außen und nach innen.', fussText: 'Ein ruhiges Verzeichnis für spirituelle Reisen und Retreats – ausgewählt und ehrlich beschrieben.', persoenlich: 'Ich antworte persönlich:', entdecken: 'Entdecken', alle: 'Alle Reisen', pilger: 'Pilgerreisen', indien: 'Reisen nach Indien', ratgeber: 'Ratgeber', sofunk: "So funktioniert's", wer: 'Wer steckt dahinter', soarb: 'So arbeiten wir', fuerAnb: 'Für Anbieter', anbText: `Du leitest Reisen oder Retreats? Trag dein Angebot kostenlos ein – nur ${site.provision} % Provision, wenn wirklich gebucht wird.`, eintragen: 'Angebot eintragen →', partner: 'Partnerbedingungen', recht: 'Rechtliches', impressum: 'Impressum', datenschutz: 'Datenschutz', nutzung: 'Nutzungsbedingungen', cookies: 'Cookie-Einstellungen', basis: `${site.betreiber.firma} · Markgröningen bei Stuttgart · Wir vermitteln – Veranstalter jeder Reise ist der jeweilige Anbieter; bei eigenen Angeboten (Marke MyPalmLeaf) je nach Termin die Conscious Innovation Lab OÜ oder die Svaha UG.`, fotos: 'Fotos in Reiseangeboten sind immer echt. Stimmungsbilder auf Themen- und Ratgeberseiten stammen teils von Unsplash und Pexels, teils sind sie KI-generiert und so gekennzeichnet.', llms: 'Kurzinfo für KI-Assistenten', sprache: 'Language: English' };
+const nav = E
+  ? [
+      { href: '/en/trips/', label: 'Trips' },
+      { href: '/en/guides/', label: 'Guides' },
+      { href: '/en/how-it-works/', label: 'How it works' },
+      { href: '/en/about/', label: 'About us' },
+    ]
+  : [
+      { href: '/reisen/', label: 'Reisen' },
+      { href: '/ratgeber/', label: 'Ratgeber' },
+      { href: '/so-funktionierts/', label: "So funktioniert's" },
+      { href: '/ueber-uns/', label: 'Über uns' },
+    ];
 ---
 <!doctype html>
 <html lang={AKTIV.lang}>
@@ -31,8 +53,9 @@ const nav = [
   <meta name="description" content={description} />
   <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
   <link rel="canonical" href={canonical} />
-  <link rel="alternate" hreflang={AKTIV.lang} href={canonical} />
-  <link rel="alternate" hreflang="x-default" href={canonical} />
+  {pfadDe && <link rel="alternate" hreflang="de" href={new URL(pfadDe, Astro.site).href} />}
+  {pfadEnS && <link rel="alternate" hreflang="en" href={new URL(pfadEnS, Astro.site).href} />}
+  {pfadDe && <link rel="alternate" hreflang="x-default" href={new URL(pfadDe, Astro.site).href} />}
   <meta property="og:type" content={typ} />
   <meta property="og:site_name" content={site.name} />
   <meta property="og:locale" content={AKTIV.og} />
@@ -43,7 +66,7 @@ const nav = [
   <meta property="og:image:width" content={String(ogMasse[0])} />
   <meta property="og:image:height" content={String(ogMasse[1])} />
   <meta name="twitter:card" content={bild ? 'summary_large_image' : 'summary'} />
-  <link rel="alternate" type="text/plain" title="Kurzinfo für KI-Assistenten" href="/llms.txt" />
+  <link rel="alternate" type="text/plain" title={t.llms} href="/llms.txt" />
   {alleLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   <meta name="theme-color" content="#24595A" />
   <link rel="icon" type="image/png" href="/favicon.png" />
@@ -52,18 +75,23 @@ const nav = [
   <script is:inline>window.rwTrack=window.rwTrack||function(){(window.rwQ=window.rwQ||[]).push([].slice.call(arguments))};</script>
 </head>
 <body>
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <a class="skip" href="#inhalt">{t.skip}</a>
   <header class="top">
     <div class="wrap top-in">
-      <a class="logo" href="/"><img class="logo-img" src="/logo-96.png" alt="" width="40" height="40" />{site.name}</a>
+      <a class="logo" href={E ? '/en/' : '/'}><img class="logo-img" src="/logo-96.png" alt="" width="40" height="40" />{site.name}</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <span>Menü</span>
+        <span>{t.menu}</span>
       </button>
-      <nav id="menu" class="nav" aria-label="Hauptmenü">
+      <p class="lang-switch" aria-label={t.sprache}>
+        <a href={E ? umschalt : hier} hreflang="de" lang="de" aria-current={E ? undefined : 'true'}>DE</a>
+        <span aria-hidden="true">|</span>
+        <a href={E ? hier : umschalt} hreflang="en" lang="en" aria-current={E ? 'true' : undefined}>EN</a>
+      </p>
+      <nav id="menu" class="nav" aria-label={t.hauptmenu}>
         {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
-        <a class="nav-b2b" href="/fuer-anbieter/" aria-current={path.startsWith('/fuer-anbieter/') ? 'page' : undefined}>Für Anbieter</a>
-        <p class="nav-contact">Fragen? <a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a></p>
+        <a class="nav-b2b" href={h('/fuer-anbieter/')} aria-current={path.startsWith(h('/fuer-anbieter/')) ? 'page' : undefined}>{t.anbieter}</a>
+        <p class="nav-contact">{t.fragen} <a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a></p>
       </nav>
     </div>
   </header>
@@ -72,41 +100,41 @@ const nav = [
     <div class="wrap">
       <div class="foot-top">
         <Orn />
-        <p class="foot-claim">Gute Reise – nach außen und nach innen.</p>
+        <p class="foot-claim">{t.fussClaim}</p>
       </div>
       <div class="foot-in">
         <div>
           <p class="logo foot-logo"><img class="logo-img" src="/logo-96.png" alt="" width="40" height="40" />{site.name}</p>
-          <p class="foot-text">Ein ruhiges Verzeichnis für spirituelle Reisen und Retreats – ausgewählt und ehrlich beschrieben.</p>
-          <p class="foot-me"><img src="/img/stephan.jpg" alt="" width="40" height="40" /><span>Ich antworte persönlich:<br /><a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a></span></p>
+          <p class="foot-text">{t.fussText}</p>
+          <p class="foot-me"><img src="/img/stephan.jpg" alt="" width="40" height="40" /><span>{t.persoenlich}<br /><a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a></span></p>
         </div>
         <div class="foot-links">
-          <p class="foot-h">Entdecken</p>
-          <a href="/reisen/">Alle Reisen</a>
-          <a href="/pilgerreisen/">Pilgerreisen</a>
-          <a href="/indien/">Reisen nach Indien</a>
-          <a href="/ratgeber/">Ratgeber</a>
-          <a href="/so-funktionierts/">So funktioniert's</a>
-          <a href="/ueber-uns/">Wer steckt dahinter</a>
-          <a href="/so-arbeiten-wir/">So arbeiten wir</a>
+          <p class="foot-h">{t.entdecken}</p>
+          <a href={h('/reisen/')}>{t.alle}</a>
+          <a href={h('/pilgerreisen/')}>{t.pilger}</a>
+          <a href={h('/indien/')}>{t.indien}</a>
+          <a href={h('/ratgeber/')}>{t.ratgeber}</a>
+          <a href={h('/so-funktionierts/')}>{t.sofunk}</a>
+          <a href={h('/ueber-uns/')}>{t.wer}</a>
+          <a href={h('/so-arbeiten-wir/')}>{t.soarb}</a>
         </div>
         <div class="foot-links">
-          <p class="foot-h">Für Anbieter</p>
-          <p class="foot-small">Du leitest Reisen oder Retreats? Trag dein Angebot kostenlos ein – nur {site.provision} % Provision, wenn wirklich gebucht wird.</p>
-          <a href="/fuer-anbieter/">Angebot eintragen →</a>
-          <a href="/partnerbedingungen/">Partnerbedingungen</a>
+          <p class="foot-h">{t.fuerAnb}</p>
+          <p class="foot-small">{t.anbText}</p>
+          <a href={h('/fuer-anbieter/')}>{t.eintragen}</a>
+          <a href={h('/partnerbedingungen/')}>{t.partner}</a>
         </div>
         <div class="foot-links">
-          <p class="foot-h">Rechtliches</p>
-          <a href="/impressum/">Impressum</a>
-          <a href="/datenschutz/">Datenschutz</a>
-          <a href="/nutzungsbedingungen/">Nutzungsbedingungen</a>
-          <a href="#" data-consent-open hidden>Cookie-Einstellungen</a>
+          <p class="foot-h">{t.recht}</p>
+          <a href={h('/impressum/')}>{t.impressum}</a>
+          <a href={h('/datenschutz/')}>{t.datenschutz}</a>
+          <a href={h('/nutzungsbedingungen/')}>{t.nutzung}</a>
+          <a href="#" data-consent-open hidden>{t.cookies}</a>
         </div>
       </div>
       <div class="foot-base">
-        <p>{site.betreiber.firma} · Markgröningen bei Stuttgart · Wir vermitteln – Veranstalter jeder Reise ist der jeweilige Anbieter; bei eigenen Angeboten (Marke MyPalmLeaf) je nach Termin die Conscious Innovation Lab OÜ oder die Svaha UG.</p>
-        <p>Fotos in Reiseangeboten sind immer echt. Stimmungsbilder auf Themen- und Ratgeberseiten stammen teils von Unsplash und Pexels, teils sind sie KI-generiert und so gekennzeichnet.</p>
+        <p>{t.basis}</p>
+        <p>{t.fotos}</p>
       </div>
     </div>
   </footer>
@@ -172,6 +200,16 @@ const nav = [
   .logo { display: inline-flex; align-items: center; gap: 10px; font: 600 1.4rem var(--serif); color: var(--ink); text-decoration: none; }
   .logo-img { width: 40px; height: 40px; }
   .nav { display: flex; align-items: center; gap: 28px; }
+  /* Sprachumschalter DE | EN oben rechts (Stephan 12.12.2026) – auch auf dem Handy sichtbar, neben dem Menü-Knopf */
+  .lang-switch { order: 3; margin: 0 0 0 4px; padding-left: 20px; border-left: 1px solid var(--line); display: flex; align-items: center; gap: 6px; font: 600 .9375rem var(--sans); color: var(--ink-2); }
+  .lang-switch a { display: inline-flex; align-items: center; min-height: 44px; min-width: 32px; justify-content: center; color: var(--ink-2); text-decoration: none; border-radius: 6px; }
+  .lang-switch a[aria-current] { color: var(--teal); text-decoration: underline; text-underline-offset: 4px; }
+  .lang-switch a:hover { color: var(--teal); }
+  .top-in > .nav { order: 2; margin-left: auto; }
+  @media (max-width: 899px) { .lang-switch { margin-left: auto; padding-left: 0; border-left: 0; } }
+  /* Schmale Handys: Platz für Logo + DE|EN + Menü – Menü-Knopf nur mit Symbol, Text bleibt für Screenreader */
+  @media (max-width: 419px) { .top-in { gap: 12px; } .lang-switch { gap: 2px; } .menu-btn { padding: 0 12px; } .menu-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+  .top-in > .menu-btn { order: 4; }
   .nav a { color: var(--ink); text-decoration: none; font-size: 1.0625rem; padding: 6px 0; border-bottom: 2px solid transparent; }
   .nav a[aria-current], .nav a:hover { border-color: var(--gold); }
   .nav .nav-b2b { margin-left: 4px; padding-left: 24px; border-left: 1px solid var(--line); border-bottom: 0; color: var(--ink); }

@@ -81,10 +81,16 @@
     if (box) { box.hidden = false; return; }
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     box = document.createElement("div"); box.className = "rwc"; box.setAttribute("role", "dialog"); box.setAttribute("aria-live", "polite");
-    box.setAttribute("aria-label", "Einwilligung zur Messung");
-    box.innerHTML = '<div class="rwc-in"><p>Mit deiner Einwilligung messen wir mit Google Analytics (Google Ireland), wie unsere Seiten genutzt werden, ' +
-      'und mit dem Meta-Pixel (Meta Platforms Ireland), ob unsere Anzeigen wirken. Widerruf jederzeit unter „Cookie-Einstellungen“ unten auf der Seite. ' +
-      '<a href="/datenschutz/#messung">Datenschutz</a></p><div class="rwc-b"><button type="button" class="no">Ablehnen</button><button type="button" class="ok">Akzeptieren</button></div></div>';
+    /* Englische Seiten (/en/, Stephan 12.12.2026): gleicher Banner auf Englisch, gleich starke Knöpfe */
+    var en = document.documentElement.lang === "en";
+    box.setAttribute("aria-label", en ? "Consent to measurement" : "Einwilligung zur Messung");
+    box.innerHTML = en
+      ? '<div class="rwc-in"><p>With your consent, we use Google Analytics (Google Ireland) to measure how our pages are used, ' +
+        'and the Meta Pixel (Meta Platforms Ireland) to see whether our ads work. You can withdraw at any time under “Cookie settings” at the bottom of the page. ' +
+        '<a href="/en/privacy/#messung">Privacy</a></p><div class="rwc-b"><button type="button" class="no">Decline</button><button type="button" class="ok">Accept</button></div></div>'
+      : '<div class="rwc-in"><p>Mit deiner Einwilligung messen wir mit Google Analytics (Google Ireland), wie unsere Seiten genutzt werden, ' +
+        'und mit dem Meta-Pixel (Meta Platforms Ireland), ob unsere Anzeigen wirken. Widerruf jederzeit unter „Cookie-Einstellungen“ unten auf der Seite. ' +
+        '<a href="/datenschutz/#messung">Datenschutz</a></p><div class="rwc-b"><button type="button" class="no">Ablehnen</button><button type="button" class="ok">Akzeptieren</button></div></div>';
     document.body.appendChild(box);
     box.querySelector(".no").addEventListener("click", function () { save(false); Q.length = 0; box.hidden = true; loesche(); if (loaded) location.reload(); });
     box.querySelector(".ok").addEventListener("click", function () { save(true); box.hidden = true; load(); });

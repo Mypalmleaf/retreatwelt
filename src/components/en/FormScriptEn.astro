@@ -1,0 +1,46 @@
+---
+// English copy of src/components/FormScript.astro for pages under /en/ (only the fallback messages differ).
+// Sends forms with data-endpoint via POST (JSON) to the n8n webhook.
+// Without an endpoint: test mode – nothing is sent.
+---
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-endpoint]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('.form-status')!;
+      status.setAttribute('role', 'status');
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (data.website) return; // Honeypot: bot
+      delete data.website;
+      const endpoint = form.dataset.endpoint;
+      status.hidden = false;
+      if (!endpoint) {
+        // As long as no webhook is active: open the mail program with a pre-filled message.
+        const labels: Record<string, string> = {};
+        form.querySelectorAll('label').forEach((l) => { const el = l.querySelector('input,select,textarea') as HTMLInputElement | null; if (el?.name) labels[el.name] = (l.childNodes[0]?.textContent || el.name).trim(); });
+        const lines = Object.entries(data).filter(([k, v]) => v && v !== 'on').map(([k, v]) => `${labels[k] || k}: ${v}`);
+        const subject = form.dataset.subject || 'Enquiry via Retreatwelt';
+        location.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n') + '\n\nSent via ' + location.href)}`;
+        status.className = 'form-status note';
+        status.textContent = `Your email program is opening with your message – please click “Send” there. If nothing happens, write to us at ${form.dataset.mail}.`;
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, formular: form.dataset.formular, seite: location.pathname }) });
+        if (!res.ok) throw new Error(String(res.status));
+        form.querySelectorAll('input:not([type=hidden]):not([type=checkbox]), textarea').forEach((el) => ((el as HTMLInputElement).value = ''));
+        status.className = 'form-status note ok';
+        status.textContent = form.dataset.ok || 'Thank you. We have received your message.';
+        const fz = form.dataset.formular || 'anfrage';
+        (window as any).rwTrack?.(fz === 'anbieter' ? 'anbieter_lead' : 'generate_lead', { formular: fz, id: data.reise ? String(data.reise) : undefined });
+      } catch {
+        status.className = 'form-status note';
+        status.textContent = `Sorry, that didn't work. Please try again later or write to us at ${form.dataset.mail}.`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+</script>

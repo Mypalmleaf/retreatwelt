@@ -1,0 +1,460 @@
+---
+import Base from '../../../layouts/Base.astro';
+import FormScriptEn from '../../../components/en/FormScriptEn.astro';
+import Card from '../../../components/Card.astro';
+import Flaggen from '../../../components/Flaggen.astro';
+import { type Reise, preisAb } from '../../../data/reisen';
+import { reisen } from '../../../data/en/reisen';
+import { euro, datum, imZimmer, zeitraum, wochentag, uebersetzungText } from '../../../data/en/helfer';
+import { site, veranstalterDerReise, veranstalterFuer } from '../../../data/site';
+import { TAG_EN, RATGEBER_SLUGS } from '../../../i18n';
+import { reiseFaq } from '../../../data/en/faq';
+import { reiseRatgeber, standardRatgeber } from '../../../data/verlinkung';
+import { reiseLd, brotkrumen, faqSeite, reiseBeschreibung } from '../../../lib/en/seo';
+import { aufEinenBlick, passtZuDir } from '../../../lib/en/steckbrief';
+export function getStaticPaths() {
+  return reisen.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+}
+const { r } = Astro.props as { r: Reise };
+// No English booking page yet: booking (only when site.buchungAktiv) goes to the German booking page.
+const modus = site.buchungAktiv ? (r.buchung?.modus ?? 'anfrage') : 'anfrage';
+const buchbar = modus !== 'anfrage';
+const t0 = r.termine[0];
+const andere = reisen.filter((x) => x.slug !== r.slug).sort((a, b) => Number(b.arten.some((x) => r.arten.includes(x))) - Number(a.arten.some((x) => r.arten.includes(x)))).slice(0, 3);
+const echteFotos = r.bilder.some((b) => b.startsWith('reise/'));
+const zeile = {
+  anfrage: 'Free of charge and without obligation',
+  buchen_ohne_vorkasse: 'No deposit – you only pay after the trip',
+  buchen_und_bezahlen: `Deposit ${r.buchung?.anzahlungProzent ?? 20} %, balance up to ${r.buchung?.restzahlungTageVorher ?? 30} days before departure`,
+  buchen_mit_gebuehr: `Only ${site.provision} % online now, the rest directly to the provider`,
+}[modus];
+// SEO: structured data, FAQ from the trip data, matching guides (English guide pages only)
+const faq = reiseFaq(r);
+const alleArtikel = Object.values(import.meta.glob('../guides/*.md', { eager: true })) as any[];
+const passendeRatgeber = (reiseRatgeber[r.slug] ?? standardRatgeber)
+  .map((s) => RATGEBER_SLUGS[s])
+  .filter(Boolean)
+  .map((s) => alleArtikel.find((a) => a.url?.replace(/\/$/, '').endsWith(`/en/guides/${s}`)))
+  .filter(Boolean);
+// Theme link: decided on the English values (Pilgrimage / India).
+const themaLink = r.arten.includes('Pilgrimage') ? { href: '/en/pilgrimages/', name: 'Pilgrimages', alle: 'All pilgrimages at a glance' } : r.ziel === 'India' ? { href: '/en/india/', name: 'Trips to India', alle: 'All trips to India at a glance' } : null;
+const ld = [
+  reiseLd(r),
+  brotkrumen([{ name: 'Trips', pfad: '/en/trips/' }, ...(themaLink ? [{ name: themaLink.name, pfad: themaLink.href }] : []), { name: r.titel, pfad: `/en/trips/${r.slug}/` }]),
+  faqSeite(faq),
+];
+const monatJahr = (iso: string) => new Date(iso).toLocaleDateString(TAG_EN, { month: 'long', year: 'numeric' });
+const vListe = veranstalterDerReise(r.termine);
+const landEn = (v: { landCode: string; land: string }) => ({ DE: 'Germany', EE: 'Estonia' } as Record<string, string>)[v.landCode] ?? v.land;
+const veranstText = vListe.length === 1 ? vListe[0].kurz : r.termine.map((t) => `Date ${monatJahr(t.von)}: ${veranstalterFuer(t.von).kurz}`).join('; ');
+const veranstLang = vListe.length === 1 ? `${vListe[0].firma}, ${vListe[0].strasse}, ${vListe[0].ort}, ${landEn(vListe[0])}` : r.termine.map((t) => { const v = veranstalterFuer(t.von); return `Date ${monatJahr(t.von)}: ${v.firma}, ${v.strasse}, ${v.ort}, ${landEn(v)}`; }).join('; ');
+// Duration, language and group are already in the header bar – not again here.
+const blick = aufEinenBlick(r).filter(([k]) => !['Duration', 'Language', 'Group'].includes(k));
+const sichtbareTage = 3;
+const passt = passtZuDir(r);
+// German conditions that start with "Du fragst" are dropped when booking is possible – same position in English.
+import { reisen as reisenDe } from '../../../data/reisen';
+const de = reisenDe.find((x) => x.slug === r.slug) ?? r;
+const bedingungenBuchen = r.bedingungen.filter((_, i) => !de.bedingungen[i]?.startsWith('Du fragst'));
+---
+<Base title={r.titel} description={reiseBeschreibung(r)} bild={r.bilder[0]} jsonld={ld}>
+  <div class="top-block">
+  <section class="wrap head">
+    <p class="crumbs"><a href="/en/trips/">Trips</a> › {r.ziel} › {r.region}</p>
+    <h1>{r.titel}</h1>
+    <div class="facts">
+      <div><span class="fl">Date</span><strong>{zeitraum(t0)}</strong></div>
+      <div><span class="fl">Duration</span><strong>{r.dauerTage} days</strong></div>
+      {r.gruppeMax && <div><span class="fl">Group</span><strong>max. {r.gruppeMax} people</strong></div>}
+      <div><span class="fl">Language</span><strong><Flaggen sprachen={r.sprachen} />{r.sprachen.join(' & ')}</strong>{r.uebersetzung && <span class="small muted ueb">{uebersetzungText(r)}</span>}</div>
+      <div><span class="fl">Price</span><strong class="nowrap">from {euro(preisAb(r))} per person</strong></div>
+      <a class="btn" href="#buchen">{buchbar ? 'Choose a date' : 'Enquire without obligation'}</a>
+    </div>
+    <p class="by muted">{r.anbieter.eigenesAngebot ? `${r.anbieter.name} (our own trip – Stephan Oesterreicher is behind both MyPalmLeaf and ${site.name}). Organiser: ${veranstText}.` : `Organiser: ${r.anbieter.name}`}</p>
+  </section>
+
+  <section class="wrap gallery" aria-label="Photos">
+    {r.bilder.slice(0, 5).map((b, i) => <img src={`/img/${b}.jpg`} alt={i === 0 ? `${r.titel} – ${r.region}` : `Impression ${i + 1} of the trip ${r.titel}`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />)}
+  </section>
+  {echteFotos && <p class="wrap foto-note"><span class="label">Real photos from our trip in January 2026</span></p>}
+  </div>
+
+  <section class="wrap layout">
+    <div class="main">
+      <section class="blick" aria-labelledby="blick-h">
+        <h2 id="blick-h">At a glance</h2>
+        <dl>{blick.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </section>
+      <p class="lead">{r.kurz}</p>
+      {r.beschreibung.slice(0, 1).map((p) => <p>{p}</p>)}
+      {r.beschreibung.length > 1 && (
+        <details class="weiter"><summary>Read more about the trip</summary>{r.beschreibung.slice(1).map((p) => <p>{p}</p>)}</details>
+      )}
+
+      {r.hinweis && (
+        <div class="gut">
+          <h2>Good to know</h2>
+          <p>{r.hinweis}</p>
+        </div>
+      )}
+
+      <section class="passt" aria-labelledby="passt-h">
+        <h2 id="passt-h">Is this trip right for you?</h2>
+        <ul class="yes">{passt.ja.map((x) => <li>{x}</li>)}</ul>
+        {passt.nein.length > 0 && <><p class="passt-nein">Probably not the right choice if …</p><ul class="no">{passt.nein.map((x) => <li>{x}</li>)}</ul></>}
+      </section>
+
+      <h2>Itinerary</h2>
+      <ol class="days">
+        {r.verlauf.slice(0, sichtbareTage).map((t) => <li><span class="d">{t.tag}</span><strong>{t.titel}</strong><span>{t.text}</span></li>)}
+      </ol>
+      {r.verlauf.length > sichtbareTage && (
+        <details class="days-mehr">
+          <summary>Show the full itinerary <span class="muted">({r.verlauf.length - sichtbareTage} more {r.verlauf.length - sichtbareTage === 1 ? 'section' : 'sections'})</span></summary>
+          <ol class="days" start={sichtbareTage + 1}>
+            {r.verlauf.slice(sichtbareTage).map((t) => <li><span class="d">{t.tag}</span><strong>{t.titel}</strong><span>{t.text}</span></li>)}
+          </ol>
+        </details>
+      )}
+
+      <div class="two">
+        <div><h2>Included</h2><ul class="yes">{r.inklusive.slice(0, 5).map((x) => <li>{x}</li>)}</ul>
+          {r.inklusive.length > 5 && <details class="weiter"><summary>Show all {r.inklusive.length} inclusions</summary><ul class="yes">{r.inklusive.slice(5).map((x) => <li>{x}</li>)}</ul></details>}</div>
+        <div><h2>Not included</h2><ul class="no">{r.exklusive.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+
+      {(!buchbar || r.termine.length > 1) && <h2>Dates and prices</h2>}
+      {(!buchbar || r.termine.length > 1) && <div class="dates">
+        {r.termine.map((t) => (
+          <div class="date-row">
+            <strong>{wochentag(t.von)} – {wochentag(t.bis)}</strong>
+            <span>{r.ohneUnterkunft ? `${euro(t.preisDZ)} per person (without accommodation)` : `${r.eigenesZimmer ? 'Own room' : 'Double room'} ${euro(t.preisDZ)} per person`}{t.preisEZ && ` · Single room ${euro(t.preisEZ)}`}</span>
+            {t.ohneVorkasse && <span class="vk">No prepayment – you only pay after the trip</span>}
+          </div>
+        ))}
+      </div>}
+
+      <h2>Booking and cancellation</h2>
+      {buchbar
+        ? <ul><li>You book online in two short steps and immediately receive a confirmation by email.</li>{modus === 'buchen_ohne_vorkasse' && <li>No deposit: you receive an invoice after the trip.</li>}{modus === 'buchen_mit_gebuehr' && <li>Online you only pay the booking fee of {site.provision} % of the trip price. It is credited in full against the trip price. You pay the rest directly to {r.anbieter.name}{r.buchung?.restzahlungTageVorher ? `, no later than ${r.buchung.restzahlungTageVorher} days before departure` : ''}. If the provider does not confirm your booking within 48 hours, you get the fee back in full.</li>}<li>There is no 14-day right of withdrawal for package holidays. However, you can cancel at any time before departure – the organiser's cancellation terms apply.</li>{bedingungenBuchen.map((b) => <li>{b}</li>)}</ul>
+        : <ul>{r.bedingungen.map((b) => <li>{b}</li>)}</ul>}
+      {r.anbieter.eigenesAngebot
+        ? <p class="muted small">Organiser of this trip (brand {r.anbieter.name}): {veranstLang}. The organiser's travel terms apply.</p>
+        : <p class="muted small">The organiser's travel terms apply. {site.name} only puts you in touch and is not a party to the travel contract.</p>}
+
+      {r.leitung && r.leitung.length > 0 && <>
+        <h2>Your guides</h2>
+        {r.leitung.map((l) => (
+          <div class="host">
+            {l.foto && <img src={`/img/${l.foto}.jpg`} alt={l.fotoAlt ?? l.name} loading="lazy" width="160" height="160" />}
+            <div>
+              <p class="host-name"><strong>{l.name}</strong><br /><span class="muted">{l.rolle}</span></p>
+              {(() => { const m = l.bio.match(/^(.+?[.!?])\s+(.+)$/s); return m
+                ? <><p>{m[1]}</p><details class="weiter"><summary>More about {l.name.split(' ')[0]}</summary><p>{m[2]}</p></details></>
+                : <p>{l.bio}</p>; })()}
+              <p class="small muted"><Flaggen sprachen={l.sprachen} />Languages: {l.sprachen.join(', ')}</p>
+            </div>
+          </div>
+        ))}
+      </>}
+
+      <h2>About the provider</h2>
+      <div class="host">
+        {r.anbieter.eigenesAngebot && !r.leitung && <img src="/img/08-best091.jpg" alt="Stephan Oesterreicher, tour leader" loading="lazy" width="160" height="160" />}
+        <p>{r.anbieter.ueber}</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">{faq.map((f) => <details><summary>{f.frage}</summary><p>{f.antwort}</p></details>)}</div>
+
+      {passendeRatgeber.length > 0 && (
+        <>
+          <h2>Travel well prepared</h2>
+          <ul class="mehr">
+            {passendeRatgeber.map((a) => <li><a href={a.url.endsWith('/') ? a.url : a.url + '/'}>{a.frontmatter.title}</a></li>)}
+            {themaLink && <li><a href={themaLink.href}>{themaLink.alle}</a></li>}
+          </ul>
+        </>
+      )}
+    </div>
+
+    <aside class="side" id="buchen" aria-label={buchbar ? 'Book' : 'Enquire'}>
+      <div class="box">
+        <div class="sheet-kopf"><p class="sheet-titel">{r.titel}</p><button type="button" class="sheet-zu" aria-label="Close">✕</button></div>
+        <p class="price">from <strong>{euro(preisAb(r))}</strong> <span class="muted">per person {imZimmer(r)}</span></p>
+        <p class="zeile">{zeile}</p>
+
+        {buchbar ? (
+          <form class="form wahl" action={`/reisen/${r.slug}/buchen/`} method="get" data-termine={JSON.stringify(r.termine)}>
+            <input type="hidden" name="sprache" value="en" />
+            <fieldset>
+              <legend>Choose a date</legend>
+              {r.termine.map((t, i) => (
+                <label class="date-card"><input type="radio" name="termin" value={t.von} checked={i === 0} />
+                  <span><strong>{wochentag(t.von)} – {wochentag(t.bis)}</strong><span class="muted">{r.dauerTage} days · from {euro(t.preisDZ)} per person</span></span>
+                </label>
+              ))}
+              {r.buchung?.buchungsschluss && <p class="hint">Bookable until {datum(r.buchung?.buchungsschluss)}</p>}
+            </fieldset>
+            <div class="stepper-row">
+              <span id="p-label">How many people are travelling?</span>
+              <div class="stepper" role="group" aria-labelledby="p-label">
+                <button type="button" data-d="-1" aria-label="One person fewer">−</button>
+                <output name="p-out">1</output>
+                <button type="button" data-d="1" aria-label="One person more">+</button>
+              </div>
+              <input type="hidden" name="p" value="1" />
+            </div>
+            <fieldset class="zimmer"><legend>Room</legend><div class="zimmer-opts"></div></fieldset>
+            <div class="total"><span>Total</span><strong class="sum">–</strong></div>
+            <p class="hint">Without flights and visa.</p>
+            <button class="btn block" type="submit">Book now</button>
+            <p class="gruppe hint" hidden>For groups of 5 or more, please write to us – we will make you an offer.</p>
+            <p class="small center">Not sure yet? <a href="#anfrage" class="toggle-anfrage">Ask without obligation</a></p>
+          </form>
+        ) : (
+          <p class="muted small">Your enquiry goes directly to {r.anbieter.name}. You usually get a reply within 2 working days.</p>
+        )}
+
+        <div id="anfrage" class:list={['anfrage', { zu: buchbar }]}>
+          {buchbar && <h2 class="anfrage-h">Ask without obligation</h2>}
+          <form class="form" data-formular="anfrage" data-endpoint={site.endpoints.anfrage} data-mail={site.betreiber.email} data-subject={`Enquiry: ${r.titel}`} data-ok={`Thank you! Your enquiry is with ${r.anbieter.name}. You will get a reply by email, usually within 2 working days.`}>
+            <input type="hidden" name="reise" value={r.slug} />
+            <input type="hidden" name="anbieter" value={r.anbieter.name} />
+            <input type="hidden" name="sprache" value="en" />
+            <label>Date<select name="termin">{r.termine.map((t) => <option value={t.von}>{datum(t.von)} – {datum(t.bis)}</option>)}</select></label>
+            <label>People<select name="personen"><option>1</option><option>2</option><option>3</option><option>4+</option></select></label>
+            <label>Your name<input name="name" required autocomplete="name" /></label>
+            <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+            <label>Your questions or wishes <span class="hint">(optional)</span><textarea name="nachricht" placeholder="What would you like to know?"></textarea></label>
+            <details class="mehr"><summary>More details (optional)</summary>
+              {!r.eigenesZimmer && !r.ohneUnterkunft && <label>Room<select name="zimmer"><option value="Doppelzimmer">Double room</option><option value="Einzelzimmer">Single room</option><option value="Noch offen">Not decided yet</option></select></label>}
+              <label>Phone<input type="tel" name="telefon" autocomplete="tel" /></label>
+            </details>
+            <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+            <label class="check"><input type="checkbox" name="datenschutz" required /> <span>I agree that my details are passed on to the provider so they can answer my enquiry (<a href="/en/privacy/">privacy</a>).</span></label>
+            <button class={buchbar ? 'btn secondary block' : 'btn block'} type="submit">Send enquiry</button>
+            <p class="form-status" hidden></p>
+          </form>
+        </div>
+        <p class="kontakt small muted">Questions? <a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a>{site.telefon && <> · <a href={`tel:${site.telefon.replace(/\s/g, '')}`}>{site.telefon}</a></>}</p>
+      </div>
+    </aside>
+  </section>
+
+  {andere.length > 0 && (
+    <section class="section sand mehr-reisen"><div class="wrap">
+      <h2>You might also like</h2>
+      <div class="grid wisch" style="margin-top:24px">{andere.map((x) => <Card r={x} lang="en" />)}</div>
+    </div></section>
+  )}
+
+  <div class="bar" aria-hidden="true">
+    <p>from <strong>{euro(preisAb(r))}</strong> per person</p>
+    <a class="btn" href="#buchen" tabindex="-1">{buchbar ? 'Book' : 'Enquire'}</a>
+  </div>
+  <FormScriptEn />
+</Base>
+
+<script is:inline define:vars={{ mess: { id: r.slug, name: r.titel, anbieter: r.anbieter.name, value: Math.min(...r.termine.map((t) => t.preisDZ)) } }}>
+  window.rwTrack?.('view_item', mess);
+</script>
+
+<script>
+  // Mobile Leiste unten ausblenden, solange die Buchungsbox sichtbar ist.
+  const bar = document.querySelector<HTMLElement>('.bar');
+  const box = document.getElementById('buchen');
+  if (bar && box && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => bar.classList.toggle('weg', e.isIntersecting)).observe(box);
+  }
+  // Handy: „Anfragen“ öffnet das Formular als Blatt über der Seite, statt ans Seitenende zu springen.
+  // Ohne JavaScript bleibt der normale Sprung zu #buchen.
+  const handy = matchMedia('(max-width: 919px)');
+  let vorher: HTMLElement | null = null;
+  const zu = () => {
+    if (!box?.classList.contains('sheet')) return;
+    box.classList.remove('sheet'); box.removeAttribute('role'); box.removeAttribute('aria-modal');
+    document.documentElement.classList.remove('noscroll');
+    vorher?.focus({ preventScroll: true });
+  };
+  document.querySelectorAll<HTMLAnchorElement>('a[href="#buchen"]').forEach((a) => a.addEventListener('click', (e) => {
+    if (!box || !handy.matches) return;
+    e.preventDefault();
+    vorher = a;
+    box.classList.add('sheet'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    document.documentElement.classList.add('noscroll');
+    box.scrollTop = 0;
+    box.querySelector<HTMLElement>('.sheet-zu')?.focus();
+  }));
+  box?.querySelector('.sheet-zu')?.addEventListener('click', zu);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zu(); });
+  handy.addEventListener('change', () => { if (!handy.matches) zu(); });
+
+  // "Unverbindlich fragen" klappt das Anfrageformular auf.
+  document.querySelector('.toggle-anfrage')?.addEventListener('click', () => document.getElementById('anfrage')?.classList.remove('zu'));
+
+  // Auswahlbox: Personen, Zimmer, Gesamtpreis (nur Anzeige – der Preis wird beim Buchen neu berechnet).
+  const wahl = document.querySelector<HTMLFormElement>('form.wahl');
+  if (wahl) {
+    type T = { von: string; preisDZ: number; preisEZ?: number };
+    const termine: T[] = JSON.parse(wahl.dataset.termine!);
+    const out = wahl.querySelector('output')!;
+    const pIn = wahl.querySelector<HTMLInputElement>('input[name=p]')!;
+    const opts = wahl.querySelector<HTMLElement>('.zimmer-opts')!;
+    const sum = wahl.querySelector<HTMLElement>('.sum')!;
+    const submit = wahl.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const gruppe = wahl.querySelector<HTMLElement>('.gruppe')!;
+    const eur = (n: number) => '€' + n.toLocaleString('en-GB'); // English page: €1,560
+    let p = 1;
+    const termin = () => termine.find((t) => t.von === (wahl.querySelector<HTMLInputElement>('input[name=termin]:checked')?.value)) || termine[0];
+    function zimmerOptionen(neu = false) {
+      const t = termin();
+      const ez = t.preisEZ;
+      let o: [string, string, number][] = [];
+      if (p === 1) o = [['ez', `Single room`, ez ?? t.preisDZ], ['dz-teilen', 'Share a double room – we will look for a roommate for you', t.preisDZ]];
+      else if (p === 2) o = [['dz', 'One double room together', t.preisDZ], ['ez', 'Two single rooms', ez ?? t.preisDZ]];
+      else o = [['dz', 'Double rooms (allocation in the next step)', t.preisDZ], ['ez', 'Single rooms only', ez ?? t.preisDZ]];
+      if (!ez) o = o.filter(([k]) => k !== 'ez');
+      const prev = neu ? undefined : wahl.querySelector<HTMLInputElement>('input[name=zimmer]:checked')?.value;
+      opts.innerHTML = o.map(([k, l, pr], i) => `<label class="opt"><input type="radio" name="zimmer" value="${k}" ${(prev ? prev === k : i === 0) ? 'checked' : ''}/><span>${l}</span><span class="opt-p">${eur(pr)} per person</span></label>`).join('');
+      if (!opts.querySelector('input:checked')) (opts.querySelector('input') as HTMLInputElement).checked = true;
+      rechne();
+    }
+    function rechne() {
+      const t = termin();
+      const z = wahl.querySelector<HTMLInputElement>('input[name=zimmer]:checked')?.value;
+      const preis = z === 'ez' ? (t.preisEZ ?? t.preisDZ) : t.preisDZ;
+      sum.textContent = eur(preis * p) + (p > 1 ? ` (${p} × ${eur(preis)})` : '');
+    }
+    wahl.querySelectorAll<HTMLButtonElement>('.stepper button').forEach((b) => b.addEventListener('click', () => {
+      p = Math.max(1, Math.min(5, p + Number(b.dataset.d)));
+      out.textContent = p === 5 ? '5+' : String(p); pIn.value = String(p);
+      const gross = p >= 5;
+      gruppe.hidden = !gross; submit.hidden = gross;
+      wahl.querySelector<HTMLElement>('.zimmer')!.hidden = gross;
+      if (gross) document.getElementById('anfrage')?.classList.remove('zu');
+      zimmerOptionen(true);
+    }));
+    wahl.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).name === 'termin') zimmerOptionen(); else rechne(); });
+    zimmerOptionen();
+  }
+</script>
+
+<style>
+  .head { padding-top: 32px; }
+  .crumbs { font-size: var(--fs-small); color: var(--ink-2); }
+  .crumbs a { color: var(--ink-2); }
+  .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 22px; box-shadow: var(--shadow-1); }
+  .facts > div { display: grid; }
+  .fl { font-size: .85rem; color: var(--ink-2); }
+  .facts .btn { margin-left: auto; }
+  @media (max-width: 760px) { .facts { display: grid; grid-template-columns: 1fr 1fr; } .facts .btn { grid-column: 1 / -1; margin: 0; } }
+  .by { font-size: var(--fs-small); margin-top: 10px; }
+  .gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 210px 210px; gap: 8px; margin-top: 20px; }
+  .gallery img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: var(--r-sm); background: var(--sand); }
+  .gallery img:first-child { grid-row: span 2; }
+  @media (max-width: 760px) {
+    .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; grid-template-rows: none; }
+    .gallery img { flex: 0 0 86%; aspect-ratio: 4/3; height: auto; scroll-snap-align: start; }
+  }
+  .foto-note { margin-top: 4px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; padding-block: 32px 56px; }
+  @media (max-width: 919px) { .layout { grid-template-columns: 1fr; gap: 24px; } }
+  .top-block { display: flex; flex-direction: column; }
+  @media (max-width: 760px) { .top-block .gallery { order: -1; margin: 0; padding: 0; } .top-block .gallery img { border-radius: 0; flex-basis: 92%; } .head { padding-top: 20px; } }
+  .nowrap { white-space: nowrap; }
+  .main h2 { margin-top: 1.6em; font-size: 1.55rem; }
+  .lead { font: 400 clamp(1.25rem, 1.1rem + .5vw, 1.4rem)/1.55 var(--serif); color: var(--ink); }
+  .gut { background: var(--teal-tint); border-radius: var(--r); padding: 4px 24px 8px; margin-top: 24px; }
+  .gut h2 { font-size: 1.25rem; margin-top: 1em; }
+  .days { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+  .days li { display: grid; gap: 2px; padding: 0 0 20px 22px; position: relative; }
+  .days li::before { content: ''; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
+  .days .d { font-size: .9rem; color: var(--ink-2); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 620px) { .two { grid-template-columns: 1fr; } }
+  .yes, .no { padding-left: 0; list-style: none; }
+  .yes li, .no li { padding-left: 1.6em; text-indent: -1.6em; margin-bottom: .4em; }
+  .yes li::before { content: '✓'; display: inline-block; width: 1.6em; text-indent: 0; color: var(--teal); font-weight: 700; }
+  .no li::before { content: '–'; display: inline-block; width: 1.6em; text-indent: 0; color: var(--ink-2); }
+  .dates { display: grid; gap: 8px; }
+  .date-row { display: grid; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 14px 18px; }
+  .host { display: flex; gap: 20px; align-items: flex-start; }
+  .host img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; }
+
+  /* kein Scrollbereich im Kasten: der Senden-Knopf war sonst versteckt */
+  .side .box { position: sticky; top: 92px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; box-shadow: var(--shadow-2); }
+  @media (max-width: 919px), (max-height: 1100px) { .side .box { position: static; } }
+  /* Handy-Blatt (siehe Script): Formular über der Seite statt am Seitenende */
+  .sheet-kopf { display: none; }
+  @media (max-width: 919px) {
+    .side.sheet { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--gutter) calc(24px + env(safe-area-inset-bottom)); }
+    .side.sheet .box { border: 0; box-shadow: none; padding: 0; background: transparent; }
+    .side.sheet .sheet-kopf { display: flex; position: sticky; top: 0; z-index: 1; align-items: center; justify-content: space-between; gap: 12px; margin: 0 calc(-1 * var(--gutter)) 16px; padding: 10px var(--gutter); background: var(--bg); border-bottom: 1px solid var(--line); }
+    .sheet-titel { margin: 0; font: 600 1.05rem/1.3 var(--serif); }
+    .sheet-zu { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+  }
+  .price { font-size: 1.05rem; margin: 0; }
+  .price strong { font: 600 1.7rem var(--serif); }
+  .zeile { color: var(--teal); font-weight: 600; margin: 4px 0 18px; }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+  legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+  .date-card, .zimmer-opts :global(.opt) { display: flex !important; gap: 12px; align-items: flex-start; font-weight: 400 !important; border: 1.5px solid var(--line); border-radius: var(--r-sm); padding: 12px 14px; cursor: pointer; }
+  .date-card:has(input:checked), .zimmer-opts :global(.opt:has(input:checked)) { border-color: var(--teal); background: var(--teal-tint); }
+  .date-card input, .zimmer-opts :global(.opt input) { width: 20px !important; height: 20px; min-height: 0 !important; margin-top: 3px; flex: none; accent-color: var(--teal); }
+  .date-card > span { display: grid; }
+  .zimmer-opts :global(.opt) { flex-wrap: wrap; }
+  .zimmer-opts :global(.opt span:nth-child(2)) { flex: 1; }
+  .zimmer-opts :global(.opt-p) { font-weight: 600; white-space: nowrap; }
+  .stepper-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 600; }
+  .stepper { display: flex; align-items: center; gap: 4px; }
+  .stepper button { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--ink); }
+  .stepper output { min-width: 2.2em; text-align: center; font: 600 1.2rem var(--serif); }
+  .zimmer-opts { display: grid; gap: 8px; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 14px; gap: 8px; }
+  .total strong { font: 600 1.3rem var(--serif); text-align: right; }
+  .center { text-align: center; margin: 0; }
+  .anfrage { margin-top: 8px; }
+  .anfrage.zu { display: none; }
+  .anfrage-h { font-size: 1.2rem; margin: 18px 0 10px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .mehr summary { cursor: pointer; color: var(--teal); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+  .mehr[open] { display: grid; gap: 16px; }
+  .kontakt { margin: 16px 0 0; text-align: center; }
+
+  .bar { display: none; }
+  @media (max-width: 919px) {
+    .bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface); box-shadow: var(--shadow-2); border-top: 1px solid var(--line); padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); transition: transform .2s; }
+    .bar p { margin: 0; }
+    .bar strong { font: 600 1.3rem var(--serif); }
+    .bar.weg { transform: translateY(110%); }
+  }
+  .faq details { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 8px; }
+  .faq summary { font-weight: 600; cursor: pointer; }
+  .faq details p { margin: 8px 0 0; }
+  .mehr li { margin-bottom: .4em; }
+  .blick { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 22px 8px; margin: 0 0 28px; }
+  .blick h2 { font-size: 1.2rem; margin: 0 0 10px; }
+  .blick dl { margin: 0; }
+  .blick dl > div { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .blick dt { font-weight: 600; color: var(--ink-2); }
+  .blick dd { margin: 0; }
+  @media (max-width: 480px) { .blick dl > div { grid-template-columns: 1fr; gap: 2px; } }
+  .passt-nein { font-weight: 600; margin: 14px 0 4px; }
+  .host-name { margin: 0 0 6px; }
+  .vk { color: var(--teal); font-weight: 600; font-size: .95rem; }
+  .gut p { margin: 0 0 14px; }
+  .weiter .yes { margin-top: 0; }
+  /* Weitere Reisen: auf dem Handy nebeneinander zum Wischen statt drei Karten untereinander */
+  @media (max-width: 760px) {
+    .wisch { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 12px; scroll-padding-inline: var(--gutter); }
+    .wisch > :global(*) { flex: 0 0 84%; scroll-snap-align: start; min-width: 0; }
+  }
+  .weiter, .days-mehr { margin: 0 0 1em; }
+  .weiter summary, .days-mehr summary { cursor: pointer; color: var(--teal-dark); font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 6px; list-style: none; }
+  .weiter summary::-webkit-details-marker, .days-mehr summary::-webkit-details-marker { display: none; }
+  .weiter summary::after, .days-mehr summary::after { content: '▾'; transition: transform .2s; }
+  .weiter[open] summary::after, .days-mehr[open] summary::after { transform: rotate(180deg); }
+  .weiter[open] summary, .days-mehr[open] summary { margin-bottom: 8px; }
+  .days-mehr summary .muted { font-weight: 400; }
+  .days + .days-mehr { margin-top: -8px; padding-left: 24px; }
+</style>

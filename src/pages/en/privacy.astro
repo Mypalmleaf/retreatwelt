@@ -1,0 +1,32 @@
+---
+// English version of src/pages/datenschutz.astro (Stephan 12.12.2026: site bilingual DE + EN).
+// Convenience translation – only the German version is legally binding. Facts identical to the German page.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+const b = site.betreiber;
+---
+<Base title="Privacy policy" description="Privacy policy of Retreatwelt: what data we process and why.">
+  <section class="section"><div class="wrap narrow prose">
+    <p class="note">This is a translation for your convenience. Only the <a href="/datenschutz/" hreflang="de">German version</a> is legally binding.</p>
+    <p class="note">Version: 10 December 2026 · Test phase. This version is still undergoing legal review.</p>
+    <h1>Privacy policy</h1>
+    <h2>1. Controller</h2>
+    <p>{b.firma}, {b.strasse}, {b.ort}. Email: <a href={`mailto:${b.email}`}>{b.email}</a></p>
+    <h2>2. Visiting the website</h2>
+    <p>The website is hosted via GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA). When you access the pages, GitHub processes technically necessary data (IP address, time, page accessed, browser) in server log files in order to deliver the website securely (Art. 6(1)(f) GDPR). GitHub is certified under the EU-U.S. Data Privacy Framework; the transfer to the USA is based on the European Commission’s adequacy decision. We do not use external fonts. We only use cookies and similar storage on your device with your consent (see “Measurement with your consent”).</p>
+    <p><strong>Visitor counting.</strong> To see how many people visit which pages, we use Cloudflare Web Analytics (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA). Your browser loads a small script from Cloudflare that transmits the page accessed, referring page, browser, device type, country and loading times. No cookies are set, no data is stored on your device and no profiles are created; Cloudflare only evaluates the visits in aggregated form and does not use your IP address for analysis. The legal basis is our legitimate interest in improving the website and being able to give providers visitor numbers (Art. 6(1)(f) GDPR). Cloudflare is certified under the EU-U.S. Data Privacy Framework. You can prevent the counting with an ad blocker or script blocker.</p>
+    <h3 id="messung">Measurement with your consent: Google Analytics and Meta Pixel</h3>
+    <p>On your first visit, we ask whether we may also carry out measurement. Only when you click “Accept” does your browser load the following two services; before that, no data is transferred to Google or Meta and nothing is stored on your device. The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG – German Telecommunications Digital Services Data Protection Act). You can withdraw your consent at any time via the “Cookie settings” link at the bottom of every page; processing carried out up to that point remains lawful. We store your decision only in your browser (entry “rw-consent-v1”), not on our side.</p>
+    <p><strong>Google Analytics 4</strong> (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland) shows us how our pages are used: which pages and trips are viewed, where visitors come from, device, browser, approximate location (country/city), and whether someone sends an enquiry, starts a booking or pays the booking fee. For this purpose, Google sets cookies (“_ga”, “_ga_*”), which remain stored for up to 14 months. Google Analytics 4 does not store complete IP addresses. Google signals and personalised advertising are switched off; the data is deleted after 14 months. Google processes the data as our processor; data may be transferred to the USA in the process – Google is certified under the EU-U.S. Data Privacy Framework.</p>
+    <p><strong>Meta Pixel</strong> (Meta Platforms Ireland Limited, Merrion Road, Dublin 4, Ireland) shows us whether our ads on Facebook and Instagram are working, and helps show them to people who are interested in similar trips. It records page views, trips viewed, booking steps, enquiries and paid booking fees (amount, booking number – not your name or email address), together with technical data such as IP address and browser. For this, Meta sets a cookie (“_fbp”, up to 90 days) and may link the data to your Facebook or Instagram account if you are logged in. We and Meta are joint controllers for the collection and transmission of the data to Meta (Art. 26 GDPR; Meta’s agreement at facebook.com/legal/controller_addendum); Meta alone is the controller for any further processing (facebook.com/privacy/policy). Meta is certified under the EU-U.S. Data Privacy Framework.</p>
+    <h2>3. Enquiries about trips</h2>
+    <p>When you enquire about a trip, we process your name, your email address, optionally your phone number, the selected trip and your message. We forward this information to the provider of the trip so that they can answer your enquiry, and we keep a copy so that we can keep track of the introduction and our commission (Art. 6(1)(b) and (f) GDPR). The provider is itself the controller for any further processing.</p>
+    <p>We delete enquiry data as soon as it is no longer needed for invoicing, at the latest when the statutory retention periods expire.</p>
+    <h2>4. Offers from providers</h2>
+    <p>When you submit an offer as a provider, we process your contact and company details in order to review, publish and invoice (Art. 6(1)(b) GDPR).</p>
+    <h2>5. Service providers</h2>
+    <p>When you submit a form (an enquiry about a trip or an offer as a provider), your details are transferred to our own automation server (n8n). It runs on Amazon Web Services in Frankfurt (Amazon Web Services EMEA SARL, Luxembourg; data processing on our behalf). There the details are stored and sent by email to our mailbox via the email delivery service Brevo (Sendinblue SAS, France). We only use them to answer your enquiry and to pass it on to the respective provider (Art. 6(1)(b) GDPR), and we delete them no later than 12 months after the last contact, unless there is a retention obligation.</p>
+    <h2>6. Your rights</h2>
+    <p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection, as well as the right to lodge a complaint with a data protection supervisory authority (in Baden-Württemberg: the State Commissioner for Data Protection and Freedom of Information, LfDI BW). Just send us an email.</p>
+  </div></section>
+</Base>

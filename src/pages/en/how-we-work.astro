@@ -1,0 +1,115 @@
+---
+// English version of src/pages/so-arbeiten-wir.astro (Stephan 12.12.2026: site bilingual DE + EN).
+// "Is Retreatwelt trustworthy?" – who is behind it, how we check, how we sort (§ 5b(2) UWG), how we make money.
+import Base from '../../layouts/Base.astro';
+import Orn from '../../components/Orn.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+import { BASIS } from '../../lib/seo';
+import { TAG_EN } from '../../i18n';
+const b = site.betreiber, v1 = site.veranstalterEigen, v2 = site.veranstalterEigenNeu;
+const landEn = (l: string) => ({ Deutschland: 'Germany', Estland: 'Estonia' } as Record<string, string>)[l] ?? l;
+const wechsel = new Date(site.wechselAb + 'T12:00:00').toLocaleDateString(TAG_EN, { day: 'numeric', month: 'long', year: 'numeric' });
+const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASIS}/en/` },
+  { '@type': 'ListItem', position: 2, name: 'How we work', item: `${BASIS}/en/how-we-work/` },
+] }];
+---
+<Base title="Is Retreatwelt trustworthy? How we work" description="Who is behind Retreatwelt, how we check offers, how the order is decided and how we make money – openly explained." jsonld={ld}>
+  <section class="section kopf-sw">
+    <div class="wrap">
+      <div class="split rev arch text-zuerst">
+        <figure>
+          <img src="/img/08-best091.jpg" alt="Stephan Oesterreicher sitting in a painted temple hall in South India" width="1200" height="1600" fetchpriority="high" style="--pos:center 35%" />
+          <figcaption class="label">Stephan on a pilgrimage in South India · real photo</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">Is Retreatwelt trustworthy?</p>
+          <h1>How we work</h1>
+          <p class="lead">You should know who you are dealing with. That’s why everything you need for a good decision is here – including the things that don’t speak in our favour.</p>
+        </div>
+      </div>
+      <ul class="fact-row" aria-label="The essentials at a glance">
+        <li><span class="fact-ic"><Icon n="markiert" /></span><strong>Our own trips are labelled</strong><span>You always see who the organiser is.</span></li>
+        <li><span class="fact-ic"><Icon n="geprueft" /></span><strong>Every offer reviewed</strong><span>Fixed dates, a clear price, no healing promises.</span></li>
+        <li><span class="fact-ic"><Icon n="sortiert" /></span><strong>Sorted by date only</strong><span>Nobody can buy a better position.</span></li>
+        <li><span class="fact-ic"><Icon n="geld" /></span><strong>The provider pays {site.provision} %</strong><span>Your enquiry stays free of charge.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section sw-text">
+    <div class="wrap narrow txt">
+
+      <h2>Who is behind Retreatwelt</h2>
+      <p>{site.name} is operated by {b.firma}, {b.strasse}, {b.ort}, {landEn(b.land)}. The managing director is Stephan Oesterreicher, who also founded MyPalmLeaf and leads groups on pilgrimages in South India himself. <a href="/en/about/">More about Stephan</a> · <a href="/en/imprint/">Imprint</a></p>
+
+      <h2>Our own trips are labelled</h2>
+      <p>Some trips come from MyPalmLeaf, in other words from us. They carry the label “Our own trip”. For trips starting before {wechsel}, the organiser of these trips is {v1.firma} ({v1.ort}, {landEn(v1.land)}); for later dates it is {v2.firma} ({v2.ort}). Every trip states who the organiser is – and therefore who your contracting party is.</p>
+      <p>For all other offers, the respective provider is the organiser. {site.name} puts you in touch and is not a party to the travel contract.</p>
+
+      <div class="split">
+        <figure class="ki-wrap">
+          <img src="/img/atmo/pruefen-schreibtisch.jpg" alt="Trip programme, notebook and reading glasses on a wooden table in the morning light" width="1600" height="1067" loading="lazy" />
+          <span class="ki-tag">Illustrative image (AI)</span>
+        </figure>
+        <div>
+          <h2>How we check offers</h2>
+          <p>We look at every offer before it appears:</p>
+          <ul class="haken">
+            <li>Are there fixed dates and a clear total price?</li>
+            <li>Is it described what is included – and what isn’t?</li>
+            <li>Does it say in which language the trip is led?</li>
+          </ul>
+        </div>
+      </div>
+      <p>We do not publish offers that make healing promises. What we cannot check is the quality on site – so we say openly what we know and what we don’t.</p>
+
+      <h2>How the order is decided</h2>
+      <p>Trips are sorted by their next start date: whatever starts first is at the top. That is the only criterion. Nobody can buy a better position, and our own trips get no priority.</p>
+
+      <h2>How we make money</h2>
+      <p>Providers pay us a commission of {site.provision} % when a booking comes about through us. This does not make the trip more expensive for you: the price with us is not higher than on the provider’s website – all providers commit to this.</p>
+
+      <h2>Enquiry, deposit and advance payment</h2>
+      <div class="note sw-note"><span class="fact-ic"><Icon n="schild" /></span><p>An enquiry via {site.name} is free of charge and without obligation – we don’t take any money for it. Under German law, anyone who accepts money for a package holiday before the trip must protect it against insolvency. For trips marked “No prepayment”, you therefore only pay after the trip – so you carry no risk if something goes wrong. For other trips, you receive the deposit and deadlines in writing from the organiser before you make a binding booking.</p></div>
+      {site.buchungAktiv && <p>Some partner trips can be booked directly online. In that case you only pay a booking fee of {site.provision} % to us online; it is credited in full towards the price of the trip, and you pay the rest directly to the provider.</p>}
+
+      <h2>Reviews</h2>
+      <p>We don’t show any reviews at the moment. There are no invented or purchased testimonials here. As soon as we show genuine feedback from participants, this section will explain how we check that it really comes from travellers.</p>
+
+      <h2>Your data</h2>
+      <p>Your enquiry goes to the provider of the trip, with a copy to us so that we can keep track of the introduction. We do not sell data. Google Analytics and the Meta Pixel only run if you consent when you visit. Details: <a href="/en/privacy/">privacy policy</a>.</p>
+
+      <Orn />
+      <div class="voice dark sw-kontakt">
+        <img src="/img/stephan.jpg" alt="Stephan Oesterreicher" width="96" height="96" loading="lazy" />
+        <div>
+          <p class="sw-k-t">Still have a question?</p>
+          <p class="sw-k-s">I reply personally: <a href={`mailto:${b.email}`}>{b.email}</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kopf-sw { padding-bottom: 0; }
+  .kopf-sw .split img { max-height: 620px; }
+  @media (max-width: 860px) { .kopf-sw .split img { max-height: 40vh; } }
+  .kopf-sw .fact-row { margin-bottom: 0; }
+  .sw-text { padding-top: clamp(40px, 5vw, 64px); }
+  .txt h2 { margin-top: 1.8em; font-size: clamp(1.45rem, 1.3rem + .6vw, 1.75rem); }
+  .txt > h2:first-child { margin-top: 0; }
+  .txt .split h2 { margin-top: 0; }
+  .txt ul { padding-left: 1.2em; }
+  .txt ul.haken { list-style: none; padding: 0; }
+  .txt ul.haken li { position: relative; padding-left: 30px; margin-bottom: .5em; }
+  .txt ul.haken li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+  .sw-note { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; border-left: 0; padding: 20px 22px; }
+  .sw-note .fact-ic { margin: 0; background: #fff; }
+  .sw-note p { margin: 0; }
+  .sw-kontakt { margin-top: 28px; }
+  .sw-k-t { font: 500 clamp(1.3rem, 1.15rem + .6vw, 1.6rem)/1.3 var(--serif); color: #fff; margin: 0 0 4px; }
+  .sw-k-s { margin: 0; color: var(--footer-ink); }
+</style>

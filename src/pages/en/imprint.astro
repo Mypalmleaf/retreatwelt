@@ -1,0 +1,24 @@
+---
+// English version of src/pages/impressum.astro (Stephan 12.12.2026: site bilingual DE + EN).
+// Convenience translation – only the German version is legally binding. Company data from src/data/site.ts.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+const b = site.betreiber;
+const landEn = (l: string) => ({ Deutschland: 'Germany' } as Record<string, string>)[l] ?? l;
+const vertreten = b.vertreten.replace('(Geschäftsführer)', '(Managing Director)');
+---
+<Base title="Imprint" description="Imprint (legal notice) of Retreatwelt – Svaha UG (haftungsbeschränkt), Markgröningen, Germany.">
+  <section class="section"><div class="wrap narrow prose">
+    <p class="note">This is a translation for your convenience. Only the <a href="/impressum/" hreflang="de">German version</a> is legally binding.</p>
+    <h1>Imprint</h1>
+    <p>Information pursuant to § 5 DDG (German Digital Services Act)</p>
+    <p>{b.firma}<br />{b.strasse}<br />{b.ort}<br />{landEn(b.land)}</p>
+    <p>Represented by: {vertreten}</p>
+    <p>Commercial register entry: {b.register}{b.ustid && <><br />VAT ID: {b.ustid}</>}</p>
+    <p>Email: <a href={`mailto:${b.email}`}>{b.email}</a></p>
+    <h2>Note on our role as an intermediary</h2>
+    <p>{site.name} is a directory and arranges contacts with travel providers. The organiser and contracting party of each trip is the provider named in each case. The provider alone is responsible for carrying out the trips, their content and their terms.</p>
+    <h2>Consumer dispute resolution</h2>
+    <p>We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.</p>
+  </div></section>
+</Base>

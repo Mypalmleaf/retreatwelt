@@ -1,8 +1,8 @@
 // Build-Wächter: /en/, /fr/ … sind für spätere Sprachversionen reserviert (siehe src/i18n/index.ts).
-// Retreatwelt ist bis zur Entscheidung im März 2027 nur auf Deutsch – eine Seite dort bricht den Build ab.
+// Deutsch + Englisch (/en/) seit 12.12.2026 (Stephan). Weitere Sprachpfade brechen den Build ab.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-const RESERVIERT = ['en', 'fr', 'it', 'es', 'nl', 'pl'];
+const RESERVIERT = ['fr', 'it', 'es', 'nl', 'pl'];
 export default function sprachPfade() {
   return {
     name: 'sprach-pfade',

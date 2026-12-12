@@ -1,0 +1,82 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { site } from '../../../data/site';
+const endpoint = site.endpoints.buchung;
+---
+<Base title="Thank you for your booking" noindex>
+  <section class="wrap danke">
+    <div class="ok-head">
+      <span class="haken" aria-hidden="true">✓</span>
+      <h1 id="d-h">Thank you – your trip is booked!</h1>
+    </div>
+    <p class="note test" id="d-test" hidden>Test mode: this booking was not sent.</p>
+    <div class="box">
+      <p>Booking number <strong id="d-nr">–</strong></p>
+      <p id="d-reise"></p>
+      <p id="d-zahlung"></p>
+      <a class="btn" id="d-pay" hidden>Pay the deposit now</a>
+    </div>
+    <h2>What happens next</h2>
+    <ol class="next" id="next-geb" hidden>
+      <li><strong>In a few minutes:</strong> your booking summary and the receipt for the fee by email. Nothing there? Please check your spam folder or write to us.</li>
+      <li><strong>Within 48 hours:</strong> the provider confirms your booking and tells you how and by when to pay the rest.</li>
+      <li><strong>Questions about the trip</strong> are best sorted out directly with the provider – for everything else, we are here for you.</li>
+    </ol>
+    <ol class="next" id="next-std">
+      <li><strong>In a few minutes:</strong> your booking confirmation by email. Nothing there? Please check your spam folder or write to us.</li>
+      <li><strong>Within the next 2 working days:</strong> we will get in touch with you personally and answer your questions.</li>
+      <li><strong>Before the trip:</strong> you will receive a short form for the travel documents and instructions for the visa.</li>
+    </ol>
+    <p class="muted">Questions? <a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a>{site.telefon && <> · <a href={`tel:${site.telefon.replace(/\s/g, '')}`}>{site.telefon}</a></>}</p>
+    <p><a class="link-arrow" href="/en/trips/">See more trips</a></p>
+  </section>
+</Base>
+
+<script define:vars={{ endpoint }}>
+  (async () => {
+  const d = JSON.parse(sessionStorage.getItem('rw-danke') || 'null');
+  const nr = new URLSearchParams(location.search).get('nr') || '';
+  document.getElementById('d-nr').textContent = nr;
+  // Measure only once per booking (not on reload) and never for preview bookings.
+  const messe = (ev, wert) => {
+    if (!d || d.test || sessionStorage.getItem('rw-gemessen-' + nr)) return;
+    sessionStorage.setItem('rw-gemessen-' + nr, '1');
+    window.rwTrack?.(ev, { nr, id: d.slug, name: d.titel, anbieter: d.anbieter, value: wert, formular: ev === 'generate_lead' ? 'buchung' : undefined });
+  };
+  if (d && d.nr === nr) {
+    document.getElementById('d-h').textContent = `Thank you, ${d.vorname} – your trip is booked!`;
+    document.getElementById('d-reise').textContent = `${d.titel} · ${d.termin} · ${d.personen} ${d.personen === 1 ? 'person' : 'people'} · ${d.sum}`;
+    const z = document.getElementById('d-zahlung');
+    if (d.modus === 'buchen_mit_gebuehr') {
+      document.getElementById('next-geb').hidden = false; document.getElementById('next-std').hidden = true;
+      const qs = new URLSearchParams(location.search);
+      let bezahlt = qs.get('bezahlt') === '1';
+      // Don't trust the URL: the server checks with Stripe whether payment really went through.
+      if (bezahlt && endpoint && qs.get('session_id')) {
+        z.textContent = 'We are checking your payment …';
+        try { const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aktion: 'bestaetigen', nr, session_id: qs.get('session_id') }) }); const j = await r.json(); bezahlt = !!j.bezahlt; } catch { bezahlt = false; }
+      }
+      document.getElementById('d-h').textContent = bezahlt ? `Thank you, ${d.vorname} – your booking has arrived!` : `Thank you, ${d.vorname} – your booking has been saved.`;
+      z.innerHTML = bezahlt
+        ? `<strong>The booking fee has been paid.</strong> ${d.anbieter} will confirm your booking within 48 hours and tell you how to pay the rest. Without confirmation, you get the fee back in full.`
+        : '<strong>The booking fee has not been paid yet.</strong> Your booking only becomes binding once payment is made.';
+      if (bezahlt) messe('purchase', d.geb);
+      if (!bezahlt && d.checkoutUrl) { const b = document.getElementById('d-pay'); b.textContent = 'Pay the booking fee now'; b.href = d.checkoutUrl; b.hidden = false; }
+    }
+    else if (d.modus === 'buchen_ohne_vorkasse') z.innerHTML = '<strong>You only pay after the trip.</strong> The invoice will come by email after you return.';
+    else if (d.checkoutUrl) { z.textContent = 'Last step: please pay the deposit. You can also pay later – the link is in your confirmation email.'; const b = document.getElementById('d-pay'); b.href = d.checkoutUrl; b.hidden = false; }
+    if (d.modus !== 'buchen_mit_gebuehr') messe('generate_lead', d.wert);
+    document.getElementById('d-test').hidden = !d.test;
+  }
+  })();
+</script>
+
+<style>
+  .danke { max-width: 720px; padding-block: 48px 72px; }
+  .ok-head { display: flex; gap: 16px; align-items: center; }
+  .haken { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border-radius: 50%; background: var(--teal-tint); color: var(--teal); font-size: 1.8rem; font-weight: 700; }
+  .ok-head h1 { margin: 0; font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.4rem); }
+  .test { margin-top: 20px; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px 24px; margin: 28px 0; }
+  .next li { margin-bottom: .7em; }
+</style>

@@ -1,29 +1,36 @@
 ---
-import { type Reise, preisAb, euro, monate, zeitraum, klein, zimmerKurz, uebersetzungText } from '../data/reisen';
+import { type Reise, preisAb, euro as euroDe, monate, zeitraum as zeitraumDe, klein, zimmerKurz as zimmerKurzDe, uebersetzungText as uebDe } from '../data/reisen';
+import * as en from '../data/en/helfer';
 import Flaggen from './Flaggen.astro';
-interface Props { r: Reise }
-const { r } = Astro.props;
+// lang 'en': r kommt aus src/data/en/reisen.ts (Texte und Werte schon englisch).
+interface Props { r: Reise; lang?: 'de' | 'en' }
+const { r, lang = 'de' } = Astro.props;
+const E = lang === 'en';
+const euro = E ? en.euro : euroDe, zeitraum = E ? en.zeitraum : zeitraumDe, zimmerKurz = E ? en.zimmerKurz : zimmerKurzDe, uebersetzungText = E ? en.uebersetzungText : uebDe;
+const t = E
+  ? { weitere: ' · more dates', tage: 'days', max: (n: number) => ` · max. ${n} people`, begleitung: 'Led in ', und: ' and ', eigen: 'Our own trip', veranst: 'Organiser', ab: 'from', pp: 'per person', gesamt: 'total price', ansehen: 'View', keineVz: 'No prepayment', href: `/en/trips/${r.slug}/` }
+  : { weitere: ' · weitere Termine', tage: 'Tage', max: (n: number) => ` · max. ${n} Personen`, begleitung: 'Begleitung auf ', und: ' und ', eigen: 'Eigenes Angebot', veranst: 'Veranstalter', ab: 'ab', pp: 'p. P.', gesamt: 'Gesamtpreis', ansehen: 'Ansehen', keineVz: 'Keine Vorauszahlung', href: `/reisen/${r.slug}/` };
 const naechster = r.termine[0];
 // „Keine Vorauszahlung“ nur, wo die Reisedaten es festlegen (Zahlung erst nach der Reise).
 const ohneVorkasse = r.buchung?.modus === 'buchen_ohne_vorkasse';
 ---
-<a class="card rcard" href={`/reisen/${r.slug}/`}
+<a class="card rcard" href={t.href}
    data-arten={r.arten.join('|')} data-ziel={r.ziel} data-monate={monate(r).join('|')} data-preis={preisAb(r)} data-dauer={r.dauerTage} data-sprachen={r.sprachen.join('|')}>
   <div class="card-media">
     <img src={`/img/${klein(r.bilder[0])}.jpg`} alt={`${r.titel} – ${r.region}, ${r.ziel}`} loading="lazy" width="800" height="600" />
     <span class="chip">{r.arten[0]}</span>
-    {ohneVorkasse && <span class="chip badge">Keine Vorauszahlung</span>}
+    {ohneVorkasse && <span class="chip badge">{t.keineVz}</span>}
   </div>
   <div class="card-body">
-    <p class="card-date">{zeitraum(naechster)}{r.termine.length > 1 && ' · weitere Termine'}</p>
+    <p class="card-date">{zeitraum(naechster)}{r.termine.length > 1 && t.weitere}</p>
     <h3>{r.titel}</h3>
-    <p class="card-facts">{r.dauerTage} Tage · {r.region}, {r.ziel}{r.gruppeMax && ` · max. ${r.gruppeMax} Personen`}</p>
-    <p class="card-lang"><Flaggen sprachen={r.sprachen} />Begleitung auf {r.sprachen.join(' und ')}{r.uebersetzung && <span class="card-ueb"> · {uebersetzungText(r)}</span>}</p>
-    <p class="card-by">{r.anbieter.eigenesAngebot ? `Eigenes Angebot · ${r.anbieter.name}` : `Veranstalter: ${r.anbieter.name}`}</p>
+    <p class="card-facts">{r.dauerTage} {t.tage} · {r.region}, {r.ziel}{r.gruppeMax && t.max(r.gruppeMax)}</p>
+    <p class="card-lang"><Flaggen sprachen={r.sprachen} />{t.begleitung}{r.sprachen.join(t.und)}{r.uebersetzung && <span class="card-ueb"> · {uebersetzungText(r)}</span>}</p>
+    <p class="card-by">{r.anbieter.eigenesAngebot ? `${t.eigen} · ${r.anbieter.name}` : `${t.veranst}: ${r.anbieter.name}`}</p>
   </div>
   <div class="card-foot">
-    <p class="card-price">ab {euro(preisAb(r))} <small>p. P. {zimmerKurz(r)}, Gesamtpreis</small></p>
-    <span class="link-arrow" aria-hidden="true">Ansehen</span>
+    <p class="card-price">{t.ab} {euro(preisAb(r))} <small>{t.pp} {zimmerKurz(r)}, {t.gesamt}</small></p>
+    <span class="link-arrow" aria-hidden="true">{t.ansehen}</span>
   </div>
 </a>
 

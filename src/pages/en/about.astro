@@ -1,0 +1,95 @@
+---
+// English version of src/pages/ueber-uns.astro (Stephan 12.12.2026: site bilingual DE + EN).
+import { TAG_EN } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import { stephan, ORG_ID, BASIS } from '../../lib/seo';
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Who we are', url: `${BASIS}/en/about/`, inLanguage: TAG_EN, about: { '@id': ORG_ID }, mainEntity: { ...stephan(), jobTitle: 'Founder' } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASIS}/en/` },
+    { '@type': 'ListItem', position: 2, name: 'Who we are', item: `${BASIS}/en/about/` },
+  ] },
+];
+---
+<Base jsonld={ld} bild="stephan" title="Who we are" description={`Why ${site.name} exists and who is behind it: Stephan Oesterreicher, founder of MyPalmLeaf, who leads pilgrimages to South India.`}>
+  <section class="section">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow">Who we are</p>
+        <h1>Hello, I’m Stephan.</h1>
+        <p class="lead">I founded {site.name} because I searched for a long time myself: for journeys that are not just beautiful but move something inside you – and that are led in German.</p>
+      </div>
+      <img class="portrait" src="/img/stephan.jpg" alt="Stephan Oesterreicher, founder of Retreatwelt" width="700" height="700" />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap weg">
+      <div class="prose">
+      <h2>My path</h2>
+      <p>In 2009 I was in South India for the first time, at a library for palm-leaf readings. Back then, my leaf was not found. Eleven years later, in 2020, the time had come – and that experience changed the course of my life.</p>
+      <blockquote class="quote">When people understand what is happening around them, a trip becomes a real experience.<cite>Stephan Oesterreicher</cite></blockquote>
+      <p>That is how <a href="https://mypalmleaf.com/">MyPalmLeaf</a> came about. Today we connect people from more than 60 countries with the palm-leaf tradition of Tamil Nadu, with translators in many languages. For some years now I have also been leading small groups on pilgrimages to the ancient temples of South India: to the five elements temples, the nine planet temples and to the holy mountain Arunachala.</p>
+      <p>On these journeys I have experienced the same thing again and again: when people understand what is happening around them – in the temple, in the ritual, in conversation – a trip becomes a real experience. For that, you need good guidance in your own language.</p>
+      </div>
+      <figure class="weg-fig">
+        <img src="/img/chidambaram-nadi-bibliothek.jpg" alt="Palm-leaf library in Chidambaram, Tamil Nadu" width="1600" height="1200" loading="lazy" />
+        <figcaption class="label">The palm-leaf library in Chidambaram · real photo</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <figure class="foto-band">
+    <img src="/img/03-best033.jpg" alt="Stephan at a temple tank in South India" width="1600" height="900" loading="lazy" />
+  </figure>
+
+  <section class="section">
+    <div class="wrap narrow prose">
+
+      <h2>Why {site.name}?</h2>
+      <p>If you are looking for a spiritual journey in German today, you mainly find two things: large international portals in English – or lots of small providers you have to piece together one by one via Google. The small, lovingly run trips in particular often get lost along the way.</p>
+      <p>{site.name} is meant to change that: a place where you can find selected pilgrimages, retreats and time-outs – explained in German, honestly described, with the guiding language clearly stated, and with enquiries going directly to the organiser.</p>
+
+    </div>
+    <div class="wrap werte-wrap">
+      <h2>What we stand by</h2>
+      <ul class="werte">
+        <li><strong>Honesty instead of promises.</strong> We describe what happens on a trip. We do not publish healing promises.</li>
+        <li><strong>Directly with the provider.</strong> You enquire free of charge and book with the organiser. The money goes directly to them, not through us.</li>
+        <li><strong>Open about our own trips.</strong> My own pilgrimages with <a href="https://mypalmleaf.com/">MyPalmLeaf</a> are labelled “Our own trip”. They are not given preferential placement.</li>
+        <li><strong>Clear about how we make money.</strong> Providers pay {site.provision} % commission when a booking is made through us. This does not make the trip more expensive for you.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section sand">
+    <div class="wrap narrow kontakt">
+      <h2>Contact</h2>
+      <p>{site.name} is operated by {site.betreiber.firma} in Markgröningen near Stuttgart, Germany. You can reach me at <a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a>.</p>
+      <p><a class="btn" href="/en/trips/">View trips</a> <a class="btn ghost" href="/en/for-providers/">Join as a provider</a></p>
+      <p class="sig">Stephan</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+  .portrait { width: 100%; height: auto; max-width: 380px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; justify-self: center; box-shadow: 0 12px 40px rgba(43,38,34,.12); }
+  .lead { font-size: 1.2rem; }
+  .btn { margin: 8px 8px 0 0; }
+  .weg { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .weg-fig { margin: 8px 0 0; position: sticky; top: 100px; }
+  .weg-fig img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 999px 999px var(--r) var(--r); }
+  @media (max-width: 860px) { .weg { grid-template-columns: 1fr; } .weg-fig { position: static; max-width: 420px; } }
+  .foto-band { margin: 0; }
+  .foto-band img { width: 100%; height: clamp(280px, 38vw, 560px); object-fit: cover; object-position: center 35%; display: block; }
+  .werte-wrap { margin-top: 24px; }
+  .werte-wrap h2 { text-align: center; margin-bottom: 28px; }
+  .werte { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .werte li { background: var(--surface); border-radius: var(--r); padding: 26px 28px; box-shadow: var(--shadow-1); color: var(--ink-2); }
+  .werte li strong { display: block; font: 600 1.2rem var(--serif); color: var(--ink); margin-bottom: 6px; }
+  @media (max-width: 700px) { .werte { grid-template-columns: 1fr; } }
+  .sig { font: italic 400 1.7rem var(--serif); color: var(--teal); margin-top: 20px; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } .portrait { max-width: 240px; grid-row: 1; } }
+</style>

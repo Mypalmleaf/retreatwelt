@@ -1,0 +1,28 @@
+---
+// English version of src/pages/nutzungsbedingungen.astro (Stephan 12.12.2026: site bilingual DE + EN).
+// Convenience translation – only the German version is legally binding. Company data from src/data/site.ts.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+const landEn = (l: string) => ({ Deutschland: 'Germany', Estland: 'Estonia' } as Record<string, string>)[l] ?? l;
+const v1 = site.veranstalterEigen, v2 = site.veranstalterEigenNeu;
+---
+<Base title="Terms of use" description="Terms of use for travellers on Retreatwelt.">
+  <section class="section"><div class="wrap narrow prose">
+    <p class="note">This is a translation for your convenience. Only the <a href="/nutzungsbedingungen/" hreflang="de">German version</a> is legally binding.</p>
+    <p class="note">Version: 10 December 2026 · Test phase. This version is still undergoing legal review.</p>
+    <h1>Terms of use for travellers</h1>
+    <h2>1. What {site.name} is</h2>
+    <p>{site.name} is operated by {site.betreiber.firma}. We show offers from travel providers and forward enquiries to them. We are neither a tour organiser nor a travel intermediary within the meaning of §§ 651a et seq. BGB (German Civil Code): we do not sell trips, do not accept payments for trips and do not become a party to the contract.</p>
+    <p><strong>Exception: our own trips.</strong> Trips labelled “Our own trip” (MyPalmLeaf brand) are organised, for dates starting up to and including 31 January 2027, by {v1.firma}, {v1.strasse}, {v1.ort}, {landEn(v1.land)}, and for later dates by {v2.firma}, {v2.strasse}, {v2.ort}. Every trip states who the organiser is. The organiser is your contracting party, and its travel terms and conditions apply. Sections 2 and 3 below apply accordingly, with the organiser as the provider. We label these trips “Our own trip” because the same person is behind MyPalmLeaf and {site.name}: Stephan Oesterreicher.</p>
+    <h2>2. Contract with the provider</h2>
+    <p>A travel contract is concluded exclusively between you and the provider, on the provider’s terms. The provider is responsible for the trip, how it is carried out, insolvency protection and the statutory information obligations.</p>
+    <h2>3. Costs</h2>
+    <p>Using {site.name} is free of charge for travellers. Providers pay us a commission when a booking is made; this does not change the price for you.</p>
+    <h2>4. Information in the listings</h2>
+    <p>The content of the listings comes from the providers. We check it for plausibility before publication but cannot guarantee that it is accurate. The binding information is what the provider confirms to you when you book.</p>
+    <h2>5. Order and our own trips</h2>
+    <p>Offers are sorted by travel date. There are no purchased placements. Offers of the MyPalmLeaf brand are labelled “Our own trip”.</p>
+    <h2>6. Liability</h2>
+    <p>We are liable without limitation for intent and gross negligence and for injury to life, body or health. Otherwise, we are only liable for breach of material obligations and limited to the foreseeable damage.</p>
+  </div></section>
+</Base>

@@ -1,0 +1,124 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Card from '../../../components/Card.astro';
+import FormScriptEn from '../../../components/en/FormScriptEn.astro';
+import { monate } from '../../../data/reisen';
+import { reisen } from '../../../data/en/reisen';
+import { arten, site } from '../../../data/site';
+import { brotkrumen, SITE_ID } from '../../../lib/en/seo';
+import { TAG_EN, wortEn } from '../../../i18n';
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Find spiritual journeys', url: 'https://retreatwelt.de/en/trips/', inLanguage: TAG_EN, isPartOf: { '@id': SITE_ID },
+  mainEntity: { '@type': 'ItemList', numberOfItems: reisen.length, itemListElement: reisen.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://retreatwelt.de/en/trips/${r.slug}/`, name: r.titel })) },
+}, brotkrumen([{ name: 'Trips', pfad: '/en/trips/' }])];
+const ziele = [...new Set(reisen.map((r) => r.ziel))].sort();
+// Only offer filter values that have matches (otherwise "0 trips" without explanation). Values = English words on the cards.
+const artenMit = arten.map(wortEn).map((a) => [a, reisen.filter((r) => r.arten.includes(a)).length] as const).filter(([, n]) => n > 0);
+const alleMonate = [...new Set(reisen.flatMap(monate))].sort();
+const mName = (m: string) => new Date(m + '-15').toLocaleDateString(TAG_EN, { month: 'long', year: 'numeric' });
+---
+<Base title="Find spiritual journeys and retreats" description="Spiritual journeys and retreats with fixed dates and clear prices: pilgrimages to South India, Ayurveda in Kerala, meditation and more. Enquire free of charge and without obligation." bild="13-temples26038" jsonld={ld}>
+  <section class="kopf">
+    <img src="/img/13-temples26038.jpg" alt="" width="1600" height="1067" fetchpriority="high" />
+    <div class="wrap kopf-in">
+      <h1>Find spiritual journeys</h1>
+      <p>Every trip states which language it is led in. {site.buchungAktiv ? 'Enquire without obligation or book selected trips directly online.' : 'You enquire directly with the provider – free of charge and without obligation.'}</p>
+    </div>
+  </section>
+  <section class="section liste-sec">
+    <div class="wrap">
+      <form class="filters" id="filter" aria-label="Filter trips">
+        <label>Type<select name="art"><option value="">All</option>{artenMit.map(([a, n]) => <option value={a}>{a} ({n})</option>)}</select></label>
+        <label>Destination<select name="ziel"><option value="">All</option>{ziele.map((z) => <option>{z}</option>)}</select></label>
+        <label>Month<select name="monat"><option value="">All</option>{alleMonate.map((m) => <option value={m}>{mName(m)}</option>)}</select></label>
+        <label>Duration<select name="dauer"><option value="">Any</option><option value="1-7">up to 7 days</option><option value="8-14">8 to 14 days</option><option value="15-99">15 days or more</option></select></label>
+        <label>Language<select name="sprache"><option value="">Any</option><option value="German">in German</option><option value="English">in English</option></select></label>
+        <label>Price up to<select name="preis"><option value="">Any</option><option value="2000">€2,000</option><option value="3000">€3,000</option><option value="5000">€5,000</option></select></label>
+      </form>
+      <p class="muted count" id="count" aria-live="polite"></p>
+      <div class="note" id="leer" hidden>There is no trip for this selection at the moment. Try a different filter – new trips are added all the time. Or, further down, <a href="#empfehlung">let us recommend suitable trips</a>.</div>
+      <div class="grid" id="liste">
+        {reisen.map((r) => <Card r={r} lang="en" />)}
+        <div class="mehr">
+          <h2>Nothing that suits you?</h2>
+          <p>Tell us what you are looking for – we will suggest suitable trips within 24 hours, honestly, even if they aren't listed with us.</p>
+          <a class="btn secondary" href="#empfehlung">Get a recommendation</a>
+        </div>
+      </div>
+      <section class="empf" id="empfehlung" aria-labelledby="empf-h">
+        <h2 id="empf-h">Tell us what you are looking for</h2>
+        <p class="muted">We will suggest suitable trips within 24 hours – personally, by email. Free of charge and without obligation.</p>
+        <form class="form" data-formular="empfehlung" data-endpoint={site.endpoints.anfrage} data-mail={site.betreiber.email} data-subject="I am looking for a trip" data-ok="Thank you! You will receive suggestions by email within 24 hours.">
+          <div class="row">
+            <label>First name<input name="vorname" autocomplete="given-name" required /></label>
+            <label>Email address<input type="email" name="email" autocomplete="email" required /></label>
+          </div>
+          <label>What kind of trip are you looking for?<textarea name="wunsch" maxlength="2000" required placeholder="For example: peace and meditation, ideally in India, small group."></textarea></label>
+          <div class="row">
+            <label>Roughly when?<input name="zeitraum" maxlength="200" placeholder="e.g. spring 2027" /></label>
+            <label>Budget per person<select name="budget"><option value="offen">open</option><option value="bis 1.000 €">up to €1,000</option><option value="1.000–2.000 €">€1,000–2,000</option><option value="2.000–3.000 €">€2,000–3,000</option><option value="3.000–5.000 €">€3,000–5,000</option><option value="über 5.000 €">over €5,000</option></select></label>
+          </div>
+          <label>Language of guidance<select name="begleitsprache"><option value="egal">any</option><option value="Deutsch wichtig">German important</option><option value="Englisch ok">English is fine</option></select></label>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+          <input type="hidden" name="sprache" value="en" />
+          <label class="check"><input type="checkbox" name="einwilligung" value="ja" required /> <span>I agree that you may use my details to suggest suitable trips to me by email. More in the <a href="/en/privacy/">privacy policy</a>.</span></label>
+          <button class="btn" type="submit">Request suggestions</button>
+          <p class="form-status" hidden></p>
+        </form>
+      </section>
+    </div>
+  </section>
+  <FormScriptEn />
+</Base>
+
+<script>
+  const form = document.getElementById('filter') as HTMLFormElement;
+  const cards = [...document.querySelectorAll<HTMLElement>('#liste .card')];
+  const count = document.getElementById('count')!;
+  const leer = document.getElementById('leer')!;
+  const params = new URLSearchParams(location.search);
+  for (const [k, v] of params) { const el = form.elements.namedItem(k) as HTMLSelectElement | null; if (el) el.value = v; }
+  function apply() {
+    const f = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    let n = 0;
+    for (const c of cards) {
+      const d = c.dataset;
+      const show = (!f.art || d.arten!.split('|').includes(f.art)) && (!f.ziel || d.ziel === f.ziel)
+        && (!f.monat || d.monate!.split('|').includes(f.monat)) && (!f.preis || Number(d.preis) <= Number(f.preis))
+        && (!f.dauer || (Number(d.dauer) >= Number(f.dauer.split('-')[0]) && Number(d.dauer) <= Number(f.dauer.split('-')[1])))
+        && (!f.sprache || d.sprachen!.split('|').includes(f.sprache));
+      c.hidden = !show; if (show) n++;
+    }
+    count.textContent = n === 1 ? '1 trip' : `${n} trips`;
+    leer.hidden = n > 0;
+    const q = new URLSearchParams(Object.entries(f).filter(([, v]) => v));
+    history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
+  }
+  form.addEventListener('change', apply);
+  apply();
+</script>
+
+<style>
+  .filters { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 24px 0 8px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
+  .filters label { display: grid; gap: 4px; font-size: .95rem; font-weight: 600; color: var(--muted); }
+  .filters select { font: 1rem var(--sans); min-height: 48px; padding: 9px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: #fff; color: var(--ink); }
+  #leer { margin: 8px 0 20px; }
+  @media (max-width: 980px) { .filters { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 720px) { .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .filters label, .filters select { min-width: 0; width: 100%; }
+  .count { margin: 12px 0 18px; font-size: .92rem; }
+  .card[hidden] { display: none; }
+  .kopf { position: relative; min-height: clamp(260px, 30vw, 380px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
+  .kopf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; filter: saturate(.85); }
+  .kopf::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,30,30,.1) 20%, rgba(20,30,30,.72)); }
+  .kopf-in { position: relative; z-index: 1; padding-block: 36px; }
+  .kopf h1 { color: #fff; font-weight: 500; font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem); margin-bottom: .2em; }
+  .kopf p { max-width: 52ch; margin: 0; font-size: 1.1rem; }
+  .liste-sec { padding-top: 32px; }
+  .filters { margin-top: 0; }
+  .mehr { background: var(--sand); border-radius: var(--r); padding: 32px 28px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .mehr h2 { font-size: 1.5rem; }
+  .empf { max-width: 720px; margin: 56px auto 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 24px 26px; }
+  .empf h2 { margin-top: 0; }
+  .hp { position: absolute; left: -9999px; }
+</style>

@@ -4,13 +4,16 @@
 interface Props { sprachen: string[] }
 const { sprachen } = Astro.props;
 const bekannt = ['Deutsch', 'Englisch', 'Französisch', 'Spanisch', 'Italienisch'];
-const liste = sprachen.filter((s) => bekannt.includes(s));
+// Englische Seiten geben englische Namen (German, English …) – zurück auf die deutschen Schlüssel.
+const ausEn: Record<string, string> = { German: 'Deutsch', English: 'Englisch', French: 'Französisch', Spanish: 'Spanisch', Italian: 'Italienisch' };
+// name = angezeigter Name (Sprache der Seite), s = deutscher Schlüssel für die Flagge
+const liste = sprachen.map((name) => ({ name, s: ausEn[name] ?? name })).filter(({ s }) => bekannt.includes(s));
 ---
 {liste.length > 0 && (
   <span class="flaggen" aria-hidden="true">
-    {liste.map((s) => (
-      <svg class="flagge" viewBox="0 0 60 40" width="21" height="14" preserveAspectRatio="none" role="img" aria-label={s}>
-        <title>{s}</title>
+    {liste.map(({ name, s }) => (
+      <svg class="flagge" viewBox="0 0 60 40" width="21" height="14" preserveAspectRatio="none" role="img" aria-label={name}>
+        <title>{name}</title>
         {s === 'Deutsch' && <><rect width="60" height="13.4" fill="#000" /><rect y="13.3" width="60" height="13.4" fill="#DD0000" /><rect y="26.6" width="60" height="13.4" fill="#FFCE00" /></>}
         {s === 'Englisch' && <><rect width="60" height="40" fill="#012169" /><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8" /><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="3" /><path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="12" /><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7" /></>}
         {s === 'Französisch' && <><rect width="20" height="40" fill="#002395" /><rect x="20" width="20" height="40" fill="#fff" /><rect x="40" width="20" height="40" fill="#ED2939" /></>}

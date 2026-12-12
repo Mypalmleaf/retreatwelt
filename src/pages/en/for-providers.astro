@@ -1,0 +1,191 @@
+---
+// English version of src/pages/fuer-anbieter.astro (Stephan 12.12.2026: site bilingual DE + EN).
+// Form field names, data-formular, endpoints and the hidden "kurzform" value stay identical to German; sprache=en is added.
+import Base from '../../layouts/Base.astro';
+import FormScript from '../../components/en/FormScriptEn.astro';
+import Card from '../../components/Card.astro';
+import Icon from '../../components/Icon.astro';
+import { reisen } from '../../data/en/reisen';
+import { euro } from '../../data/en/helfer';
+import { site, arten } from '../../data/site';
+import { wortEn } from '../../i18n';
+const beispiel = 2000;
+// Example card: one of our own trips (no partner trip without their OK). Only trips with an English version exist here.
+const muster = reisen.find((x) => x.anbieter.eigenesAngebot) ?? reisen[0];
+const beispielLink = muster ? `/en/trips/${muster.slug}/` : '/en/trips/';
+---
+<Base title="For providers: list your retreat" description={`List your spiritual journey or retreat for free. No basic fee – only ${site.provision} % commission on bookings.`}>
+  <section class="section">
+    <div class="wrap hero-b2b">
+      <div>
+      <p class="eyebrow">For providers</p>
+      <h1>More guests for your trips – with no basic fee</h1>
+      <p class="lead">{site.name} is the directory of spiritual journeys and retreats for guests from Germany, Austria and Switzerland – with the guiding language clearly stated. You list your offer for free and only pay when someone books through us.</p>
+      <p><a class="btn" href="#eintragen">List your offer</a></p>
+      </div>
+      <figure class="b2b-fig">
+        <img src="/img/reise/gruppe-einfuehrung-innen.jpg" alt="Travel group during an introduction in the temple" width="1600" height="1067" fetchpriority="high" />
+        <figcaption class="label">How we present trips: real photos, clear facts · <a href={beispielLink}>See an example</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="facts">
+        <div><p class="big">€0</p><p>basic fee, set-up fee or minimum term</p></div>
+        <div><p class="big">{site.provision} %</p><p>commission on the trip price, including VAT – only for a booking made through us</p></div>
+        <div><p class="big">100 %</p><p>of the payment goes directly to you. We invoice the commission monthly from the start of the trip.</p></div>
+      </div>
+      <p class="muted center">Example: a guest books a trip for {euro(beispiel)} through us. You pay {euro(beispiel * site.provision / 100)} commission, VAT included. Large international portals usually take 15 % or more.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps4">
+        <li><span class="s-kopf"><span class="num">1</span><span class="fact-ic"><Icon n="mail" /></span></span><h3>Submit your offer</h3><p class="muted">Using the form below – with a description, dates, prices and a few photos.</p></li>
+        <li><span class="s-kopf"><span class="num">2</span><span class="fact-ic"><Icon n="geprueft" /></span></span><h3>We review and publish</h3><p class="muted">Within a few days. If anything is missing, we’ll get in touch.</p></li>
+        <li><span class="s-kopf"><span class="num">3</span><span class="fact-ic"><Icon n="eingang" /></span></span><h3>Enquiries come straight to you</h3><p class="muted">Interested people write to you via your listing. You reply and take bookings as usual.</p></li>
+        <li><span class="s-kopf"><span class="num">4</span><span class="fact-ic"><Icon n="beleg" /></span></span><h3>Commission from the start of the trip</h3><p class="muted">We briefly check whether a booking was made. Once the trip has started, the commission goes on our monthly invoice.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap split muster">
+      {muster && <div class="muster-karte"><Card r={muster} lang="en" /></div>}
+      <div>
+        <p class="eyebrow">What your offer looks like</p>
+        <h2>A calm page for your trip</h2>
+        <ul class="haken">
+          <li>Your real photos, shown large and without other people’s ads next to them</li>
+          <li>Dates, price and guiding language at a glance</li>
+          <li>Enquiries go to you – we only put you in touch</li>
+        </ul>
+        <p><a class="link-arrow" href={beispielLink}>See an example page</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split rev">
+      <figure>
+        <img src="/img/reise/gruppe-feuerzeremonie.jpg" alt="Travel group sitting at a fire ceremony in the temple" width="1600" height="1200" loading="lazy" />
+        <figcaption class="label">Fire ceremony on one of our pilgrimages · real photo</figcaption>
+      </figure>
+      <div>
+      <h2>Who is a good fit?</h2>
+      <ul class="haken">
+        <li>You lead pilgrimages, yoga, meditation, Ayurveda or nature retreats – in Germany or anywhere in the world.</li>
+        <li>Your trips are led in German – or the guiding language is clearly stated.</li>
+        <li>You have fixed dates and clear prices, and you are legally covered as an organiser (e.g. an insolvency protection certificate (Sicherungsschein) for package holidays).</li>
+        <li>No healing promises. We only publish offers that honestly describe what happens.</li>
+      </ul>
+      <p class="muted">The exact rules are in the <a href="/en/partner-terms/">partner terms</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="eintragen">
+    <div class="wrap narrow">
+      <h2>List your offer</h2>
+      <p class="muted">The quickest way: send us your name and a link to your offer. We’ll take a look and get back to you – we can then sort out the details together.</p>
+      <form class="form kurz" data-formular="anbieter" data-endpoint={site.endpoints.anbieter} data-mail={site.betreiber.email} data-subject="New provider (short form) for Retreatwelt" data-ok="Thank you! We’ll look at your offer and get back to you by email within a few days.">
+        <h3>In 1 minute</h3>
+        <input type="hidden" name="kurzform" value="ja – Details noch offen" />
+        <input type="hidden" name="sprache" value="en" />
+        <div class="row">
+          <label>Your name<input name="name" required autocomplete="name" /></label>
+          <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+        </div>
+        <label>Link to your offer<input type="text" inputmode="url" autocomplete="url" name="web" required placeholder="www.your-site.com/retreat" /></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <label class="check"><input type="checkbox" name="datenschutz" required /> <span>I agree that you may contact me about my offer (<a href="/en/privacy/">privacy</a>).</span></label>
+        <button class="btn" type="submit">Suggest my offer</button>
+        <p class="form-status" hidden></p>
+      </form>
+
+      <details class="lang">
+        <summary>Prefer to enter all the details right away? <span class="muted">(about 10 minutes)</span></summary>
+        <p class="muted">You can also send photos and longer texts as a link (e.g. to your website or a folder).</p>
+      <form class="form" data-formular="anbieter" data-endpoint={site.endpoints.anbieter} data-mail={site.betreiber.email} data-subject="New offer for Retreatwelt" data-ok="Thank you! We’ll look at your offer and get back to you within a few days.">
+        <h3>About you</h3>
+        <input type="hidden" name="sprache" value="en" />
+        <div class="row">
+          <label>Name of the provider / company<input name="firma" required /></label>
+          <label>Contact person<input name="name" required autocomplete="name" /></label>
+        </div>
+        <div class="row">
+          <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+          <label>Phone<input type="tel" name="telefon" autocomplete="tel" /></label>
+        </div>
+        <div class="row">
+          <label>Website<input type="text" inputmode="url" autocomplete="url" name="web" placeholder="www.your-site.com" /></label>
+          <label>Legal form / organiser as stated in your imprint<input name="rechtsform" placeholder="e.g. sole trader, limited company" /></label>
+        </div>
+
+        <h3>Your trip</h3>
+        <label>Title of the trip<input name="titel" required /></label>
+        <div class="row">
+          <label>Type<select name="art" required><option value="">Please choose</option>{arten.map((a) => <option value={a}>{wortEn(a)}</option>)}<option value="Sonstiges">Other</option></select></label>
+          <label>Country and region<input name="ziel" required placeholder="e.g. India, Kerala" /></label>
+        </div>
+        <div class="row">
+          <label>Dates<input name="termine" required placeholder="e.g. 12–19 Apr 2027, 4–11 Oct 2027" /></label>
+          <label>Price per person<input name="preis" required placeholder="e.g. €1,450 in a double room, €1,650 in a single room" /></label>
+        </div>
+        <label>Description<textarea name="beschreibung" required placeholder="What will guests experience? What does a typical day look like? What is included?"></textarea></label>
+        <label>Link to photos and further information<input type="text" inputmode="url" name="fotos" placeholder="Link to website, Dropbox, Google Drive …" /></label>
+        <label class="check"><input type="checkbox" name="sicherung" /> <span>For package holidays, I have insolvency protection (Sicherungsschein).</span></label>
+        <label class="check"><input type="checkbox" name="rechte" required /> <span>I hold the rights to the texts and photos I submit.</span></label>
+        <label class="check"><input type="checkbox" name="bedingungen" required /> <span>I accept the <a href="/en/partner-terms/">partner terms</a> with {site.provision} % commission on bookings that come about through {site.name}, and the <a href="/en/privacy/">privacy notice</a>.</span></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <button class="btn" type="submit">List my offer</button>
+        <p class="form-status" hidden></p>
+      </form>
+      </details>
+    </div>
+  </section>
+  <FormScript />
+</Base>
+
+<style>
+  .lead { font-size: 1.15rem; }
+  .hero-b2b { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hero-b2b h1 { font-weight: 500; font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.4rem); }
+  .b2b-fig { margin: 0; }
+  .b2b-fig img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--r-lg); box-shadow: var(--shadow-2); }
+  @media (max-width: 860px) { .hero-b2b { grid-template-columns: 1fr; } }
+  .steps4 { list-style: none; padding: 0; margin: 24px 0 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .steps4 li { border-top: 1px solid var(--line); padding-top: 20px; }
+  .s-kopf { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .s-kopf .fact-ic { margin: 0; }
+  .steps4 .num { display: block; font: 400 3rem/1 var(--serif); color: var(--gold); margin-bottom: 12px; }
+  .steps4 h3 { font-size: 1.2rem; margin-bottom: .3em; }
+  .steps4 .num { margin-bottom: 0; }
+  .muster-karte { max-width: 440px; justify-self: center; width: 100%; transform: rotate(-1.5deg); }
+  .muster-karte :global(.card) { box-shadow: var(--shadow-2); }
+  ul.haken { list-style: none; padding: 0; }
+  ul.haken li { position: relative; padding-left: 30px; margin-bottom: .6em; }
+  ul.haken li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+  @media (max-width: 860px) { .muster-karte { transform: none; } }
+  @media (max-width: 860px) { .steps4 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .steps4 { grid-template-columns: 1fr; } }
+  .form { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: clamp(22px, 4vw, 40px); }
+  .facts > div + div { border-left: 1px solid var(--line); }
+  @media (max-width: 700px) { .facts > div + div { border-left: 0; border-top: 1px solid var(--line); padding-top: 20px; } }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
+  .big { font: 400 clamp(3rem, 2rem + 3vw, 4.5rem)/1.1 var(--serif); color: var(--gold-ink); margin: 0 0 6px; }
+  .center { text-align: center; margin-top: 24px; }
+  @media (max-width: 700px) { .facts { grid-template-columns: 1fr; } }
+  .form h3 { margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 1.3rem; }
+  .kurz { margin-bottom: 20px; }
+  .lang > summary { cursor: pointer; font-weight: 600; color: var(--teal-dark); min-height: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 0; list-style: none; }
+  .lang > summary::-webkit-details-marker { display: none; }
+  .lang > summary::after { content: '▾'; transition: transform .2s; }
+  .lang[open] > summary::after { transform: rotate(180deg); }
+  .lang > summary .muted { font-weight: 400; }
+  .form h3:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+</style>
