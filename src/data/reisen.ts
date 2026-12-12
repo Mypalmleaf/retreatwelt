@@ -471,6 +471,180 @@ alleReisen.push({
   hinweis: 'Preise pro Person ohne internationalen Flug; Einzelzimmer 350 € Aufpreis.',
 });
 
+// Partnerinserate Lucy Ratzel Qigong (Berlin) – Freigabe per Mail an hallo@ am 12.12.2026 11:16 („Sehr gerne kannst Du alle meine Reisen
+// aufnehmen und den Frühbucherrabatt übernehmen“), mit Antworten: 5–14 Teilnehmende, Insolvenzabsicherung R+V, kein halbes DZ, Frühbucher auch
+// über Retreatwelt. Angaben von lucyratzel.com (Stand 12.12.2026). DZ-Preis p. P. = Paketpreis für 2 Personen / 2, auf volle Euro aufgerundet.
+// Fotos schickt Costas Zissis per Google Drive – bis dahin nurVorschau.
+const lucyAnbieter: Anbieter = { name: 'Lucy Ratzel Qigong', ueber: 'Lucy Ratzel praktiziert seit über 25 Jahren Qigong und unterrichtet Qigong und Chan Mi Gong seit 2011 hauptberuflich. Seit 2018 leitet sie mit dem Landschaftsfotografen Costas Zissis Seminarreisen in Griechenland – bisher über 30.', eigenesAngebot: false, web: 'lucyratzel.com' };
+const lucyLeitung: Leitung[] = [{ name: 'Lucy Ratzel', rolle: 'Qigong-Lehrerin, leitet das Retreat', bio: 'Lucy ist zertifizierte Kursleiterin für Qigong und Chan Mi Gong nach den Kriterien des Dachverbands DDQT. Sie praktiziert seit mehr als 25 Jahren Qigong, unterrichtet seit 2011 hauptberuflich und gibt zu den Übungen auch das Hintergrundwissen der chinesischen Tradition weiter.', sprachen: ['Deutsch'] }];
+const lucyBedingungen = [
+  'Mindestens 5, höchstens 14 Teilnehmende (meist 10–12)',
+  'Anzahlung 25 % mit der Buchungsbestätigung und dem Sicherungsschein (Insolvenzabsicherung über die R+V Versicherung), fällig innerhalb von 7 Tagen; der Rest spätestens 30 Tage vor Reiseantritt – gezahlt wird direkt an die Veranstalterin',
+  'Rücktritt: bis 30 Tage vorher 25 %, 29.–19. Tag 30 %, 19.–15. Tag 65 %, ab dem 14. Tag 80 %, ab 30 Stunden vorher und bei Nichtantritt 100 % des Reisepreises',
+  'Das Doppelzimmer gibt es für zwei Personen, die zusammen reisen (Paare oder Freund*innen) – ein halbes Doppelzimmer wird nicht vermittelt',
+];
+const lucyFruehbucher = 'Frühbucherpreis bis 31. Januar 2027 (auch bei Anfrage über Retreatwelt), ebenso für Wiederkommer*innen und Mitglieder ihres Online-Studios';
+
+alleReisen.push({
+  slug: 'qigong-retreat-kreta-sougia',
+  titel: 'Qigong & Meditation an Kraftorten Südkretas',
+  kurz: 'Elf Tage Qigong, geführte Meditation und Natur in Sougia an der Südküste Kretas – mit Übungsplätzen am Meer, unter Olivenbäumen, an Thermalbecken und an der antiken Stätte Lissos.',
+  arten: ['Meditation & Stille'],
+  ziel: 'Griechenland',
+  region: 'Südkreta',
+  dauerTage: 11,
+  gruppeMax: 14,
+  sprachen: ['Deutsch'],
+  bilder: [],
+  beschreibung: [
+    'Du wohnst und übst direkt am Meer in Sougia, einem kleinen Ort an der Südküste Kretas mit langem Strand, Schluchten und Wanderwegen. Lucy unterrichtet die Taiji-Qigong-Form Shibashi (Set 2), die geführte Ren-Bu-Meditation aus dem Chan Mi Gong, Klopfübungen, Akupressur und kleine Massagen und erklärt dazu die daoistische Sichtweise und Grundlagen der chinesischen Medizin.',
+    'Geübt wird meist draußen, im Schatten alter Olivenbäume und Pinien. An zwei Tagen geht es zu natürlichen Thermalbecken und zur antiken Stätte Lissos; Costas Zissis, Landschaftsfotograf und Ortskenner, begleitet die Gruppe auf den Fahrten und Bootsfahrten. Zwei freie Tage bleiben für eigene Wanderungen oder Strandzeit.',
+  ],
+  verlauf: [
+    { tag: 'Tag 1 · Sa', titel: 'Ankommen', text: 'Anreise, Transfer ab Flughafen Chania (ca. 1:50 Std.).' },
+    { tag: 'Tag 2–10', titel: 'Qigong am Meer und an Kraftorten', text: 'Meist Morgen-Qigong um 8 Uhr, Qigong am Vormittag oder ganztags, geführte Meditation am Nachmittag; zwei Ganztage mit Fahrten zu Thermalbecken und nach Lissos. Dienstag und Freitag sind frei.' },
+    { tag: 'Tag 10 · Mo', titel: 'Abschluss', text: 'Morgen-Qigong, Qigong und Abschlusskreis.' },
+    { tag: 'Tag 11 · Di', titel: 'Abreise', text: 'Transfer zum Flughafen Chania.' },
+  ],
+  inklusive: [
+    '10 Übernachtungen im Apartment (Gästehaus an der Strandpromenade, mit Meerblick)',
+    '7 Qigong-Tagesseminare, davon 2 Tage mit Sightseeing und Bootsfahrten',
+    'Transfer ab/bis Flughafen Chania',
+    'Alle Seminarfahrten',
+    'Seminarleitung für Tipps und Fragen an allen 11 Tagen vor Ort',
+    'WLAN, auf Wunsch Teilnahmebescheinigung',
+    '1 Monat Mitgliedschaft im Online-Studio (falls du noch kein Mitglied bist)',
+  ],
+  exklusive: ['Flug', 'Verpflegung', 'Transfer ab Heraklion (Aufpreis 290 €)', 'Upgrade Apartment Kategorie 2 (170 €) oder Hotel (Aufpreis auf Anfrage)'],
+  termine: [{ von: '2027-05-29', bis: '2027-06-08', preisDZ: 1450, preisEZ: 1889 }],
+  bedingungen: lucyBedingungen,
+  unterkunft: 'Einfaches Apartment mit Wasserkocher und Kühlschrank an der Strandpromenade, mit Meerblick; Upgrade möglich',
+  essen: 'Keine Verpflegung inklusive – Tavernen direkt am Meer',
+  leitung: lucyLeitung,
+  anbieter: lucyAnbieter,
+  hinweis: `Preise pro Person: Einzelzimmer 1.889 €, zwei Personen im Doppelzimmer zusammen 2.899 €. ${lucyFruehbucher}: Einzelzimmer 1.699 €, Doppelzimmer zusammen 2.649 €.`,
+  nurVorschau: true,
+});
+
+alleReisen.push({
+  slug: 'qigong-retreat-korfu-arillas',
+  titel: 'Qigong am Meer auf Korfu',
+  kurz: 'Eine Woche Qigong und geführte Meditation in Arillas im Nordwesten Korfus – morgens am Strand und unter Olivenbäumen, nachmittags Zeit für Meer und Pool. Im Juni/Juli auch als 10-Tage-Retreat.',
+  arten: ['Meditation & Stille'],
+  ziel: 'Griechenland',
+  region: 'Korfu',
+  dauerTage: 8,
+  gruppeMax: 14,
+  sprachen: ['Deutsch'],
+  bilder: [],
+  beschreibung: [
+    'Arillas ist ein ruhiger Ort an der grünen Nordwestküste Korfus, abseits großer Hotels, mit langem Sandstrand und schönen Sonnenuntergängen. Ihr übt im Schatten alter Olivenbäume und direkt am Strand; die Nachmittage sind meist frei für Strand und Pool, dazu kommen freie Tage für Ausflüge.',
+    'Im Juni/Juli unterrichtet Lucy die Taiji-Qigong-Form Shibashi (Set 2), beim 10-Tage-Termin zusätzlich eine Einführung ins Shin Tai. Im August/September steht das Qigong der Fünf Elemente im Mittelpunkt. Immer dabei: die geführte Ren-Bu-Meditation, Klopfübungen, Akupressur und Hintergrundwissen zur chinesischen Tradition.',
+  ],
+  verlauf: [
+    { tag: 'Tag 1', titel: 'Ankommen', text: 'Anreise, Transfer ab Flughafen Korfu (ca. 1 Std.), gemeinsames Abendessen.' },
+    { tag: 'Tag 2–7', titel: 'Qigong am Meer', text: 'Meist Morgen-Qigong um 8 Uhr, Qigong von 10:30 bis 13 Uhr, an einigen Tagen geführte Meditation am Nachmittag; zwei freie Tage. Abends gemeinsames Essen.' },
+    { tag: 'Tag 8', titel: 'Abreise', text: 'Transfer zum Flughafen Korfu (beim 10-Tage-Termin an Tag 10).' },
+  ],
+  inklusive: [
+    '7 Übernachtungen mit Frühstück im Einzelzimmer mit Balkon (10-Tage-Termin: 9)',
+    '4 Qigong-Tagesseminare (im Juni/Juli: 6)',
+    'Transfer ab/bis Flughafen Korfu',
+    'Seminarleitung für Tipps und Fragen an allen Tagen vor Ort',
+    'WLAN, Klimaanlage, auf Wunsch Teilnahmebescheinigung',
+    '1 Monat Mitgliedschaft im Online-Studio (falls du noch kein Mitglied bist)',
+  ],
+  exklusive: ['Flug', 'Mittag- und Abendessen'],
+  termine: [
+    { von: '2027-06-29', bis: '2027-07-06', preisDZ: 1230, preisEZ: 1559 },
+    { von: '2027-06-29', bis: '2027-07-08', preisDZ: 1675, preisEZ: 1999 },
+    { von: '2027-08-26', bis: '2027-09-02', preisDZ: 1230, preisEZ: 1559 },
+  ],
+  bedingungen: lucyBedingungen,
+  unterkunft: 'Hotel nah am Strand mit großem Pool; alle Zimmer mit Balkon oder Terrasse und Klimaanlage',
+  essen: 'Frühstück inklusive, Restaurants und Cafés zu Fuß erreichbar',
+  leitung: lucyLeitung,
+  anbieter: lucyAnbieter,
+  hinweis: `Preise pro Person: 8 Tage Einzelzimmer 1.559 €, zwei Personen im Doppelzimmer zusammen 2.459 €; 10 Tage 1.999 € bzw. 3.349 €. ${lucyFruehbucher}: 8 Tage 1.359 € bzw. 2.129 €, 10 Tage 1.799 € bzw. 2.699 €. Der Termin ab 26. August lässt sich mit Zagori zu 15 Tagen verbinden (Einzelzimmer 2.759 €, Frühbucher 2.489 €).`,
+  nurVorschau: true,
+});
+
+alleReisen.push({
+  slug: 'qigong-und-tanz-zagori',
+  titel: 'Qigong & griechischer Tanz im Nationalpark Zagori',
+  kurz: 'Eine Woche Qigong an Kraftorten im UNESCO-Welterbe Zagori: Felsplateaus, Vikos-Schlucht und Flussufer – mit Tanzworkshop und traditionellem Tanzfest im Bergdorf Mikro Papingo.',
+  arten: ['Meditation & Stille'],
+  ziel: 'Griechenland',
+  region: 'Zagori (Epirus)',
+  dauerTage: 8,
+  gruppeMax: 14,
+  sprachen: ['Deutsch'],
+  bilder: [],
+  beschreibung: [
+    'Ihr wohnt in Aristi, einem denkmalgeschützten Bergdorf mit Blick auf die Felsplateaus der Vikos-Schlucht und die Papingo Towers. Geübt wird mit Blick auf die Berge, am Fluss im Schatten alter Platanen, in Schluchten und an alten Kraftorten; an einem Tag mit gemeinsamem Sightseeing.',
+    'Im Mittelpunkt steht das Qigong der Fünf Elemente, dazu die geführte Ren-Bu-Meditation, Klopfübungen, Akupressur und Hintergrundwissen. Ein Tag gehört dem griechischen Tanz: Workshop mit Evita Theochari, abends traditionelles Tanzfest mit Live-Musik in Mikro Papingo auf 1.300 m. Freie Zeit bleibt zum Baden im Fluss, Wandern oder für die Tavernen im Dorf.',
+  ],
+  verlauf: [
+    { tag: 'Tag 1 · Do', titel: 'Ankommen in Zagori', text: 'Transfer ab Flughafen Korfu mit Fähre nach Igoumenitsa, gemeinsames Abendessen.' },
+    { tag: 'Tag 2–6', titel: 'Qigong an Kraftorten', text: 'Morgen-Qigong, Qigong und geführte Meditation, ein Tag mit Sightseeing; Sonntag und Dienstag frei.' },
+    { tag: 'Tag 7 · Mi', titel: 'Tanz', text: 'Qigong, Tanzworkshop und abends Tanzfest im Bergdorf.' },
+    { tag: 'Tag 8 · Do', titel: 'Abreise', text: 'Transfer zum Flughafen.' },
+  ],
+  inklusive: [
+    '7 Übernachtungen mit Frühstück im familiengeführten Hotel in Aristi',
+    '4 Qigong-Tagesseminare mit Sightseeing',
+    'Tanzworkshop „Griechische Tänze und Musik“ und traditionelles Tanzfest in Mikro Papingo',
+    'Transfer ab/bis Flughafen Korfu inkl. Fähre (Ioannina ebenfalls möglich)',
+    'Alle Seminarfahrten, Seminarleitung an allen 8 Tagen vor Ort',
+    'WLAN, Klimaanlage, auf Wunsch Teilnahmebescheinigung',
+    '1 Monat Mitgliedschaft im Online-Studio (falls du noch kein Mitglied bist)',
+  ],
+  exklusive: ['Flug', 'Mittag- und Abendessen', 'Ausflüge und Wanderungen an freien Tagen'],
+  termine: [{ von: '2027-09-02', bis: '2027-09-09', preisDZ: 1235, preisEZ: 1399 }],
+  bedingungen: lucyBedingungen,
+  unterkunft: 'Traditionsreiches, modernisiertes Familienhotel in Aristi (evtl. Zimmer im Nachbarhotel), Frühstück gemeinsam auf der Gartenterrasse',
+  essen: 'Frühstück inklusive, abends gemeinsames Essen im Dorf',
+  leitung: lucyLeitung,
+  anbieter: lucyAnbieter,
+  hinweis: `Preise pro Person: Einzelzimmer 1.399 €, zwei Personen im Doppelzimmer zusammen 2.469 €. ${lucyFruehbucher}: 1.289 € bzw. 2.249 €. Mit Korfu (26.08.–02.09.) als 15-Tage-Reise kombinierbar. Mit eigenem Mietwagen sinkt die Seminargebühr.`,
+  nurVorschau: true,
+});
+
+alleReisen.push({
+  slug: 'qigong-wochenende-lindwedel-hannover',
+  titel: 'Qigong-Wochenende bei Hannover: Shi Ba Shi und das Holz-Element',
+  kurz: 'Ein Frühlings-Wochenende mit Qigong und geführter Meditation im Seminarzentrum Schöne Aussicht in Lindwedel, mitten in der Natur nördlich von Hannover – auch für Anfänger*innen.',
+  arten: ['Meditation & Stille'],
+  ziel: 'Deutschland',
+  region: 'Lindwedel bei Hannover',
+  dauerTage: 3,
+  sprachen: ['Deutsch'],
+  bilder: [],
+  beschreibung: [
+    'An diesem Wochenende geht es um die Qigong-Übungsreihe Shi Ba Shi und um das Holz-Element, das in der chinesischen Tradition zum Frühling gehört. Lucy erklärt die Hintergründe, zeigt Übungen, die in Schwung bringen, Akupunkturpunkte zur Selbstanwendung und gibt Ernährungstipps für die Jahreszeit. Abends gibt es jeweils eine geführte Meditation.',
+    'Das Seminarzentrum Schöne Aussicht liegt mitten in der Natur, 36 km vom Hauptbahnhof Hannover, gut mit Auto, Zug und S-Bahn erreichbar – mit Garten, Schwimmteichen, Terrassen und Sauna.',
+  ],
+  verlauf: [
+    { tag: 'Freitag', titel: 'Ankommen', text: '17–19 Uhr Seminar, Abendessen, 20:30 Uhr geführte Meditation.' },
+    { tag: 'Samstag', titel: 'Seminartag', text: '10–13 und 14–17 Uhr Seminar, Abendessen, 20:30 Uhr geführte Meditation. Für Samstagmittag bringt jede*r eine Kleinigkeit mit.' },
+    { tag: 'Sonntag', titel: 'Abschluss', text: '10–13 Uhr Seminar.' },
+  ],
+  inklusive: ['Seminar Freitag bis Sonntag (210 €; nur Samstag 110 €)'],
+  exklusive: ['Übernachtung mit Halbpension im Seminarzentrum, pro Person und Nacht: Einzelzimmer 97 €, Doppelzimmer 77 €, Studio 107 €', 'Sauna (10 €)', 'Anreise'],
+  termine: [{ von: '2027-04-09', bis: '2027-04-11', preisDZ: 364, preisEZ: 404 }],
+  bedingungen: [
+    'Storno des Seminars: bis 14 Tage vorher kostenfrei, 13–7 Tage vorher 50 %, weniger als 7 Tage vorher keine Erstattung; Umbuchung auf einen späteren Termin möglich',
+    'Gezahlt wird direkt an die Veranstalterin bzw. das Seminarhaus',
+  ],
+  unterkunft: 'Seminarzentrum Schöne Aussicht, Lindwedel: Einzel-, Doppelzimmer oder Studio, Halbpension mit Küchennutzung',
+  essen: 'Halbpension (Abendessen Fr/Sa, Frühstück Sa/So)',
+  anforderung: 'Auch für Anfänger*innen',
+  leitung: lucyLeitung,
+  anbieter: lucyAnbieter,
+  hinweis: 'Gesamtpreis pro Person = Seminar 210 € plus zwei Nächte mit Halbpension (Doppelzimmer 154 €, Einzelzimmer 194 €). Frühbucherpreis für das Seminar bis 31. Januar 2027: 180 € (nur Samstag 95 €).',
+  nurVorschau: true,
+});
+
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
 alleReisen.push({
   slug: 'testreise-stille-allgaeu',
