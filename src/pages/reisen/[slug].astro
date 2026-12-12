@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import FormScript from '../../components/FormScript.astro';
 import Card from '../../components/Card.astro';
-import { reisen, type Reise, euro, datum, preisAb, imZimmer, zeitraum, wochentag } from '../../data/reisen';
+import { reisen, type Reise, euro, datum, preisAb, imZimmer, zeitraum, wochentag, uebersetzungText } from '../../data/reisen';
+import Flaggen from '../../components/Flaggen.astro';
 import { site } from '../../data/site';
 import { TAG } from '../../i18n';
 import { reiseFaq } from '../../data/faq';
@@ -54,7 +55,7 @@ const passt = passtZuDir(r);
       <div><span class="fl">Termin</span><strong>{zeitraum(t0)}</strong></div>
       <div><span class="fl">Dauer</span><strong>{r.dauerTage} Tage</strong></div>
       {r.gruppeMax && <div><span class="fl">Gruppe</span><strong>max. {r.gruppeMax} Personen</strong></div>}
-      <div><span class="fl">Sprache</span><strong>{r.sprachen.join(' & ')}</strong></div>
+      <div><span class="fl">Sprache</span><strong><Flaggen sprachen={r.sprachen} />{r.sprachen.join(' & ')}</strong>{r.uebersetzung && <span class="small muted ueb">{uebersetzungText(r)}</span>}</div>
       <div><span class="fl">Preis</span><strong class="nowrap">ab {euro(preisAb(r))} p. P.</strong></div>
       <a class="btn" href="#buchen">{buchbar ? 'Termin wählen' : 'Unverbindlich anfragen'}</a>
     </div>
@@ -116,7 +117,7 @@ const passt = passtZuDir(r);
         {r.termine.map((t) => (
           <div class="date-row">
             <strong>{wochentag(t.von)} – {wochentag(t.bis)}</strong>
-            <span>{r.eigenesZimmer ? 'Eigenes Zimmer' : 'Doppelzimmer'} {euro(t.preisDZ)} p. P.{t.preisEZ && ` · Einzelzimmer ${euro(t.preisEZ)}`}</span>
+            <span>{r.ohneUnterkunft ? `${euro(t.preisDZ)} p. P. (ohne Unterkunft)` : `${r.eigenesZimmer ? 'Eigenes Zimmer' : 'Doppelzimmer'} ${euro(t.preisDZ)} p. P.`}{t.preisEZ && ` · Einzelzimmer ${euro(t.preisEZ)}`}</span>
             {t.ohneVorkasse && <span class="vk">Keine Vorauszahlung – du zahlst erst nach der Reise</span>}
           </div>
         ))}
@@ -140,7 +141,7 @@ const passt = passtZuDir(r);
               {(() => { const m = l.bio.match(/^(.+?[.!?])\s+(.+)$/s); return m
                 ? <><p>{m[1]}</p><details class="weiter"><summary>Mehr über {l.name.split(' ')[0]}</summary><p>{m[2]}</p></details></>
                 : <p>{l.bio}</p>; })()}
-              <p class="small muted">Sprachen: {l.sprachen.join(', ')}</p>
+              <p class="small muted"><Flaggen sprachen={l.sprachen} />Sprachen: {l.sprachen.join(', ')}</p>
             </div>
           </div>
         ))}
@@ -214,7 +215,7 @@ const passt = passtZuDir(r);
             <label>E-Mail<input type="email" name="email" required autocomplete="email" /></label>
             <label>Deine Fragen oder Wünsche <span class="hint">(optional)</span><textarea name="nachricht" placeholder="Was möchtest du wissen?"></textarea></label>
             <details class="mehr"><summary>Weitere Angaben (optional)</summary>
-              {!r.eigenesZimmer && <label>Zimmer<select name="zimmer"><option>Doppelzimmer</option><option>Einzelzimmer</option><option>Noch offen</option></select></label>}
+              {!r.eigenesZimmer && !r.ohneUnterkunft && <label>Zimmer<select name="zimmer"><option>Doppelzimmer</option><option>Einzelzimmer</option><option>Noch offen</option></select></label>}
               <label>Telefon<input type="tel" name="telefon" autocomplete="tel" /></label>
             </details>
             <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>

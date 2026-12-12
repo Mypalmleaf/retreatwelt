@@ -1,5 +1,6 @@
 ---
-import { type Reise, preisAb, euro, monate, zeitraum, klein } from '../data/reisen';
+import { type Reise, preisAb, euro, monate, zeitraum, klein, zimmerKurz, uebersetzungText } from '../data/reisen';
+import Flaggen from './Flaggen.astro';
 interface Props { r: Reise }
 const { r } = Astro.props;
 const naechster = r.termine[0];
@@ -17,11 +18,11 @@ const ohneVorkasse = r.buchung?.modus === 'buchen_ohne_vorkasse';
     <p class="card-date">{zeitraum(naechster)}{r.termine.length > 1 && ' · weitere Termine'}</p>
     <h3>{r.titel}</h3>
     <p class="card-facts">{r.dauerTage} Tage · {r.region}, {r.ziel}{r.gruppeMax && ` · max. ${r.gruppeMax} Personen`}</p>
-    <p class="card-lang">Begleitung auf {r.sprachen.join(' und ')}</p>
+    <p class="card-lang"><Flaggen sprachen={r.sprachen} />Begleitung auf {r.sprachen.join(' und ')}{r.uebersetzung && <span class="card-ueb"> · {uebersetzungText(r)}</span>}</p>
     <p class="card-by">{r.anbieter.eigenesAngebot ? `Eigenes Angebot · ${r.anbieter.name}` : `Veranstalter: ${r.anbieter.name}`}</p>
   </div>
   <div class="card-foot">
-    <p class="card-price">ab {euro(preisAb(r))} <small>p. P. {r.eigenesZimmer ? 'eigenes Zimmer' : 'im DZ'}, Gesamtpreis</small></p>
+    <p class="card-price">ab {euro(preisAb(r))} <small>p. P. {zimmerKurz(r)}, Gesamtpreis</small></p>
     <span class="link-arrow" aria-hidden="true">Ansehen</span>
   </div>
 </a>
@@ -38,6 +39,7 @@ const ohneVorkasse = r.buchung?.modus === 'buchen_ohne_vorkasse';
   .card-facts { color: var(--ink-2); font-size: 1rem; }
   .badge { left: auto; right: 12px; background: var(--teal); color: #fff; }
   .card-lang { color: var(--teal); font-weight: 600; font-size: .95rem; }
+  .card-ueb { color: var(--ink-2); font-weight: 400; }
   .card-by { color: var(--ink-2); font-size: var(--fs-small); }
   .card-foot { margin-top: auto; padding: 16px 22px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 6px; }
   .card-price { margin: 0; font: 600 1.35rem var(--serif); }

@@ -1,6 +1,6 @@
 // Häufige Fragen auf den Reiseseiten. Die Antworten entstehen nur aus den Reisedaten in reisen.ts
 // (Preis, Termine, Sprache, Gruppe, Leistungen, Hinweise) – keine zusätzlichen Versprechen.
-import { type Reise, euro, datum } from './reisen';
+import { type Reise, euro, datum, uebersetzungText } from './reisen';
 import { site, veranstalterFuer } from './site';
 import type { Frage } from '../lib/seo';
 
@@ -17,7 +17,7 @@ export function reiseFaq(r: Reise): Frage[] {
   f.push({
     frage: `Was kostet die Reise „${r.titel}“?`,
     antwort: ezGleich
-      ? `${ab}${euro(Math.min(...r.termine.map((t) => t.preisDZ)))} pro Person${jeTermin}, ${r.eigenesZimmer ? 'jede Person hat ein eigenes Zimmer' : 'im Einzel- und im Doppelzimmer gleich'}. Nicht im Preis enthalten: ${liste(r.exklusive)}.`
+      ? `${ab}${euro(Math.min(...r.termine.map((t) => t.preisDZ)))} pro Person${jeTermin}, ${r.ohneUnterkunft ? 'ohne Unterkunft' : r.eigenesZimmer ? 'jede Person hat ein eigenes Zimmer' : r.termine.some((x) => x.preisEZ) ? 'im Einzel- und im Doppelzimmer gleich' : 'im Doppelzimmer'}. Nicht im Preis enthalten: ${liste(r.exklusive)}.`
       : `${ab}${euro(Math.min(...r.termine.map((t) => t.preisDZ)))} pro Person im Doppelzimmer, ${ab}${euro(Math.min(...r.termine.filter((t) => t.preisEZ).map((t) => t.preisEZ!)))} im Einzelzimmer${jeTermin}. Nicht im Preis enthalten: ${liste(r.exklusive)}.`,
   });
   f.push({
@@ -26,7 +26,7 @@ export function reiseFaq(r: Reise): Frage[] {
   });
   f.push({
     frage: 'In welcher Sprache wird die Reise begleitet?',
-    antwort: `${liste(r.sprachen)}.`,
+    antwort: `${liste(r.sprachen)}${r.sprachen.length > 1 ? ` (Hauptsprache ${r.sprachen[0]})` : ''}.${r.uebersetzung ? ` ${uebersetzungText(r)}.` : ''}`,
   });
   if (r.gruppeMax) f.push({ frage: 'Wie groß ist die Gruppe?', antwort: `Höchstens ${r.gruppeMax} Personen.` });
   f.push({

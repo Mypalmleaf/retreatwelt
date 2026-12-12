@@ -1,12 +1,12 @@
 // „Auf einen Blick“ und „Passt die Reise zu dir?“ – alles aus den Reisedaten abgeleitet, nichts erfunden.
-import { type Reise, euro, preisAb, imZimmer } from '../data/reisen';
+import { type Reise, euro, preisAb, imZimmer, uebersetzungText } from '../data/reisen';
 
 export function aufEinenBlick(r: Reise) {
   const ez = r.termine.filter((t) => t.preisEZ).map((t) => t.preisEZ!);
   const zeilen: [string, string][] = [
     ['Dauer', `${r.dauerTage} Tage, ${r.dauerTage - 1} Nächte`],
     ['Preis', `ab ${euro(preisAb(r))} p. P. ${imZimmer(r)}${ez.length ? `, Einzelzimmer ab ${euro(Math.min(...ez))}` : ''} – Gesamtpreis inkl. aller Steuern, ohne Flug`],
-    ['Begleitung', r.sprachen.join(' und ')],
+    ['Begleitung', r.sprachen.join(' und ') + (r.uebersetzung ? ` (${uebersetzungText(r)})` : '')],
   ];
   if (r.gruppeMax) zeilen.push(['Gruppe', `höchstens ${r.gruppeMax} Personen`]);
   if (r.essen) zeilen.push(['Essen', r.essen]);
@@ -29,7 +29,7 @@ export function passtZuDir(r: Reise) {
   if (r.ziel === 'Indien' && /Flughafentransfer/.test(inkl))
     ja.push(`Zum ersten Mal in Indien? Du wirst am Flughafen abgeholt und wieder hingebracht${/Begleitung|Reisebegleitung/.test(inkl) ? ', und eine Begleitung ist die ganze Zeit dabei' : ''}.`);
   // Nur zusagen, wenn Deutsch die Hauptsprache ist (z. B. Mallorca: Klassen auf Englisch, Erklärungen auf Deutsch).
-  ja.push(r.sprachen[0] === 'Deutsch' ? 'Dir ist Begleitung auf Deutsch wichtig? Diese Reise wird auf Deutsch begleitet.' : `Die Begleitung ist auf ${r.sprachen.join(' und ')}${r.sprachen.includes('Deutsch') ? ' – frag gern nach, was genau auf Deutsch läuft' : ''}.`);
+  ja.push(r.sprachen[0] === 'Deutsch' ? 'Dir ist Begleitung auf Deutsch wichtig? Diese Reise wird auf Deutsch begleitet.' : `Die Begleitung ist auf ${r.sprachen.join(' und ')}${r.sprachen.includes('Deutsch') ? ' – frag gern nach, was genau auf Deutsch läuft' : r.uebersetzung ? ` – ${uebersetzungText(r)}` : ''}.`);
   if (r.gruppeMax && r.gruppeMax <= 12) ja.push(`Du magst kleine Gruppen? Höchstens ${r.gruppeMax} Personen reisen mit.`);
   return { ja: [...ja, ...(r.passt ?? [])], nein: r.nichtFuer ?? [] };
 }

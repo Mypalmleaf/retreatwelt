@@ -31,6 +31,8 @@ export type Reise = {
   buchung?: Buchung; // fehlt = Anfrage
   nurVorschau?: boolean; // nur in Test-Builds (PUBLIC_BUCHUNG=1) sichtbar
   eigenesZimmer?: boolean; // jede Person hat ein eigenes Zimmer – Preis gilt nicht „im Doppelzimmer“ (Ferragudo, Sandra 11.12.)
+  ohneUnterkunft?: boolean; // Preis ohne Unterkunft (z. B. Training, Unterkunft organisiert jede Person selbst) – kein „im Doppelzimmer“
+  uebersetzung?: string; // Sprache, in die auf Wunsch übersetzt wird (z. B. 'Deutsch' bei englischen Retreats) – Hauptsprache bleibt sprachen[0]
   // „Auf einen Blick“ und „Passt die Reise zu dir?“ – nur belegte Fakten aus Inserat/Anbieter.
   essen?: string;
   unterkunft?: string;
@@ -641,6 +643,145 @@ alleReisen.push({
   hinweis: 'Gesamtpreis pro Person = Seminar 210 € plus zwei Nächte mit Halbpension (Doppelzimmer 154 €, Einzelzimmer 194 €). Frühbucherpreis für das Seminar bis 31. Januar 2027: 180 € (nur Samstag 95 €).',
 });
 
+// Partnerinserate Annette Assmy (Mystery School of the Soul, Berlin) – Zusage im Gespräch mit Stephan am 12.12.2026, Stephan: „direkt listen“.
+// Angaben von mysteryschoolofthesoul.com (/golden, /shamanictraining, /stellalunar; Stand 12.12.2026). Fotos von ihrer Website.
+// Hauptsprache der Retreats Englisch, Übersetzung ins Deutsche möglich (Annette laut Stephan 12.12.).
+const annetteAnbieter: Anbieter = { name: 'Mystery School of the Soul (Annette Assmy)', ueber: 'Hinter der Mystery School of the Soul steht Annette Assmy aus Berlin. Sie verbindet Traumarbeit, Ritualtheater, Mystik und schamanische Praxis und bietet Trainings, Retreats und Reisen an – unter anderem nach Ägypten, Irland, Griechenland und Glastonbury (Avalon).', eigenesAngebot: false, web: 'mysteryschoolofthesoul.com' };
+const annetteBio = 'Annette verbindet Storytelling, Traumarbeit, Ritualtheater, Mystik und schamanische Praxis. Seit mehr als 15 Jahren lernt sie in andinen und Maya-Traditionen, hat bei Alberto Villoldo gelernt, die Traumarbeit bei Robert Moss vertieft und die westliche Mystik an der Academy of Oracle Arts kennengelernt. Ursprünglich kommt sie aus Film und Improvisationstheater.';
+const annetteStorno = 'Die Stornobedingungen erfährst du direkt von Annette, bevor du dich verbindlich anmeldest';
+
+alleReisen.push({
+  slug: 'ritualtheater-retreat-assuan-aegypten',
+  titel: 'The Golden One: Ritualtheater-Retreat in Assuan, Ägypten',
+  kurz: 'Sechs Tage Ritualtheater am Nil: Traumarbeit, Lotus-Rituale, Bewegung, Stimme und der Mythos der Isis – mit Besuch des Philae-Tempels und einer gemeinsamen Ritual-Fotoserie. Geleitet von Annette Assmy und Mariam Khadiga.',
+  arten: ['Natur & Schamanismus'],
+  ziel: 'Ägypten',
+  region: 'Assuan',
+  dauerTage: 6,
+  gruppeMax: 15,
+  sprachen: ['Englisch'],
+  uebersetzung: 'Deutsch',
+  bilder: ['partner/annette-golden-assuan', 'partner/annette-golden-isis-tor', 'partner/annette-golden-lotus', 'partner/annette-golden-raum'],
+  beschreibung: [
+    'Sechs Tage lang tauchst du in Assuan, wo der Nil auf die Wüste trifft, in die Mythenwelt des alten Ägypten (Kemet) ein. Im Mittelpunkt steht Isis (Auset) – große Mutter, Herrin der Magie und Hüterin der Geheimnisse – und das Gold als Bild für das innere Licht.',
+    'Der Weg dorthin ist Ritualtheater: Mit Körper, Stimme, Bewegung, Masken und Klang gibst du Bildern und Geschichten Gestalt. Schauspielen oder tanzen musst du dafür nicht können. Jeden Morgen teilt ihr eure Träume und deutet sie gemeinsam; sie bestimmen, welche Geschichte entsteht.',
+    'Ihr schwimmt bei Sonnenaufgang zum Isis-Tor, besucht den Philae-Tempel und einen Lotusgarten und arbeitet mit dem kemetischen Lebensbaum. Zum Abschluss entsteht eine Serie ritueller Fotografien, die ihr gemeinsam gestaltet.',
+  ],
+  verlauf: [
+    { tag: 'Tag 1 · 30.03.', titel: 'Ankommen in Assuan', text: 'Abholung am Flughafen Assuan, um 16 Uhr Kennenlernen, abends Orakel-Lesung für die Gruppe.' },
+    { tag: 'Tag 2 · 31.03.', titel: 'Einstieg ins Ritualtheater', text: 'Morgens Lotus-Übertragung und Traumdeutung, Einführung in Ritualtheater und den kemetischen Lebensbaum, Altarbau; nachmittags Verkörperung und Bewegung.' },
+    { tag: 'Tag 3 · 01.04.', titel: 'Isis-Tor und Philae', text: 'Schwimmen zum Isis-Tor bei Sonnenaufgang, Mythos, Erzählen und Ritual; nachmittags Besuch des Philae-Tempels.' },
+    { tag: 'Tag 4 · 02.04.', titel: 'Geschichte und Klang', text: 'Storytelling, Klangkomposition und Aufbau des Stücks; nachmittags Besuch eines Lotusgartens.' },
+    { tag: 'Tag 5 · 03.04.', titel: 'Das Stück entsteht', text: 'Geschichte, Klang, Bewegung und Gewänder kommen zusammen; nachmittags rituelle Fotografie.' },
+    { tag: 'Tag 6 · 04.04.', titel: 'Abschied', text: 'Dankesritual bei Sonnenaufgang am Isis-Tor, Abschlusskreis, leichtes Mittagessen, um 14 Uhr Transfer zum Flughafen.' },
+  ],
+  inklusive: [
+    '5 Nächte im Doppelzimmer',
+    'Halbpension',
+    'Abholung am Flughafen Assuan und Transfer zum Flughafen am Abreisetag',
+    'Eintritt in den Philae-Tempel',
+    'Ritualtheater, Traumarbeit und Rituale laut Programm',
+  ],
+  exklusive: ['Internationaler Flug nach Kairo', 'Inlandsflug Kairo – Assuan und zurück', 'Einzelzimmer (300 € Aufpreis)', 'Trinkgeld für örtliche Guides', 'Souvenirs'],
+  termine: [{ von: '2027-03-30', bis: '2027-04-04', preisDZ: 1111, preisEZ: 1411 }],
+  bedingungen: [
+    'Mindestens 6, höchstens 15 Teilnehmende. Ist die Mindestzahl drei Wochen vorher nicht erreicht, bekommst du schriftlich Bescheid; schon gezahlte Beträge werden auf ein späteres Retreat oder einen Workshop angerechnet',
+    'Anzahlung 400 € (nicht rückerstattbar) – gezahlt wird per Überweisung oder PayPal direkt an Annette Assmy',
+    'Storno (schriftlich): mehr als 60 Tage vorher keine weitere Gebühr, 60–29 Tage vorher 80 %, ab 28 Tagen vorher oder bei Nichtanreise 100 % des Seminarpreises. Nach Absprache kann eine Ersatzperson ohne Aufpreis deinen Platz übernehmen',
+  ],
+  essen: 'Halbpension',
+  unterkunft: 'Doppelzimmer, Einzelzimmer gegen 300 € Aufpreis',
+  anforderung: 'Du musst weder schauspielern noch tanzen können – nur bereit sein, zuzuhören',
+  nichtFuer: ['Ritualtheater ist eine künstlerische, erfahrungsorientierte Praxis – keine Psychotherapie und keine medizinische Behandlung.'],
+  leitung: [
+    { name: 'Annette Assmy', rolle: 'Leitet das Retreat', bio: annetteBio + ' Spirituelle Reisen durch Ägypten begleitet sie seit vier Jahren.', sprachen: ['Englisch', 'Deutsch'], foto: 'partner/annette-assmy', fotoAlt: 'Annette Assmy' },
+    { name: 'Mariam Khadiga', rolle: 'Leitet das Retreat mit, Gründerin von The Travelling Temples', bio: 'Mariam ist deutsch-ägyptische Psychologin und Gründerin von The Travelling Temples. Aufgewachsen zwischen Deutschland und Ägypten, gestaltet sie seit fünf Jahren Reisen zu den heiligen Stätten Ägyptens – inspiriert vom kemetischen Lebensbaum und der Tradition des Blauen Lotus.', sprachen: ['Deutsch', 'Englisch'], foto: 'partner/mariam-khadiga', fotoAlt: 'Mariam Khadiga' },
+  ],
+  anbieter: annetteAnbieter,
+  hinweis: 'Preis pro Person im Doppelzimmer, Einzelzimmer 300 € Aufpreis. Das Retreat ist auf Englisch; eine Übersetzung ins Deutsche ist auf Anfrage möglich.',
+});
+
+alleReisen.push({
+  slug: 'schamanisches-training-earthkeeper-irland',
+  titel: 'Earthkeeper: Schamanisches Training mit Munay-Ki-Riten in Irland',
+  kurz: 'Zwei Module à acht Tage nahe Cork: der andine Weg des Earthkeepers mit Munay-Ki-Riten, deiner eigenen Mesa (Medizinbündel aus 13 Steinen) und Zeremonien an Quellen, Flüssen und alten Steinen. Geleitet von Annette Assmy.',
+  arten: ['Natur & Schamanismus'],
+  ziel: 'Irland',
+  region: 'Coachford bei Cork',
+  dauerTage: 16,
+  sprachen: ['Englisch'],
+  uebersetzung: 'Deutsch',
+  ohneUnterkunft: true,
+  bilder: ['partner/annette-earthkeeper-mesa', 'partner/annette-earthkeeper-irland-see', 'partner/annette-earthkeeper-heilige-quelle', 'partner/annette-earthkeeper-river-lee', 'partner/annette-earthkeeper-kueste'],
+  beschreibung: [
+    'Ein Earthkeeper sieht mit dem Herzen und lebt in bewusster Beziehung zu den Kräften der Natur. In diesem Training lernst du den schamanischen Weg der Anden-Tradition kennen – mit Ayni, dem heiligen Austausch, und den Tugenden Weisheit (Yachay), Liebe (Munay) und Kraft (Llankay).',
+    'In zwei Modulen à acht Tagen gehst du durch die vier Himmelsrichtungen mit Schlange, Jaguar, Kolibri und Adler und empfängst die Munay-Ki-Riten. Dabei entsteht deine eigene Mesa, ein Medizinbündel aus 13 Steinen und Kristallen.',
+    'Das Training findet im Holly Cottage Holistic Retreat Center bei Coachford nahe Cork statt. Für Zeremonien geht ihr hinaus in die Natur: an den River Lee, zu heiligen Quellen wie St. Olan’s Well, zum Mullinhassig-Wasserfall und zu einem alten Ogham-Stein.',
+  ],
+  verlauf: [
+    { tag: 'Modul 1 · 01.–08.05.', titel: 'Schlange und Jaguar', text: 'Süden und Westen, Erde und Wasser: alte Muster ablegen, die ersten Munay-Ki-Riten (Heiler, Bänder der Kraft, Harmonie, Seher), schwere Energie in leichte verwandeln, symbolische Todesriten, Daykeeper- und Wisdomkeeper-Ritus.' },
+    { tag: 'Modul 2 · 14.–21.08.', titel: 'Kolibri und Adler', text: 'Norden und Osten, Luft und Feuer: der Stimme der Seele folgen, Earthkeeper-, Starkeeper- und Altomesayok-Riten, dein Linienstein, eine Reise in die obere Welt und der Schöpfer-Ritus.' },
+  ],
+  inklusive: ['Training und Unterricht in beiden Modulen (je 8 Tage)', 'Munay-Ki-Riten und Einweihungen laut Programm', 'Handouts', 'Tee, Kaffee und Kekse'],
+  exklusive: ['Anreise und Flüge', 'Unterkunft (organisierst du selbst)', 'Ein vegetarisches Essen am Tag (10 € pro Tag)', 'Fahrten zu den Zeremonie-Orten (Fahrgemeinschaft, Taxi o. Ä.)', 'Material'],
+  termine: [{ von: '2027-05-01', bis: '2027-08-21', preisDZ: 1800 }],
+  bedingungen: ['Bezahlung in einem Betrag oder in 3, 4 oder 5 Raten – direkt an Annette Assmy', annetteStorno],
+  essen: 'Ein vegetarisches Essen am Tag für 10 € (nicht im Preis); Tee, Kaffee und Kekse inklusive',
+  unterkunft: 'Nicht im Preis – du organisierst sie selbst; Ort des Trainings ist das Holly Cottage Holistic Retreat Center',
+  leitung: [
+    { name: 'Annette Assmy', rolle: 'Pampamesayok, leitet das Training', bio: 'Annette ist Zeremonienleiterin und geht den Weg der Earthkeeper. Sie lernte bei der Four Winds Society von Dr. Alberto Villoldo und ist in Luminous Healing und Energiemedizin zertifiziert. Von 2014 bis 2016 lernte sie bei peruanischen Schamanen (Paqos) an der Serena Anchanchu School in Holland, die sie als Pampa Mesayok einweihten und ihr erlaubten, diese Einweihungen weiterzugeben.', sprachen: ['Englisch', 'Deutsch'], foto: 'partner/annette-assmy-trommel', fotoAlt: 'Annette Assmy mit Trommel' },
+  ],
+  anbieter: annetteAnbieter,
+  hinweis: 'Zwei Module à 8 Tage: 1.–8. Mai und 14.–21. August 2027. Preis 1.800 € pro Person für das Training, ohne Unterkunft und Verpflegung. Das Training ist auf Englisch; eine Übersetzung ins Deutsche ist auf Anfrage möglich.',
+});
+
+alleReisen.push({
+  slug: 'stellalunar-training-aegina-griechenland',
+  titel: 'Stellalunar: Hybrid-Training mit einer Woche auf Aegina, Griechenland',
+  kurz: 'Vier Monate Online-Training zu ägyptischer Kosmologie, Traumarbeit, Klang und Sterneneinweihungen – mit 13 Live-Abenden und einer Abschlusswoche im Herrenhaus Oikia Karapanou auf Aegina. Geleitet von Annette Assmy, mit Gastlehrerin Elisabeth Alfstad.',
+  arten: ['Natur & Schamanismus'],
+  ziel: 'Griechenland',
+  region: 'Aegina',
+  dauerTage: 7,
+  sprachen: ['Englisch'],
+  uebersetzung: 'Deutsch',
+  bilder: ['partner/annette-stellalunar-oikia', 'partner/annette-stellalunar-fenster', 'partner/annette-stellalunar-garten', 'partner/annette-stellalunar-haus', 'partner/annette-stellalunar-aegina'],
+  beschreibung: [
+    'Stellalunar ist eine viermonatige Reise in die heilige Kosmologie des alten Ägypten (Kemet), in die Welt der Träume und in die Kunst von Ritual und Einweihung. Du arbeitest mit Hathor (Het-Heru), Seshat, Maat und Thoth, mit Klang, Gesang und einem lebendigen Altar.',
+    'Von März bis Juni 2027 trefft ihr euch zu 13 Live-Sitzungen per Zoom, meist abends von 19 bis 22 Uhr deutscher Zeit, einige am Wochenende nachmittags. Wer eine Sitzung verpasst, sieht am nächsten Tag die Aufzeichnung. Du empfängst die Sterneneinweihungen von Sirius, Venus, den Plejaden, Orion, Merkur und dem Kreuz des Südens, arbeitest mit einem Kristallschädel und einem Kristall-Medizinbündel und lernst, Ritualräume zu halten und Zeremonien zu leiten.',
+    'Zum Abschluss verbringt ihr eine Woche in Oikia Karapanou, einem Herrenhaus aus dem 19. Jahrhundert mit großem Garten nahe am Meer, auf der Insel Aegina – mit der Fähre etwa 75 Minuten von Athen. Nach dem Training bekommst du ein Zertifikat der Mystery School of the Soul.',
+  ],
+  verlauf: [
+    { tag: 'Online · März', titel: 'Grundlagen und erste Sternenfrequenzen', text: 'Am 7., 11., 18. und 27. März: Eröffnungszeremonie mit Hathor-Übertragung, Seshat und Maat, Altarbau; Venus-, Orion- und Merkur-Frequenzen, Thoth und die Smaragdtafel.' },
+    { tag: 'Online · April', titel: 'Sirius, Kristalle und Plejaden', text: 'Am 10., 20., 22. und 29. April: Sirius-Frequenzen und Isis, Kristallschädel-Aktivierung, Plejaden und die sieben Hathoren, Klang und Gesang, Einstieg in die Traumarbeit.' },
+    { tag: 'Online · Mai', titel: 'Traumarbeit und Tempel des Herzens', text: 'Am 13., 20. und 30. Mai: Träume deuten, Seelenrückholung im Traum, die Lehren der Hathor und Traum-Inkubation.' },
+    { tag: 'Online · Juni', titel: 'Sekhmet, Ankh und heilige Hochzeit', text: 'Am 4. und 10. Juni: Sekhmet und die Alchemie der Energien, Ankh-Aktivierung, goldenes Bewusstsein und Hieros Gamos.' },
+    { tag: 'Aegina · 21.–27.06.', titel: 'Abschlusswoche auf Aegina', text: 'Anreise bis 16 Uhr. Zeremonielle Arbeit, Naturverbindung, Altarbau, Qoya-Bewegung und Sacred Scrolls mit Elisabeth, Sternenaktivierungen, Klang und Wasser, ein Ritualtheater-Beitrag von euch und die abschließende Einweihung. Abreise am 27. Juni um 12 Uhr.' },
+  ],
+  inklusive: [
+    '13 Live-Sitzungen per Zoom mit Aufzeichnungen, 6 Monate Zugang zur Online-Plattform',
+    '6 Nächte im Doppelzimmer mit Halbpension auf Aegina',
+    'Handouts, Audio- und Videomaterial',
+    'Unterricht, Übertragungen und Zeremonien mit Annette',
+    'Eine persönliche Orakel-Lesung',
+    'WhatsApp-Gruppe für Fragen',
+    'Zertifikat der Mystery School of the Soul',
+    '5 % Rabatt auf ein späteres Retreat oder eine Reise',
+  ],
+  exklusive: ['Material für das Training', 'Flug nach Athen und Fähre nach Aegina', 'Anteilige Taxi- oder Autokosten zu Orten auf der Insel', 'Einzelzimmer (Aufpreis)', 'Souvenirs'],
+  termine: [{ von: '2027-03-07', bis: '2027-06-27', preisDZ: 1777 }],
+  bedingungen: ['Ratenzahlung möglich (Anzahlung 444,25 €) – gezahlt wird direkt an Annette Assmy', annetteStorno],
+  essen: 'Halbpension auf Aegina: Frühstück und ein spätes Mittag- oder frühes Abendessen',
+  unterkunft: 'Oikia Karapanou, Herrenhaus aus dem 19. Jahrhundert mit großem Garten nahe am Meer; Doppelzimmer, Einzelzimmer gegen Aufpreis',
+  anforderung: 'Keine Vorerfahrung nötig; Offenheit für spirituelle Lehren und etwas Erfahrung mit Zeremonien helfen',
+  leitung: [
+    { name: 'Annette Assmy', rolle: 'Energieheilerin und Zeremonienleiterin, leitet das Training', bio: annetteBio, sprachen: ['Englisch', 'Deutsch'], foto: 'partner/annette-assmy-stellalunar', fotoAlt: 'Annette Assmy' },
+    { name: 'Elisabeth Alfstad', rolle: 'Gastlehrerin, Energieheilerin und Reiki-Meisterin', bio: 'Elisabeth ist internationale Rednerin, spirituelle Lehrerin und Mentorin mit über 20 Jahren Erfahrung. Im Mittelpunkt ihrer Arbeit stehen das göttlich Weibliche, das heilige Herz und die Lehre des Hieros Gamos.', sprachen: ['Englisch'], foto: 'partner/elisabeth-alfstad', fotoAlt: 'Elisabeth Alfstad' },
+  ],
+  anbieter: annetteAnbieter,
+  hinweis: 'Online-Teil März bis Juni 2027, Präsenzwoche auf Aegina vom 21. bis 27. Juni 2027. Preis 1.777 € pro Person für das ganze Training, inklusive Doppelzimmer und Halbpension auf Aegina; Einzelzimmer gegen Aufpreis. Das Training ist auf Englisch; eine Übersetzung ins Deutsche ist auf Anfrage möglich.',
+});
+
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
 alleReisen.push({
   slug: 'testreise-stille-allgaeu',
@@ -670,7 +811,12 @@ export const reisen: Reise[] = alleReisen
   .sort((a, b) => ersterTermin(a).localeCompare(ersterTermin(b)));
 
 // Zimmerangabe zum Preis: „im Doppelzimmer“ bzw. „im eigenen Zimmer“.
-export const imZimmer = (r: Reise) => (r.eigenesZimmer ? 'im eigenen Zimmer' : 'im Doppelzimmer');
+export const imZimmer = (r: Reise) => (r.ohneUnterkunft ? 'ohne Unterkunft' : r.eigenesZimmer ? 'im eigenen Zimmer' : 'im Doppelzimmer');
+// Kurzform für Karte und Terminliste: „im DZ“, „eigenes Zimmer“, „ohne Unterkunft“.
+export const zimmerKurz = (r: Reise) => (r.ohneUnterkunft ? 'ohne Unterkunft' : r.eigenesZimmer ? 'eigenes Zimmer' : 'im DZ');
+// Sprachen mit Hauptsprache zuerst; Übersetzung als eigener Zusatz (Stephan 12.12.: Sprache je Reise per Flagge zeigen).
+const dativ: Record<string, string> = { Deutsch: 'Deutsche', Englisch: 'Englische', Französisch: 'Französische', Spanisch: 'Spanische', Italienisch: 'Italienische' };
+export const uebersetzungText = (r: Reise) => (r.uebersetzung ? `Übersetzung ins ${dativ[r.uebersetzung] ?? r.uebersetzung} auf Anfrage` : '');
 export const preisAb = (r: Reise) => Math.min(...r.termine.map((t) => t.preisDZ));
 export const euro = (n: number) => n.toLocaleString(TAG) + ' €';
 export const datum = (iso: string) =>

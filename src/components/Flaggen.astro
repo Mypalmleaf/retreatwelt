@@ -1,0 +1,27 @@
+---
+// Kleine Flaggen für die Sprache einer Reise (Stephan 12.12.2026: Retreat-Sprache auf einen Blick).
+// Inline-SVG statt Emoji, weil Windows Flaggen-Emojis nur als Buchstaben zeigt. Erste Sprache = Hauptsprache.
+interface Props { sprachen: string[] }
+const { sprachen } = Astro.props;
+const bekannt = ['Deutsch', 'Englisch', 'Französisch', 'Spanisch', 'Italienisch'];
+const liste = sprachen.filter((s) => bekannt.includes(s));
+---
+{liste.length > 0 && (
+  <span class="flaggen" aria-hidden="true">
+    {liste.map((s) => (
+      <svg class="flagge" viewBox="0 0 60 40" width="21" height="14" preserveAspectRatio="none" role="img" aria-label={s}>
+        <title>{s}</title>
+        {s === 'Deutsch' && <><rect width="60" height="13.4" fill="#000" /><rect y="13.3" width="60" height="13.4" fill="#DD0000" /><rect y="26.6" width="60" height="13.4" fill="#FFCE00" /></>}
+        {s === 'Englisch' && <><rect width="60" height="40" fill="#012169" /><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8" /><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="3" /><path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="12" /><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7" /></>}
+        {s === 'Französisch' && <><rect width="20" height="40" fill="#002395" /><rect x="20" width="20" height="40" fill="#fff" /><rect x="40" width="20" height="40" fill="#ED2939" /></>}
+        {s === 'Spanisch' && <><rect width="60" height="40" fill="#AA151B" /><rect y="10" width="60" height="20" fill="#F1BF00" /></>}
+        {s === 'Italienisch' && <><rect width="20" height="40" fill="#009246" /><rect x="20" width="20" height="40" fill="#fff" /><rect x="40" width="20" height="40" fill="#CE2B37" /></>}
+      </svg>
+    ))}
+  </span>
+)}
+
+<style>
+  .flaggen { display: inline-flex; gap: 4px; vertical-align: -2px; margin-right: 6px; }
+  .flagge { display: block; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); flex: none; }
+</style>
