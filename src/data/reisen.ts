@@ -411,7 +411,7 @@ alleReisen.push({
 
 // Partnerinserat – Freigabe Bishnu Karki (Yoga Asien Reisen / Himalaya Yoga & Ayurveda Zentrum, Potsdam) per Mail an hallo@
 // am 11.12.2026 23:15 („Ja dass können Sie machen. Mit original Fotos“). Angaben von himalaya-ayuryoga.de (Stand 12.12.2026, Preise/Termine geprüft).
-// Fotos: Originalfotos von seiner Website – bis sie eingebaut sind, nurVorschau.
+// Fotos: 5 Originalfotos von himalaya-ayuryoga.de (Reiseseite, 1296 px), auf seinen Wunsch. Live 12.12. (Stephan „Yes, all three“).
 alleReisen.push({
   slug: 'yogareise-nepal-kathmandu-pokhara',
   titel: 'Yogareise Nepal: Kathmandutal, Pokhara und Wandern im Annapurna-Vorland',
@@ -421,7 +421,7 @@ alleReisen.push({
   region: 'Kathmandutal, Pokhara, Dhampus',
   dauerTage: 15,
   sprachen: ['Deutsch'],
-  bilder: [],
+  bilder: ['partner/nepal-kloster-himalaya', 'partner/nepal-yoga', 'partner/nepal-bhaktapur', 'partner/nepal-besuch-lama', 'partner/nepal-gruppe-pashupatinath'],
   beschreibung: [
     'Die Reise verbindet tägliche Yoga- und Meditationspraxis mit den spirituellen Orten des Kathmandutals: Budhanilkantha, Pashupatinath, die große Stupa von Bodnath mit der abendlichen Kora sowie Patan und Bhaktapur mit Besuchen bei Kunsthandwerkern und einem Thangka-Maler.',
     'Danach geht es nach Pokhara an den Fewa-See, zur Weltfriedens-Stupa und auf Panoramawegen über Sarangkot und Nagdada. Auf einem alten Pilgerpfad Richtung Mustang wanderst du bis Dhampus, wo ein Tag zur freien Verfügung und für die innere Einkehr eingeplant ist.',
@@ -467,7 +467,6 @@ alleReisen.push({
   anforderung: 'Leichte Wanderungen auf Pilger- und Panoramawegen',
   anbieter: { name: 'Himalaya Yoga & Ayurveda Zentrum', ueber: 'Das Zentrum in Potsdam wird von Bishnu Kumar Karki geleitet, Yogalehrer aus Nepal. Neben Yogakursen und Ayurveda-Angeboten organisiert er Yoga-, Ayurveda- und Trekkingreisen nach Nepal, auch unter dem Namen Yoga Asien Reisen.', eigenesAngebot: false, web: 'himalaya-ayuryoga.de' },
   hinweis: 'Preise pro Person ohne internationalen Flug; Einzelzimmer 350 € Aufpreis.',
-  nurVorschau: true,
 });
 
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
