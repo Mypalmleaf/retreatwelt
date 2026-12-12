@@ -409,6 +409,67 @@ alleReisen.push({
   anbieter: { name: 'All life is Yoga', ueber: 'Sandra Bärenfeldt unterrichtet Vijnana Yoga in Lagoa an der Algarve und lädt mehrmals im Jahr zu kleinen Frauen-Auszeiten in Ferragudo ein.', eigenesAngebot: false, web: 'all-life-is-yoga.com' },
 });
 
+// Partnerinserat – Freigabe Bishnu Karki (Yoga Asien Reisen / Himalaya Yoga & Ayurveda Zentrum, Potsdam) per Mail an hallo@
+// am 11.12.2026 23:15 („Ja dass können Sie machen. Mit original Fotos“). Angaben von himalaya-ayuryoga.de (Stand 12.12.2026, Preise/Termine geprüft).
+// Fotos: Originalfotos von seiner Website – bis sie eingebaut sind, nurVorschau.
+alleReisen.push({
+  slug: 'yogareise-nepal-kathmandu-pokhara',
+  titel: 'Yogareise Nepal: Kathmandutal, Pokhara und Wandern im Annapurna-Vorland',
+  kurz: 'Zwei Wochen Nepal mit täglichem Hatha Yoga und Meditation, Tempeln und Stupas im Kathmandutal und leichten Wanderungen mit Blick auf das Annapurna-Massiv – mit deutschsprachiger Reiseleitung.',
+  arten: ['Yoga-Retreat', 'Meditation & Stille', 'Pilgerreise'],
+  ziel: 'Nepal',
+  region: 'Kathmandutal, Pokhara, Dhampus',
+  dauerTage: 15,
+  sprachen: ['Deutsch'],
+  bilder: [],
+  beschreibung: [
+    'Die Reise verbindet tägliche Yoga- und Meditationspraxis mit den spirituellen Orten des Kathmandutals: Budhanilkantha, Pashupatinath, die große Stupa von Bodnath mit der abendlichen Kora sowie Patan und Bhaktapur mit Besuchen bei Kunsthandwerkern und einem Thangka-Maler.',
+    'Danach geht es nach Pokhara an den Fewa-See, zur Weltfriedens-Stupa und auf Panoramawegen über Sarangkot und Nagdada. Auf einem alten Pilgerpfad Richtung Mustang wanderst du bis Dhampus, wo ein Tag zur freien Verfügung und für die innere Einkehr eingeplant ist.',
+    'Zum Abschluss besuchst du ein tibetisches Flüchtlingslager mit Kloster bei Pokhara. Die Reise wird vom Himalaya Yoga & Ayurveda Zentrum in Potsdam organisiert, vor Ort begleitet eine deutschsprachige Reiseleitung.',
+  ],
+  verlauf: [
+    { tag: 'Tag 1–2', titel: 'Ankommen in Kathmandu', text: 'Flug nach Kathmandu, Transfer ins Hotel, je nach Ankunft Yoga am Abend.' },
+    { tag: 'Tag 3–6', titel: 'Kathmandutal', text: 'Täglich Yoga und Meditation; Budhanilkantha, Pashupatinath, Stupa von Bodnath, Patan mit Ayurveda-Programm, Bhaktapur und Besuch bei einem Thangka-Maler.' },
+    { tag: 'Tag 7–9', titel: 'Pokhara', text: 'Fahrt nach Pokhara, Bootsfahrt auf dem Fewa-See, Wanderung zur Stupa, Panoramaweg über Sarangkot nach Nagdada.' },
+    { tag: 'Tag 10–12', titel: 'Pilgerpfad nach Dhampus', text: 'Wanderung auf dem Pilgerpfad Richtung Mustang nach Dhampus, freier Tag zur Einkehr, Yoga in der Natur, Rückweg nach Pokhara mit tibetischem Kloster.' },
+    { tag: 'Tag 13–15', titel: 'Abschied', text: 'Freier Tag in Pokhara, Rückreise nach Kathmandu, Transfer zum Flughafen.' },
+  ],
+  inklusive: [
+    'Übernachtungen im Doppelzimmer mit Frühstück',
+    'Deutschsprachige Reiseleitung',
+    'Dreistündiges Ayurveda-Programm',
+    'Alle Transfers von und nach Kathmandu',
+    'Vollpension während der Wanderung (ohne Getränke)',
+    'Besichtigungen und Eintritte laut Programm',
+    'Betreuung durch die lokale Agentur in Nepal',
+    'Flug Pokhara – Kathmandu',
+  ],
+  exklusive: [
+    'Internationaler Flug',
+    'Mittag- und Abendessen außerhalb der Wanderung, Getränke',
+    'Visum Nepal (ca. 50 US$)',
+    'Trinkgelder und persönliche Ausgaben',
+  ],
+  termine: [
+    { von: '2026-12-26', bis: '2027-01-09', preisDZ: 1898, preisEZ: 2248 },
+    { von: '2027-02-19', bis: '2027-03-05', preisDZ: 1898, preisEZ: 2248 },
+    { von: '2027-03-19', bis: '2027-04-02', preisDZ: 1998, preisEZ: 2348 },
+    { von: '2027-10-08', bis: '2027-10-22', preisDZ: 1998, preisEZ: 2348 },
+    { von: '2027-11-05', bis: '2027-11-19', preisDZ: 2098, preisEZ: 2448 },
+    { von: '2027-12-26', bis: '2028-01-09', preisDZ: 2098, preisEZ: 2448 },
+  ],
+  bedingungen: [
+    'Anzahlung 30 % erst nach Erhalt von Reisebestätigung und Sicherungsschein, der Rest 30 Tage vor Reisebeginn – gezahlt wird direkt an den Veranstalter',
+    'Storno bis 95 Tage vor Reiseantritt 15 %, danach gestaffelt bis 90 % (laut Reise-AGB des Veranstalters)',
+    'Bei zu wenigen Anmeldungen kann der Veranstalter die Reise bis 20 Tage vor Reiseantritt absagen',
+  ],
+  unterkunft: 'Hotels im Doppelzimmer mit Frühstück, Einzelzimmer gegen Aufpreis (350 €)',
+  anforderung: 'Leichte Wanderungen auf Pilger- und Panoramawegen',
+  anbieter: { name: 'Himalaya Yoga & Ayurveda Zentrum', ueber: 'Das Zentrum in Potsdam wird von Bishnu Kumar Karki geleitet, Yogalehrer aus Nepal. Neben Yogakursen und Ayurveda-Angeboten organisiert er Yoga-, Ayurveda- und Trekkingreisen nach Nepal, auch unter dem Namen Yoga Asien Reisen.', eigenesAngebot: false, web: 'himalaya-ayuryoga.de' },
+  hinweis: 'Preise pro Person ohne internationalen Flug; Einzelzimmer 350 € Aufpreis.',
+  nurVorschau: true,
+});
+
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
 alleReisen.push({
   slug: 'testreise-stille-allgaeu',
