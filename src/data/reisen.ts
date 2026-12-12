@@ -1,6 +1,7 @@
 // Angebote. Quelle für die drei eigenen Reisen: Master-Inserat DE vom 05.12.2026.
 // Partnerangebote kommen über das Anbieter-Formular und werden erst nach Freigabe hier eingetragen.
 import { TAG } from '../i18n';
+import { site } from './site';
 
 // ohneVorkasse: bei diesem Termin zahlst du erst nach der Reise (z. B. Chidambaram 20.02.2027, Stephan 10.12.: Veranstalter Svaha ohne Sicherungsschein).
 export type Termin = { von: string; bis: string; preisDZ: number; preisEZ?: number; ohneVorkasse?: boolean };
@@ -55,6 +56,10 @@ export type Buchung = {
   restzahlungTageVorher?: number;
   stripeAccount?: string;
   sicherungsscheinUrl?: string;
+  // live = Online-Buchung auf retreatwelt.de sichtbar. Nur setzen, wenn der Anbieter den neuen
+  // Partnerbedingungen (Buchungsgebühr) zugestimmt hat UND site.endpoints.buchungLive gesetzt ist.
+  live?: boolean;
+  agbUrl?: string; // Reisebedingungen des Anbieters (Link im Buchungsschritt)
 };
 
 const mpl: Anbieter = {
@@ -962,6 +967,21 @@ alleReisen.push({
   buchung: { modus: 'buchen_mit_gebuehr', restzahlungTageVorher: 30 },
   nurVorschau: true,
 });
+// Online-Buchungsgebühr für ALLE Partnerreisen (Stephan 12.12.2026: „Online-Zahlung für alle“).
+// Gast zahlt 12 % online an die Svaha (auf den Reisepreis angerechnet), den Rest direkt an den Anbieter.
+// Neue Partnerreisen bekommen das automatisch, aber erst mit live: true wird es auf der Seite sichtbar.
+// restzahlungTageVorher = Restzahlung laut Bedingungen des Anbieters.
+const gebuehrPartner: Record<string, Partial<Buchung>> = {
+  'jivamukti-yoga-retreat-mallorca': { restzahlungTageVorher: 31 },
+  'frauenwoche-ferragudo-algarve': { restzahlungTageVorher: 30 },
+  'yogareise-nepal-kathmandu-pokhara': { restzahlungTageVorher: 30 },
+  'qigong-retreat-kreta-sougia': { restzahlungTageVorher: 30 },
+  'qigong-retreat-korfu-arillas': { restzahlungTageVorher: 30 },
+  'qigong-und-tanz-zagori': { restzahlungTageVorher: 30 },
+};
+for (const r of alleReisen)
+  if (!r.anbieter.eigenesAngebot && !r.buchung) r.buchung = { modus: 'buchen_mit_gebuehr', ...(gebuehrPartner[r.slug] ?? {}) };
+
 // Reihenfolge überall = nächster Reisebeginn zuerst (so steht es in den Partnerbedingungen und auf „So arbeiten wir“).
 const ersterTermin = (r: Reise) => r.termine.map((t) => t.von).sort()[0];
 export const reisen: Reise[] = alleReisen
@@ -985,6 +1005,14 @@ export const monate = (r: Reise) => [...new Set(r.termine.map((t) => t.von.slice
 import { existsSync } from 'node:fs';
 export const klein = (b: string) => (existsSync(`${process.cwd()}/public/img/${b}-800.jpg`) ? `${b}-800` : b);
 export const modusVon = (r: Reise): Buchungsmodus => r.buchung?.modus ?? 'anfrage';
+// Was die Seite tatsächlich anbietet: Test-Build (PUBLIC_BUCHUNG=1) zeigt alle Modi,
+// live nur Reisen mit buchung.live UND gesetztem Live-Endpoint – sonst Anfrage.
+export const modusAktiv = (r: Reise): Buchungsmodus => {
+  const m = modusVon(r);
+  if (site.buchungAktiv) return m;
+  return r.buchung?.live && site.endpoints.buchungLive ? m : 'anfrage';
+};
+export const onlineGebuehrLive = () => reisen.some((r) => modusAktiv(r) === 'buchen_mit_gebuehr');
 export const zeitraum = (t: Termin) => {
   const a = new Date(t.von + 'T12:00:00'), b = new Date(t.bis + 'T12:00:00');
   const m = (d: Date) => d.toLocaleDateString(TAG, { month: 'long' });

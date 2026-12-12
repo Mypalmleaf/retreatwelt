@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import FormScript from '../../components/FormScript.astro';
 import Card from '../../components/Card.astro';
-import { reisen, type Reise, euro, datum, preisAb, imZimmer, zeitraum, wochentag, uebersetzungText } from '../../data/reisen';
+import { reisen, type Reise, euro, datum, preisAb, imZimmer, zeitraum, wochentag, uebersetzungText, modusAktiv } from '../../data/reisen';
 import Flaggen from '../../components/Flaggen.astro';
 import { site } from '../../data/site';
 import { TAG } from '../../i18n';
@@ -13,7 +13,7 @@ export function getStaticPaths() {
   return reisen.map((r) => ({ params: { slug: r.slug }, props: { r } }));
 }
 const { r } = Astro.props as { r: Reise };
-const modus = site.buchungAktiv ? (r.buchung?.modus ?? 'anfrage') : 'anfrage';
+const modus = modusAktiv(r);
 const buchbar = modus !== 'anfrage';
 const t0 = r.termine[0];
 const andere = reisen.filter((x) => x.slug !== r.slug).sort((a, b) => Number(b.arten.some((x) => r.arten.includes(x))) - Number(a.arten.some((x) => r.arten.includes(x)))).slice(0, 3);

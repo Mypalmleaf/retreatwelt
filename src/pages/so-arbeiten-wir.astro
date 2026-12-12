@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import Orn from '../components/Orn.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
+import { onlineGebuehrLive } from '../data/reisen';
 import { brotkrumen } from '../lib/seo';
 const b = site.betreiber, v1 = site.veranstalterEigen, v2 = site.veranstalterEigenNeu;
 const wechsel = site.wechselAb.split('-').reverse().join('.');
@@ -68,7 +69,7 @@ const ld = [brotkrumen([{ name: 'So arbeiten wir', pfad: '/so-arbeiten-wir/' }])
 
       <h2>Anfrage, Anzahlung und Vorauszahlung</h2>
       <div class="note sw-note"><span class="fact-ic"><Icon n="schild" /></span><p>Eine Anfrage über {site.name} ist kostenlos und unverbindlich – wir nehmen dafür kein Geld. Wer bei einer Pauschalreise schon vor der Reise Geld annimmt, muss es nach deutschem Recht gegen eine Pleite absichern. Bei Reisen mit dem Hinweis „Keine Vorauszahlung“ zahlst du deshalb erst nach der Reise – so trägst du kein Risiko, falls etwas schiefgeht. Bei anderen Reisen bekommst du Anzahlung und Fristen schriftlich vom Veranstalter, bevor du verbindlich buchst.</p></div>
-      {site.buchungAktiv && <p>Manche Partnerreisen kannst du direkt online buchen. Dann zahlst du online nur eine Buchungsgebühr von {site.provision} % an uns; sie wird voll auf den Reisepreis angerechnet, den Rest zahlst du direkt an den Anbieter.</p>}
+      {onlineGebuehrLive() && <p>Manche Partnerreisen kannst du direkt online buchen. Dann zahlst du online nur eine Buchungsgebühr von {site.provision} % an uns; sie wird voll auf den Reisepreis angerechnet, den Rest zahlst du direkt an den Anbieter.</p>}
 
       <h2>Bewertungen</h2>
       <p>Wir zeigen im Moment keine Bewertungen. Erfundene oder gekaufte Stimmen gibt es bei uns nicht. Sobald wir echte Rückmeldungen von Teilnehmenden zeigen, steht hier, wie wir prüfen, dass sie wirklich von Reisenden stammen.</p>

@@ -5,10 +5,10 @@ const p = site.provision;
 ---
 <Base title="Partnerbedingungen" description="Partnerbedingungen für Anbieter auf Retreatwelt: 12 % Provision, keine Grundgebühr.">
   <section class="section"><div class="wrap narrow prose">
-    <p class="note">Stand: 11.12.2026 · Testphase. Diese Fassung wird noch rechtlich geprüft.</p>
+    <p class="note">Stand: 12.12.2026 (ENTWURF, noch nicht in Kraft) · Diese Fassung wird noch rechtlich geprüft.</p>
     <h1>Partnerbedingungen für Anbieter</h1>
     <h2>1. Vertragspartner und Leistung</h2>
-    <p>Vertragspartner ist die {site.betreiber.firma}, {site.betreiber.strasse}, {site.betreiber.ort} („wir“). Wir veröffentlichen dein Angebot auf {site.name} und leiten Anfragen von Interessierten an dich weiter. Mit dem Einreichen eines Angebots und unserer Freigabe kommt dieser Vertrag zustande.</p>
+    <p>Vertragspartner ist die {site.betreiber.firma}, {site.betreiber.strasse}, {site.betreiber.ort} („wir“). Wir veröffentlichen dein Angebot auf {site.name}, nehmen Online-Buchungen dafür entgegen und leiten Buchungen und Anfragen an dich weiter. Mit dem Einreichen eines Angebots und unserer Freigabe kommt dieser Vertrag zustande.</p>
     <h2>2. Deine Pflichten als Anbieter</h2>
     <ul>
       <li>Du bist Veranstalter deiner Reisen und erfüllst alle gesetzlichen Pflichten, insbesondere bei Pauschalreisen die Insolvenzabsicherung und die vorvertraglichen Informationen.</li>
@@ -16,14 +16,22 @@ const p = site.provision;
       <li>Du hast die Rechte an allen Texten und Fotos und erlaubst uns, sie für dein Inserat und für die Bewerbung von {site.name} zu nutzen und zu übersetzen.</li>
       <li>Keine Heilversprechen und keine irreführenden Angaben.</li>
       <li>Der Preis auf {site.name} ist nicht höher als auf deiner eigenen Website.</li>
+      <li>Ist deine Reise eine Pauschalreise, schickst du uns deinen Sicherungsschein (Insolvenzabsicherung), bevor wir die Online-Buchung für dein Angebot freischalten, und meldest uns, wenn er sich ändert.</li>
     </ul>
-    <h2>3. Provision</h2>
+    <h2>3. Online-Buchung und Provision</h2>
+    <p>Deine Provision beträgt {p} % des Reisepreises (ohne Flüge, die du nicht selbst verkaufst). Die gesetzliche Umsatzsteuer ist darin bereits enthalten.</p>
+    <h3>3.1 Online-Buchung (Regelfall)</h3>
     <ul>
-      <li>Für jede Buchung, die auf eine Anfrage über {site.name} zurückgeht, zahlst du {p} % des gezahlten Reisepreises (ohne Flüge, die du nicht selbst verkaufst). Die gesetzliche Umsatzsteuer ist in diesen {p} % bereits enthalten.</li>
-      <li>Als „über {site.name}“ gilt eine Buchung, wenn die Person innerhalb von 12 Monaten nach ihrer Anfrage bei dir bucht.</li>
+      <li>Gäste können dein Angebot auf {site.name} online buchen. Dabei zahlen sie {p} % des Reisepreises als Buchungsgebühr über unseren Zahlungsdienstleister Stripe an uns. Diese Buchungsgebühr ist deine Provision; damit ist sie vollständig bezahlt. Du bekommst keine Rechnung und musst nichts überweisen.</li>
+      <li>Die Buchungsgebühr wird voll auf den Reisepreis angerechnet. Den Rest ({100 - p} %) zahlt der Gast direkt an dich, zu den Fristen in deinem Inserat. Der Reisevertrag kommt zwischen dir und dem Gast zustande.</li>
+      <li>Wir schicken dir jede Buchung sofort per E-Mail. Du bestätigst sie dem Gast innerhalb von 48 Stunden oder lehnst sie ab. Lehnst du ab oder meldest du dich nicht, erstatten wir dem Gast die Buchungsgebühr vollständig.</li>
+      <li>Tritt der Gast zurück oder wird die Reise abgesagt, gelten deine Stornobedingungen für den ganzen Reisepreis, also auch für den Teil, den der Gast an uns gezahlt hat. Die Provision bleibt nur auf den Betrag bei uns, den du nach deinen Bedingungen behältst. Den Rest der Buchungsgebühr erstatten wir dem Gast; du sagst uns dafür Bescheid, wie viel du erstattest.</li>
+    </ul>
+    <h3>3.2 Anfragen, die zu einer Buchung bei dir führen</h3>
+    <ul>
+      <li>Fragt jemand über {site.name} an und bucht danach direkt bei dir (ohne Online-Buchung), zahlst du ebenfalls {p} % Provision. Das gilt, wenn die Person innerhalb von 12 Monaten nach ihrer Anfrage bucht.</li>
       <li>Wir fragen nach jeder Anfrage nach, ob gebucht wurde. Du meldest Buchungen wahrheitsgemäß.</li>
-      <li>Die Provision wird mit Reisebeginn fällig. Wir stellen sie monatlich in Rechnung, zahlbar innerhalb von 14 Tagen.</li>
-      <li>Wird eine Reise storniert, ist die Provision nur auf den Betrag fällig, den du behältst.</li>
+      <li>Diese Provision wird mit Reisebeginn fällig. Wir stellen sie monatlich in Rechnung, zahlbar innerhalb von 14 Tagen. Wird die Reise storniert, ist sie nur auf den Betrag fällig, den du behältst.</li>
     </ul>
     <h2>4. Veröffentlichung und Reihenfolge</h2>
     <p>Wir prüfen jedes Angebot vor der Veröffentlichung und können Angebote ablehnen, die nicht zu {site.name} passen. Angebote werden nach Reisedatum sortiert; bezahlte Platzierungen gibt es nicht. Die {site.betreiber.firma} veröffentlicht auch eigene Reisen; diese werden nach denselben Regeln sortiert und als „Eigenes Angebot“ gekennzeichnet.</p>

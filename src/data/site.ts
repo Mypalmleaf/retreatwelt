@@ -1,3 +1,6 @@
+// TODO Stephan: erst eintragen, wenn Stripe-Live-Schlüssel + Webhook stehen (z. B. https://n8n.svaha-digital.de/webhook/retreatwelt-buchung).
+const LIVE_BUCHUNG = '';
+
 // Zentrale Einstellungen. Name und Domain sind Platzhalter, bis Stephan entscheidet.
 export const site = {
   name: 'Retreatwelt',
@@ -44,7 +47,9 @@ export const site = {
   buchungAktiv: import.meta.env.PUBLIC_BUCHUNG === '1',
   endpoints: {
     // leer = Testmodus: nichts wird gesendet. Test-Build mit Stripe-Testmodus: PUBLIC_BUCHUNG_ENDPOINT setzen.
-    buchung: import.meta.env.PUBLIC_BUCHUNG_ENDPOINT ?? '',
+    buchung: import.meta.env.PUBLIC_BUCHUNG === '1' ? (import.meta.env.PUBLIC_BUCHUNG_ENDPOINT ?? '') : LIVE_BUCHUNG,
+    // Live-Webhook (n8n rwBuchung mit Stripe-LIVE-Schlüssel). Leer = auf retreatwelt.de nirgends Online-Buchung.
+    buchungLive: LIVE_BUCHUNG,
 
     anfrage: 'https://n8n.svaha-digital.de/webhook/retreatwelt-formular',
     anbieter: 'https://n8n.svaha-digital.de/webhook/retreatwelt-formular',

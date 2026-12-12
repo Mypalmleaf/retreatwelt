@@ -31,7 +31,7 @@ const muster = reisen.find((x) => x.anbieter.eigenesAngebot) ?? reisen[0];
       <div class="facts">
         <div><p class="big">0 €</p><p>Grundgebühr, Einrichtung oder Laufzeit</p></div>
         <div><p class="big">{site.provision} %</p><p>Provision vom Reisepreis, inkl. Umsatzsteuer – nur bei einer Buchung über uns</p></div>
-        <div><p class="big">100 %</p><p>der Zahlung geht direkt an dich. Die Provision stellen wir ab Reisebeginn monatlich in Rechnung.</p></div>
+        <div><p class="big">{100 - site.provision} %</p><p>zahlt der Gast direkt an dich. Die {site.provision} % zahlt er bei der Online-Buchung an uns – du bekommst keine Rechnung und musst nichts überweisen.</p></div>
       </div>
       <p class="muted center">Beispiel: Ein Gast bucht über uns eine Reise für {beispiel.toLocaleString(TAG)} €. Du zahlst {(beispiel * site.provision / 100).toLocaleString(TAG)} € Provision, Umsatzsteuer inklusive. Große internationale Portale nehmen meist 15 % und mehr.</p>
     </div>
@@ -43,8 +43,8 @@ const muster = reisen.find((x) => x.anbieter.eigenesAngebot) ?? reisen[0];
       <ol class="steps4">
         <li><span class="s-kopf"><span class="num">1</span><span class="fact-ic"><Icon n="mail" /></span></span><h3>Angebot einreichen</h3><p class="muted">Über das Formular unten – mit Beschreibung, Terminen, Preisen und ein paar Fotos.</p></li>
         <li><span class="s-kopf"><span class="num">2</span><span class="fact-ic"><Icon n="geprueft" /></span></span><h3>Wir prüfen und veröffentlichen</h3><p class="muted">Innerhalb weniger Tage. Wenn etwas fehlt, melden wir uns.</p></li>
-        <li><span class="s-kopf"><span class="num">3</span><span class="fact-ic"><Icon n="eingang" /></span></span><h3>Anfragen kommen direkt zu dir</h3><p class="muted">Interessierte schreiben dir über dein Inserat. Du antwortest und buchst wie gewohnt.</p></li>
-        <li><span class="s-kopf"><span class="num">4</span><span class="fact-ic"><Icon n="beleg" /></span></span><h3>Provision ab Reisebeginn</h3><p class="muted">Wir fragen kurz nach, ob gebucht wurde. Sobald die Reise begonnen hat, kommt die Provision auf unsere Monatsrechnung.</p></li>
+        <li><span class="s-kopf"><span class="num">3</span><span class="fact-ic"><Icon n="eingang" /></span></span><h3>Buchungen kommen direkt zu dir</h3><p class="muted">Gäste buchen online oder fragen an. Du bekommst alles sofort per E-Mail und bestätigst innerhalb von 48 Stunden.</p></li>
+        <li><span class="s-kopf"><span class="num">4</span><span class="fact-ic"><Icon n="beleg" /></span></span><h3>Der Rest geht an dich</h3><p class="muted">Bei Online-Buchung ist die Provision schon bezahlt. Den Rest zahlt der Gast direkt an dich, wie in deinem Inserat steht.</p></li>
       </ol>
     </div>
   </section>
