@@ -123,7 +123,7 @@ export function reiseLd(r: Reise) {
       departureTime: t.von,
       arrivalTime: t.bis,
       offers: t.preisEZ && t.preisEZ !== t.preisDZ
-        ? [angebot(t.preisDZ, 'Doppelzimmer, Preis pro Person', t.von), angebot(t.preisEZ, 'Einzelzimmer', t.von)]
+        ? [angebot(t.preisDZ, r.eigenesZimmer ? 'Eigenes Zimmer, Preis pro Person' : 'Doppelzimmer, Preis pro Person', t.von), angebot(t.preisEZ, 'Einzelzimmer', t.von)]
         : [angebot(t.preisDZ, 'Preis pro Person', t.von)],
     })),
   };

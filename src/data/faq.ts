@@ -17,7 +17,7 @@ export function reiseFaq(r: Reise): Frage[] {
   f.push({
     frage: `Was kostet die Reise „${r.titel}“?`,
     antwort: ezGleich
-      ? `${ab}${euro(Math.min(...r.termine.map((t) => t.preisDZ)))} pro Person${jeTermin}, im Einzel- und im Doppelzimmer gleich. Nicht im Preis enthalten: ${liste(r.exklusive)}.`
+      ? `${ab}${euro(Math.min(...r.termine.map((t) => t.preisDZ)))} pro Person${jeTermin}, ${r.eigenesZimmer ? 'jede Person hat ein eigenes Zimmer' : 'im Einzel- und im Doppelzimmer gleich'}. Nicht im Preis enthalten: ${liste(r.exklusive)}.`
       : `${ab}${euro(Math.min(...r.termine.map((t) => t.preisDZ)))} pro Person im Doppelzimmer, ${ab}${euro(Math.min(...r.termine.filter((t) => t.preisEZ).map((t) => t.preisEZ!)))} im Einzelzimmer${jeTermin}. Nicht im Preis enthalten: ${liste(r.exklusive)}.`,
   });
   f.push({

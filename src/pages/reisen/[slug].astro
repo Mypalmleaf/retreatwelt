@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import FormScript from '../../components/FormScript.astro';
 import Card from '../../components/Card.astro';
-import { reisen, type Reise, euro, datum, preisAb, zeitraum, wochentag } from '../../data/reisen';
+import { reisen, type Reise, euro, datum, preisAb, imZimmer, zeitraum, wochentag } from '../../data/reisen';
 import { site } from '../../data/site';
 import { TAG } from '../../i18n';
 import { reiseFaq } from '../../data/faq';
@@ -116,7 +116,7 @@ const passt = passtZuDir(r);
         {r.termine.map((t) => (
           <div class="date-row">
             <strong>{wochentag(t.von)} – {wochentag(t.bis)}</strong>
-            <span>Doppelzimmer {euro(t.preisDZ)} p. P.{t.preisEZ && ` · Einzelzimmer ${euro(t.preisEZ)}`}</span>
+            <span>{r.eigenesZimmer ? 'Eigenes Zimmer' : 'Doppelzimmer'} {euro(t.preisDZ)} p. P.{t.preisEZ && ` · Einzelzimmer ${euro(t.preisEZ)}`}</span>
             {t.ohneVorkasse && <span class="vk">Keine Vorauszahlung – du zahlst erst nach der Reise</span>}
           </div>
         ))}
@@ -169,7 +169,7 @@ const passt = passtZuDir(r);
     <aside class="side" id="buchen" aria-label={buchbar ? 'Buchen' : 'Anfragen'}>
       <div class="box">
         <div class="sheet-kopf"><p class="sheet-titel">{r.titel}</p><button type="button" class="sheet-zu" aria-label="Schließen">✕</button></div>
-        <p class="price">ab <strong>{euro(preisAb(r))}</strong> <span class="muted">p. P. im Doppelzimmer</span></p>
+        <p class="price">ab <strong>{euro(preisAb(r))}</strong> <span class="muted">p. P. {imZimmer(r)}</span></p>
         <p class="zeile">{zeile}</p>
 
         {buchbar ? (
@@ -214,7 +214,7 @@ const passt = passtZuDir(r);
             <label>E-Mail<input type="email" name="email" required autocomplete="email" /></label>
             <label>Deine Fragen oder Wünsche <span class="hint">(optional)</span><textarea name="nachricht" placeholder="Was möchtest du wissen?"></textarea></label>
             <details class="mehr"><summary>Weitere Angaben (optional)</summary>
-              <label>Zimmer<select name="zimmer"><option>Doppelzimmer</option><option>Einzelzimmer</option><option>Noch offen</option></select></label>
+              {!r.eigenesZimmer && <label>Zimmer<select name="zimmer"><option>Doppelzimmer</option><option>Einzelzimmer</option><option>Noch offen</option></select></label>}
               <label>Telefon<input type="tel" name="telefon" autocomplete="tel" /></label>
             </details>
             <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>

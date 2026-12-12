@@ -1,6 +1,6 @@
 // Inhalte für /llms.txt und /llms-full.txt: eine klare, sachliche Beschreibung für KI-Assistenten.
 import { site, veranstalterFuer } from '../data/site';
-import { reisen, euro, datum, preisAb, type Reise } from '../data/reisen';
+import { reisen, euro, datum, preisAb, imZimmer, type Reise } from '../data/reisen';
 import { themen } from '../data/themen';
 
 const B = 'https://retreatwelt.de';
@@ -56,7 +56,7 @@ ${r.verlauf.map((t) => `- ${t.tag} – ${t.titel}: ${t.text}`).join('\n')}
 
 Inklusive: ${r.inklusive.join('; ')}.
 Nicht inklusive: ${r.exklusive.join('; ')}.
-Preise: ${r.termine.map((t) => `${datum(t.von)}–${datum(t.bis)}: ${euro(t.preisDZ)} p. P. im Doppelzimmer${t.preisEZ ? `, ${euro(t.preisEZ)} im Einzelzimmer` : ''}`).join('; ')}.
+Preise: ${r.termine.map((t) => `${datum(t.von)}–${datum(t.bis)}: ${euro(t.preisDZ)} p. P. ${imZimmer(r)}${t.preisEZ ? `, ${euro(t.preisEZ)} im Einzelzimmer` : ''}`).join('; ')}.
 Bedingungen: ${r.bedingungen.join(' ')}
 Über den Anbieter: ${r.anbieter.ueber}`).join('\n\n');
   const ratgeberText = ratgeber().map((a) => `### ${a.fm.title}

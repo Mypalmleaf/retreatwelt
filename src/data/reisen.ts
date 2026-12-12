@@ -30,6 +30,7 @@ export type Reise = {
   hinweis?: string;
   buchung?: Buchung; // fehlt = Anfrage
   nurVorschau?: boolean; // nur in Test-Builds (PUBLIC_BUCHUNG=1) sichtbar
+  eigenesZimmer?: boolean; // jede Person hat ein eigenes Zimmer – Preis gilt nicht „im Doppelzimmer“ (Ferragudo, Sandra 11.12.)
   // „Auf einen Blick“ und „Passt die Reise zu dir?“ – nur belegte Fakten aus Inserat/Anbieter.
   essen?: string;
   unterkunft?: string;
@@ -374,6 +375,7 @@ alleReisen.push({
   dauerTage: 8,
   gruppeMax: 6,
   sprachen: ['Deutsch'],
+  eigenesZimmer: true,
   bilder: ['partner/ferragudo-hotel', 'partner/ferragudo-pool', 'partner/ferragudo-zimmer', 'partner/ferragudo-kueche'],
   beschreibung: [
     'Ferragudo ist ein kleines Dorf direkt am Atlantik mit Stränden, Cafés und viel Natur. Du wohnst in der Hotelanlage One2Seven in Strand- und Ortsnähe in deinem eigenen Schlafzimmer, jeden Morgen gibt es ein gesundes Frühstück. Die Gruppe ist auf sechs Frauen begrenzt.',
@@ -497,6 +499,8 @@ export const reisen: Reise[] = alleReisen
   .filter((r) => !r.nurVorschau || import.meta.env.PUBLIC_BUCHUNG === '1')
   .sort((a, b) => ersterTermin(a).localeCompare(ersterTermin(b)));
 
+// Zimmerangabe zum Preis: „im Doppelzimmer“ bzw. „im eigenen Zimmer“.
+export const imZimmer = (r: Reise) => (r.eigenesZimmer ? 'im eigenen Zimmer' : 'im Doppelzimmer');
 export const preisAb = (r: Reise) => Math.min(...r.termine.map((t) => t.preisDZ));
 export const euro = (n: number) => n.toLocaleString(TAG) + ' €';
 export const datum = (iso: string) =>

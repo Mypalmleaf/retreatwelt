@@ -21,7 +21,7 @@ const ohneVorkasse = r.buchung?.modus === 'buchen_ohne_vorkasse';
     <p class="card-by">{r.anbieter.eigenesAngebot ? `Eigenes Angebot · ${r.anbieter.name}` : `Veranstalter: ${r.anbieter.name}`}</p>
   </div>
   <div class="card-foot">
-    <p class="card-price">ab {euro(preisAb(r))} <small>p. P. im DZ, Gesamtpreis</small></p>
+    <p class="card-price">ab {euro(preisAb(r))} <small>p. P. {r.eigenesZimmer ? 'eigenes Zimmer' : 'im DZ'}, Gesamtpreis</small></p>
     <span class="link-arrow" aria-hidden="true">Ansehen</span>
   </div>
 </a>
