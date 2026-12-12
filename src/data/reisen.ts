@@ -318,7 +318,7 @@ export const alleReisen: Reise[] = [
 
 
 // Partnerinserat – Freigabe Anne-Sophie Fenner per Mail an hallo@ am 10.12.2026 17:39 („Gerne darfst du mein Mallorca Retreat in dein Angebot aufnehmen“),
-// Korrekturen aus ihrem PDF, Fotos von ihr. Preise in CHF, Euro-Werte gerundet zum Kurs ~1,09 (Stand 10.12.2026).
+// Korrekturen aus ihrem PDF, Fotos von ihr. Preise in CHF, Euro-Werte gerundet auf 10 € zum EZB-Referenzkurs 11.12.2026 (1 € = 0,9297 CHF, also 1 CHF ≈ 1,0756 €); vorher ~1,09 (Faktencheck 12.12.: ~2 % zu hoch).
 alleReisen.push({
   slug: 'jivamukti-yoga-retreat-mallorca',
   titel: 'Jivamukti Yoga, Meditation & Stille auf Mallorca',
@@ -347,8 +347,8 @@ alleReisen.push({
   ],
   exklusive: ['Anreise (kein Transfer: Mietauto oder Taxi, ca. 45 Minuten ab Flughafen Palma)', 'Annullationskostenversicherung (empfohlen)'],
   termine: [
-    { von: '2027-03-09', bis: '2027-03-13', preisDZ: 1580, preisEZ: 2130 },
-    { von: '2027-10-30', bis: '2027-11-04', preisDZ: 2210, preisEZ: 2790 },
+    { von: '2027-03-09', bis: '2027-03-13', preisDZ: 1560, preisEZ: 2100 },
+    { von: '2027-10-30', bis: '2027-11-04', preisDZ: 2180, preisEZ: 2750 },
   ],
   bedingungen: [
     'Höchstens 16 Teilnehmende; grundlegende Yogaerfahrung wird empfohlen',
