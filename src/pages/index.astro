@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Orn from '../components/Orn.astro';
-import { reisen, preisAb, euro, zeitraum } from '../data/reisen';
+import { reisen, monate } from '../data/reisen';
+import { TAG } from '../i18n';
 import { site } from '../data/site';
 import { artikel } from '../data/ratgeber';
 
@@ -16,7 +17,11 @@ const kacheln = [
   { titel: 'Yoga', bild: 'frei/mallorca-kueste', href: anzahl('Yoga-Retreat') > 0 ? '/reisen/?art=Yoga-Retreat' : '/ratgeber/yogareise-mallorca/', sub: anzahl('Yoga-Retreat') > 0 ? reiseText(anzahl('Yoga-Retreat')) : 'Ratgeber lesen', n: 1 },
   { titel: 'Natur & Visionssuche', bild: 'frei/allgaeu-morgen', href: '/ratgeber/visionssuche/', sub: 'Ratgeber lesen', n: 1 },
 ].filter((k) => k.n > 0);
-const [haupt, ...weitere] = reisen;
+// Übersicht aller Reisen direkt auf der Startseite (Stephan 12.12.) – Filter wie auf /reisen/, nur kompakter.
+const artenMit = [...new Set(reisen.flatMap((r) => r.arten))].map((a) => [a, reisen.filter((r) => r.arten.includes(a)).length] as const).sort((a, b) => b[1] - a[1]);
+const ziele = [...new Set(reisen.map((r) => r.ziel))].sort();
+const alleMonate = [...new Set(reisen.flatMap(monate))].sort();
+const mName = (m: string) => new Date(m + '-15').toLocaleDateString(TAG, { month: 'long', year: 'numeric' });
 const ratgeber = artikel.slice(0, 3);
 const lead = site.buchungAktiv
   ? 'Ausgewählte Pilgerreisen und Retreats – ehrlich beschrieben, mit klarer Angabe der Begleitsprache. Frag in Ruhe nach oder buche direkt online.'
@@ -30,7 +35,7 @@ const lead = site.buchungAktiv
         <h1>Reisen, die nach innen führen.</h1>
         <p class="lead">{lead}</p>
         <div class="hero-actions">
-          <a class="btn" href="/reisen/">Reisen ansehen</a>
+          <a class="btn" href="#reisen">Alle Reisen ansehen</a>
           <a class="link-arrow" href="/so-funktionierts/">So funktioniert's</a>
         </div>
       </div>
@@ -49,7 +54,25 @@ const lead = site.buchungAktiv
     </div>
   </div>
 
-  <section class="section">
+  <section class="section uebersicht" id="reisen">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Feste Termine · {reisen.length} Reisen</p><h2>Alle Reisen im Überblick</h2><p class="sub">Sortiert nach Reisebeginn. Grenze die Auswahl ein, wenn du magst.</p></div>
+        <a class="link-arrow" href="/reisen/">Mehr Filter</a>
+      </div>
+      <form class="filters" id="filter" aria-label="Reisen filtern">
+        <label>Art<select name="art"><option value="">Alle</option>{artenMit.map(([a, n]) => <option value={a}>{a} ({n})</option>)}</select></label>
+        <label>Ziel<select name="ziel"><option value="">Alle</option>{ziele.map((z) => <option>{z}</option>)}</select></label>
+        <label>Monat<select name="monat"><option value="">Alle</option>{alleMonate.map((m) => <option value={m}>{mName(m)}</option>)}</select></label>
+        <label>Sprache<select name="sprache"><option value="">Egal</option><option value="Deutsch">auf Deutsch</option><option value="Englisch">auf Englisch</option></select></label>
+      </form>
+      <p class="muted count" id="count" aria-live="polite"></p>
+      <div class="note" id="leer" hidden>Für diese Auswahl gibt es gerade keine Reise. Probier einen anderen Filter – es kommen laufend neue Angebote dazu. Oder <a href="/reisen/#empfehlung">lass dir passende Reisen empfehlen</a>.</div>
+      <div class="grid" id="liste">{reisen.map((r) => <Card r={r} />)}</div>
+    </div>
+  </section>
+
+  <section class="section sand">
     <div class="wrap">
       <div class="sec-head">
         <div><h2>Wonach ist dir gerade?</h2><p class="sub">Wähle ein Thema – wir zeigen dir passende Reisen und ehrliche Ratgeber.</p></div>
@@ -67,27 +90,6 @@ const lead = site.buchungAktiv
     </div>
   </section>
 
-  <section class="section sand">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow">Feste Termine</p><h2>Als Nächstes unterwegs</h2></div>
-        <a class="link-arrow" href="/reisen/">Alle {reisen.length} Reisen</a>
-      </div>
-      <a class="big" href={`/reisen/${haupt.slug}/`}>
-        <img src={`/img/${haupt.bilder[0]}.jpg`} alt={`${haupt.titel} – ${haupt.region}`} loading="lazy" width="1600" height="1067" />
-        <div class="big-body">
-          <p class="card-date">{zeitraum(haupt.termine[0])}</p>
-          <h3>{haupt.titel}</h3>
-          <p class="muted">{haupt.kurz}</p>
-          <p class="big-facts">{haupt.dauerTage} Tage · {haupt.region}, {haupt.ziel}{haupt.gruppeMax && ` · max. ${haupt.gruppeMax} Personen`}</p>
-          <p class="big-facts">Begleitung auf {haupt.sprachen.join(' und ')} · {haupt.anbieter.eigenesAngebot ? `Eigenes Angebot · ${haupt.anbieter.name}` : `Veranstalter: ${haupt.anbieter.name}`}</p>
-          <p class="big-price">ab {euro(preisAb(haupt))} <small>p. P.</small></p>
-          <span class="btn secondary">Reise ansehen</span>
-        </div>
-      </a>
-      <div class="grid two-up">{weitere.slice(0, 2).map((r) => <Card r={r} />)}</div>
-    </div>
-  </section>
 
   <section class="section">
     <div class="wrap steps-wrap">
@@ -152,6 +154,27 @@ const lead = site.buchungAktiv
   </section>
 </Base>
 
+<script>
+  const form = document.getElementById('filter') as HTMLFormElement;
+  const cards = [...document.querySelectorAll<HTMLElement>('#liste .card')];
+  const count = document.getElementById('count')!;
+  const leer = document.getElementById('leer')!;
+  function apply() {
+    const f = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    let n = 0;
+    for (const c of cards) {
+      const d = c.dataset;
+      const show = (!f.art || d.arten!.split('|').includes(f.art)) && (!f.ziel || d.ziel === f.ziel)
+        && (!f.monat || d.monate!.split('|').includes(f.monat)) && (!f.sprache || d.sprachen!.split('|').includes(f.sprache));
+      c.hidden = !show; if (show) n++;
+    }
+    count.textContent = n === 1 ? '1 Reise' : `${n} Reisen`;
+    leer.hidden = n > 0;
+  }
+  form.addEventListener('change', apply);
+  apply();
+</script>
+
 <style>
   .hero { padding-top: clamp(24px, 4vw, 56px); }
   .hero-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-left: max(var(--gutter), calc((100vw - 1160px) / 2 + var(--gutter))); }
@@ -198,19 +221,13 @@ const lead = site.buchungAktiv
   .tile-t { font: 500 1.6rem/1.15 var(--serif); }
   .tile-s { font-size: 1rem; opacity: .95; margin-top: 4px; }
 
-  .big { display: grid; grid-template-columns: 1.5fr 1fr; background: var(--surface); border-radius: var(--r-lg); overflow: hidden; text-decoration: none; color: inherit; box-shadow: var(--shadow-1); margin-bottom: 28px; }
-  .big img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; }
-  .big-body { padding: clamp(24px, 4vw, 44px); align-self: center; }
-  .big-body p { margin-bottom: .7em; }
-  .big h3 { font: 500 clamp(1.5rem, 1.2rem + 1vw, 2rem)/1.2 var(--serif); }
-  .card-date { color: var(--gold-ink); font-weight: 600; }
-  .big-facts { color: var(--ink-2); }
-  .big-price { font: 600 1.5rem var(--serif); }
-  .big-price small { font: 400 1rem var(--sans); color: var(--ink-2); }
-  .big:hover { box-shadow: var(--shadow-2); }
-  @media (max-width: 860px) { .big { grid-template-columns: 1fr; } .big img { min-height: 0; aspect-ratio: 4/3; } }
-  .two-up { grid-template-columns: repeat(2, 1fr); }
-  @media (max-width: 760px) { .two-up { grid-template-columns: 1fr; } }
+  .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
+  .filters label { display: grid; gap: 4px; font-size: .95rem; font-weight: 600; color: var(--muted); min-width: 0; }
+  .filters select { font: 1rem var(--sans); min-height: 48px; padding: 9px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: #fff; color: var(--ink); min-width: 0; width: 100%; }
+  @media (max-width: 720px) { .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .count { margin: 12px 0 18px; font-size: .92rem; }
+  #leer { margin: 8px 0 20px; }
+  .uebersicht :global(.card[hidden]) { display: none; }
 
   .steps-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
   @media (max-width: 860px) { .steps-wrap { grid-template-columns: 1fr; } }
