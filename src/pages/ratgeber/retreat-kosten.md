@@ -138,11 +138,12 @@ Vergleiche deshalb immer den Preis, den du am Ende wirklich bezahlst: mit Unterk
 
 ## Mit diesen fünf Hebeln sparst du, ohne an der falschen Stelle zu sparen
 
-- **Doppel- statt Einzelzimmer:** Der Aufpreis für ein Einzelzimmer liegt in den Beispielen zwischen etwa 65 Euro (fünf Nächte im Seminarhaus) und knapp 600 Euro (13 Nächte Ayurveda-Kur).
+- **Doppel- statt Einzelzimmer:** Der Aufpreis für ein Einzelzimmer liegt in den Beispielen zwischen etwa 65 Euro (fünf Nächte im Seminarhaus) und knapp 600 Euro (13 Nächte Ayurveda-Kur). Wenn du allein reist, findest du Tipps im Ratgeber [Allein ins Retreat](/ratgeber/allein-ins-retreat/).
 - **Nebensaison:** Bei der Ayurveda-Kur in Kerala macht der Unterschied zwischen Sommer und Winter rund 390 Euro aus.
 - **Frühbucherpreise:** Manche Anbieter geben Rabatt bis zu einem Stichtag.
 - **Nähe:** Ein Retreat in Deutschland spart Flug und Reisezeit.
 - **Spendenbasis:** Formate wie die Vipassana-Kurse finanzieren sich über freiwillige Spenden.
+- **Zuschuss:** Enthält ein Retreat einen zertifizierten Präventionskurs, kann deine Krankenkasse den Kursanteil bezuschussen. Was geht und was nicht, steht im Ratgeber [Zahlt die Krankenkasse dein Retreat?](/ratgeber/retreat-krankenkasse/).
 
 <figure class="fig"><img src="/img/atmo/thema-yoga.jpg" alt="Drei Yogamatten auf einer Terrasse zwischen Olivenbäumen, im Hintergrund das Meer" loading="lazy" width="1600" height="1066" /><figcaption>Doppelzimmer, Nebensaison, Frühbucherpreis: An diesen Stellen lässt sich sparen. · Symbolbild (KI-generiert)</figcaption></figure>
 

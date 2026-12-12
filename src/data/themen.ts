@@ -166,6 +166,6 @@ export const themen: Thema[] = [
     bild: 'ayurveda-sitzplatz-am-see', bildAlt: 'Steinbänke unter Bäumen am Ufer eines Sees', bildCap: 'Der Sitzplatz am See im Ayurveda-Zentrum dieser Reise · echtes Foto',
     stichwort: 'Ayurveda-Kur in Indien',
     filter: { art: 'Ayurveda', ziel: 'Indien' },
-    ratgeber: ['ayurveda-kur-kerala', 'pilgerreise-indien', 'serioeses-retreat-erkennen', 'retreat-kosten'],
+    ratgeber: ['ayurveda-kur-kerala', 'pilgerreise-indien', 'retreat-krankenkasse', 'serioeses-retreat-erkennen', 'retreat-kosten'],
   },
 ];
