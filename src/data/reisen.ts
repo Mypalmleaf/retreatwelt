@@ -424,6 +424,7 @@ alleReisen.push({
   ziel: 'Nepal',
   region: 'Kathmandutal, Pokhara, Dhampus',
   dauerTage: 15,
+  gruppeMax: 12,
   sprachen: ['Deutsch'],
   bilder: ['partner/nepal-kloster-himalaya', 'partner/nepal-yoga', 'partner/nepal-bhaktapur', 'partner/nepal-besuch-lama', 'partner/nepal-gruppe-pashupatinath'],
   beschreibung: [
@@ -463,6 +464,7 @@ alleReisen.push({
     { von: '2027-12-26', bis: '2028-01-09', preisDZ: 2098, preisEZ: 2448 },
   ],
   bedingungen: [
+    '6 bis 12 Teilnehmende (Angabe des Veranstalters, 12.12.2026)',
     'Anzahlung 30 % erst nach Erhalt von Reisebestätigung und Sicherungsschein, der Rest 30 Tage vor Reisebeginn – gezahlt wird direkt an den Veranstalter',
     'Storno bis 95 Tage vor Reiseantritt 15 %, danach gestaffelt bis 90 % (laut Reise-AGB des Veranstalters)',
     'Bei zu wenigen Anmeldungen kann der Veranstalter die Reise bis 20 Tage vor Reiseantritt absagen',
