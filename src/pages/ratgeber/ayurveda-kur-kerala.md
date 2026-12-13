@@ -126,6 +126,8 @@ Hier gibt es zwei Antworten, und beide sind ehrlich.
 
 <figure class="fig"><img src="/img/frei/kerala-hausboot.jpg" alt="Hausboot auf einem ruhigen, palmengesäumten Kanal in den Backwaters von Kerala" loading="lazy" width="1600" height="1068" /><figcaption>Ab Dezember lässt der Regen in Kerala deutlich nach. · Foto: Abhishek Prasad / Unsplash</figcaption></figure>
 
+Du schwankst noch zwischen Kerala und Sri Lanka? Klima, Preise, Visum und Regeln im direkten Vergleich findest du im Ratgeber [Ayurveda-Kur: Indien oder Sri Lanka?](/ratgeber/ayurveda-indien-oder-sri-lanka/).
+
 ## Woran du ein gutes Ayurveda-Zentrum erkennst
 
 Ein schönes Haus am Wasser sagt noch nichts über die Qualität der Behandlung. Diese Punkte kannst du prüfen:

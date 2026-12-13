@@ -4,7 +4,7 @@ title: "Schweigeretreat in Deutschland: Ablauf, Regeln, Kosten – und für wen 
 description: "Schweigeretreat in Deutschland: typischer Tagesablauf, Regeln wie Handyabgabe, echte Preisbeispiele von Spende bis rund 1.160 € und für wen es passt."
 datum: "2026-12-10"
 thema: "Stille & Natur"
-geaendert: "2026-12-10"
+geaendert: "2026-12-13"
 lesezeit: 7
 bild: "frei/kloster-andechs"
 bildAlt: "Kloster Andechs in Bayern über einer Löwenzahnwiese"
@@ -103,7 +103,7 @@ Bei Schweigeretreats in Deutschland setzt sich der Preis meist aus zwei Teilen z
 <li><p class="fact-num">1.110–1.160 €</p><strong>Schweige-Retreat bei Kassel, Februar 2027, 5 Nächte</strong><span>Kursgebühr 550 €, dazu etwa 112 € (DZ) bzw. 122 € (EZ) pro Tag für Unterkunft und Verpflegung</span></li>
 </ul>
 
-Beim Vipassana-Kurs nehmen die Zentren Spenden nur von Menschen an, die schon einen Kurs abgeschlossen haben. Als Neue oder Neuer spendest du also am Ende oder später, so viel du möchtest und kannst.
+Beim Vipassana-Kurs nehmen die Zentren Spenden nur von Menschen an, die schon einen Kurs abgeschlossen haben. Als Neue oder Neuer spendest du also am Ende oder später, so viel du möchtest und kannst. Weitere Zentren auf Spendenbasis und wie die Anmeldung läuft, findest du im Ratgeber [Retreat auf Spende](/ratgeber/retreat-auf-spende/).
 
 Wenn du kein angeleitetes Programm brauchst, sondern einfach stille Tage, ist ein Klostergästehaus eine Möglichkeit. In der Abtei Niederaltaich etwa kostet eine Übernachtung mit Frühstück, Mittag- und Abendessen laut Preisliste etwa 81 € im Doppelzimmer und 91 € im Einzelzimmer pro Person. Prüf die aktuelle Liste vor der Buchung, das Haus nennt für 2027 eigene Preise.
 

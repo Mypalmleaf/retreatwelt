@@ -26,7 +26,7 @@ export const themen: Thema[] = [
     ],
     bild: '13-temples26038', bildAlt: 'Farbenprächtiger Tempelturm (Gopuram) in Südindien vor blauem Himmel', bildCap: 'Tempelturm in Tamil Nadu · echtes Foto einer unserer Reisen', bildPos: 'center 30%',
     filter: { art: 'Pilgerreise' },
-    ratgeber: ['pilgerreise-indien', 'fuenf-elemente-tempel-suedindien', 'navagraha-tempel-kumbakonam', 'tiruvannamalai-arunachala', 'palmblattbibliothek-indien-besuchen', 'serioeses-retreat-erkennen'],
+    ratgeber: ['pilgerreise-indien', 'fuenf-elemente-tempel-suedindien', 'navagraha-tempel-kumbakonam', 'tiruvannamalai-arunachala', 'ashram-indien', 'palmblattbibliothek-indien-besuchen', 'serioeses-retreat-erkennen'],
   },
   {
     slug: 'indien',
@@ -48,7 +48,7 @@ export const themen: Thema[] = [
       },
     ],
     filter: { ziel: 'Indien' },
-    ratgeber: ['pilgerreise-indien', 'ayurveda-kur-kerala', 'palmblattbibliothek-indien-besuchen', 'fuenf-elemente-tempel-suedindien', 'navagraha-tempel-kumbakonam', 'tiruvannamalai-arunachala'],
+    ratgeber: ['pilgerreise-indien', 'ayurveda-kur-kerala', 'ashram-indien', 'ayurveda-indien-oder-sri-lanka', 'palmblattbibliothek-indien-besuchen', 'fuenf-elemente-tempel-suedindien', 'navagraha-tempel-kumbakonam', 'tiruvannamalai-arunachala'],
   },
   {
     slug: 'pilgerreise-suedindien',
@@ -106,7 +106,7 @@ export const themen: Thema[] = [
     band: { bild: '12-homa007', alt: 'Ein Priester entzündet ein Feuerritual (Homa) in einem Tempelhof', cap: 'Feuerritual (Homa) auf einer unserer Reisen · echtes Foto' },
     stichwort: 'Pilgerreise nach Südindien',
     filter: { art: 'Pilgerreise', ziel: 'Indien', region: 'Tamil Nadu' },
-    ratgeber: ['pilgerreise-indien', 'fuenf-elemente-tempel-suedindien', 'navagraha-tempel-kumbakonam', 'tiruvannamalai-arunachala', 'palmblattbibliothek-indien-besuchen', 'serioeses-retreat-erkennen'],
+    ratgeber: ['pilgerreise-indien', 'fuenf-elemente-tempel-suedindien', 'navagraha-tempel-kumbakonam', 'tiruvannamalai-arunachala', 'ashram-indien', 'palmblattbibliothek-indien-besuchen', 'serioeses-retreat-erkennen'],
   },
   {
     slug: 'ayurveda-kur-indien',
@@ -166,6 +166,6 @@ export const themen: Thema[] = [
     bild: 'ayurveda-sitzplatz-am-see', bildAlt: 'Steinbänke unter Bäumen am Ufer eines Sees', bildCap: 'Der Sitzplatz am See im Ayurveda-Zentrum dieser Reise · echtes Foto',
     stichwort: 'Ayurveda-Kur in Indien',
     filter: { art: 'Ayurveda', ziel: 'Indien' },
-    ratgeber: ['ayurveda-kur-kerala', 'pilgerreise-indien', 'retreat-krankenkasse', 'serioeses-retreat-erkennen', 'retreat-kosten'],
+    ratgeber: ['ayurveda-kur-kerala', 'ayurveda-indien-oder-sri-lanka', 'pilgerreise-indien', 'retreat-krankenkasse', 'serioeses-retreat-erkennen', 'retreat-kosten'],
   },
 ];

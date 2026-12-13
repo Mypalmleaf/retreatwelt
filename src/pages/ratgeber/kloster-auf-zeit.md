@@ -1,10 +1,10 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Kloster auf Zeit: Wie es abläuft, was es kostet und wie du das passende Kloster findest"
-description: "Kloster auf Zeit: Tagesablauf, wer mitleben darf, echte Preise von Spende bis 1.480 € für zwei Wochen und wie du ein passendes Kloster findest."
+description: "Kloster auf Zeit: Tagesablauf, wer mitleben darf, echte Preise von Spende bis 1.480 € und passende Klöster nach Region, von Schleswig-Holstein bis Bayern."
 datum: "2026-12-10"
-geaendert: "2026-12-10"
-lesezeit: 9
+geaendert: "2026-12-13"
+lesezeit: 13
 reihenfolge: 5
 reisenArt: "Meditation & Stille"
 thema: "Stille & Natur"
@@ -31,25 +31,45 @@ quellen:
   - "stillefinden.org, Kloster auf Zeit (abgerufen 10.12.2026) – https://stillefinden.org/kloster-auf-zeit/"
   - "stillefinden.org, Über diese Seite (abgerufen 10.12.2026) – https://stillefinden.org/ueber-diese-seite/"
   - "stillefinden.org, Fragen und Bedenken zur Auszeit im Kloster (abgerufen 10.12.2026) – https://stillefinden.org/fragen-und-bedenken/"
+  - "Kloster Nütschau, Der „Stille Bereich“ (abgerufen 13.12.2026) – https://www.kloster-nuetschau.de/zu-gast-sein/besinnung/"
+  - "Kloster Wennigsen, Gast sein im Kloster (abgerufen 13.12.2026) – https://www.kloster-wennigsen.de/haus-fuer-stille-und-begegnung/gast-sein-im-kloster/"
+  - "Abtei St. Marienthal, Zu Gast bei uns (abgerufen 13.12.2026) – https://www.kloster-marienthal.de/zu-gast-bei-uns"
+  - "Kloster Volkenroda, Kloster auf Zeit (abgerufen 13.12.2026) – https://www.kloster-volkenroda.de/kloster-auf-zeit/"
+  - "Benediktinerkloster Huysburg, Via-vitae-Programm (abgerufen 13.12.2026) – https://moenche.huysburg.de/index.php?id=182"
+  - "Huysburg, Aufenthalt (abgerufen 13.12.2026) – https://www.huysburg.de/uebernachten/aufenthalt"
+  - "Abtei Mariendonk, Gast im Kloster (abgerufen 13.12.2026) – https://www.mariendonk.de/index.php/gast-im-kloster"
+  - "Kommunität Imshausen, Kloster auf Zeit (abgerufen 13.12.2026) – https://www.kommunitaet-imshausen.de/angebote-und-programm/kloster-auf-zeit/"
+  - "Abtei St. Matthias, Gästeaufnahme (abgerufen 13.12.2026) – https://abteistmatthias.de/2177-2/"
+  - "Abtei St. Matthias, Kursprogramm 2026, PDF (abgerufen 13.12.2026) – https://abteistmatthias.de/wp-content/uploads/2026/01/Mattheiser-Kursprogramm-2026_fuer-Homepage-und-Emailversand.pdf"
+  - "Abtei St. Matthias, Projekt Mitleben (abgerufen 13.12.2026) – https://www.mitleben-in-st-matthias.de/"
+  - "Communität Christusbruderschaft Selbitz, Jahresprogramm 2027, PDF (abgerufen 13.12.2026) – https://christusbruderschaft.de/media/filer_public/ad/c8/adc82467-b2ed-4f2e-9ec9-4d65d2f1fb37/113137_jahresprogramm_2027_web.pdf"
+  - "Kloster St. Trudpert, Kloster auf Zeit (abgerufen 13.12.2026) – https://www.kloster-st-trudpert.de/gast-im-kloster/kloster-auf-zeit/"
+  - "Stift Heiligenkreuz, Kloster auf Zeit (abgerufen 13.12.2026) – https://www.stift-heiligenkreuz.org/gaeste-willkommen/kloster-auf-zeit/"
+  - "Ordensgemeinschaften Österreich, Freiwilliges Ordensjahr (abgerufen 13.12.2026) – https://ordensgemeinschaften.at/ordensjahrueberblick"
+  - "Kapuzinerkloster Rapperswil, Kurzzeitgast (abgerufen 13.12.2026) – https://www.klosterrapperswil.ch/mitleben/kurzzeitgast"
 kurz:
   - "Kloster auf Zeit heißt: Du lebst für eine begrenzte Zeit im Rhythmus einer Ordensgemeinschaft mit, betest, isst und arbeitest mit."
-  - "Die Beispiele reichen von <strong>80 Euro</strong> für ein Wochenende bis 1.480 Euro für zwei Wochen (Stand Dezember 2026). Manche Häuser arbeiten auf Spendenbasis."
-  - "Die Dauer reicht vom Wochenende über zwei Wochen bis zum Freiwilligen Ordensjahr mit drei bis zwölf Monaten."
-  - "In den christlichen Klöstern dieses Artikels ist Mitleben nach Geschlecht getrennt. Fürs Freiwillige Ordensjahr kannst du dich mit 18 bis 75 Jahren bewerben, auch ohne katholisch zu sein."
+  - "Die Beispiele in unserer Preistabelle reichen von <strong>80 Euro</strong> für ein Wochenende bis 1.480 Euro für zwei Wochen (Stand Dezember 2026). Manche Häuser arbeiten auf Spendenbasis, einzelne verlangen sehr wenig (St. Trudpert: 15 € pro Tag) oder nichts (Stift Heiligenkreuz)."
+  - "Die Dauer reicht vom Wochenende über zwei Wochen bis zum Freiwilligen Ordensjahr mit drei bis zwölf Monaten, beim Projekt Mitleben in Trier auch länger."
+  - "In den meisten christlichen Klöstern dieses Artikels ist Mitleben nach Geschlecht getrennt, einige Gemeinschaften nehmen Frauen und Männer auf. Fürs Freiwillige Ordensjahr kannst du dich mit 18 bis 75 Jahren bewerben, auch ohne katholisch zu sein."
   - "Mehrere Klöster raten Menschen in akuter psychischer Krise oder Behandlung ab. Ein Klosteraufenthalt ersetzt keine Therapie."
 faq:
   - frage: "Was kostet Kloster auf Zeit?"
-    antwort: "Die Beispiele in diesem Artikel reichen von 80 Euro für ein Wochenende in Münsterschwarzach bis 1.480 Euro für zwei Wochen im Einzelzimmer in Niederaltaich (Stand Dezember 2026). Die buddhistische Metta Vihara arbeitet mit Spenden-Richtwerten, das EIAB in Waldbröl mit festen Preisen."
+    antwort: "Die Beispiele in unserer Preistabelle reichen von 80 Euro für ein Wochenende in Münsterschwarzach bis 1.480 Euro für zwei Wochen im Einzelzimmer in Niederaltaich (Stand Dezember 2026). Die buddhistische Metta Vihara arbeitet mit Spenden-Richtwerten, das EIAB in Waldbröl mit festen Preisen."
   - frage: "Kann man auch ohne Glauben ins Kloster auf Zeit?"
     antwort: "Oft ja. Das Freiwillige Ordensjahr ist zum Beispiel nicht an die katholische Konfession gebunden. Die Veranstalter sagen aber auch, dass es ohne Freude am gemeinsamen Gebet keine sinnvolle Zeit wird."
   - frage: "Gibt es Kloster auf Zeit kostenlos?"
-    antwort: "In unseren Beispielen haben wir kein ausdrücklich kostenloses Angebot gefunden. Mehrere Häuser schreiben aber, dass niemand aus finanziellen Gründen ausgeschlossen sein soll, und bieten Ermäßigungen oder Mitarbeit statt voller Zahlung an. Frag direkt nach."
+    antwort: "In Deutschland haben wir kein ausdrücklich kostenloses Angebot gefunden. Im österreichischen Stift Heiligenkreuz ist Kloster auf Zeit für Männer von 18 bis 40 laut Website kostenlos, Mithilfe wird erbeten. Mehrere Häuser schreiben aber, dass niemand aus finanziellen Gründen ausgeschlossen sein soll, und bieten Ermäßigungen oder Mitarbeit statt voller Zahlung an. Frag direkt nach."
   - frage: "Wie lange geht Kloster auf Zeit?"
-    antwort: "Vom Wochenende bis zu einem Jahr. In Niederaltaich dauert der Erstkurs zwei Wochen, in Königsmünster lebst du etwa zwei Monate mit, das Freiwillige Ordensjahr dauert drei bis zwölf Monate."
+    antwort: "Meist vom Wochenende bis zu einem Jahr, beim Projekt Mitleben in Trier auch bis zu drei Jahre. In Niederaltaich dauert der Erstkurs zwei Wochen, in Königsmünster lebst du etwa zwei Monate mit, das Freiwillige Ordensjahr dauert drei bis zwölf Monate."
   - frage: "Gibt es Kloster auf Zeit für Frauen?"
     antwort: "Ja, zum Beispiel im evangelischen Kloster Schwanberg in Unterfranken. Dort können Frauen zwischen etwa 18 und 65 Jahren für kürzere oder längere Zeit im Südflügel mitleben."
   - frage: "Gibt es buddhistische Klöster für einen Aufenthalt auf Zeit?"
     antwort: "Ja, zum Beispiel die Metta Vihara in Buchenberg im Allgäu, die auf Spendenbasis arbeitet und in der Regel mindestens zwei Wochen Aufenthalt erwartet, oder das EIAB in Waldbröl."
+  - frage: "Wo kann ich in Norddeutschland ins Kloster auf Zeit?"
+    antwort: "Zum Beispiel im Benediktinerkloster Nütschau in Schleswig-Holstein, wo du als Einzelgast in der Regel bis zu zehn Tage bleiben und am Stundengebet teilnehmen kannst, oder im evangelischen Kloster Wennigsen in der Region Hannover, das Frauen und Männer als Gäste aufnimmt."
+  - frage: "Gibt es Kloster auf Zeit für Frauen und Männer?"
+    antwort: "Ja, in unseren Beispielen allerdings seltener als nach Geschlecht getrennte Angebote. Die Kommunität Imshausen in Hessen nimmt Frauen und Männer für mindestens drei Wochen auf, das Projekt Mitleben der Abtei St. Matthias in Trier steht Menschen jeden Geschlechts offen. Auch das Kapuzinerkloster Rapperswil in der Schweiz nennt für Kurzzeitgäste keine Einschränkung."
 ---
 Ein paar Tage oder Wochen hinter Klostermauern leben, mit Mönchen oder Schwestern beten, essen und arbeiten: Das ist „Kloster auf Zeit“. Die Idee ist älter, als viele denken. Die Benediktinerabtei Niederaltaich in Niederbayern bietet sie seit März 1962 an. Angeregt hatte das ein Unternehmer, der auf Geschäftsreisen das zeitlich begrenzte Mönchtum im Buddhismus kennengelernt hatte.
 
@@ -85,7 +105,7 @@ Wie sich das anfühlt, beschreibt ein Erfahrungsbericht der Abtei Königsmünste
 
 Das legt jedes Kloster selbst fest. Entscheidend sind drei Fragen: Geschlecht, Alter und deine Haltung zum Gebet.
 
-**Männer und Frauen:** In den christlichen Beispielen dieses Artikels ist Mitleben nach Geschlecht getrennt. Beim Freiwilligen Ordensjahr leben Frauen bis auf wenige Ausnahmen in Frauen-, Männer in Männergemeinschaften. Die Angebote in Niederaltaich, Königsmünster und Münsterschwarzach richten sich an Männer.
+**Männer und Frauen:** In den meisten christlichen Beispielen dieses Artikels ist Mitleben nach Geschlecht getrennt. Ausnahmen wie die Kommunität Imshausen findest du unter „Kloster auf Zeit in deiner Region“. Beim Freiwilligen Ordensjahr leben Frauen bis auf wenige Ausnahmen in Frauen-, Männer in Männergemeinschaften. Die Angebote in Niederaltaich, Königsmünster und Münsterschwarzach richten sich an Männer.
 
 **Kloster auf Zeit für Frauen:** Auf dem Schwanberg in Unterfranken können Frauen zwischen 18 und 65 Jahren für kürzere oder längere Zeit im Südflügel mitleben. Die Altersangaben sind dort ausdrücklich Orientierungswerte. Es gibt acht Einzelzimmer, Wohnbereich und Bäder werden geteilt. Für Frauen zwischen 18 und 47 gibt es außerdem „Kloster auf Zeit intensiv“ in einer Gruppe von höchstens sieben, nächster Termin: 27. Juli bis 1. August 2027.
 
@@ -117,13 +137,13 @@ Ermäßigungen sind verbreitet. Münsterschwarzach nennt eigene Preise für Nich
 
 ## Gibt es Kloster auf Zeit kostenlos?
 
-In unseren Beispielen haben wir kein ausdrücklich kostenloses Angebot gefunden, aber am Geld soll es meist nicht scheitern. Niederaltaich schreibt, niemand solle sich aus finanziellen Gründen ausgeschlossen fühlen. Die Metta Vihara bittet, sich zu melden, wenn der niedrigste Richtwert eine Hürde ist. Beim Freiwilligen Ordensjahr gilt „plus-minus-null für beide Seiten“: Wer Einkommen hat, zahlt einen vereinbarten Beitrag. Studierende können zum Beispiel durch Mithilfe im Haushalt mitfinanzieren.
+In Deutschland haben wir kein ausdrücklich kostenloses Angebot gefunden, aber am Geld soll es meist nicht scheitern. Buddhistische Klöster und Meditationszentren auf Spendenbasis stellt der Ratgeber [Retreat auf Spende](/ratgeber/retreat-auf-spende/) vor. In Österreich ist Kloster auf Zeit im Stift Heiligenkreuz für Männer von 18 bis 40 laut Website kostenlos, Mithilfe wird erbeten. Niederaltaich schreibt, niemand solle sich aus finanziellen Gründen ausgeschlossen fühlen. Die Metta Vihara bittet, sich zu melden, wenn der niedrigste Richtwert eine Hürde ist. Beim Freiwilligen Ordensjahr gilt „plus-minus-null für beide Seiten“: Wer Einkommen hat, zahlt einen vereinbarten Beitrag. Studierende können zum Beispiel durch Mithilfe im Haushalt mitfinanzieren.
 
 Bedenke dabei: Gästehäuser müssen sich meist selbst tragen. Niederaltaich etwa bekommt nach eigenen Angaben keine Zuschüsse für sein Gästehaus und freut sich, wenn Besserverdienende freiwillig etwas mehr geben.
 
 ## Wie lange dauert Kloster auf Zeit?
 
-Vom Wochenende bis zu einem Jahr:
+Meist vom Wochenende bis zu einem Jahr:
 
 <ul class="fact-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">
 <li><p class="fact-num">2–6</p><strong>Nächte</strong><p>Wochenende bis eine Woche: Münsterschwarzach bietet Kurse mit zwei bis sechs Nächten an.</p></li>
@@ -142,11 +162,53 @@ Drei Anlaufstellen helfen beim Suchen:
 - **ordensjahr.de:** Das Freiwillige Ordensjahr vermittelt das Generalsekretariat der Ordensobernkonferenz. Nach einem Erstgespräch folgt ein Kennenlernbesuch im Kloster, dann eine schriftliche Vereinbarung. Sehr gute Deutschkenntnisse sind Voraussetzung.
 - **stillefinden.org:** ein unabhängiges Verzeichnis evangelischer, katholischer und ökumenischer Häuser mit einem Filter „Praktische Mitarbeit möglich“. Achtung: Die Treffer unterscheiden nicht zwischen offenen Angeboten und solchen für möglichen Ordensnachwuchs.
 
-Auf den Websites der Klöster heißt das Angebot oft „Mitleben“, „Kloster auf Zeit“ oder „Ora et labora“. Regional findest du in diesem Artikel Beispiele aus Niederbayern (Niederaltaich), Unterfranken (Münsterschwarzach, Schwanberg), dem Allgäu (Metta Vihara) und NRW (Königsmünster in Meschede, EIAB in Waldbröl).
+Auf den Websites der Klöster heißt das Angebot oft „Mitleben“, „Kloster auf Zeit“ oder „Ora et labora“. Regional findest du in diesem Artikel Beispiele aus Niederbayern (Niederaltaich), Unterfranken (Münsterschwarzach, Schwanberg), dem Allgäu (Metta Vihara) und NRW (Königsmünster in Meschede, EIAB in Waldbröl). Weitere Häuser nach Bundesland findest du unter „Kloster auf Zeit in deiner Region“.
 
 <figure class="fig"><img src="/img/frei/kloster-andechs.jpg" alt="Klosterkirche mit hohem Turm auf einem Hügel, davor eine Wiese mit Löwenzahn" loading="lazy" width="1600" height="1066" /><figcaption>Das Benediktinerkloster Andechs in Oberbayern. Ob ein Kloster Gäste zum Mitleben aufnimmt, steht auf seiner Website oder lässt sich direkt erfragen. · Foto: Niko Lewman / Unsplash</figcaption></figure>
 
 Frag vor der Anmeldung nach: Wird erwartet, dass ich alle Gebetszeiten mitfeiere? Wie viele Stunden arbeite ich mit? Habe ich ein Einzelzimmer? Was kostet es, und gibt es eine Ermäßigung? Weitere Prüffragen findest du in unserem Ratgeber [Seriöses Retreat erkennen](/ratgeber/serioeses-retreat-erkennen/).
+
+## Kloster auf Zeit in deiner Region
+
+Hier findest du nach Regionen sortiert Häuser, die auf ihrer Website ausdrücklich Kloster auf Zeit, Mitleben oder Aufenthalte für Einzelgäste mit Gebetszeiten anbieten. Alle Angaben stammen von den Websites der Häuser, Stand Dezember 2026. Steht kein Preis dabei, nennt das Haus online keinen. Die Klöster aus den Abschnitten oben tauchen hier nicht noch einmal auf.
+
+### Norddeutschland
+
+- **Kloster Nütschau (Schleswig-Holstein):** Im „Stillen Bereich“ des Benediktinerklosters wohnst du als Einzelgast neben der Klosterkirche und kannst am Stundengebet der Mönche teilnehmen, in der Regel bis zu zehn Tage. Eine Einschränkung nach Geschlecht oder Alter nennt die Seite nicht. Preis 2027: 99,50 € pro Nacht mit Vollpension, für Studierende und Auszubildende 71 €.
+- **Kloster Wennigsen (Region Hannover):** Frauen und Männer sind gleichermaßen willkommen. Als Einzelgast wohnst du im Gästehaus, etwa im Einzelzimmer mit Bad, und versorgst dich selbst: 41 € pro Tag, ab 2027 45 €, empfohlen sind mindestens drei Tage. Bei den begleiteten „Oasentagen“ (mindestens vier Nächte, 48 € pro Nacht, 2027 53 €) kannst du täglich an Meditation und Abendlob teilnehmen.
+
+In Hamburg, Bremen und Mecklenburg-Vorpommern haben wir kein klösterliches Haus gefunden, das ein solches Angebot ausdrücklich nennt.
+
+### Ostdeutschland
+
+- **Abtei St. Marienthal, Ostritz (Sachsen):** Bei den Zisterzienserinnen gilt Kloster auf Zeit nur für Mädchen und Frauen, die Dauer wählst du selbst. Du betest siebenmal am Tag mit den Schwestern, arbeitest mit und wohnst in Räumen der Klausur. Einen Preis nennt die Seite nicht.
+- **Kloster Volkenroda (Thüringen):** Kloster auf Zeit für höchstens zehn Gäste in einfachen Einzelzimmern. Christ musst du nicht sein, offen für den christlichen Glauben aber schon. Gebetet wird um 7.30, 12 und 18 Uhr. Wie viel du mitarbeitest, hängt von der gewählten Variante ab, auch reine Stille ist möglich. Die Preise stehen im Anmeldebogen.
+- **Benediktinerkloster Huysburg bei Halberstadt (Sachsen-Anhalt):** Das Programm „Via vitae“ richtet sich an Männer von etwa 20 bis 35 Jahren, für etwa vier Wochen bis zu einem Jahr. Du hast einen festen Platz im Chorgestühl, hilfst in Küche und Alltag mit und hast Zeit für eigene Vorhaben. Kosten nennt die Seite nicht.
+
+In Berlin und Brandenburg haben wir kein ausdrückliches Angebot gefunden.
+
+### Westdeutschland
+
+- **Abtei Mariendonk, Grefrath (NRW):** Frauen von 18 bis 70 Jahren können bei den Benediktinerinnen für mehrere Monate mitbeten, mitarbeiten und mitleben. Kürzer geht es als Gast mit Gebet und auf Wunsch halbtags Mitarbeit. Einzelzimmer mit Etagendusche: 65 € pro Tag mit Verpflegung (Preise seit Mai 2025).
+- **Kommunität Imshausen, Bebra (Hessen):** Kloster auf Zeit für junge und ältere Frauen und Männer, mindestens drei Wochen. Du lebst den Rhythmus von Gebet und Gottesdienst mit und arbeitest mindestens vier Stunden täglich in Haus, Garten oder Wald. Vorher gibt es einen Kennenlernbesuch. Kosten nennt die Seite nicht.
+- **Abtei St. Matthias, Trier (Rheinland-Pfalz):** Das „Projekt Mitleben“ steht Menschen jeden Geschlechts und Alters offen, für ein halbes Jahr bis zunächst drei Jahre. Für ein paar Tage bist du als Gast willkommen, ob Christ oder nicht, und isst mit den Mönchen. Eine Woche Einzelexerzitien kostet laut Kursprogramm 2026 390 € mit Übernachtung und Verpflegung.
+
+Im Saarland haben wir kein ausdrückliches Angebot gefunden.
+
+### Süddeutschland
+
+- **Communität Christusbruderschaft, Selbitz (Oberfranken):** Kloster auf Zeit von März bis Oktober 2027 für Frauen von 18 bis 40 Jahren, sieben Tage bis drei Wochen, mit fünf Stunden Mitarbeit im Garten und freien Nachmittagen. Kosten nennt das Jahresprogramm nicht.
+- **Kloster St. Trudpert, Münstertal (Baden-Württemberg):** Kloster auf Zeit für junge Frauen von 18 bis 40 Jahren, mindestens fünf Tage. Der Tag beginnt um 7 Uhr mit Laudes und Eucharistiefeier mit den Schwestern, danach folgt Arbeit im Haushalt. Kosten: 15 € pro Tag ab 1. Juli 2026.
+
+Für Männer findest du im Süden Niederaltaich und Münsterschwarzach weiter oben.
+
+### Österreich und Schweiz
+
+- **Stift Heiligenkreuz (Niederösterreich):** Kloster auf Zeit für Männer von 18 bis 40 Jahren, mindestens fünf Tage. Der Aufenthalt ist kostenlos, Mithilfe wird erbeten. Nicht alle können aufgenommen werden.
+- **Freiwilliges Ordensjahr Österreich:** Über 50 Frauen- und Männergemeinschaften machen mit. Du bewirbst dich mit 18 bis 75 Jahren, bleibst drei bis zwölf Monate und arbeitest rund 30 Stunden pro Woche. Deinen Beitrag vereinbarst du nach deinen Möglichkeiten.
+- **Kapuzinerkloster Rapperswil (Schweiz):** Im „Kloster zum Mitleben“ teilst du als Kurzzeitgast vier meditative Zeiten am Tag und etwa anderthalb Stunden Arbeit am Morgen. Kosten nach Selbsteinschätzung: 500 bis 750 CHF für eine Woche, 250 bis 350 CHF für kürzere Zeit.
+
+Mehrere Häuser möchten dich vorher kennenlernen. Schreib in deiner Anfrage ein paar Sätze zu dir und warum du kommen möchtest.
 
 ## Gibt es buddhistische Klöster in Deutschland?
 

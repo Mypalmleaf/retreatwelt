@@ -4,7 +4,7 @@ title: "Tiruvannamalai und Arunachala: Ramana-Ashram, Girivalam und Anreise"
 description: "Tiruvannamalai und Arunachala: der Ramana-Ashram mit seinen Regeln, die 14 km lange Umrundung (Girivalam), der Feuer-Tempel und die Anreise von Chennai."
 datum: "2026-12-10"
 thema: "Indien & Pilgern"
-geaendert: "2026-12-10"
+geaendert: "2026-12-13"
 lesezeit: 8
 bild: "frei/arunachala-see"
 bildAlt: "Der Berg Arunachala über einem See bei Tiruvannamalai"
@@ -91,7 +91,7 @@ Der Ashram bittet seine Gäste um einige Dinge, die du kennen solltest:
 
 **Übernachten im Ashram:** Der Ashram hat einfache Gästezimmer, die Unterkunft ist kostenlos, Spenden sind willkommen. Die Zimmer sind aber ausdrücklich Menschen vorbehalten, die wegen Ramana Maharshi kommen. Wer vor allem Tempel besuchen oder den Berg umrunden möchte, soll sich eine andere Unterkunft suchen. Anfragen gehen nur online über das Anmeldeportal des Ashrams, nicht telefonisch und nicht bei Ankunft. Ausländische Gäste können höchstens 14 Tage bleiben, empfohlen sind mindestens drei. Vollmond- und Festtage solltest du meiden. Die Regeln können sich ändern, lies vor der Anfrage die aktuelle Seite des Ashrams.
 
-In der Stadt und rund um den Ashram gibt es außerdem viele Gästehäuser und Hotels in allen Preisklassen.
+In der Stadt und rund um den Ashram gibt es außerdem viele Gästehäuser und Hotels in allen Preisklassen. Wie es in anderen Ashrams Indiens läuft, von Sivananda bis Amritapuri, steht im Ratgeber [Ashram in Indien](/ratgeber/ashram-indien/).
 
 ## Skandashram und Virupaksha-Höhle: ein kurzer Weg den Hang hinauf
 

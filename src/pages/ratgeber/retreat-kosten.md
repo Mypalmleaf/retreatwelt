@@ -4,7 +4,7 @@ title: "Was kostet ein Retreat? Preise in Deutschland, Europa und Indien im Verg
 description: "Was kostet ein Retreat? Echte Preisbeispiele für Deutschland, Mallorca, Alpen und Indien, Kosten pro Nacht im Vergleich und die Posten, die oft fehlen."
 datum: "2026-12-10"
 thema: "Gut planen"
-geaendert: "2026-12-10"
+geaendert: "2026-12-13"
 lesezeit: 7
 bild: "atmo/kosten-seminarraum"
 bildAlt: "Heller Seminarraum mit Holzbalken und Yogamatten (Symbolbild, KI-generiert)"
@@ -142,7 +142,7 @@ Vergleiche deshalb immer den Preis, den du am Ende wirklich bezahlst: mit Unterk
 - **Nebensaison:** Bei der Ayurveda-Kur in Kerala macht der Unterschied zwischen Sommer und Winter rund 390 Euro aus.
 - **Frühbucherpreise:** Manche Anbieter geben Rabatt bis zu einem Stichtag.
 - **Nähe:** Ein Retreat in Deutschland spart Flug und Reisezeit.
-- **Spendenbasis:** Formate wie die Vipassana-Kurse finanzieren sich über freiwillige Spenden.
+- **Spendenbasis:** Formate wie die Vipassana-Kurse finanzieren sich über freiwillige Spenden. Wo das geht und was trotzdem kostet, steht im Ratgeber [Retreat auf Spende](/ratgeber/retreat-auf-spende/).
 - **Zuschuss:** Enthält ein Retreat einen zertifizierten Präventionskurs, kann deine Krankenkasse den Kursanteil bezuschussen. Was geht und was nicht, steht im Ratgeber [Zahlt die Krankenkasse dein Retreat?](/ratgeber/retreat-krankenkasse/).
 
 <figure class="fig"><img src="/img/atmo/thema-yoga.jpg" alt="Drei Yogamatten auf einer Terrasse zwischen Olivenbäumen, im Hintergrund das Meer" loading="lazy" width="1600" height="1066" /><figcaption>Doppelzimmer, Nebensaison, Frühbucherpreis: An diesen Stellen lässt sich sparen. · Symbolbild (KI-generiert)</figcaption></figure>
