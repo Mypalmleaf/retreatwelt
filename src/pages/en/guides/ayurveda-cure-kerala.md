@@ -2,8 +2,10 @@
 layout: ../../../layouts/en/Guide.astro
 de: "ayurveda-kur-kerala"
 title: "Ayurveda cure in Kerala: panchakarma, duration, costs, best time to go and how to find a good centre"
+seoTitel: "Panchakarma cure in India: process, duration, costs"
 description: "Ayurveda cure in Kerala: what happens during panchakarma, how long it takes, what it costs, the best time to go and how to recognise a good centre."
 datum: "2026-12-10"
+geaendert: "2026-12-13"
 lesezeit: 9
 bild: "ayurveda-see"
 bildAlt: "View through trees of a still lake in Kerala under a blue sky"
@@ -126,6 +128,8 @@ There are two answers here, and both are honest.
 **The view of tradition:** According to Ayurvedic tradition, the monsoon is considered the ideal time for a cure. Kerala Tourism writes that ancient texts name June to August, and especially highlights the month of Karkidakam, usually July to August. The air is then said to be cool and free of dust, and the body particularly receptive to the treatments. That is a traditional rationale, not a scientific finding. In practice, though, monsoon also means a lot of rain. On the other hand, some centres are cheaper at this time, the Somatheeram for example from May to September.
 
 <figure class="fig"><img src="/img/frei/kerala-hausboot.jpg" alt="Houseboat on a calm, palm-lined canal in the backwaters of Kerala" loading="lazy" width="1600" height="1068" /><figcaption>From December the rain in Kerala eases markedly. · Photo: Abhishek Prasad / Unsplash</figcaption></figure>
+
+Still torn between Kerala and Sri Lanka? You will find climate, prices, visa and rules compared side by side in the guide [Ayurveda cure: India or Sri Lanka?](/en/guides/ayurveda-india-or-sri-lanka/).
 
 ## How to recognise a good Ayurveda centre
 

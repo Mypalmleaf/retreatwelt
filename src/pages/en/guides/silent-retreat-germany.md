@@ -2,10 +2,11 @@
 layout: ../../../layouts/en/Guide.astro
 de: "schweigeretreat-deutschland"
 title: "Silent retreat in Germany: daily routine, rules, costs – and who it suits"
+seoTitel: "Silent retreat in Germany: routine, rules, costs"
 description: "Silent retreat in Germany: a typical daily routine, rules such as handing in your phone, real price examples from a donation to around €1,160, and who it suits."
 datum: "2026-12-10"
 thema: "Silence & nature"
-geaendert: "2026-12-10"
+geaendert: "2026-12-13"
 lesezeit: 7
 bild: "frei/kloster-andechs"
 bildAlt: "Andechs Abbey in Bavaria above a meadow of dandelions"
@@ -104,7 +105,7 @@ For silent retreats in Germany, the price is usually made up of two parts: the c
 <li><p class="fact-num">€1,110–1,160</p><strong>Silent retreat near Kassel, February 2027, 5 nights</strong><span>Course fee €550, plus about €112 (double room) or €122 (single room) per day for accommodation and meals</span></li>
 </ul>
 
-On the Vipassana course, the centres only accept donations from people who have already completed a course. As a newcomer, you therefore donate at the end or later, as much as you want and can.
+On the Vipassana course, the centres only accept donations from people who have already completed a course. As a newcomer, you therefore donate at the end or later, as much as you want and can. You will find more donation-based centres and how registration works in the guide [Donation-based retreats](/en/guides/donation-based-retreats/).
 
 If you don't need a guided programme but simply some quiet days, a monastery guest house is an option. At Niederaltaich Abbey, for example, according to the price list one night with breakfast, lunch and dinner costs about €81 per person in a double room and €91 in a single room. Check the current list before booking; the house states separate prices for 2027.
 

@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Navagraha: die neun Planetentempel bei Kumbakonam – Bedeutung, Reihenfolge, Tipps"
+seoTitel: "Navagraha-Tempel bei Kumbakonam: Reihenfolge & Tipps"
 description: "Navagraha-Tempel bei Kumbakonam: welcher Tempel zu welchem Planeten gehört, wo sie liegen, wie du die Reihenfolge planst und was du wissen solltest."
 datum: "2026-12-10"
 thema: "Indien & Pilgern"

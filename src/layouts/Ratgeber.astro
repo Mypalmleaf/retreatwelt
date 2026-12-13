@@ -44,7 +44,7 @@ const weiter = [
 ].slice(0, 3);
 const ki = typeof f.bild === 'string' && f.bild.startsWith('atmo/');
 ---
-<Base title={f.title} description={f.description} bild={f.bild} jsonld={ld} typ="article">
+<Base title={f.seoTitel ?? f.title} description={f.description} bild={f.bild} jsonld={ld} typ="article">
 
   <header class="a-head">
     {f.bild && (

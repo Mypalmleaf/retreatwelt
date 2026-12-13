@@ -1,10 +1,11 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Schweigeretreat in Deutschland: Ablauf, Regeln, Kosten – und für wen es passt"
+seoTitel: "Schweigeretreat in Deutschland: Ablauf, Kosten, Regeln"
 description: "Schweigeretreat in Deutschland: typischer Tagesablauf, Regeln wie Handyabgabe, echte Preisbeispiele von Spende bis rund 1.160 € und für wen es passt."
 datum: "2026-12-10"
 thema: "Stille & Natur"
-geaendert: "2026-12-13"
+geaendert: 2026-12-13
 lesezeit: 7
 bild: "frei/kloster-andechs"
 bildAlt: "Kloster Andechs in Bayern über einer Löwenzahnwiese"
@@ -113,7 +114,7 @@ Die Anreise kommt jeweils dazu. Ein günstiges Retreat in der Nähe kann am Ende
 
 Nicht jedes Schweigeretreat ist für den Einstieg gedacht. Die Sesshin am Benediktushof etwa richtet sich ausdrücklich an Menschen, die schon länger regelmäßig Zen praktizieren. Für das Schweige-Retreat bei Kassel wird Meditationserfahrung vorausgesetzt, zum Beispiel ein MBSR-Kurs. Das MBSR-Retreat im Odenwald steht dagegen Menschen mit und ohne Meditationserfahrung offen.
 
-Wenn du noch nie länger meditiert hast, ist ein Wochenende oder ein Achtsamkeitsretreat mit vielen angeleiteten Einheiten ein guter Anfang. Ein zehntägiger Vipassana-Kurs ist dagegen eine große Herausforderung, auch körperlich. Zehn Stunden Sitzen am Tag spürst du in Rücken und Knien.
+Wenn du noch nie länger meditiert hast, ist ein Wochenende oder ein Achtsamkeitsretreat mit vielen angeleiteten Einheiten ein guter Anfang. Neun konkrete Wochenenden mit Terminen und Preisen für 2027 findest du im Ratgeber [Schweigeretreat am Wochenende](/ratgeber/schweigeretreat-wochenende/). Ein zehntägiger Vipassana-Kurs ist dagegen eine große Herausforderung, auch körperlich. Zehn Stunden Sitzen am Tag spürst du in Rücken und Knien.
 
 <figure class="fig"><div class="ki-wrap"><img src="/img/atmo/stille-mahlzeit.jpg" alt="Ein schlichter Holztisch mit Schalen, Brot, Äpfeln und einer Kerze in einem hellen, weißen Raum" loading="lazy" width="1600" height="1066" /><span class="ki-tag">Symbolbild (KI)</span></div><figcaption>Gemeinsam essen, ohne zu reden – einfach, ruhig, ohne Ablenkung · Symbolbild (KI-generiert)</figcaption></figure>
 

@@ -37,7 +37,10 @@ const passendeRatgeber = (reiseRatgeber[r.slug] ?? standardRatgeber)
   .map((s) => alleArtikel.find((a) => a.url?.replace(/\/$/, '').endsWith(`/en/guides/${s}`)))
   .filter(Boolean);
 // Theme link: decided on the English values (Pilgrimage / India).
-const themaLink = r.arten.includes('Pilgrimage') ? { href: '/en/pilgrimages/', name: 'Pilgrimages', alle: 'All pilgrimages at a glance' } : r.ziel === 'India' ? { href: '/en/india/', name: 'Trips to India', alle: 'All trips to India at a glance' } : null;
+const themaLink = r.arten.includes('Pilgrimage') && r.region === 'Tamil Nadu' ? { href: '/en/pilgrimage-south-india/', name: 'Pilgrimages to South India', alle: 'All South India pilgrimages at a glance' }
+  : r.arten.includes('Pilgrimage') ? { href: '/en/pilgrimages/', name: 'Pilgrimages', alle: 'All pilgrimages at a glance' }
+  : r.arten.includes('Ayurveda') && r.ziel === 'India' ? { href: '/en/ayurveda-cure-india/', name: 'Ayurveda cures in India', alle: 'All Ayurveda cures in India at a glance' }
+  : r.ziel === 'India' ? { href: '/en/india/', name: 'Trips to India', alle: 'All trips to India at a glance' } : null;
 const ld = [
   reiseLd(r),
   brotkrumen([{ name: 'Trips', pfad: '/en/trips/' }, ...(themaLink ? [{ name: themaLink.name, pfad: themaLink.href }] : []), { name: r.titel, pfad: `/en/trips/${r.slug}/` }]),

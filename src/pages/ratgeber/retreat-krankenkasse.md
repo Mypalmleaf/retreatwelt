@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Zahlt die Krankenkasse dein Retreat? Zuschuss, Bildungsurlaub und Steuern"
+seoTitel: "Zahlt die Krankenkasse ein Retreat? Zuschuss & Steuer"
 description: "Zahlt die Krankenkasse ein Retreat? Meist nur den zertifizierten Kursanteil. Was Präventionskurse, Ayurveda, Bildungsurlaub und die Steuer wirklich bringen."
 kurztitel: "Retreat und Krankenkasse"
 datum: "2026-12-12"

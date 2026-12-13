@@ -30,7 +30,10 @@ const alleArtikel = Object.values(import.meta.glob('../ratgeber/*.md', { eager: 
 const passendeRatgeber = (reiseRatgeber[r.slug] ?? standardRatgeber)
   .map((s) => alleArtikel.find((a) => a.url?.replace(/\/$/, '').endsWith(`/ratgeber/${s}`)))
   .filter(Boolean);
-const themaLink = r.arten.includes('Pilgerreise') ? { href: '/pilgerreisen/', name: 'Pilgerreisen' } : r.ziel === 'Indien' ? { href: '/indien/', name: 'Reisen nach Indien' } : null;
+const themaLink = r.arten.includes('Pilgerreise') && r.region === 'Tamil Nadu' ? { href: '/pilgerreise-suedindien/', name: 'Pilgerreisen nach Südindien' }
+  : r.arten.includes('Pilgerreise') ? { href: '/pilgerreisen/', name: 'Pilgerreisen' }
+  : r.arten.includes('Ayurveda') && r.ziel === 'Indien' ? { href: '/ayurveda-kur-indien/', name: 'Ayurveda-Kuren in Indien' }
+  : r.ziel === 'Indien' ? { href: '/indien/', name: 'Reisen nach Indien' } : null;
 const ld = [
   reiseLd(r),
   brotkrumen([{ name: 'Reisen', pfad: '/reisen/' }, ...(themaLink ? [{ name: themaLink.name, pfad: themaLink.href }] : []), { name: r.titel, pfad: `/reisen/${r.slug}/` }]),

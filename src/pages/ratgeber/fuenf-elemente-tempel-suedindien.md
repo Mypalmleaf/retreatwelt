@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Die fünf Elemente-Tempel Südindiens (Pancha Bhoota Sthalam): Bedeutung und Route"
+seoTitel: "Pancha Bhoota Sthalam: 5 Elemente-Tempel Südindiens"
 description: "Die fünf Elemente-Tempel Südindiens (Pancha Bhoota Sthalam): welcher Tempel für welches Element steht, eine sinnvolle Route und Tipps für deinen Besuch."
 datum: "2026-12-10"
 thema: "Indien & Pilgern"

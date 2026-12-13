@@ -1,6 +1,7 @@
 ---
 layout: ../../../layouts/en/Guide.astro
 title: "Navagraha: the nine planet temples near Kumbakonam – meaning, order, tips"
+seoTitel: "Navagraha temples near Kumbakonam: order and tips"
 description: "Navagraha temples near Kumbakonam: which temple belongs to which planet, where they are, how to plan the order and what you should know."
 datum: "2026-12-10"
 thema: "India & pilgrimage"

@@ -2,6 +2,7 @@
 layout: ../../../layouts/en/Guide.astro
 de: "serioeses-retreat-erkennen"
 title: "How to spot a trustworthy retreat: 10 questions to ask before you book"
+seoTitel: "Trustworthy retreat? 10 questions before you book"
 description: "How to spot a trustworthy retreat: 10 questions about the organiser, security certificate, deposit, cancellation, promises of healing, leadership and hidden costs."
 datum: "2026-12-10"
 thema: "Planning well"

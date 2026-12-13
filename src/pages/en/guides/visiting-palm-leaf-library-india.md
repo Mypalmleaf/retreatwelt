@@ -2,6 +2,7 @@
 layout: ../../../layouts/en/Guide.astro
 de: "palmblattbibliothek-indien-besuchen"
 title: "Visiting a palm-leaf library in India: places, getting there, what happens on site and what to watch out for"
+seoTitel: "Visiting a palm-leaf library in India: places, tips"
 description: "Visiting a palm-leaf library in India: where the Nadi libraries are, how to get there, how a palm-leaf reading works on site, travel costs and warning signs."
 datum: "2026-12-10"
 lesezeit: 9

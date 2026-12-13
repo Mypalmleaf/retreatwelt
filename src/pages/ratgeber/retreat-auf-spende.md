@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Meditation und Schweigeretreat auf Spende: Wo es das gibt und wie Dana funktioniert"
+seoTitel: "Schweigeretreat kostenlos oder auf Spende (Dana)"
 description: "Retreat auf Spende: Vipassana-Zentren und Dana-Retreats in Deutschland, Österreich und der Schweiz, was trotzdem kostet und wie viel du gibst."
 datum: "2026-12-13"
 geaendert: "2026-12-13"

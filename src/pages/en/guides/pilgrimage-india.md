@@ -1,6 +1,7 @@
 ---
 layout: ../../../layouts/en/Guide.astro
 title: "Pilgrimage to India: destinations, best time to travel, visa and safety"
+seoTitel: "Pilgrimage to India: destinations, best time, visa"
 description: "Planning a pilgrimage to India: the main destinations, the best time to travel, the e-Visa for German citizens with current fees, and honest safety tips."
 datum: "2026-12-10"
 thema: "India & pilgrimage"

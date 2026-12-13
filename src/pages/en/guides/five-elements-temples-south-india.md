@@ -1,6 +1,7 @@
 ---
 layout: ../../../layouts/en/Guide.astro
 title: "The five elements temples of South India (Pancha Bhoota Sthalam): meaning and route"
+seoTitel: "Pancha Bhoota Sthalam: 5 elements temples of South India"
 description: "The five elements temples of South India (Pancha Bhoota Sthalam): which temple stands for which element, a sensible route and tips for your visit."
 datum: "2026-12-10"
 thema: "India & pilgrimage"

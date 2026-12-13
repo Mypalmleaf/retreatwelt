@@ -1,10 +1,11 @@
 ---
 layout: ../../../layouts/en/Guide.astro
 title: "Tiruvannamalai and Arunachala: Ramana ashram, Girivalam and getting there"
+seoTitel: "Tiruvannamalai: Ramana ashram, Girivalam, getting there"
 description: "Tiruvannamalai and Arunachala: the Ramana ashram and its rules, the 14 km walk around the mountain (Girivalam), the fire temple and the journey from Chennai."
 datum: "2026-12-10"
 thema: "India & pilgrimage"
-geaendert: "2026-12-10"
+geaendert: "2026-12-13"
 lesezeit: 8
 bild: "frei/arunachala-see"
 bildAlt: "The mountain Arunachala above a lake near Tiruvannamalai"
@@ -92,7 +93,7 @@ The ashram asks its guests for a few things you should know about:
 
 **Staying at the ashram:** The ashram has simple guest rooms; accommodation is free and donations are welcome. The rooms are, however, expressly reserved for people who come because of Ramana Maharshi. If you mainly want to visit temples or walk around the mountain, you are asked to find other accommodation. Requests are made only online via the ashram's registration portal, not by phone and not on arrival. Foreign guests can stay a maximum of 14 days; at least three are recommended. You should avoid full-moon days and festival days. The rules can change, so read the ashram's current page before you send a request.
 
-In the town and around the ashram there are also many guesthouses and hotels in every price range.
+In the town and around the ashram there are also many guesthouses and hotels in every price range. How things work in other ashrams in India, from Sivananda to Amritapuri, is covered in the guide [Ashram in India](/en/guides/ashram-india/).
 
 ## Skandashram and Virupaksha Cave: a short path up the slope
 

@@ -1,10 +1,11 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Ashram in Indien für Anfänger: Alltag, Regeln, Kosten und wo du als Gast willkommen bist"
+seoTitel: "Ashram in Indien für Anfänger: Regeln & Kosten"
 description: "Ashram in Indien für Anfänger: Tagesablauf, Regeln, Kosten von Spende bis 44 US-Dollar pro Nacht und wie du dich bei sechs bekannten Ashrams anmeldest."
 datum: "2026-12-13"
 thema: "Indien & Pilgern"
-geaendert: "2026-12-13"
+geaendert: 2026-12-13
 lesezeit: 11
 bild: "frei/arunachala-reisfeld"
 bildAlt: "Der Berg Arunachala hinter einem grünen Reisfeld, gerahmt von Bäumen und Palmen"
@@ -19,7 +20,8 @@ quellen:
   - "Sivananda Dhanwantari Ashram Neyyar Dam: Guidelines (abgerufen 13.12.2026) – https://sivananda.org.in/neyyardam/ashram-dos-donts"
   - "Sivananda Dhanwantari Ashram Neyyar Dam: Teachers’ Training Course (abgerufen 13.12.2026) – https://sivananda.org.in/neyyardam/teachers-training-course"
   - "Amritapuri: FAQs (abgerufen 13.12.2026) – https://www.amritapuri.org/?p=464"
-  - "Amritapuri: Amritapuri Visit Form (abgerufen 13.12.2026) – https://v.amritapuri.org/"
+  - "Amritapuri: Amritapuri Visit Registration (abgerufen 13.12.2026) – https://visit-amritapuri.amma.org/"
+  - "Amritapuri International Office: Visitor FAQ (abgerufen 13.12.2026) – https://docs.google.com/document/d/1WE_l6EcB2z39Ph6I8PSSmw2OAKWLDi5cF5-c1BV2_4g/edit"
   - "Amritapuri: Important Information Regarding Your Registration and Visit, Stand August 2026 (abgerufen 13.12.2026) – https://docs.google.com/document/d/1NqPd7uyQHRLqPFNsQgasm3n7q7iUBGdCW0i1EHB3h4U/edit"
   - "Parmarth Niketan: Ashram Guidelines (abgerufen 13.12.2026) – https://parmarth.org/?p=22953"
   - "Parmarth Niketan: Reservations (abgerufen 13.12.2026) – https://parmarth.org/reservations"
@@ -60,7 +62,7 @@ In diesem Ratgeber erfährst du, was ein Ashram ist und was nicht, wie ein typis
 
 Ein Ashram ist eine spirituelle Gemeinschaft rund um einen Lehrer oder eine Lehrerin, oft um einen Heiligen, der dort gelebt hat. Menschen kommen hierher, um zu meditieren, Yoga zu üben, zu singen, zu dienen oder einfach still zu sein. Manche Ashrams sind kleine Häuser mit ein paar Zimmern, andere kleine Städte. Amritapuri in Kerala etwa ist nach eigenen Angaben Heimat von mehr als 3.500 Menschen, Ordensleuten wie Familien.
 
-Was ein Ashram nicht ist: ein Hotel. Der Sri Aurobindo Ashram in Puducherry sagt das über seine Gästehäuser ganz direkt. Es gibt keine Telefone, keine Fernseher und kein WLAN in den Zimmern, und keinen Zimmerservice. In Amritapuri schläfst du auf einer Matratze auf dem Boden, und die Ashram-Leitung darf laut Hausordnung jede Wohnung jederzeit ohne Vorankündigung kontrollieren.
+Was ein Ashram nicht ist: ein Hotel. Der Sri Aurobindo Ashram in Puducherry sagt das über seine Gästehäuser ganz direkt. Es gibt keine Telefone, keine Fernseher und kein WLAN in den Zimmern, und keinen Zimmerservice. In Amritapuri schläfst du meist auf einer Matratze auf dem Boden, und die Ashram-Leitung darf laut Hausordnung jede Wohnung jederzeit ohne Vorankündigung kontrollieren.
 
 Viele Ashrams machen außerdem klar, für wen ihre Zimmer gedacht sind. Der Ramana-Ashram in Tiruvannamalai vergibt sie ausdrücklich nur an Menschen, die wegen Ramana Maharshi kommen. Wer Tempel besichtigen oder Ausflüge machen will, soll woanders wohnen. Parmarth Niketan in Rishikesh nimmt laut seinen Richtlinien nur Pilgernde auf, die für spirituelle Praxis, Meditation, Seva und Satsang kommen, und kann Gäste auffordern, sofort abzureisen.
 
@@ -85,7 +87,7 @@ Jeder Ashram hat seinen eigenen Rhythmus. Ein gutes Beispiel für Anfänger ist 
 
 Das Programm läuft in einem Zyklus von 14 Tagen, neue Zyklen beginnen am 1. und am 16. jedes Monats. Wer neu im Yoga ist, soll laut Ashram am Anfang eines Zyklus einsteigen und die vollen zwei Wochen bleiben.
 
-In anderen Ashrams ist der Tag weniger durchgeplant. Der Ramana-Ashram erwartet seine Gäste für eine Zeit des stillen Studiums, der Besinnung und der Meditation. Er bittet um Stille und darum, Gespräche und Kontakte zu meiden. In Amritapuri bestimmt der Rhythmus von Amma den Tag. Laut Ashram gibt sie an allen Tagen außer dienstags und freitags öffentlich Darshan, also eine persönliche Begegnung mit den Besuchenden. Amma reist allerdings viel, und ihr Plan ändert sich manchmal kurzfristig. Schau vor der Reise in den aktuellen Kalender.
+In anderen Ashrams ist der Tag weniger durchgeplant. Der Ramana-Ashram erwartet seine Gäste für eine Zeit des stillen Studiums, der Besinnung und der Meditation. Er bittet um Stille und darum, Gespräche und Kontakte zu meiden. In Amritapuri bestimmt der Rhythmus von Amma den Tag. Dienstags und freitags gibt es laut Ashram keinen Darshan, also keine persönliche Begegnung mit den Besuchenden; der Tagesplan nennt Mittwoch, Donnerstag, Samstag und Sonntag. Amma reist allerdings viel, und ihr Plan ändert sich manchmal kurzfristig. Schau vor der Reise in den aktuellen Kalender.
 
 **Seva, der selbstlose Dienst**, gehört fast überall dazu. Bei Sivananda heißt er Karma Yoga und steht jeden Tag im Plan. Der Anandashram in Kerala nennt als Praxis den Dreiklang aus Nama (dem Wiederholen des göttlichen Namens), Dhyana (Meditation) und Seva. Gemeint ist ein Teil der Übung: etwas tun, ohne etwas dafür zu wollen.
 
@@ -108,14 +110,14 @@ Bei der Teilnahme am Programm sind die Ashrams unterschiedlich streng. Sivananda
 
 ## Welche Ashrams in Indien nehmen ausländische Gäste auf?
 
-Viele, aber nicht alle auf dieselbe Weise. Die folgende Übersicht zeigt sechs bekannte Ashrams, die auf ihren Websites ausdrücklich Gäste aus dem Ausland ansprechen. Bei Sivananda haben wir zwei Standorte aufgenommen.
+Viele, aber nicht alle auf dieselbe Weise. Die folgende Übersicht zeigt sechs bekannte Ashrams, die auf ihren Websites ausdrücklich Gäste aus dem Ausland ansprechen. Bei Sivananda haben wir zwei Standorte aufgenommen. Alles zu Anmeldung, Darshan und Alltag in Amritapuri steht in unserem Ratgeber [Amritapuri besuchen](/ratgeber/amritapuri-ashram/). Wer von Puducherry aus die nahe Stadt Auroville besuchen will, findet Matrimandir-Regeln und Unterkünfte im Ratgeber [Auroville besuchen](/ratgeber/auroville-besuchen/).
 
 | Ashram | Ort | Wie anmelden | Kosten / Spende | Besonderheit |
 |---|---|---|---|---|
 | Sri Ramanasramam | Tiruvannamalai, Tamil Nadu | Nur online über stay.gururamana.org, nicht telefonisch und nicht bei Ankunft. Antwort nach zwei bis drei Tagen. | Unterkunft und Essen kostenlos, Spenden willkommen | Nur für Menschen, die wegen Ramana Maharshi kommen. Etwa ein Viertel der Anfragen wird angenommen. Ausländische Gäste höchstens 14 Tage, empfohlen mindestens 3. |
 | Sivananda Dhanwantari Ashram | Neyyar Dam bei Thiruvananthapuram, Kerala | Yoga Vacation über die Website buchen. Check-in täglich 8 bis 19:30 Uhr. | 12 bis 23 US-Dollar pro Nacht mit Essen und Programm | Mindestens 3 Nächte. Neue Zyklen am 1. und 16. des Monats. Vom 22. bis 31. Dezember etwas höhere Preise. |
 | Sivananda Meenakshi Ashram | Madurai, Tamil Nadu | Yoga Vacation über die Website buchen | 14 bis 44 US-Dollar pro Nacht | Mindestens 3 Nächte, ebenfalls mit dem Yoga-Vacation-Programm |
-| Amritapuri | Kerala | Online über v.amritapuri.org, erst nach gebuchtem Flug, höchstens drei Monate im Voraus | Preise nennt die offizielle Seite nicht | Ashram von Amma (Mata Amritanandamayi). Darshan nicht dienstags und freitags. Einfache Zimmer, Alleinreisende im Schlafsaal. |
+| Amritapuri | Kerala | Online über visit-amritapuri.amma.org, erst nach gebuchtem Flug, höchstens drei Monate im Voraus | Preise nennt die offizielle Seite nicht | Ashram von Amma (Mata Amritanandamayi). Darshan nicht dienstags und freitags. Einfache Zimmer; Alleinreisende meist im Einzelzimmer, in der Hauptsaison (Mitte Dezember bis Ende Februar) auch geteilt. |
 | Parmarth Niketan | Rishikesh, Uttarakhand | Anfrage über das Reservierungsformular auf parmarth.org. Ohne Antwort nach drei Tagen per E-Mail nachfragen. | Preise nennt die Website nicht | Am Ganges, wenige hundert Meter flussabwärts der Ram-Jhula-Brücke. Ganga Aarti bei Sonnenuntergang. Auch mehrtägige Retreats. |
 | Anandashram | Kanhangad, Kerala | Besucherformular oder E-Mail mit An- und Abreisedatum | Keine Gebühren für Unterkunft und vegetarisches Essen, der Ashram lebt von Spenden | Ashram von Swami Ramdas. Gäste aus dem Ausland bleiben meist 5 bis 7 Tage, länger nur auf Anfrage. |
 | Sri Aurobindo Ashram | Puducherry, etwa 160 km südlich von Chennai | Direkt bei einem der Gästehäuser per Telefon oder E-Mail | Preise nennt die Website nicht | Nur drei Gästehäuser können die vorgeschriebene Ausländerregistrierung erledigen. Hauptgebäude mit dem Samadhi täglich 8 bis 11:30 und 14 bis 18 Uhr für alle offen. |

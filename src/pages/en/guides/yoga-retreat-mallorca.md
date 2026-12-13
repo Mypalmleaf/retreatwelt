@@ -2,6 +2,7 @@
 layout: ../../../layouts/en/Guide.astro
 de: "yogareise-mallorca"
 title: "Yoga retreat on Mallorca: best time to go, regions, costs and what to look out for"
+seoTitel: "Yoga retreat Mallorca: best time, regions, costs"
 description: "Yoga retreat on Mallorca: climate data for every month, the right regions, real prices for a yoga week and what to check before you book."
 datum: "2026-12-10"
 thema: "Yoga"

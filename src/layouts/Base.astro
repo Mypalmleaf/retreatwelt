@@ -20,7 +20,9 @@ const anders = gegenstueck(path);
 const pfadDe = E ? anders : path, pfadEnS = E ? path : anders;
 const umschalt = E ? (anders ?? '/') : (anders ?? '/en/');
 const hier = path.startsWith('/404') ? '/' : path;
-const fullTitle = title ? `${title} · ${site.name}` : `${site.name} – ${claim}`;
+// SEO-Titel (Audit 13.12.2026): Markenzusatz nur, wenn es unter 60 Zeichen bleibt; Startseite mit Suchbegriffen statt nur Claim.
+const startTitel = E ? 'Retreatwelt: Spiritual journeys, pilgrimages & retreats' : 'Retreatwelt: Spirituelle Reisen, Pilgerreisen & Retreats';
+const fullTitle = !title ? startTitel : (title.length + site.name.length + 3 <= 60 ? `${title} · ${site.name}` : title);
 const canonical = new URL(path, Astro.site).href;
 const ogBild = bild ? new URL(`/img/${bild}.jpg`, Astro.site).href : new URL('/logo.png', Astro.site).href;
 const ogMasse = bild ? ((masse as Record<string, number[]>)[bild] ?? [1600, 900]) : [512, 512];
@@ -113,6 +115,8 @@ const nav = E
           <a href={h('/reisen/')}>{t.alle}</a>
           <a href={h('/pilgerreisen/')}>{t.pilger}</a>
           <a href={h('/indien/')}>{t.indien}</a>
+          <a href={E ? '/en/pilgrimage-south-india/' : '/pilgerreise-suedindien/'}>{E ? 'Pilgrimage South India' : 'Pilgerreise Südindien'}</a>
+          <a href={E ? '/en/ayurveda-cure-india/' : '/ayurveda-kur-indien/'}>{E ? 'Ayurveda cure in India' : 'Ayurveda-Kur in Indien'}</a>
           <a href={h('/ratgeber/')}>{t.ratgeber}</a>
           <a href={h('/so-funktionierts/')}>{t.sofunk}</a>
           <a href={h('/ueber-uns/')}>{t.wer}</a>

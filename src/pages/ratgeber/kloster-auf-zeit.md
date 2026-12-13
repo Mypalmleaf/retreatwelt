@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Kloster auf Zeit: Wie es abläuft, was es kostet und wie du das passende Kloster findest"
+seoTitel: "Kloster auf Zeit: Ablauf, Kosten, passende Klöster"
 description: "Kloster auf Zeit: Tagesablauf, wer mitleben darf, echte Preise von Spende bis 1.480 € und passende Klöster nach Region, von Schleswig-Holstein bis Bayern."
 datum: "2026-12-10"
 geaendert: "2026-12-13"

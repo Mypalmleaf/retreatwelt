@@ -1,10 +1,11 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Pilgerreise nach Indien: Ziele, beste Reisezeit, Visum und Sicherheit"
+seoTitel: "Pilgerreise nach Indien planen: Ziele, Reisezeit, Visum"
 description: "Pilgerreise nach Indien planen: die wichtigsten Ziele, die beste Reisezeit, das e-Visum für Deutsche mit aktuellen Gebühren und ehrliche Sicherheitstipps."
 datum: "2026-12-10"
 thema: "Indien & Pilgern"
-geaendert: "2026-12-10"
+geaendert: 2026-12-13
 lesezeit: 8
 bild: "reise/gruppe-tempelhof-girlanden"
 bildAlt: "Pilgergruppe mit Blumengirlanden in einem Tempelhof in Tamil Nadu"
@@ -132,7 +133,7 @@ Tempel sind in Indien keine Museen, sondern lebendige Orte des Gebets. Ein paar 
 - **Zugang für Nicht-Hindus:** In Tamil Nadu können Tempelverwaltungen von Nicht-Hindus eine schriftliche Erklärung verlangen, dass sie an die Gottheit glauben bzw. ihr mit Ehrfurcht begegnen und die Bräuche achten. Ohne diese Erklärung endet der Weg in der Regel am Flaggenmast (Kodimaram) im Vorhof. Nach einem Urteil des Gerichts in Madurai vom Oktober 2026 dürfen Nicht-Hindus, die sichtbare Zeichen einer anderen Religion tragen und keine solche Erklärung abgeben, nicht einmal das Tempelgelände betreten. Wie streng das vor Ort umgesetzt wird, ist von Tempel zu Tempel verschieden.
 - **Das Allerheiligste:** Den innersten Schrein betreten nur die Priester. Du stehst davor und nimmst am Ritual teil.
 
-Wenn du unsicher bist, schau, was die Menschen um dich herum tun. Ein freundliches Lächeln und eine kurze Frage öffnen in Indien viele Türen.
+Wenn du unsicher bist, schau, was die Menschen um dich herum tun. Ein freundliches Lächeln und eine kurze Frage öffnen in Indien viele Türen. Was du für Tempel, Klima und Einreise einpacken solltest, steht in unserer [Packliste für die Pilgerreise nach Indien](/ratgeber/packliste-pilgerreise-indien/).
 
 ## Allein, in der Gruppe oder begleitet: was zu dir passt
 

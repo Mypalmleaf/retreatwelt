@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Allein ins Retreat: So wird dein erstes Mal ohne Begleitung entspannt"
+seoTitel: "Allein ins Retreat: Tipps für Alleinreisende"
 description: "Allein ins Retreat? Das ist normal und oft leichter als gedacht. Gruppengröße, Einzelzimmer, Sicherheit für Frauen, Fragen an den Veranstalter und Packliste."
 kurztitel: "Allein ins Retreat"
 datum: "2026-12-12"

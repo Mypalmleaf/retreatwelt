@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Ayurveda-Kur in Kerala: Panchakarma, Dauer, Kosten, beste Reisezeit und wie du ein gutes Zentrum findest"
+seoTitel: "Panchakarma-Kur in Indien: Ablauf, Dauer, Kosten"
 description: "Ayurveda-Kur in Kerala: was bei Panchakarma passiert, wie lange sie dauert, was sie kostet, die beste Reisezeit und woran du ein gutes Zentrum erkennst."
 datum: "2026-12-10"
 lesezeit: 9
@@ -140,7 +141,7 @@ Ein schönes Haus am Wasser sagt noch nichts über die Qualität der Behandlung.
 
 Weitere Prüffragen, die für jede Reise gelten, findest du im Ratgeber [Seriöses Retreat erkennen](/ratgeber/serioeses-retreat-erkennen/).
 
-## Was Teilnehmende berichten – auch das Unangenehme
+## Negative Erfahrungen: was Teilnehmende berichten – auch das Unangenehme
 
 Wer nach Erfahrungen mit einer Ayurveda-Kur sucht, findet viel Begeisterung. Die weniger schönen Seiten stehen seltener dabei. Hier ist, was neutrale und fachliche Quellen beschreiben:
 

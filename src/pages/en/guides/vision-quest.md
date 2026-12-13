@@ -2,6 +2,7 @@
 layout: ../../../layouts/en/Guide.astro
 de: "visionssuche"
 title: "Vision quest: what to expect, how it works and how to find good guides"
+seoTitel: "Vision quest: what to expect and how to find good guides"
 description: "Vision quest: how it works, with preparation, four days of fasting alone in nature and integration, plus costs, legal situation, health and good guidance."
 datum: "2026-12-10"
 thema: "Silence & nature"

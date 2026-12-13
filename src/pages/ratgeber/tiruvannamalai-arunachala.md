@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Tiruvannamalai und Arunachala: Ramana-Ashram, Girivalam und Anreise"
+seoTitel: "Tiruvannamalai: Ramana-Ashram, Girivalam, Anreise"
 description: "Tiruvannamalai und Arunachala: der Ramana-Ashram mit seinen Regeln, die 14 km lange Umrundung (Girivalam), der Feuer-Tempel und die Anreise von Chennai."
 datum: "2026-12-10"
 thema: "Indien & Pilgern"

@@ -2,10 +2,11 @@
 layout: ../../../layouts/en/Guide.astro
 de: "retreat-kosten"
 title: "How much does a retreat cost? Prices in Germany, Europe and India compared"
+seoTitel: "How much does a retreat cost? Real prices compared"
 description: "How much does a retreat cost? Real price examples for Germany, Mallorca, the Alps and India, costs per night compared, and the items that are often missing."
 datum: "2026-12-10"
 thema: "Planning well"
-geaendert: "2026-12-10"
+geaendert: "2026-12-13"
 lesezeit: 7
 bild: "atmo/kosten-seminarraum"
 bildAlt: "Bright seminar room with wooden beams and yoga mats (illustrative image, AI-generated)"
@@ -143,7 +144,7 @@ So always compare the price you will actually pay in the end: with accommodation
 - **Off-season:** For the Ayurveda cure in Kerala, the difference between summer and winter is around €390.
 - **Early-bird prices:** Some providers give a discount up to a cut-off date.
 - **Staying close:** A retreat in Germany saves flights and travel time.
-- **Donation basis:** Formats such as the Vipassana courses are funded by voluntary donations.
+- **Donation basis:** Formats such as the Vipassana courses are funded by voluntary donations. Where this is possible and what still costs money is covered in the guide [Donation-based retreats](/en/guides/donation-based-retreats/).
 
 <figure class="fig"><img src="/img/atmo/thema-yoga.jpg" alt="Three yoga mats on a terrace among olive trees, the sea in the background" loading="lazy" width="1600" height="1066" /><figcaption>Double room, off-season, early-bird price: this is where you can save. · Illustrative image (AI-generated)</figcaption></figure>
 

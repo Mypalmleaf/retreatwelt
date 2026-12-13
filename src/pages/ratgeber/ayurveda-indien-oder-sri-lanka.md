@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Ayurveda-Kur: Indien oder Sri Lanka? Reisezeit, Kosten, Visum und Qualität im Vergleich"
+seoTitel: "Ayurveda-Kur: Indien oder Sri Lanka? Vergleich"
 description: "Ayurveda-Kur in Kerala oder Sri Lanka? Monsun und beste Reisezeit, echte Preise, Visum, Flug und woran du ein seriöses Zentrum erkennst. Der ehrliche Vergleich."
 datum: "2026-12-13"
 geaendert: "2026-12-13"

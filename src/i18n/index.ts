@@ -43,12 +43,17 @@ export const THEMEN_SLUGS: Record<string, string> = {
 };
 // Ratgeber (src/pages/ratgeber/*.md ↔ src/pages/en/guides/*.md): deutscher Slug → englischer Slug.
 export const RATGEBER_SLUGS: Record<string, string> = {
+  'allein-ins-retreat': 'solo-retreat',
+  'ashram-indien': 'ashram-india',
+  'ayurveda-indien-oder-sri-lanka': 'ayurveda-india-or-sri-lanka',
   'ayurveda-kur-kerala': 'ayurveda-cure-kerala',
+  'erstes-retreat': 'first-retreat',
   'fuenf-elemente-tempel-suedindien': 'five-elements-temples-south-india',
   'kloster-auf-zeit': 'monastery-stay',
   'navagraha-tempel-kumbakonam': 'navagraha-temples-kumbakonam',
   'palmblattbibliothek-indien-besuchen': 'visiting-palm-leaf-library-india',
   'pilgerreise-indien': 'pilgrimage-india',
+  'retreat-auf-spende': 'donation-based-retreats',
   'retreat-kosten': 'retreat-costs',
   'schweigeretreat-deutschland': 'silent-retreat-germany',
   'serioeses-retreat-erkennen': 'how-to-spot-a-trustworthy-retreat',

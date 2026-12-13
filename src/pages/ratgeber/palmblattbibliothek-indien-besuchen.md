@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Palmblattbibliothek in Indien besuchen: Orte, Anreise, Ablauf vor Ort und worauf du achten solltest"
+seoTitel: "Palmblattbibliothek in Indien besuchen: Orte & Ablauf"
 description: "Palmblattbibliothek in Indien besuchen: wo die Nadi-Bibliotheken liegen, Anreise, Ablauf der Palmblattlesung vor Ort, Reisekosten und Warnzeichen."
 datum: "2026-12-10"
 lesezeit: 9

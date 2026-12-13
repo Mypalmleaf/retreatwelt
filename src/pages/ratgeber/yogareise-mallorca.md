@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Yogareise nach Mallorca: beste Reisezeit, Regionen, Kosten und worauf du achten solltest"
+seoTitel: "Yogareise Mallorca: Reisezeit, Regionen, Kosten"
 description: "Yogareise nach Mallorca: Klimadaten für jeden Monat, die passenden Regionen, echte Preise für eine Yogawoche und worauf du vor der Buchung achten solltest."
 datum: "2026-12-10"
 thema: "Yoga"

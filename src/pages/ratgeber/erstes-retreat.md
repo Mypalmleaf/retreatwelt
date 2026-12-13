@@ -1,10 +1,11 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Dein erstes Retreat: So findest du das passende"
+seoTitel: "Erstes Retreat: Ablauf & Tipps für Anfänger"
 description: "Erstes Retreat? Was ein Retreat ist, welche Arten für Anfänger passen, wie lange, wie weit weg, was du mitnimmst und wann es nicht das Richtige ist."
 kurztitel: "Dein erstes Retreat"
 datum: "2026-12-13"
-geaendert: "2026-12-13"
+geaendert: 2026-12-13
 lesezeit: 11
 reihenfolge: 13
 reisenArt: "Meditation & Stille"
@@ -95,7 +96,7 @@ Ein paar Gedanken dazu:
 
 Für den Anfang gibt es zwei gute Wege.
 
-**Ein Wochenende** ist ein ehrlicher Test. Du merkst, ob dir die Form liegt, ob du gut mit Stille oder frühem Aufstehen zurechtkommst und ob dir die Gruppe guttut. Der Aufwand bleibt klein, und wenn es nicht passt, hast du nicht viel verloren.
+**Ein Wochenende** ist ein ehrlicher Test. Du merkst, ob dir die Form liegt, ob du gut mit Stille oder frühem Aufstehen zurechtkommst und ob dir die Gruppe guttut. Der Aufwand bleibt klein, und wenn es nicht passt, hast du nicht viel verloren. Konkrete stille Wochenenden mit Preisen zeigt unser Ratgeber [Schweigeretreat am Wochenende](/ratgeber/schweigeretreat-wochenende/).
 
 Ein Beispiel auf Retreatwelt ist das Qigong-Wochenende bei Hannover im April 2027. Es geht von Freitagabend bis Sonntagmittag, ist laut Ausschreibung auch für Anfängerinnen und Anfänger gedacht und liegt etwa 36 Kilometer vom Hauptbahnhof Hannover entfernt, gut mit Zug und S-Bahn erreichbar.
 
