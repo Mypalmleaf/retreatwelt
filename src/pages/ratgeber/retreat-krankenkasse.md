@@ -5,7 +5,7 @@ seoTitel: "Zahlt die Krankenkasse ein Retreat? Zuschuss & Steuer"
 description: "Zahlt die Krankenkasse ein Retreat? Meist nur den zertifizierten Kursanteil. Was Präventionskurse, Ayurveda, Bildungsurlaub und die Steuer wirklich bringen."
 kurztitel: "Retreat und Krankenkasse"
 datum: "2026-12-12"
-geaendert: "2026-12-12"
+geaendert: "2026-12-13"
 lesezeit: 8
 reihenfolge: 9
 reisenArt: "Yoga-Retreat"
@@ -127,7 +127,7 @@ Der Haken für Retreats: Anerkannt werden Veranstaltungen der beruflichen und po
 - **Hessen** verlangt bei Programmen zu Stressbewältigung, Achtsamkeit und Resilienz, dass der Bezug zur Arbeit erkennbar ist, weil sie sich sonst nicht von Erholung abgrenzen lassen.
 - **Baden-Württemberg** schließt Erholung aus, zählt aber Gesundheitsprävention im betrieblichen Interesse zur beruflichen Weiterbildung.
 
-Ein klassisches Schweigeretreat oder eine Yogawoche am Meer wird deshalb selten anerkannt. Möglich ist es eher bei Kursen zu Stress und Gesundheit am Arbeitsplatz, die ausdrücklich für dein Bundesland anerkannt sind. Den Antrag stellst du rechtzeitig beim Arbeitgeber: in Nordrhein-Westfalen und Hessen mindestens sechs Wochen vorher, in Baden-Württemberg spätestens neun Wochen vorher. Wenn dich das Schweigen reizt, findest du Häuser und Preise im Ratgeber zum [Schweigeretreat in Deutschland](/ratgeber/schweigeretreat-deutschland/).
+Ein klassisches Schweigeretreat oder eine Yogawoche am Meer wird deshalb selten anerkannt. Möglich ist es eher bei Kursen zu Stress und Gesundheit am Arbeitsplatz, die ausdrücklich für dein Bundesland anerkannt sind. Den Antrag stellst du rechtzeitig beim Arbeitgeber: in Nordrhein-Westfalen und Hessen mindestens sechs Wochen vorher, in Baden-Württemberg spätestens neun Wochen vorher. Wenn dich das Schweigen reizt, findest du Häuser und Preise im Ratgeber zum [Schweigeretreat in Deutschland](/ratgeber/schweigeretreat-deutschland/). Welche Retreat-Kurse 2027 anerkannt sind und wie der Antrag in jedem Bundesland läuft, steht im Ratgeber [Retreat als Bildungsurlaub](/ratgeber/retreat-bildungsurlaub/).
 
 ## Steuerlich ist ein Retreat meist Privatsache
 

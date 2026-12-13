@@ -5,7 +5,7 @@ seoTitel: "Schweigeretreat in Deutschland: Ablauf, Kosten, Regeln"
 description: "Schweigeretreat in Deutschland: typischer Tagesablauf, Regeln wie Handyabgabe, echte Preisbeispiele von Spende bis rund 1.160 € und für wen es passt."
 datum: "2026-12-10"
 thema: "Stille & Natur"
-geaendert: 2026-12-13
+geaendert: "2026-12-13"
 lesezeit: 7
 bild: "frei/kloster-andechs"
 bildAlt: "Kloster Andechs in Bayern über einer Löwenzahnwiese"
@@ -91,7 +91,7 @@ Die Regeln wirken auf den ersten Blick streng. Sie haben aber einen schlichten S
 <li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><strong>Bleiben</strong><span>Du verpflichtest dich, die vollen zehn Tage zu bleiben.</span></li>
 </ul>
 
-Andere Häuser sind weniger streng. Ob du dein Handy abgeben musst oder nur ausschalten sollst, steht nicht immer in der Ausschreibung. Frag einfach nach. Und überleg dir vorher, wer dich im Notfall erreichen soll und wie, damit du innerlich loslassen kannst.
+Andere Häuser sind weniger streng. Ob du dein Handy abgeben musst oder nur ausschalten sollst, steht nicht immer in der Ausschreibung. Frag einfach nach. Und überleg dir vorher, wer dich im Notfall erreichen soll und wie, damit du innerlich loslassen kannst. Häuser und Retreats, in denen das Handy ganz Pause hat, stellen wir im Ratgeber [Digital-Detox-Retreat](/ratgeber/digital-detox-retreat/) vor.
 
 ## Die Kosten reichen von freiwilliger Spende bis rund 1.160 Euro
 

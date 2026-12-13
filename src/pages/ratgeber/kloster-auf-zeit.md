@@ -153,7 +153,7 @@ Meist vom Wochenende bis zu einem Jahr:
 <li><p class="fact-num">3–12</p><strong>Monate</strong><p>Das Freiwillige Ordensjahr. Es kann jederzeit beginnen.</p></li>
 </ul>
 
-Nach dem Erstkurs in Niederaltaich steht dir mehrmals im Jahr eine „Woche der Wiederkehr“ offen. Wenn du zum ersten Mal allein ins Kloster gehst, empfiehlt stillefinden.org drei bis fünf Tage.
+Nach dem Erstkurs in Niederaltaich steht dir mehrmals im Jahr eine „Woche der Wiederkehr“ offen. Wenn du zum ersten Mal allein ins Kloster gehst, empfiehlt stillefinden.org drei bis fünf Tage. Beliebt sind auch die stillen Tage zwischen Weihnachten und Neujahr. Klöster und Häuser mit Angeboten über den Jahreswechsel findest du im Ratgeber [Retreat zwischen den Jahren](/ratgeber/rauhnaechte-retreat/), Fastenwochen im Kloster im Ratgeber [Fastenretreat](/ratgeber/fastenretreat/).
 
 ## Wie findest du das passende Kloster?
 

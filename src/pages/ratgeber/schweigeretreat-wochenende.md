@@ -161,7 +161,7 @@ Ein Wochenende ist kurz, deshalb lohnt es sich, ohne viel Ballast anzukommen.
 
 - **Ein bisschen üben:** Wenn du in den Wochen davor ein paar Mal zehn Minuten still sitzt, ist der Samstag weniger fremd.
 - **Den Alltag vorher abschließen:** Abwesenheitsnotiz einrichten, Notfallkontakt klären, offene Nachrichten beantworten. Dann musst du am Freitagabend an nichts mehr denken.
-- **Das Handy klären:** In Irdning bittet man dich, das Handy abzuschalten. In Kluse Compane benutzt du es nur im eigenen Zimmer oder schaltest es aus. Sag deinen Liebsten, dass du bis Sonntag nicht erreichbar bist.
+- **Das Handy klären:** In Irdning bittet man dich, das Handy abzuschalten. In Kluse Compane benutzt du es nur im eigenen Zimmer oder schaltest es aus. Sag deinen Liebsten, dass du bis Sonntag nicht erreichbar bist. Wie du die Erreichbarkeit im Notfall regelst, steht im Ratgeber [Digital-Detox-Retreat](/ratgeber/digital-detox-retreat/).
 - **Pünktlich anreisen:** Das Programm beginnt meist am Freitagabend, in Münsterschwarzach um 18 Uhr mit der Vesper. Wer zu spät kommt, verpasst die Einführung.
 - **Den Sonntag frei halten:** Plan nach der Abreise nichts Großes ein. Ein ruhiger Abend hilft, das Erlebte nachklingen zu lassen.
 

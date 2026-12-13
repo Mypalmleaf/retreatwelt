@@ -148,7 +148,7 @@ Vergleiche deshalb immer den Preis, den du am Ende wirklich bezahlst: mit Unterk
 
 <figure class="fig"><img src="/img/atmo/thema-yoga.jpg" alt="Drei Yogamatten auf einer Terrasse zwischen Olivenbäumen, im Hintergrund das Meer" loading="lazy" width="1600" height="1066" /><figcaption>Doppelzimmer, Nebensaison, Frühbucherpreis: An diesen Stellen lässt sich sparen. · Symbolbild (KI-generiert)</figcaption></figure>
 
-Sparen solltest du dagegen nicht bei der Absicherung deines Geldes. Bei einer Pauschalreise darf ein Veranstalter vor Reiseende nur Geld verlangen, wenn eine Insolvenzabsicherung besteht und er dir Name und Kontaktdaten des Absicherers klar mitgeteilt hat. Was du vor der Buchung noch prüfen solltest, steht in unseren [10 Prüffragen vor der Buchung](/ratgeber/serioeses-retreat-erkennen/).
+Sparen solltest du dagegen nicht bei der Absicherung deines Geldes. Bei einer Pauschalreise darf ein Veranstalter vor Reiseende nur Geld verlangen, wenn eine Insolvenzabsicherung besteht und er dir Name und Kontaktdaten des Absicherers klar mitgeteilt hat. Was du vor der Buchung noch prüfen solltest, steht in unseren [10 Prüffragen vor der Buchung](/ratgeber/serioeses-retreat-erkennen/). Und manchmal zahlt dein Arbeitgeber die Zeit: Wann ein Retreat als [Bildungsurlaub](/ratgeber/retreat-bildungsurlaub/) zählt, erklären wir eigens.
 
 ## Frag immer nach diesen versteckten Kosten
 

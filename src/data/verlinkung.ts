@@ -8,7 +8,7 @@ export const reiseRatgeber: Record<string, string[]> = {
   // Partnerreisen (Ratgeber Dez. 2026): Alleinreisende, Kosten, Prüffragen
   'frauenwoche-ferragudo-algarve': ['allein-ins-retreat', 'serioeses-retreat-erkennen', 'retreat-kosten'],
   'jivamukti-yoga-retreat-mallorca': ['yogareise-mallorca', 'allein-ins-retreat', 'retreat-kosten'],
-  'qigong-wochenende-lindwedel-hannover': ['schweigeretreat-wochenende', 'erstes-retreat', 'retreat-kosten'],
+  'qigong-wochenende-lindwedel-hannover': ['schweigeretreat-wochenende', 'erstes-retreat', 'digital-detox-retreat', 'retreat-kosten'],
   'yogareise-nepal-kathmandu-pokhara': ['allein-ins-retreat', 'serioeses-retreat-erkennen', 'retreat-kosten'],
 };
 // Immer passend, falls oben nichts eingetragen ist
