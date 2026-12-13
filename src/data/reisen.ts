@@ -146,7 +146,7 @@ const chidambaramTage: Tag[] = [
   { tag: 'Tag 3', titel: 'Chidambaram: Bibliothek und Nataraja-Tempel', text: 'Die ersten Palmblattlesungen in der Nadi-Bibliothek. Besuch des Nataraja-Tempels, in dem Shiva als kosmischer Tänzer verehrt wird.' },
   { tag: 'Tag 4', titel: 'Lesungen und Zeit für dich', text: 'Die Lesungen gehen weiter. Wer noch wartet, erkundet die alten Straßen und kleinere Tempel; wer schon gelesen wurde, hat Zeit zum Schreiben und Nachspüren.' },
   { tag: 'Tag 5', titel: 'Letzte Lesungen und Homa', text: 'Die letzten Lesungen, danach eine Homa-Feuerzeremonie für die ganze Gruppe – ein altes vedisches Ritual, in dem um Segen für den weiteren Weg gebeten wird. Die Teilnahme ist freiwillig. Weiterfahrt Richtung Pondicherry.' },
-  { tag: 'Tag 6', titel: 'Matrimandir und Mahabalipuram', text: 'Morgenmeditation im goldenen Matrimandir in Auroville, nachmittags die Küstentempel von Mahabalipuram am Golf von Bengalen, UNESCO-Welterbe.' },
+  { tag: 'Tag 6', titel: 'Matrimandir und Mahabalipuram', text: 'Besuch in Auroville mit Blick auf den goldenen Matrimandir; wer im Innenraum meditieren möchte, bucht das selbst online vorab (nur einzeln, nicht dienstags und sonntags). Nachmittags die Küstentempel von Mahabalipuram am Golf von Bengalen, UNESCO-Welterbe.' },
   { tag: 'Tag 7', titel: 'Abreise', text: 'Ein ruhiger Morgen, Abschlusskreis und Transfer zum Flughafen Chennai.' },
 ];
 
@@ -270,7 +270,7 @@ export const alleReisen: Reise[] = [
     essen: 'Vegetarische ayurvedische Küche, alle Mahlzeiten inklusive', unterkunft: '14 Nächte im Ayurveda-Zentrum am See, 1 Nacht im Amritapuri-Ashram', nichtFuer: ['In der Schwangerschaft und bei akuten Erkrankungen wird das Retreat nicht empfohlen. Sprich vorher mit deiner Ärztin oder deinem Arzt.'], leitung: [stephan],
     anbieter: mpl,
     hinweis:
-      'Ayurveda ersetzt keine ärztliche Behandlung. Wenn du gesundheitliche Beschwerden hast, sprich bitte vor deiner Anfrage mit deiner Ärztin oder deinem Arzt. Ob das Programm zu dir passt, klärt der Ayurveda-Arzt vor Ort; in der Schwangerschaft und bei akuten Erkrankungen ist es nicht empfohlen. Der Preis ist im Einzel- und im Doppelzimmer gleich. Auf Wunsch kommt für eine Palmblattlesung ein Leser zu dir ins Zentrum, mit Übersetzung ins Deutsche oder Englische.',
+      'Ayurveda ersetzt keine ärztliche Behandlung. Wenn du gesundheitliche Beschwerden hast, sprich bitte vor deiner Anfrage mit deiner Ärztin oder deinem Arzt. Ob das Programm zu dir passt, klärt der Ayurveda-Arzt vor Ort; in der Schwangerschaft und bei akuten Erkrankungen ist es nicht empfohlen. Der Preis ist im Einzel- und im Doppelzimmer gleich. Das gilt für das Ayurveda-Zentrum; in der Nacht im Amritapuri-Ashram (Hauptsaison) teilst du dir das Zimmer möglicherweise. Auf Wunsch kommt für eine Palmblattlesung ein Leser zu dir ins Zentrum, mit Übersetzung ins Deutsche oder Englische.',
   },
   {
     slug: 'palmblattlesung-chidambaram-reise',
