@@ -90,8 +90,8 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
 
         <h2>Wenn du nicht reisen kannst</h2>
         {modus === 'buchen_mit_gebuehr'
-          ? <p>Du kannst jederzeit vor Reisebeginn zurücktreten. Dann gelten die Stornobedingungen von {r.anbieter.name}{r.buchung?.agbUrl ? <> (<a href={r.buchung.agbUrl} target="_blank" rel="noopener">Reisebedingungen</a>)</> : <> (siehe <a href={`/reisen/${r.slug}/#buchen`}>Reiseseite</a>)</>}. Die Anzahlung ist Teil des Reisepreises und wird dabei genauso behandelt wie eine Anzahlung direkt an den Anbieter. Ein 14-tägiges Widerrufsrecht gibt es bei Pauschalreisen nicht. Wir empfehlen eine Reiserücktrittsversicherung.</p>
-          : <p>Du kannst jederzeit vor Reisebeginn zurücktreten. Dann gelten die Stornobedingungen des Veranstalters (<a href="#" class="entwurf">Reisebedingungen</a>). Ein 14-tägiges Widerrufsrecht gibt es bei Pauschalreisen nicht. Wir empfehlen eine Reiserücktrittsversicherung.</p>}
+          ? <p>Du kannst jederzeit vor Reisebeginn zurücktreten. Dann gelten die Stornobedingungen von {r.anbieter.name}{r.buchung?.agbUrl ? <> (<a href={r.buchung.agbUrl} target="_blank" rel="noopener">Reisebedingungen</a>)</> : <> (siehe <a href={`/reisen/${r.slug}/#buchen`}>Reiseseite</a>)</>}. Die Anzahlung ist Teil des Reisepreises und wird dabei genauso behandelt wie eine Anzahlung direkt an den Anbieter. Ein 14-tägiges Widerrufsrecht gibt es {r.ohneUnterkunft ? 'bei Buchungen für einen festen Termin' : 'bei Pauschalreisen'} nicht. Wir empfehlen eine Reiserücktrittsversicherung.</p>
+          : <p>Du kannst jederzeit vor Reisebeginn zurücktreten. Dann gelten die Stornobedingungen des Veranstalters (<a href="#" class="entwurf">Reisebedingungen</a>). Ein 14-tägiges Widerrufsrecht gibt es {r.ohneUnterkunft ? 'bei Buchungen für einen festen Termin' : 'bei Pauschalreisen'} nicht. Wir empfehlen eine Reiserücktrittsversicherung.</p>}
         {!r.buchung?.live && <p class="note">ENTWURF – vor dem Freischalten nötig: Stornostaffel, Reisebedingungen und Formblatt zur Pauschalreise.</p>}
       </div>
 
