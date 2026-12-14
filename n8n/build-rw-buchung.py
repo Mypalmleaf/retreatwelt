@@ -4,10 +4,16 @@
 # Mails (Texte von Stephan freigegeben 10.12.2026, Fassung „Anzahlung“ freigegeben 14.12.2026): nach bestätigter Zahlung je 1 Mail an Gast, Anbieter, intern,
 # von hallo@retreatwelt.de (SMTP-Credential rwSmtpHallo, NIE Brevo). Testbuchungen gehen komplett nur an hallo@.
 # Anbieter-Adressen liegen NUR auf dem Server (/home/node/.n8n-files/retreatwelt/anbieter.json) – das Repo ist öffentlich.
-import json, os
+import json, os, sys
+
+# Live-Fassung: python3 n8n/build-rw-buchung.py --live → n8n/rw-buchung-live.json
+# (eigener Webhook retreatwelt-buchung-live, Stripe-LIVE-Credential rwStripeLive, nur Reisen mit live: true, keine Testreise).
+LIVE = '--live' in sys.argv
 
 WH = 'Buchung (retreatwelt.de)'
-CRED = {'httpHeaderAuth': {'id': 'nvStripeTestRead', 'name': 'nv-stripe-test-checkout-lesen'}}
+CRED = ({'httpHeaderAuth': {'id': 'rwStripeLive', 'name': 'rw-stripe-live-checkout'}} if LIVE
+        else {'httpHeaderAuth': {'id': 'nvStripeTestRead', 'name': 'nv-stripe-test-checkout-lesen'}})
+STRIPE_NODE = 'Stripe-Bezahlseite anlegen' + ('' if LIVE else ' (Testmodus)')
 SMTP = {'smtp': {'id': 'rwSmtpHallo', 'name': 'rw-smtp-hallo'}}
 DIR = '/home/node/.n8n-files/retreatwelt/'
 NOSTORE = {'responseHeaders': {'entries': [{'name': 'Cache-Control', 'value': 'no-store'}]}}
@@ -20,7 +26,7 @@ def ifnode(name, expr, pos):
 
 
 def code(name, js, pos):
-    return {'parameters': {'jsCode': js.replace('__WH__', WH)}, 'name': name, 'type': 'n8n-nodes-base.code', 'typeVersion': 2, 'position': pos}
+    return {'parameters': {'jsCode': js.replace('__WH__', WH).replace('__LIVE__', 'true' if LIVE else 'false')}, 'name': name, 'type': 'n8n-nodes-base.code', 'typeVersion': 2, 'position': pos}
 
 
 def resp(name, body, pos, nr=200):
@@ -57,6 +63,7 @@ if (Number(r.statusCode) !== 200 || !Array.isArray(P.reisen) || !(P.provisionPro
 if (b.formular !== 'buchung' || b.modus !== 'buchen_mit_gebuehr') return nein('modus');
 const reise = P.reisen.find((x) => x.slug === b.reise);
 if (!reise) return nein('reise');
+if (__LIVE__ && (reise.test || !reise.live)) return nein('reise');
 const t = reise.termine.find((x) => x.von === b.termin);
 if (!t) return nein('termin');
 const p = parseInt(b.personen, 10);
@@ -72,7 +79,7 @@ const vorname = s(b.vorname, 80), nachname = s(b.nachname, 80);
 if (!vorname || !nachname) return nein('name');
 const reisende = [`${vorname} ${nachname}`];
 for (let i = 2; i <= p; i++) reisende.push(`${s(b['vorname' + i], 80)} ${s(b['nachname' + i], 80)}`.trim());
-const ORIGINS = ['https://retreatwelt.de', 'https://www.retreatwelt.de', 'http://localhost:4327'];
+const ORIGINS = __LIVE__ ? ['https://retreatwelt.de', 'https://www.retreatwelt.de'] : ['https://retreatwelt.de', 'https://www.retreatwelt.de', 'http://localhost:4327'];
 const origin = ORIGINS.includes(h.origin) ? h.origin : 'https://retreatwelt.de';
 const idem = s(b.idempotenz, 80).replace(/[^A-Za-z0-9-]/g, '');
 if (idem.length < 6) return nein('idempotenz');
@@ -230,16 +237,16 @@ return [{ json: { buchungsnr: nr, mails, fehler: ergebnisse.filter((e) => e && e
 
 ER = "$('Ergebnis').first().json"
 nodes = [
-    {'parameters': {'httpMethod': 'POST', 'path': 'retreatwelt-buchung', 'responseMode': 'responseNode',
-                    'options': {'allowedOrigins': 'https://retreatwelt.de,https://www.retreatwelt.de,http://localhost:4327'}},
-     'name': WH, 'type': 'n8n-nodes-base.webhook', 'typeVersion': 2, 'position': [0, 300], 'webhookId': 'b7e3c1d2-4a5f-4e8b-9c0d-1e2f3a4b5c6d'},
+    {'parameters': {'httpMethod': 'POST', 'path': 'retreatwelt-buchung-live' if LIVE else 'retreatwelt-buchung', 'responseMode': 'responseNode',
+                    'options': {'allowedOrigins': 'https://retreatwelt.de,https://www.retreatwelt.de' + ('' if LIVE else ',http://localhost:4327')}},
+     'name': WH, 'type': 'n8n-nodes-base.webhook', 'typeVersion': 2, 'position': [0, 300], 'webhookId': 'c4a9e2f1-7b3d-4f6a-8e1c-2d5b9a0f3e71' if LIVE else 'b7e3c1d2-4a5f-4e8b-9c0d-1e2f3a4b5c6d'},
     ifnode('Bestätigen?', "$json.body && $json.body.aktion === 'bestaetigen'", [220, 300]),
     # Buchen
     {'parameters': {'url': 'https://retreatwelt.de/buchung/preise.json', 'options': {'response': {'response': {'fullResponse': True, 'neverError': True}}, 'timeout': 8000}},
      'name': 'Preisliste laden', 'type': 'n8n-nodes-base.httpRequest', 'typeVersion': 4.2, 'position': [440, 460]},
     code('Prüfen und rechnen', PRUEFEN, [660, 460]),
     ifnode('Gültig?', '$json.ok', [880, 460]),
-    http('Stripe-Bezahlseite anlegen (Testmodus)', [1100, 400], 'https://api.stripe.com/v1/checkout/sessions', post=True),
+    http(STRIPE_NODE, [1100, 400], 'https://api.stripe.com/v1/checkout/sessions', post=True),
     code('Ergebnis', ERGEBNIS, [1320, 400]),
     ifnode('Angelegt?', '$json.ok', [1540, 400]),
     code('Buchung für Datei', 'return [{ json: $json.datei }];', [1760, 340]),
@@ -284,8 +291,8 @@ conns = {
     'Bestätigen?': C('Sitzung prüfen', 'Preisliste laden'),
     'Preisliste laden': C('Prüfen und rechnen'),
     'Prüfen und rechnen': C('Gültig?'),
-    'Gültig?': C('Stripe-Bezahlseite anlegen (Testmodus)', 'Antwort ungültig'),
-    'Stripe-Bezahlseite anlegen (Testmodus)': C('Ergebnis'),
+    'Gültig?': C(STRIPE_NODE, 'Antwort ungültig'),
+    STRIPE_NODE: C('Ergebnis'),
     'Ergebnis': C('Angelegt?'),
     'Angelegt?': C('Buchung für Datei', 'Antwort Stripe-Fehler'),
     'Buchung für Datei': C('Als Datei (Buchung)'),
@@ -315,10 +322,11 @@ for k, v in conns.items():
         for o in outs:
             assert o['node'] in names, o['node']
 
-wf = {'id': 'rwBuchung',
-      'name': 'rw-buchung – Retreatwelt Online-Buchung mit Anzahlung 12 % (STRIPE-TESTMODUS; Mails an, Testbuchungen nur an hallo@)',
+wf = {'id': 'rwBuchungLive' if LIVE else 'rwBuchung',
+      'name': 'rw-buchung-live – Retreatwelt Online-Buchung mit Anzahlung 12 % (STRIPE LIVE, echte Zahlungen; Mails an Gast und Anbieter)' if LIVE
+              else 'rw-buchung – Retreatwelt Online-Buchung mit Anzahlung 12 % (STRIPE-TESTMODUS; Mails an, Testbuchungen nur an hallo@)',
       'active': False, 'nodes': nodes, 'connections': conns, 'pinData': {},
       'settings': {'executionOrder': 'v1', 'saveDataSuccessExecution': 'all', 'saveDataErrorExecution': 'all', 'executionTimeout': 30}}
-out = os.path.join(os.path.dirname(__file__), 'rw-buchung.json')
+out = os.path.join(os.path.dirname(__file__), 'rw-buchung-live.json' if LIVE else 'rw-buchung.json')
 json.dump(wf, open(out, 'w'), ensure_ascii=False, indent=1)
 print('geschrieben:', out, len(nodes), 'Knoten')
