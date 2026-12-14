@@ -202,6 +202,25 @@ const anbieter = {
     `Bekommen wir bis ${frist} keine Bestätigung, erstatten wir dem Gast die Anzahlung, und die Buchung entfällt.`, '',
     'Danke dir, und eine schöne Reise mit der Gruppe!', 'Stephan von Retreatwelt', '', FUSS_ANB].join('\n'),
 };
+const anbieterSie = {
+  key: 'anbieter', to: anbieterMail || INTERN,
+  subject: `${anbieterMail ? '' : '[ANBIETER-ADRESSE FEHLT – bitte weiterleiten] '}Neue Buchung ${nr} für ${B.titel} am ${dt(B.termin)}: bitte bis ${frist} bestätigen`,
+  text: [`Hallo ${A.kontakt || ''}`.trim() + ',', '', 'über Retreatwelt ist eine neue Buchung für Ihre Reise eingegangen.', '',
+    'Die Buchung', `Buchungsnummer: ${nr}`, `Reise: ${B.titel}`, `Termin: ${dt(B.termin)} – ${dt(B.bis)}`,
+    `Reisende (Namen wie im Ausweis): ${reisende}`, `Zimmer: ${zimmer}`, `Gesamtpreis: ${eur(B.gesamtpreis)}`, '',
+    'Kontakt des Gastes', `${K.vorname} ${K.nachname}`, [K.email, K.telefon].filter(Boolean).join(', '),
+    [K.strasse, [K.plz, K.ort].filter(Boolean).join(' '), K.land].filter(Boolean).join(', '), '',
+    `Nachricht des Gastes: ${B.nachricht || 'keine'}`, '',
+    'Das Geld',
+    `- ${eur(B.gebuehr)} (${B.provisionProzent} %) hat der Gast schon als Anzahlung an Retreatwelt gezahlt. Wir haben sie in Ihrem Namen angenommen und behalten sie als unsere Provision; sie ist Teil des Reisepreises.`,
+    `- ${eur(B.rest)} zahlt der Gast direkt an Sie, ${restFrist}.`, '',
+    `Bitte bis ${frist} (48 Stunden):`,
+    '1. Antworten Sie kurz auf diese Mail mit „Bestätigt“. Ist der Platz nicht mehr frei, schreiben Sie „Nicht möglich“.',
+    '2. Schicken Sie dem Gast Ihre Buchungsbestätigung mit Ihren Reisebedingungen und den Zahlungsdaten für den Rest. Wenn Sie vor Reiseende Geld annehmen, gehört der Sicherungsschein dazu.', '',
+    `Bekommen wir bis ${frist} keine Bestätigung, erstatten wir dem Gast die Anzahlung, und die Buchung entfällt.`, '',
+    'Vielen Dank, und eine schöne Reise mit der Gruppe!', 'Stephan von Retreatwelt', '', FUSS_ANB].join('\n'),
+};
+if (A.anrede === 'sie') Object.assign(anbieter, anbieterSie);
 const stripeLink = `https://dashboard.stripe.com/${test ? 'test/' : ''}search?query=${encodeURIComponent(nr)}`;
 const intern = {
   key: 'intern', to: INTERN,
