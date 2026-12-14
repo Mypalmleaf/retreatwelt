@@ -3,6 +3,7 @@
 // Convenience translation – only the German version is legally binding. Company data from src/data/site.ts.
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
+import { onlineBuchungLive } from '../../data/reisen';
 const landEn = (l: string) => ({ Deutschland: 'Germany', Estland: 'Estonia' } as Record<string, string>)[l] ?? l;
 const v1 = site.veranstalterEigen, v2 = site.veranstalterEigenNeu;
 ---
@@ -12,7 +13,9 @@ const v1 = site.veranstalterEigen, v2 = site.veranstalterEigenNeu;
     <p class="note">Version: 10 December 2026 · Test phase. This version is still undergoing legal review.</p>
     <h1>Terms of use for travellers</h1>
     <h2>1. What {site.name} is</h2>
-    <p>{site.name} is operated by {site.betreiber.firma}. We show offers from travel providers and forward enquiries to them. We are neither a tour organiser nor a travel intermediary within the meaning of §§ 651a et seq. BGB (German Civil Code): we do not sell trips, do not accept payments for trips and do not become a party to the contract.</p>
+    {onlineBuchungLive()
+      ? <p>{site.name} is operated by {site.betreiber.firma}. We show offers from tour organisers, forward enquiries to them and, for trips that can be booked online, arrange the booking. In doing so we act as a <strong>travel intermediary</strong> (§ 651v BGB, German Civil Code), not as the organiser: your contracting party is always the organiser named for the trip. The deposit of {site.provision} % of the trip price that you pay when booking online is accepted by us on behalf of the organiser; it is part of the trip price. For trips without online booking we only forward your enquiry.</p>
+      : <p>{site.name} is operated by {site.betreiber.firma}. We show offers from travel providers and forward enquiries to them. We are neither a tour organiser nor a travel intermediary within the meaning of §§ 651a et seq. BGB (German Civil Code): we do not sell trips, do not accept payments for trips and do not become a party to the contract.</p>}
     <p><strong>Exception: our own trips.</strong> Trips labelled “Our own trip” (MyPalmLeaf brand) are organised, for dates starting up to and including 31 January 2027, by {v1.firma}, {v1.strasse}, {v1.ort}, {landEn(v1.land)}, and for later dates by {v2.firma}, {v2.strasse}, {v2.ort}. Every trip states who the organiser is. The organiser is your contracting party, and its travel terms and conditions apply. Sections 2 and 3 below apply accordingly, with the organiser as the provider. We label these trips “Our own trip” because the same person is behind MyPalmLeaf and {site.name}: Stephan Oesterreicher.</p>
     <h2>2. Contract with the provider</h2>
     <p>A travel contract is concluded exclusively between you and the provider, on the provider’s terms. The provider is responsible for the trip, how it is carried out, insolvency protection and the statutory information obligations.</p>

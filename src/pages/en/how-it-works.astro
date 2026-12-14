@@ -3,13 +3,14 @@
 import Base from '../../layouts/Base.astro';
 import Orn from '../../components/Orn.astro';
 import { site } from '../../data/site';
+import { onlineBuchungLive } from '../../data/reisen';
 import { faqSeite, BASIS } from '../../lib/seo';
 import { existsSync } from 'node:fs';
 const kopf = existsSync(process.cwd() + '/public/img/atmo/brief-schreiben.jpg') ? 'atmo/brief-schreiben' : 'atmo/ratgeber-planen';
 const faq = [
   ['Does sending an enquiry cost me anything?', 'No. For travellers, the enquiry and the introduction are free of charge. You only pay the price of the trip – exactly the same as if you booked directly with the provider.'],
-  ['Who do I book with?', site.buchungAktiv
-    ? `Your contracting party and the organiser is always the provider of the trip – this is stated with every offer. Some trips you can book online right here; for the others, ${site.name} puts you in touch and you book with the provider.`
+  ['Who do I book with?', onlineBuchungLive()
+    ? `Your contracting party and the organiser is always the provider of the trip – this is stated with every offer. Some trips you can book online right here – then ${site.name} arranges the booking as a travel intermediary. For the others, ${site.name} puts you in touch and you book with the provider.`
     : `Directly with the provider. They are your contracting party and the organiser of the trip. ${site.name} only puts you in touch.`],
   ['How are the offers chosen?', 'We look at every offer before it is published: Are there fixed dates and clear prices? Is it described what is included? Is it clearly stated in which language the trip is led? We do not publish offers that make healing promises.'],
   ['How are the offers ordered?', 'We sort by travel date. Nobody can buy a better position. Offers that come from the operator of the portal itself are labelled “Our own trip”.'],
@@ -25,7 +26,7 @@ const ld = [
 ];
 const schritte = [
   ['Find a trip', 'Filter by type, destination, month and price. Every trip is described with its daily routine, what is included, dates and price.'],
-  site.buchungAktiv
+  onlineBuchungLive()
     ? ['Ask questions or book directly', 'Ask your questions without obligation. For trips marked “Book now”, you can also book online straight away – in two short steps.']
     : ['Enquire without obligation', 'Your questions go directly to the provider. It costs you nothing and does not commit you to anything.'],
   ['Decide in your own time', 'You usually get a personal reply within two working days. Nothing is booked until you are sure.'],

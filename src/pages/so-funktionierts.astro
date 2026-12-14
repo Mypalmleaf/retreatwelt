@@ -2,13 +2,14 @@
 import Base from '../layouts/Base.astro';
 import Orn from '../components/Orn.astro';
 import { site } from '../data/site';
+import { onlineBuchungLive } from '../data/reisen';
 import { faqSeite, brotkrumen } from '../lib/seo';
 import { existsSync } from 'node:fs';
 const kopf = existsSync(process.cwd() + '/public/img/atmo/brief-schreiben.jpg') ? 'atmo/brief-schreiben' : 'atmo/ratgeber-planen';
 const faq = [
   ['Kostet mich die Anfrage etwas?', 'Nein. Für Reisende ist die Anfrage und die Vermittlung kostenlos. Du zahlst nur den Reisepreis – genauso viel wie bei einer direkten Buchung beim Anbieter.'],
-  ['Bei wem buche ich?', site.buchungAktiv
-    ? `Vertragspartner und Veranstalter ist immer der Anbieter der Reise – das steht bei jedem Angebot. Manche Reisen kannst du direkt hier online buchen, bei den anderen stellt ${site.name} den Kontakt her und du buchst beim Anbieter.`
+  ['Bei wem buche ich?', onlineBuchungLive()
+    ? `Vertragspartner und Veranstalter ist immer der Anbieter der Reise – das steht bei jedem Angebot. Manche Reisen kannst du direkt hier online buchen – dann vermittelt ${site.name} die Buchung als Reisevermittler. Bei den anderen stellt ${site.name} den Kontakt her und du buchst beim Anbieter.`
     : `Direkt beim Anbieter. Er ist dein Vertragspartner und Veranstalter der Reise. ${site.name} stellt nur den Kontakt her.`],
   ['Wie werden die Angebote ausgewählt?', 'Wir sehen uns jedes Angebot vor der Veröffentlichung an: Gibt es feste Termine und klare Preise? Ist beschrieben, was inklusive ist? Ist klar angegeben, in welcher Sprache die Reise begleitet wird? Angebote mit Heilversprechen veröffentlichen wir nicht.'],
   ['Wie ist die Reihenfolge der Angebote?', 'Wir sortieren nach Reisedatum. Niemand kann sich eine bessere Platzierung kaufen. Angebote, die vom Betreiber des Portals selbst stammen, kennzeichnen wir als „Eigenes Angebot“.'],
@@ -18,7 +19,7 @@ const faq = [
 const ld = [faqSeite(faq.map(([frage, antwort]) => ({ frage, antwort }))), brotkrumen([{ name: "So funktioniert's", pfad: '/so-funktionierts/' }])];
 const schritte = [
   ['Reise finden', 'Filtere nach Art, Ziel, Monat und Preis. Jede Reise ist mit Tagesablauf, Leistungen, Terminen und Preis beschrieben.'],
-  site.buchungAktiv
+  onlineBuchungLive()
     ? ['Fragen oder direkt buchen', 'Stell deine Fragen unverbindlich. Bei Reisen mit „Jetzt buchen“ kannst du auch gleich online buchen – in zwei kurzen Schritten.']
     : ['Unverbindlich anfragen', 'Deine Fragen gehen direkt an den Anbieter. Das kostet dich nichts und verpflichtet dich zu nichts.'],
   ['In Ruhe entscheiden', 'Du bekommst meist innerhalb von zwei Werktagen eine persönliche Antwort. Gebucht wird erst, wenn du dir sicher bist.'],

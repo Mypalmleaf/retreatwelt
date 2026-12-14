@@ -26,7 +26,7 @@ const zeile = {
   anfrage: 'Free of charge and without obligation',
   buchen_ohne_vorkasse: 'No deposit – you only pay after the trip',
   buchen_und_bezahlen: `Deposit ${r.buchung?.anzahlungProzent ?? 20} %, balance up to ${r.buchung?.restzahlungTageVorher ?? 30} days before departure`,
-  buchen_mit_gebuehr: `Only ${site.provision} % online now, the rest directly to the provider`,
+  buchen_mit_gebuehr: `Deposit ${site.provision} % online now, the rest directly to the organiser`,
 }[modus];
 // SEO: structured data, FAQ from the trip data, matching guides (English guide pages only)
 const faq = reiseFaq(r);
@@ -139,10 +139,12 @@ const bedingungenBuchen = r.bedingungen.filter((_, i) => !de.bedingungen[i]?.sta
 
       <h2>Booking and cancellation</h2>
       {buchbar
-        ? <ul><li>You book online in two short steps and immediately receive a confirmation by email.</li>{modus === 'buchen_ohne_vorkasse' && <li>No deposit: you receive an invoice after the trip.</li>}{modus === 'buchen_mit_gebuehr' && <li>Online you only pay the booking fee of {site.provision} % of the trip price. It is credited in full against the trip price. You pay the rest directly to {r.anbieter.name}{r.buchung?.restzahlungTageVorher ? `, no later than ${r.buchung.restzahlungTageVorher} days before departure` : ''}. If the provider does not confirm your booking within 48 hours, you get the fee back in full.</li>}<li>There is no 14-day right of withdrawal for package holidays. However, you can cancel at any time before departure – the organiser's cancellation terms apply.</li>{bedingungenBuchen.map((b) => <li>{b}</li>)}</ul>
+        ? <ul><li>You book online in two short steps and immediately receive a confirmation by email.</li>{modus === 'buchen_ohne_vorkasse' && <li>No deposit: you receive an invoice after the trip.</li>}{modus === 'buchen_mit_gebuehr' && <li>Online you now pay a deposit of {site.provision} % of the trip price. {site.name} accepts it on behalf of {r.anbieter.name}; it is part of the trip price, so the trip does not cost more. You pay the rest directly to {r.anbieter.name}{r.buchung?.restzahlungTageVorher ? `, no later than ${r.buchung.restzahlungTageVorher} days before departure` : ''}. If the provider does not confirm your booking within 48 hours, you get the deposit back in full.</li>}<li>There is no 14-day right of withdrawal for package holidays. However, you can cancel at any time before departure – the organiser's cancellation terms apply.</li>{bedingungenBuchen.map((b) => <li>{b}</li>)}</ul>
         : <ul>{r.bedingungen.map((b) => <li>{b}</li>)}</ul>}
       {r.anbieter.eigenesAngebot
         ? <p class="muted small">Organiser of this trip (brand {r.anbieter.name}): {veranstLang}. The organiser's travel terms apply.</p>
+        : buchbar
+        ? <p class="muted small">The organiser and your contracting party is {r.anbieter.name}; its travel terms apply. {site.name} ({site.betreiber.firma}) arranges the booking as a travel intermediary{modus === 'buchen_mit_gebuehr' ? ` and accepts the deposit on behalf of ${r.anbieter.name}` : ''}.</p>
         : <p class="muted small">The organiser's travel terms apply. {site.name} only puts you in touch and is not a party to the travel contract.</p>}
 
       {r.leitung && r.leitung.length > 0 && <>

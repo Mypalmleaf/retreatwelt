@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Orn from '../../components/Orn.astro';
 import Icon from '../../components/Icon.astro';
 import { site } from '../../data/site';
+import { onlineGebuehrLive } from '../../data/reisen';
 import { BASIS } from '../../lib/seo';
 import { TAG_EN } from '../../i18n';
 const b = site.betreiber, v1 = site.veranstalterEigen, v2 = site.veranstalterEigenNeu;
@@ -73,7 +74,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemL
 
       <h2>Enquiry, deposit and advance payment</h2>
       <div class="note sw-note"><span class="fact-ic"><Icon n="schild" /></span><p>An enquiry via {site.name} is free of charge and without obligation – we don’t take any money for it. Under German law, anyone who accepts money for a package holiday before the trip must protect it against insolvency. For trips marked “No prepayment”, you therefore only pay after the trip – so you carry no risk if something goes wrong. For other trips, you receive the deposit and deadlines in writing from the organiser before you make a binding booking.</p></div>
-      {site.buchungAktiv && <p>Some partner trips can be booked directly online. In that case you only pay a booking fee of {site.provision} % to us online; it is credited in full towards the price of the trip, and you pay the rest directly to the provider.</p>}
+      {onlineGebuehrLive() && <p>Some partner trips can be booked directly online. In that case you pay a deposit of {site.provision} % of the trip price online. We accept it as a travel intermediary on behalf of the organiser; it is part of the trip price. You pay the rest directly to the organiser.</p>}
 
       <h2>Reviews</h2>
       <p>We don’t show any reviews at the moment. There are no invented or purchased testimonials here. As soon as we show genuine feedback from participants, this section will explain how we check that it really comes from travellers.</p>

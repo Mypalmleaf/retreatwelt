@@ -18,7 +18,7 @@ const endpoint = site.endpoints.buchung;
     </div>
     <h2>What happens next</h2>
     <ol class="next" id="next-geb" hidden>
-      <li><strong>In a few minutes:</strong> your booking summary and the receipt for the fee by email. Nothing there? Please check your spam folder or write to us.</li>
+      <li><strong>In a few minutes:</strong> your booking summary and the receipt for the deposit by email. Nothing there? Please check your spam folder or write to us.</li>
       <li><strong>Within 48 hours:</strong> the provider confirms your booking and tells you how and by when to pay the rest.</li>
       <li><strong>Questions about the trip</strong> are best sorted out directly with the provider – for everything else, we are here for you.</li>
     </ol>
@@ -58,10 +58,10 @@ const endpoint = site.endpoints.buchung;
       }
       document.getElementById('d-h').textContent = bezahlt ? `Thank you, ${d.vorname} – your booking has arrived!` : `Thank you, ${d.vorname} – your booking has been saved.`;
       z.innerHTML = bezahlt
-        ? `<strong>The booking fee has been paid.</strong> ${d.anbieter} will confirm your booking within 48 hours and tell you how to pay the rest. Without confirmation, you get the fee back in full.`
-        : '<strong>The booking fee has not been paid yet.</strong> Your booking only becomes binding once payment is made.';
+        ? `<strong>The deposit has been paid.</strong> ${d.anbieter} will confirm your booking within 48 hours and tell you how to pay the rest. Without confirmation, you get the deposit back in full.`
+        : '<strong>The deposit has not been paid yet.</strong> Your booking only becomes binding once payment is made.';
       if (bezahlt) messe('purchase', d.geb);
-      if (!bezahlt && d.checkoutUrl) { const b = document.getElementById('d-pay'); b.textContent = 'Pay the booking fee now'; b.href = d.checkoutUrl; b.hidden = false; }
+      if (!bezahlt && d.checkoutUrl) { const b = document.getElementById('d-pay'); b.textContent = 'Pay the deposit now'; b.href = d.checkoutUrl; b.hidden = false; }
     }
     else if (d.modus === 'buchen_ohne_vorkasse') z.innerHTML = '<strong>You only pay after the trip.</strong> The invoice will come by email after you return.';
     else if (d.checkoutUrl) { z.textContent = 'Last step: please pay the deposit. You can also pay later – the link is in your confirmation email.'; const b = document.getElementById('d-pay'); b.href = d.checkoutUrl; b.hidden = false; }

@@ -1,6 +1,6 @@
 // Häufige Fragen auf den Reiseseiten. Die Antworten entstehen nur aus den Reisedaten in reisen.ts
 // (Preis, Termine, Sprache, Gruppe, Leistungen, Hinweise) – keine zusätzlichen Versprechen.
-import { type Reise, euro, datum, uebersetzungText } from './reisen';
+import { type Reise, euro, datum, uebersetzungText, modusAktiv } from './reisen';
 import { site, veranstalterFuer } from './site';
 import type { Frage } from '../lib/seo';
 
@@ -37,12 +37,16 @@ export function reiseFaq(r: Reise): Frage[] {
     frage: 'Wer veranstaltet die Reise?',
     antwort: r.anbieter.eigenesAngebot
       ? `Angeboten wird die Reise von ${r.anbieter.name}. Veranstalter: ${r.termine.map((t) => (r.termine.length > 1 ? `Termin ab ${t.von.split('-').reverse().join('.')}: ` : '') + veranstalterFuer(t.von).firma).join('; ')}. Hinter ${r.anbieter.name} und ${site.name} steht Stephan Oesterreicher; deshalb ist die Reise als „Eigenes Angebot“ gekennzeichnet.`
+      : modusAktiv(r) !== 'anfrage'
+      ? `Veranstalter und dein Vertragspartner ist ${r.anbieter.name}. ${site.name} vermittelt die Buchung als Reisevermittler${modusAktiv(r) === 'buchen_mit_gebuehr' ? ` und nimmt die Anzahlung von ${site.provision} % im Namen von ${r.anbieter.name} an` : ''}.`
       : `Veranstalter ist ${r.anbieter.name}. ${site.name} stellt nur den Kontakt her und ist nicht Vertragspartner der Reise.`,
   });
   f.push({
     frage: 'Muss ich bei der Anfrage schon etwas bezahlen?',
     // Nicht blind bedingungen[0]: bei Partnerreisen steht dort z. B. die Gruppengröße.
-    antwort: r.bedingungen.find((b) => b.startsWith('Du fragst')) ?? `Nein. Deine Anfrage ist kostenlos und unverbindlich. Bezahlt wird erst, wenn du verbindlich buchst – direkt an ${r.anbieter.name}.`,
+    antwort: !r.anbieter.eigenesAngebot && modusAktiv(r) === 'buchen_mit_gebuehr'
+      ? `Für eine Anfrage nicht – sie ist kostenlos und unverbindlich. Buchst du online, zahlst du ${site.provision} % des Reisepreises als Anzahlung über ${site.name} (im Namen von ${r.anbieter.name}) und den Rest direkt an ${r.anbieter.name}.`
+      : r.bedingungen.find((b) => b.startsWith('Du fragst')) ?? `Nein. Deine Anfrage ist kostenlos und unverbindlich. Bezahlt wird erst, wenn du verbindlich buchst – direkt an ${r.anbieter.name}.`,
   });
   if (r.hinweis) {
     if (/Palmblattlesung ist nicht Teil/.test(r.hinweis)) f.push({ frage: 'Ist eine Palmblattlesung in der Reise enthalten?', antwort: r.hinweis });

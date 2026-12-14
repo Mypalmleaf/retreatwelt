@@ -18,7 +18,7 @@ const endpoint = site.endpoints.buchung;
     </div>
     <h2>So geht es weiter</h2>
     <ol class="next" id="next-geb" hidden>
-      <li><strong>In wenigen Minuten:</strong> deine Buchungsübersicht und die Quittung für die Gebühr per E-Mail. Nichts da? Schau bitte im Spam-Ordner nach oder schreib uns.</li>
+      <li><strong>In wenigen Minuten:</strong> deine Buchungsübersicht und die Quittung für die Anzahlung per E-Mail. Nichts da? Schau bitte im Spam-Ordner nach oder schreib uns.</li>
       <li><strong>Innerhalb von 48 Stunden:</strong> Der Anbieter bestätigt deine Buchung und schreibt dir, wie und bis wann du den Rest bezahlst.</li>
       <li><strong>Fragen zur Reise</strong> klärst du direkt mit dem Anbieter – bei allem anderen sind wir für dich da.</li>
     </ol>
@@ -58,10 +58,10 @@ const endpoint = site.endpoints.buchung;
       }
       document.getElementById('d-h').textContent = bezahlt ? `Danke, ${d.vorname} – deine Buchung ist angekommen!` : `Danke, ${d.vorname} – deine Buchung ist gespeichert.`;
       z.innerHTML = bezahlt
-        ? `<strong>Die Buchungsgebühr ist bezahlt.</strong> ${d.anbieter} bestätigt deine Buchung innerhalb von 48 Stunden und schreibt dir, wie du den Rest bezahlst. Ohne Bestätigung bekommst du die Gebühr komplett zurück.`
-        : '<strong>Die Buchungsgebühr ist noch nicht bezahlt.</strong> Erst mit der Zahlung ist deine Buchung verbindlich.';
+        ? `<strong>Die Anzahlung ist bezahlt.</strong> ${d.anbieter} bestätigt deine Buchung innerhalb von 48 Stunden und schreibt dir, wie du den Rest bezahlst. Ohne Bestätigung bekommst du die Anzahlung komplett zurück.`
+        : '<strong>Die Anzahlung ist noch nicht bezahlt.</strong> Erst mit der Zahlung ist deine Buchung verbindlich.';
       if (bezahlt) messe('purchase', d.geb);
-      if (!bezahlt && d.checkoutUrl) { const b = document.getElementById('d-pay'); b.textContent = 'Buchungsgebühr jetzt bezahlen'; b.href = d.checkoutUrl; b.hidden = false; }
+      if (!bezahlt && d.checkoutUrl) { const b = document.getElementById('d-pay'); b.textContent = 'Anzahlung jetzt bezahlen'; b.href = d.checkoutUrl; b.hidden = false; }
     }
     else if (d.modus === 'buchen_ohne_vorkasse') z.innerHTML = '<strong>Du zahlst erst nach der Reise.</strong> Die Rechnung kommt nach deiner Rückkehr per E-Mail.';
     else if (d.checkoutUrl) { z.textContent = 'Letzter Schritt: Bitte bezahle die Anzahlung. Du kannst auch später bezahlen – der Link steht in deiner Bestätigungs-E-Mail.'; const b = document.getElementById('d-pay'); b.href = d.checkoutUrl; b.hidden = false; }

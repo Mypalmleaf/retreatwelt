@@ -1013,6 +1013,8 @@ export const modusAktiv = (r: Reise): Buchungsmodus => {
   return r.buchung?.live && site.endpoints.buchungLive ? m : 'anfrage';
 };
 export const onlineGebuehrLive = () => reisen.some((r) => modusAktiv(r) === 'buchen_mit_gebuehr');
+// Irgendeine Reise ist online buchbar → wir treten als Reisevermittler auf (Texte in Nutzungsbedingungen, FAQ).
+export const onlineBuchungLive = () => reisen.some((r) => modusAktiv(r) !== 'anfrage');
 export const zeitraum = (t: Termin) => {
   const a = new Date(t.von + 'T12:00:00'), b = new Date(t.bis + 'T12:00:00');
   const m = (d: Date) => d.toLocaleDateString(TAG, { month: 'long' });
