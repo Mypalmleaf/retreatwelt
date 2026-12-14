@@ -784,6 +784,162 @@ alleReisen.push({
   hinweis: 'Online-Teil März bis Juni 2027, Präsenzwoche auf Aegina vom 21. bis 27. Juni 2027. Preis 1.777 € pro Person für das ganze Training, inklusive Doppelzimmer und Halbpension auf Aegina; Einzelzimmer gegen Aufpreis. Das Training ist auf Englisch; eine Übersetzung ins Deutsche ist auf Anfrage möglich.',
 });
 
+// Partnerinserate Ubuntu Yoga – Yoga mit Regina (Regina Harrar, München) – Zusage per Mail am 14.12.2026 auf die Vorschau
+// („Auch meine anderen Yoga-Reisen und Retreats darfst du gerne mit aufnehmen“), Stephan: „nimm sie gleich mit auf“.
+// Angaben von ubuntu-yoga.de (?page_id=11992 Iraklia, 17491 Weissensee, 16745 Brixen, 11822 Über mich; Stand 14.12.2026).
+// Winterretreat Chiemgau 10.–13.12.2026 und Frühlingsretreat Umbrien 03/2026 liegen in der Vergangenheit – nicht aufgenommen.
+// Preis = Yogaprogramm (ohneUnterkunft): die Unterkunft bucht und bezahlt der Gast immer selbst direkt beim Haus.
+// Offen laut Regina: Zimmerpreise 2027 des Meltemi Retreats und Fährzeiten (Iraklia) – im Inserat neutral formuliert.
+// Fotos von ubuntu-yoga.de (wie bei Annette Assmy, Stephan „direkt listen“); eigene Fotos von Regina erbitten.
+const reginaAnbieter: Anbieter = { name: 'Ubuntu Yoga – Yoga mit Regina', ueber: 'Hinter Ubuntu Yoga steht Regina Harrar aus München. Sie unterrichtet Vinyasa Yoga im Studio in Schwabing und Yin Yoga online, gibt Privatstunden und Business Yoga und leitet mehrmals im Jahr Yoga-Retreats – 2027 am Weissensee in Kärnten, auf der griechischen Insel Iraklia und bei Brixen in Südtirol. Ubuntu steht für sie für Menschlichkeit, Nächstenliebe und Gemeinsinn.', eigenesAngebot: false, web: 'ubuntu-yoga.de' };
+const reginaLeitung: Leitung[] = [{ name: 'Regina Harrar', rolle: 'Yogalehrerin, leitet das Retreat', bio: 'Regina kommt vom Tanz: Sie lernte an der Akademie des Tanzes in Mannheim und stand danach auch im Fernsehen auf der Bühne. 2003 fand sie zum Yoga. Sie ließ sich 2007 in Hamburg und 2010 in der Sivananda-Lehrerausbildung in Indien ausbilden, lernte Yin Yoga 2012–2013 in Sydney nach Paul Grilley und 2018 ein zweites Mal auf Ibiza; dazu kommen eine Ayurveda-Ausbildung in Indien und eine Thaimassage-Ausbildung in Chiang Mai (beide 2011). In ihren Stunden verbindet sie Hatha, Vinyasa und Yin Yoga mit Pranayama und Meditation und achtet auf eine anatomisch gute Ausrichtung.', sprachen: ['Deutsch'], foto: 'partner/regina-harrar', fotoAlt: 'Regina Harrar, Yogalehrerin' }];
+const reginaFuerWen = 'Gedacht für Menschen mit etwas Yoga-Erfahrung. Als Einsteiger*in bist du willkommen, wenn du schon einige Anfängerstunden besucht hast und die grundlegenden Asanas kennst';
+const reginaStorno = 'Die Stornobedingungen für das Yogaprogramm erfährst du direkt von Regina, bevor du dich verbindlich anmeldest';
+
+alleReisen.push({
+  slug: 'yoga-retreat-iraklia-kykladen',
+  titel: 'Yoga & Meer auf der Kykladeninsel Iraklia',
+  kurz: 'Eine Woche Vinyasa, Ashtanga und Yin Yoga mit Meerblick auf einer kleinen, ursprünglichen Insel der Kleinen Kykladen – in einer Gruppe von 8 bis 10 Personen, mit geführter Inselwanderung und Bootstour.',
+  arten: ['Yoga-Retreat'],
+  ziel: 'Griechenland',
+  region: 'Iraklia (Kleine Kykladen)',
+  dauerTage: 8,
+  gruppeMax: 10,
+  sprachen: ['Deutsch'],
+  ohneUnterkunft: true,
+  bilder: ['partner/ubuntu-iraklia-terrasse', 'partner/ubuntu-iraklia-shala', 'partner/ubuntu-iraklia-steilkueste', 'partner/ubuntu-iraklia-shala-abend', 'partner/ubuntu-iraklia-zimmer'],
+  beschreibung: [
+    'Iraklia gehört zu den Kleinen Kykladen und ist mit rund 18 Quadratkilometern eine der kleinsten bewohnten Inseln der Ägäis. Es gibt keinen Flughafen und keinen Massentourismus, dafür Steilküsten, versteckte Buchten, Wanderwege durch Thymian und wilden Salbei und familiengeführte Tavernen. Die Insel gehört zum Schutzgebietsnetz Natura 2000.',
+    'Du wohnst im Meltemi Retreat, einem familiär geführten Haus mit sechs Zimmern, sonnigen Terrassen und einer offenen Yoga-Shala mit Blick über die Ägäis. Morgens unterrichtet Regina kraftvolles Vinyasa und Ashtanga Yoga, danach gibt es einen gemeinsamen Brunch. Am späten Nachmittag folgt Yin Yoga mit Meditation und Pranayama – zusammen etwa 18 bis 20 Stunden, für alle Yoga-Level.',
+    'Dazwischen bleibt viel Zeit für Sonne, Meer und dich selbst. Zwei Ausflüge sind dabei: eine geführte Wanderung über die Insel und eine fünfstündige Bootstour zu abgelegenen Buchten. Ein Auto brauchst du nicht – zwei Strände und mehrere Tavernen erreichst du zu Fuß, für weitere Wege gibt es den Fahrservice des Gastgebers. Vor Ort bietet die Massagetherapeutin Steffi Massagen an.',
+  ],
+  verlauf: [
+    { tag: 'Tag 1 · Sa 18.09.', titel: 'Ankommen auf Iraklia', text: 'Anreise mit der Fähre. Fanis, der Gastgeber des Meltemi Retreats, holt dich kostenlos am Hafen ab.' },
+    { tag: 'Tag 2–7', titel: 'Yoga, Meer und Zeit für dich', text: 'Morgens Vinyasa und Ashtanga mit Meerblick, danach gemeinsamer Brunch. Tagsüber Sonne, Meer, Massagen oder freie Zeit, spätnachmittags Yin Yoga mit Meditation und Pranayama, abends in die Taverne. An zwei Tagen geführte Inselwanderung bzw. fünfstündige Bootstour.' },
+    { tag: 'Tag 8 · Sa 25.09.', titel: 'Abreise', text: 'Abreise mit der Fähre.' },
+  ],
+  inklusive: [
+    'Yogaunterricht, etwa 18–20 Stunden: Vinyasa und Ashtanga am Morgen, Yin Yoga mit Meditation und Pranayama am späten Nachmittag',
+    'Geführte Inselwanderung',
+    'Fünfstündige geführte Bootstour zu abgelegenen Buchten',
+    'Persönliche Betreuung während des Retreats',
+    'Kostenlose Abholung am Hafen von Iraklia durch den Gastgeber',
+  ],
+  exklusive: [
+    'Unterkunft mit täglichem Brunch – buchst du selbst direkt beim Meltemi Retreat (Preise siehe Hinweis)',
+    'Klimaabgabe auf die Übernachtung',
+    'Anreise mit Flug und Fähre',
+    'Massagen',
+  ],
+  termine: [{ von: '2027-09-18', bis: '2027-09-25', preisDZ: 650 }],
+  bedingungen: [
+    'Kleine Gruppe mit 8 bis 10 Teilnehmenden',
+    'Die Unterkunft buchst du selbst direkt beim Meltemi Retreat und bezahlst sie vor Ort. Der Vertrag über die Unterkunft kommt nur zwischen dir und dem Haus zustande, es gelten dessen Buchungs-, Zahlungs- und Stornobedingungen. Am Yogaprogramm kannst du auch teilnehmen, wenn du woanders wohnst',
+    'Storno des Yogaprogramms in Textform (z. B. per E-Mail): bis einschließlich 20.06.2027 kostenfrei, bis 20.07.2027 25 %, bis 19.08.2027 50 %, ab 20.08.2027 oder bei Nichterscheinen 90 % der Teilnahmegebühr. Findest du eine Ersatzperson oder wird dein Platz neu vergeben, fallen keine Stornogebühren an',
+    'Sagt Ubuntu Yoga das Yogaprogramm ab, bekommst du die gezahlte Teilnahmegebühr vollständig zurück',
+  ],
+  essen: 'Täglicher gemeinsamer Brunch nach der Morgenpraxis (mit der Unterkunft gebucht), abends Tavernen in der Nähe',
+  unterkunft: 'Meltemi Retreat: familiär geführtes Haus mit sechs Zimmern, Terrassen und Open-Air-Yoga-Shala mit Meerblick – Classic- oder Superior-Zimmer, als Doppel- oder Einzelzimmer',
+  anforderung: 'Alle Yoga-Level sind willkommen. Kein Auto nötig: Der nächste Strand liegt rund 10 Gehminuten entfernt',
+  leitung: reginaLeitung,
+  anbieter: reginaAnbieter,
+  hinweis: 'Preis pro Person für das Yogaprogramm 650 €, Frühbucherpreis bis 31. Mai 2027: 600 €. Dazu kommt die Unterkunft mit täglichem Brunch, die du direkt beim Meltemi Retreat buchst. Zur Orientierung nennt Reginas Seite (Stand Dezember 2026) für 7 Nächte: Classic-Doppelzimmer 441 €, Superior-Doppelzimmer 504 € pro Person, Classic-Einzelzimmer 787,50 €, Superior-Einzelzimmer 913,50 € – vorbehaltlich Verfügbarkeit und Bestätigung. Die verbindlichen Zimmerpreise 2027 nennt dir der Gastgeber auf Anfrage. Iraklia hat keinen Flughafen: Du reist selbst an, etwa über Athen mit der Fähre ab Piräus über Naxos oder per Flug nach Naxos, Mykonos oder Santorini und weiter mit der Fähre. Die Fährzeiten für 2027 folgen.',
+});
+
+alleReisen.push({
+  slug: 'yoga-retreat-weissensee-kaernten',
+  titel: 'Sommer-Yoga am Weissensee in Kärnten',
+  kurz: 'Fünf Tage Yoga zwischen See und Bergen: morgens dynamisches Yoga, abends Yin Yoga, dazwischen Zeit zum Schwimmen, Wandern und Entspannen – im familiengeführten Hotel zum Weissensee am Nordufer.',
+  arten: ['Yoga-Retreat'],
+  ziel: 'Österreich',
+  region: 'Weissensee (Kärnten)',
+  dauerTage: 5,
+  gruppeMax: 15,
+  sprachen: ['Deutsch'],
+  ohneUnterkunft: true,
+  bilder: ['partner/ubuntu-weissensee-steg-yoga', 'partner/ubuntu-weissensee-see', 'partner/ubuntu-weissensee-yogaraum', 'partner/ubuntu-weissensee-boot', 'partner/ubuntu-weissensee-hotel'],
+  beschreibung: [
+    'Türkisblaues Wasser, grüne Wiesen und Berge rundherum: Im Juni lädt Regina an den Weissensee in Kärnten ein. Ihr wohnt im Hotel zum Weissensee, einem familiengeführten 4-Sterne-Haus am Nordufer mit eigenem Badestrand, Liegewiese und Badesteg.',
+    'Jeder Tag beginnt mit einer dynamischen Yogastunde und dem gemeinsamen Frühstück und endet mit einer ruhigen Yin-Yogastunde und dem gemeinsamen Abendessen. Morgens und abends sind es jeweils 90 Minuten – eine Mischung aus Hatha und Yin Yoga mit Meditation, Atem- und Achtsamkeitsübungen, teils draußen in der Natur.',
+    'Dazwischen hast du frei: schwimmen, lesen, Stand-up-Paddling, wandern oder Ausflüge rund um den See. Alle Programmpunkte sind Angebote – du entscheidest selbst, was dir guttut.',
+  ],
+  verlauf: [
+    { tag: 'Tag 1 · Mi 09.06.', titel: 'Ankommen', text: 'Beginn des Retreats um 17 Uhr.' },
+    { tag: 'Tag 2–4', titel: 'Yoga, See und Berge', text: 'Morgens dynamische Yogastunde, danach gemeinsames Frühstück. Freie Zeit zum Erholen, Schwimmen, Paddeln, Wandern oder für Ausflüge. Abends Yin Yoga und gemeinsames Abendessen.' },
+    { tag: 'Tag 5 · So 13.06.', titel: 'Abschluss', text: 'Ende des Retreats gegen 12 Uhr.' },
+  ],
+  inklusive: [
+    'Täglich morgens und abends 90 Minuten Yoga (Hatha und Yin Yoga) mit Meditation, Atem- und Achtsamkeitsübungen',
+    'Kleine Gruppe mit 10 bis höchstens 15 Personen',
+    'Checkliste, Packliste und alle Infos zum Ablauf nach deiner Anmeldung',
+  ],
+  exklusive: [
+    'Unterkunft mit Halbpension – buchst du selbst direkt beim Hotel zum Weissensee (Preise siehe Hinweis)',
+    'Ortstaxe 4,50 € pro Person und Nacht (18 € für 4 Nächte)',
+    'Anreise',
+  ],
+  termine: [{ von: '2027-06-09', bis: '2027-06-13', preisDZ: 550 }],
+  bedingungen: [
+    'Kleine Gruppe mit 10 bis höchstens 15 Teilnehmenden',
+    'Du meldest dich zuerst bei Regina zum Retreat an und buchst danach dein Zimmer selbst direkt beim Hotel – mit dem Hinweis, dass du am Yoga-Retreat mit Regina vom 9. bis 13. Juni 2027 teilnimmst',
+    'Storno der Zimmerbuchung laut Hotel: bis 14 Tage vor Anreise kostenlos, ab 13 Tagen vorher 90 % des Buchungswertes',
+    reginaStorno,
+  ],
+  essen: 'Halbpension mit Frühstück und Abendessen, im Zimmerpreis des Hotels enthalten – regionale Küche',
+  unterkunft: 'Hotel zum Weissensee (4 Sterne, familiengeführt) mit eigenem Badestrand; Einzel- oder Doppelzimmer, alle mit Dusche/WC, Flat-TV und Balkon',
+  anforderung: reginaFuerWen,
+  leitung: reginaLeitung,
+  anbieter: reginaAnbieter,
+  hinweis: 'Preis pro Person für das Yogaprogramm: 550 €. Dazu kommt die Unterkunft mit Halbpension, die du direkt beim Hotel buchst. Für die 4 Nächte vom 9. bis 13. Juni 2027 nennt Reginas Seite: Einzelzimmer Standard (15 m²) 580 €, Doppelzimmer Standard (20 m²) 580 € pro Person, Doppelzimmer Superior (30–36 m²) 660 € pro Person, jeweils plus 18 € Ortstaxe. Anreise mit dem Auto über die A10 bzw. B87 (kostenlose Parkplätze und Ladestationen am Hotel) oder mit der Bahn bis Greifenburg-Weissensee; von dort bringt dich auf Anfrage ein Shuttle des Hotels zur Unterkunft.',
+});
+
+alleReisen.push({
+  slug: 'yoga-retreat-brixen-suedtirol',
+  titel: 'Herbst-Yoga über Brixen in Südtirol',
+  kurz: 'Vier Tage Yoga mit Bergblick im Hotel Fischer in Klerant, fünf Autominuten oberhalb von Brixen: morgens dynamisches Yoga, abends Yin Yoga, dazwischen Wandern, Wellness und Zeit für dich.',
+  arten: ['Yoga-Retreat'],
+  ziel: 'Italien',
+  region: 'Brixen (Südtirol)',
+  dauerTage: 4,
+  gruppeMax: 15,
+  sprachen: ['Deutsch'],
+  ohneUnterkunft: true,
+  bilder: ['partner/ubuntu-brixen-yogaraum', 'partner/ubuntu-brixen-hotel', 'partner/ubuntu-brixen-wandern', 'partner/ubuntu-brixen-sonnenaufgang', 'partner/ubuntu-brixen-zimmer'],
+  beschreibung: [
+    'Klare Bergluft, Herbstfarben und der weite Blick über die Südtiroler Berge: Im Oktober lädt Regina ins Hotel Fischer in Klerant ein, ruhig gelegen oberhalb von Brixen. Für das Yoga gibt es einen lichtdurchfluteten Raum mit Panoramablick; dazu kommt ein Wellnessbereich mit Innen- und Außenpool, Saunen und Ruhezonen.',
+    'Jeder Tag beginnt mit einer dynamischen Yogastunde und dem gemeinsamen Frühstück und endet mit einer ruhigen Yin-Yogastunde und dem gemeinsamen Abendessen – morgens und abends jeweils 1,5 Stunden, eine Mischung aus Hatha und Yin Yoga mit Meditation und Achtsamkeitsübungen.',
+    'Dazwischen ist Zeit zum Erholen, Lesen, Schwimmen, Wandern oder für einen Ausflug nach Brixen. Alle Programmpunkte sind Angebote – du entscheidest selbst, was dir guttut.',
+  ],
+  verlauf: [
+    { tag: 'Tag 1 · Do 14.10.', titel: 'Ankommen', text: 'Am späten Nachmittag Ankommen, Kennenlernen und die erste Yogastunde.' },
+    { tag: 'Tag 2–3', titel: 'Yoga und Berge', text: 'Morgens dynamische Yogastunde, danach gemeinsames Frühstück. Freie Zeit zum Erholen, Wandern, für den Wellnessbereich oder einen Ausflug nach Brixen. Abends Yin Yoga und gemeinsames Abendessen.' },
+    { tag: 'Tag 4 · So 17.10.', titel: 'Abschluss', text: 'Ende des Retreats gegen 12 Uhr.' },
+  ],
+  inklusive: [
+    'Täglich morgens und abends 1,5 Stunden Yoga (Hatha und Yin Yoga) mit Meditation und Achtsamkeitsübungen',
+    'Kleine Gruppe mit 10 bis höchstens 15 Personen',
+    'Checkliste, Packliste und alle Infos zum Ablauf nach deiner Anmeldung',
+  ],
+  exklusive: [
+    'Unterkunft und Verpflegung – das Hotel Fischer macht dir ein eigenes Angebot (Preisbeispiele siehe Hinweis)',
+    'Massagen im Hotel',
+    'Anreise',
+  ],
+  termine: [{ von: '2027-10-14', bis: '2027-10-17', preisDZ: 600 }],
+  bedingungen: [
+    'Kleine Gruppe mit 10 bis höchstens 15 Teilnehmenden',
+    'Du meldest dich zuerst bei Regina an. Dein Zimmer buchst du danach selbst per E-Mail oder Telefon beim Hotel Fischer, mit dem Hinweis auf Reginas Yoga-Retreat vom 14. bis 17. Oktober 2027 – Regina hat ein Zimmerkontingent reserviert, online kann das Hotel sonst ausgebucht wirken',
+    'Du kannst auch teilnehmen, ohne im Hotel zu wohnen: In der Nähe gibt es Pensionen, Ferienwohnungen und Höfe, zu Fuß erreichbar',
+    reginaStorno,
+  ],
+  essen: 'Im Hotel: Frühstücksbuffet und 5-Gänge-Abendmenü (Halbpension, über das Hotel gebucht)',
+  unterkunft: 'Hotel Fischer in Klerant, ruhig in Panoramalage oberhalb von Brixen, mit Wellnessbereich; verschiedene Zimmerkategorien, Einzel- oder Doppelzimmer',
+  anforderung: reginaFuerWen,
+  leitung: reginaLeitung,
+  anbieter: reginaAnbieter,
+  hinweis: 'Preis pro Person für das Yogaprogramm: 600 €. Unterkunft und Verpflegung buchst du direkt beim Hotel Fischer, das dir ein individuelles Angebot macht. Unverbindliche Preisbeispiele laut Reginas Seite für 3 Nächte mit Halbpension, Nutzung des Wellnessbereichs und Kurbeitrag (inklusive Plose-Seilbahn): Einzelzimmer 510 € (mit Yoga 1.110 €), geteiltes Doppelzimmer 465 € pro Person (mit Yoga 1.065 €). Anreise mit dem Auto (kostenlose Parkplätze) oder mit dem Zug über München und weiter mit dem EuroCity nach Brixen; vom Bahnhof holt dich das Hotel ab oder du nimmst ein Taxi (ca. 15 €).',
+});
+
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
 alleReisen.push({
   slug: 'testreise-stille-allgaeu',
