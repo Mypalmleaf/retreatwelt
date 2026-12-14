@@ -945,6 +945,60 @@ alleReisen.push({
   hinweis: 'Preis pro Person für das Yogaprogramm: 600 €. Unterkunft und Verpflegung buchst du direkt beim Hotel Fischer, das dir ein individuelles Angebot macht. Unverbindliche Preisbeispiele laut Reginas Seite für 3 Nächte mit Halbpension, Nutzung des Wellnessbereichs und Kurbeitrag (inklusive Plose-Seilbahn): Einzelzimmer 510 € (mit Yoga 1.110 €), geteiltes Doppelzimmer 465 € pro Person (mit Yoga 1.065 €). Anreise mit dem Auto (kostenlose Parkplätze) oder mit dem Zug über München und weiter mit dem EuroCity nach Brixen; vom Bahnhof holt dich das Hotel ab oder du nimmst ein Taxi (ca. 15 €).',
 });
 
+// Partnerinserat Bella Spiaggia (Theresa Petschko, Bella Spiaggia j.d.o.o., Zagreb) – Zusage per Mail am 14.12.2026 auf die Vorschau
+// („Freue mich wenn du mein Retreat anbietest. Gerne auch die frei wählbaren Termine. (Dann sollten es mind. 2 Teilnehmer sein)“;
+// „50% Anzahlung ist zu leisten bei Buchung.“; Leitung auf Deutsch und Englisch möglich). Stephan: Listings live nehmen.
+// Angaben von bella-spiaggia.com (Startseite, retreat.html, agb.html, ueber-mich.html, impressum.html; Stand 14.12.2026).
+// Preise laut Seite: Mehrbettzimmer 840 €, Doppelzimmer 980 €, Einzelzimmer 1.250 € (als Preis p. P. gelesen, wie in der Vorschau).
+// preisDZ = 980, weil die Buchungsbox preisDZ als Doppelzimmerpreis rechnet; das Mehrbettzimmer (840 €) steht im Hinweis.
+// Restzahlung laut AGB spätestens 7 Tage vor Beginn → gebuehrPartner. Wunschtermine (2–4 Personen) nur im Text, nicht als Termin.
+// Fotos: 1 von Theresa per Mail (Meditation am Kiesstrand), Rest von bella-spiaggia.com (Terrasse, Yogagruppe, Bucht, Strand, Porträt).
+alleReisen.push({
+  slug: 'yoga-retreat-hvar-kroatien',
+  titel: 'Retreat & Rethink – Yoga in einer stillen Bucht auf Hvar',
+  kurz: 'Fünf Tage in einem kleinen Yogahaus direkt am Meer: Yoga mit Meerblick, Aerial Yoga, Meditation und Atemübungen, Küstenwanderungen zu Naturbuchten und vegetarisches Frühstück und Mittagessen – für höchstens sechs Menschen.',
+  arten: ['Yoga-Retreat', 'Meditation & Stille'],
+  ziel: 'Kroatien',
+  region: 'Hvar (Dalmatien)',
+  dauerTage: 5,
+  gruppeMax: 6,
+  sprachen: ['Deutsch', 'Englisch'],
+  bilder: ['partner/bella-spiaggia-strand-meditation', 'partner/bella-spiaggia-yogaterrasse', 'partner/bella-spiaggia-yoga-gruppe', 'partner/bella-spiaggia-bucht', 'partner/bella-spiaggia-kiesstrand'],
+  beschreibung: [
+    'Das Yogahaus Bella Spiaggia liegt in einer abgeschiedenen Bucht zwischen Olivenbäumen, Pinien und Weingärten, direkt am Meer – rund vier Kilometer von Hvar-Stadt entfernt, in der Nähe von Milna. Der Name kommt aus dem Italienischen und bedeutet „schöner Strand“. Die Bucht ist nicht ans öffentliche Stromnetz angeschlossen, das Haus versorgt sich mit einer eigenen Photovoltaikanlage.',
+    'Geübt wird auf der überdachten Holzterrasse mit Blick aufs Meer: Yoga, Aerial Yoga im Tuch, Meditation und Atemübungen, zweimal am Tag. Dazu kommen Küstenwanderungen und Ausflüge zu stillen Naturbuchten (je nach Wetter) und Impulse zu Stressbewältigung und gesunden Gewohnheiten im Alltag. Alle Einheiten sind Einladungen – du kannst auch schwimmen gehen oder dich zurückziehen. Das Retreat passt für alle Erfahrungsstufen.',
+    'Die Gruppe ist auf höchstens sechs Teilnehmende begrenzt. Theresa leitet die Woche auf Deutsch, auf Wunsch auch auf Englisch.',
+  ],
+  verlauf: [
+    { tag: 'Tag 1 · Mo 09.08.', titel: 'Ankommen', text: 'Anreise ab 14 Uhr, Zeit zum Schwimmen, die erste Yogapraxis und abends ein gemeinsames Abendessen (nicht im Preis enthalten).' },
+    { tag: 'Tag 2–4', titel: 'Eintauchen', text: 'Zwei Einheiten am Tag mit Yoga und Aerial Yoga, dazu Meditation, Atemübungen, Natur und freie Zeit. Ein Tag läuft etwa so: 7:30 Uhr ruhiger Start mit Tee und geführter Meditation, 9 Uhr Frühstück, danach freie Zeit, 12:30 Uhr Praxis und Impulse, 14 Uhr Mittagessen, ab 15 Uhr Natur oder freie Zeit, 18:30 Uhr Abendessen und Austausch, ab 21:30 Uhr Ruhe.' },
+    { tag: 'Tag 5 · Fr 13.08.', titel: 'Abschied nehmen', text: 'Morgenpraxis am Strand, Frühstück und Abreise um 10 Uhr.' },
+  ],
+  inklusive: [
+    '4 Übernachtungen im Yogahaus am Meer – im Mehrbett-, Doppel- oder Einzelzimmer',
+    'Täglich Yoga und Aerial Yoga, Meditation und Atemübungen',
+    'Küstenwanderungen und Ausflüge zu Naturbuchten (je nach Wetter)',
+    'Impulse zu Stressbewältigung und gesunden Gewohnheiten',
+    'Vegetarisches Frühstück und Mittagessen, Wasser und Tee',
+    'Abholung an der Katamaran-Anlegestelle in Hvar-Stadt und Fahrt zum Yogahaus',
+  ],
+  exklusive: ['An- und Abreise nach Hvar (z. B. Flug, Zug oder Bus nach Split, weiter mit dem Katamaran)', 'Abendessen'],
+  termine: [{ von: '2027-08-09', bis: '2027-08-13', preisDZ: 980, preisEZ: 1250 }],
+  bedingungen: [
+    'Höchstens 6 Teilnehmende',
+    'Bei Buchung 50 % Anzahlung, der Rest spätestens 7 Tage vor Beginn – gezahlt wird direkt an Bella Spiaggia',
+    'Storno per E-Mail: bis 7 Tage vor Beginn 50 % des Gesamtpreises, danach oder bei Nichterscheinen 100 %',
+    'Sagt Bella Spiaggia das Retreat ab, bekommst du alle bereits geleisteten Zahlungen vollständig zurück',
+    'Yoga, Aerial Yoga, Meditation und Atemübungen ersetzen keine ärztliche Untersuchung oder Behandlung. Aerial Yoga geschieht teilweise kopfüber: Bei Bluthochdruck, Herz-Kreislauf-Erkrankungen, Grünem Star oder anderen Augenerkrankungen, Schwindel oder einer kürzlichen Operation klärst du die Teilnahme vorher ärztlich ab. Bei Vorerkrankungen, Verletzungen oder in der Schwangerschaft sprichst du vorher mit deiner Ärztin oder deinem Arzt und sagst Theresa vor Beginn Bescheid',
+  ],
+  essen: 'Vegetarisches Frühstück und Mittagessen, dazu Wasser und Tee. Das Abendessen ist nicht im Preis enthalten',
+  unterkunft: 'Yogahaus Bella Spiaggia direkt am Meer: Mehrbettzimmer, Doppelzimmer oder Einzelzimmer. Im Mehrbettzimmer-Paket ist gegen Aufpreis und je nach Verfügbarkeit auch eine eigene Unterkunft im Nachbarort möglich',
+  anforderung: 'Für alle Erfahrungsstufen, vom Einstieg bis zur geübten Praxis. Aerial Yoga teils kopfüber – bei Vorerkrankungen vorher ärztlich abklären',
+  leitung: [{ name: 'Theresa Petschko', rolle: 'Yogalehrerin, Gründerin von Bella Spiaggia, leitet das Retreat', bio: 'Yoga begleitet Theresa seit ihrer Studienzeit. Über zehn Jahre war sie Führungskraft im Asset Management für Immobilien und erlebte dort, wie Stress und Verantwortung auf die Gesundheit wirken. Heute ist sie zertifizierte Yogalehrerin und Aerial-Yoga-Lehrerin, Achtsamkeits- und Meditationstrainerin sowie Longevity- und Biohacking-Coach und hat Kurse zu Lifestyle- und Wellness-Coaching und Ernährung bei der Harvard Medical School (Executive Education) belegt. Erfahrungen sammelte sie unter anderem auf Bali, in Thailand, in Japan und bei Workshops zu Qi Gong und Achtsamkeit im Shaolin-Tempel. Sie verbindet Lifestyle Medicine mit Yoga, Meditation, Achtsamkeit und Zen.', sprachen: ['Deutsch', 'Englisch'], foto: 'partner/theresa-petschko', fotoAlt: 'Theresa Petschko, Yogalehrerin' }],
+  anbieter: { name: 'Bella Spiaggia', ueber: 'Bella Spiaggia ist das kleine Yogahaus von Theresa Petschko in einer Bucht bei Milna auf der kroatischen Insel Hvar. Dort leitet sie Yoga-Retreats für kleine Gruppen und auf Anfrage private Retreats für zwei bis vier Personen. Betreiberin ist die Bella Spiaggia j.d.o.o. mit Sitz in Zagreb.', eigenesAngebot: false, web: 'bella-spiaggia.com' },
+  hinweis: 'Preise pro Person für die fünf Tage: Mehrbettzimmer 840 €, Doppelzimmer 980 €, Einzelzimmer 1.250 €. Online buchbar sind Doppel- und Einzelzimmer; einen Platz im Mehrbettzimmer fragst du unverbindlich über das Anfrageformular an. Außerhalb der Gruppenwoche kannst du von Mitte April bis Mitte Oktober einen eigenen Termin anfragen – als privates Retreat ab 2 Personen (bis 4 Personen), ab 980 € pro Person. Anreise: mit Flug, Zug, Bus oder Auto nach Split, von dort mit dem Katamaran direkt in die Altstadt von Hvar, wo du abgeholt wirst. Mit dem Auto nimmst du die Autofähre von Split nach Stari Grad und fährst selbst zum Yogahaus.',
+});
+
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
 alleReisen.push({
   slug: 'testreise-stille-allgaeu',
@@ -978,6 +1032,7 @@ const gebuehrPartner: Record<string, Partial<Buchung>> = {
   'qigong-retreat-kreta-sougia': { restzahlungTageVorher: 30 },
   'qigong-retreat-korfu-arillas': { restzahlungTageVorher: 30 },
   'qigong-und-tanz-zagori': { restzahlungTageVorher: 30 },
+  'yoga-retreat-hvar-kroatien': { restzahlungTageVorher: 7 }, // AGB Bella Spiaggia: Rest spätestens 7 Tage vor Beginn
 };
 for (const r of alleReisen)
   // live: true für alle Partnerreisen (Stephan 14.12.2026: Anbieter werden informiert, keine Zustimmung abgewartet).
