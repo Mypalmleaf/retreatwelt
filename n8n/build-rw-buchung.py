@@ -1,5 +1,5 @@
 # Erzeugt n8n/rw-buchung.json (Workflow für die Svaha-n8n). Aufruf: python3 n8n/build-rw-buchung.py
-# Online-Buchung mit Buchungsgebühr (Stephan 10.12.2026): Gast zahlt online nur die Gebühr (= Provision),
+# Online-Buchung mit Anzahlung (Stephan 10.12.2026; seit 14.12. „Anzahlung“ statt „Buchungsgebühr“): Gast zahlt online 12 % (= Provision),
 # den Rest direkt an den Anbieter. Stripe-Testmodus.
 # Mails (Texte von Stephan freigegeben 10.12.2026): nach bestätigter Zahlung je 1 Mail an Gast, Anbieter, intern,
 # von hallo@retreatwelt.de (SMTP-Credential rwSmtpHallo, NIE Brevo). Testbuchungen gehen komplett nur an hallo@.
@@ -90,9 +90,9 @@ f.set('client_reference_id', nr);
 f.set('line_items[0][quantity]', '1');
 f.set('line_items[0][price_data][currency]', 'eur');
 f.set('line_items[0][price_data][unit_amount]', String(gebuehr * 100));
-f.set('line_items[0][price_data][product_data][name]', `Buchungsgebühr ${P.provisionProzent} % – ${reise.titel}`);
-f.set('line_items[0][price_data][product_data][description]', `${dt(t.von)}–${dt(t.bis)}, ${p} ${p === 1 ? 'Person' : 'Personen'}. Wird auf den Reisepreis von ${eur(gesamt)} angerechnet; den Rest von ${eur(rest)} zahlst du direkt an ${reise.anbieter}.`);
-f.set('payment_intent_data[description]', `Retreatwelt ${nr} – Buchungsgebühr ${reise.titel}`);
+f.set('line_items[0][price_data][product_data][name]', `Anzahlung ${P.provisionProzent} % – ${reise.titel}`);
+f.set('line_items[0][price_data][product_data][description]', `${dt(t.von)}–${dt(t.bis)}, ${p} ${p === 1 ? 'Person' : 'Personen'}. Teil des Reisepreises von ${eur(gesamt)}, angenommen im Namen von ${reise.anbieter}; den Rest von ${eur(rest)} zahlst du direkt an ${reise.anbieter}.`);
+f.set('payment_intent_data[description]', `Retreatwelt ${nr} – Anzahlung ${reise.titel}`);
 const meta = { buchungsnr: nr, reise: reise.slug, termin: t.von, personen: String(p), zimmer, gesamtpreis: String(gesamt), gebuehr: String(gebuehr), rest: String(rest), anbieter: reise.anbieter, test: String(!!reise.test) };
 for (const [k, v] of Object.entries(meta)) { f.set(`metadata[${k}]`, v); f.set(`payment_intent_data[metadata][${k}]`, v); }
 f.set('success_url', `${origin}/buchung/danke/?nr=${nr}&bezahlt=1&session_id={CHECKOUT_SESSION_ID}`);
@@ -163,17 +163,17 @@ const FUSS_GAST = '—\nRetreatwelt ist ein Angebot der Svaha UG (haftungsbeschr
 const FUSS_ANB = '—\nSvaha UG (haftungsbeschränkt), Im Bissinger Pfad 11, 71706 Markgröningen · Amtsgericht Stuttgart, HRB 808874';
 const gast = {
   key: 'gast', to: K.email,
-  subject: `Deine Buchung ${nr}: ${B.titel} – Gebühr ist angekommen`,
+  subject: `Deine Buchung ${nr}: ${B.titel} – Anzahlung ist angekommen`,
   text: [`Hallo ${K.vorname},`, '', 'danke für deine Buchung! Hier hast du alles auf einen Blick:', '',
     `Reise: ${B.titel}`, `Termin: ${dt(B.termin)} – ${dt(B.bis)}`, `Reisende: ${reisende}`, `Zimmer: ${zimmer}`,
     `Veranstalter: ${B.anbieter}`, `Gesamtpreis: ${eur(B.gesamtpreis)}`, `Buchungsnummer: ${nr}`, '',
     'So läuft die Zahlung',
-    `- ${eur(B.gebuehr)} Buchungsgebühr hast du eben bezahlt. Sie geht an Retreatwelt und wird voll auf deinen Reisepreis angerechnet.`,
+    `- ${eur(B.gebuehr)} Anzahlung hast du eben bezahlt. Retreatwelt hat sie im Namen von ${B.anbieter} angenommen; sie ist Teil deines Reisepreises.`,
     `- ${eur(B.rest)} Rest zahlst du direkt an ${B.anbieter}, ${restFrist}.`, '',
     'Wie es weitergeht',
     `1. ${B.anbieter} bestätigt deine Buchung innerhalb von 48 Stunden, also bis ${frist}. Mit der Bestätigung bekommst du die Reisebedingungen und die Zahlungsdaten für den Rest.`,
     `2. Kommt bis dahin keine Bestätigung, bekommst du die ${eur(B.gebuehr)} komplett zurück. Dafür musst du nichts tun.`, '',
-    'Den Zahlungsbeleg für die Gebühr bekommst du von Stripe in einer eigenen Mail.', '',
+    'Den Zahlungsbeleg für die Anzahlung bekommst du von Stripe in einer eigenen Mail.', '',
     `Fragen zum Programm, zur Anreise oder zum Essen klärst du am besten direkt mit ${B.anbieter}. Bei allem anderen antworte einfach auf diese Mail.`, '',
     'Ich wünsche dir eine schöne Vorfreude!', 'Stephan von Retreatwelt', '', FUSS_GAST].join('\n'),
 };
@@ -187,12 +187,12 @@ const anbieter = {
     [K.strasse, [K.plz, K.ort].filter(Boolean).join(' '), K.land].filter(Boolean).join(', '), '',
     `Nachricht des Gastes: ${B.nachricht || 'keine'}`, '',
     'Das Geld',
-    `- ${eur(B.gebuehr)} (${B.provisionProzent} %) hat der Gast schon an Retreatwelt gezahlt. Das ist unsere Provision, und sie ist auf den Reisepreis angerechnet.`,
+    `- ${eur(B.gebuehr)} (${B.provisionProzent} %) hat der Gast schon als Anzahlung an Retreatwelt gezahlt. Wir haben sie in deinem Namen angenommen und behalten sie als unsere Provision; sie ist Teil des Reisepreises.`,
     `- ${eur(B.rest)} zahlt der Gast direkt an dich, ${restFrist}.`, '',
     `Bitte bis ${frist} (48 Stunden):`,
     '1. Antworte kurz auf diese Mail mit „Bestätigt“. Ist der Platz nicht mehr frei, schreib „Nicht möglich“.',
     '2. Schick dem Gast deine Buchungsbestätigung mit deinen Reisebedingungen und den Zahlungsdaten für den Rest. Wenn du vor Reiseende Geld annimmst, gehört der Sicherungsschein dazu.', '',
-    `Bekommen wir bis ${frist} keine Bestätigung, erstatten wir dem Gast die Gebühr, und die Buchung entfällt.`, '',
+    `Bekommen wir bis ${frist} keine Bestätigung, erstatten wir dem Gast die Anzahlung, und die Buchung entfällt.`, '',
     'Danke dir, und eine schöne Reise mit der Gruppe!', 'Stephan von Retreatwelt', '', FUSS_ANB].join('\n'),
 };
 const stripeLink = `https://dashboard.stripe.com/${test ? 'test/' : ''}search?query=${encodeURIComponent(nr)}`;
@@ -203,10 +203,10 @@ const intern = {
     `Anbieter: ${B.anbieter}; ${anbieterMail ? 'die Mail an ihn ist raus (' + anbieterMail + ')' : 'KEINE Mail-Adresse hinterlegt – die Anbieter-Mail ist an hallo@ gegangen, bitte weiterleiten'}`,
     `Gast: ${K.vorname} ${K.nachname}, ${K.email}${K.telefon ? ', ' + K.telefon : ''}`,
     `Reisende / Zimmer: ${reisende} / ${zimmer}`,
-    `Gesamt: ${eur(B.gesamtpreis)}; Gebühr ${eur(B.gebuehr)} bezahlt; Rest ${eur(B.rest)} geht an den Anbieter`,
+    `Gesamt: ${eur(B.gesamtpreis)}; Anzahlung ${eur(B.gebuehr)} bezahlt; Rest ${eur(B.rest)} geht an den Anbieter`,
     `Stripe: ${stripeLink} (Sitzung ${zahlung.stripeSession})`,
     `Testbuchung: ${test ? 'ja' : 'nein'}`, '',
-    `Zu tun: Bis ${frist} die Bestätigung vom Anbieter abwarten. Kommt keine, die Gebühr in Stripe erstatten und dem Gast Bescheid geben.`].join('\n'),
+    `Zu tun: Bis ${frist} die Bestätigung vom Anbieter abwarten. Kommt keine, die Anzahlung in Stripe erstatten und dem Gast Bescheid geben.`].join('\n'),
 };
 const out = [];
 for (const m of [gast, anbieter, intern]) {
@@ -316,7 +316,7 @@ for k, v in conns.items():
             assert o['node'] in names, o['node']
 
 wf = {'id': 'rwBuchung',
-      'name': 'rw-buchung – Retreatwelt Online-Buchung mit Buchungsgebühr (STRIPE-TESTMODUS; Mails an, Testbuchungen nur an hallo@)',
+      'name': 'rw-buchung – Retreatwelt Online-Buchung mit Anzahlung 12 % (STRIPE-TESTMODUS; Mails an, Testbuchungen nur an hallo@)',
       'active': False, 'nodes': nodes, 'connections': conns, 'pinData': {},
       'settings': {'executionOrder': 'v1', 'saveDataSuccessExecution': 'all', 'saveDataErrorExecution': 'all', 'executionTimeout': 30}}
 out = os.path.join(os.path.dirname(__file__), 'rw-buchung.json')
