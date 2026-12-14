@@ -367,6 +367,9 @@ alleReisen.push({
   anforderung: 'Für alle Level, etwas Yogaerfahrung wird empfohlen',
   leitung: [{ name: 'Anne-Sophie Fenner', rolle: 'Jivamukti-Yogalehrerin, leitet das Retreat', bio: 'Anne-Sophie Fenner ist zertifizierte Jivamukti-Yogalehrerin, Tänzerin, Choreografin und Bodyworkerin mit über 40 Jahren Erfahrung im Unterrichten von Bewegung. In ihren Yogaklassen verbindet sie fundiertes Körperwissen mit der spirituellen und philosophischen Tradition des Yoga. Ihre dynamischen und körperlich herausfordernden Asana-Klassen zeichnen sich durch Präzision, Freude an der Bewegung und das Zusammenspiel von Atem und Musik aus. Sie unterrichtet Jivamukti Yoga in den Zürcher Studios VVOO und AIRYOGA und leitet Yoga- und Meditationsretreats in der Schweiz, in Österreich und auf Mallorca.', sprachen: ['Deutsch', 'Englisch'], foto: 'partner/annfee-anne-sophie-fenner', fotoAlt: 'Anne-Sophie Fenner, Yogalehrerin' }],
   anbieter: { name: 'AnnFée Yoga', ueber: 'Anne-Sophie Fenner unterrichtet Jivamukti Yoga in Zürich und leitet Yoga- und Meditationsretreats in der Schweiz, in Österreich und auf Mallorca.', eigenesAngebot: false, web: 'annfeeyoga.com' },
+  // Nur Anfrage (Anne-Sophie per Mail 14.12.2026 14:46: „Bitte deaktiviere die direkte Online-Buchung“; sie betreut Anmeldung selbst,
+  // meldet gebuchte + bezahlte Gäste von Retreatwelt, 12 % Provision). Stephan 14.12.: „AnnFée: enquiry only“.
+  buchung: { modus: 'anfrage' },
   hinweis: 'Die Preise gelten pro Person und werden in Schweizer Franken berechnet: Frühling (4 Nächte) CHF 1.450 im Doppel-, CHF 1.950 im Einzelzimmer; Herbst (5 Nächte) CHF 2.030 im Doppel-, CHF 2.560 im Einzelzimmer. Die Euro-Beträge sind gerundet und können mit dem Wechselkurs schwanken.',
 });
 
@@ -1026,7 +1029,6 @@ alleReisen.push({
 // Neue Partnerreisen bekommen das automatisch, aber erst mit live: true wird es auf der Seite sichtbar.
 // restzahlungTageVorher = Restzahlung laut Bedingungen des Anbieters.
 const gebuehrPartner: Record<string, Partial<Buchung>> = {
-  'jivamukti-yoga-retreat-mallorca': { restzahlungTageVorher: 31 },
   'frauenwoche-ferragudo-algarve': { restzahlungTageVorher: 30 },
   'yogareise-nepal-kathmandu-pokhara': { restzahlungTageVorher: 30 },
   'qigong-retreat-kreta-sougia': { restzahlungTageVorher: 30 },
