@@ -1002,6 +1002,120 @@ alleReisen.push({
   hinweis: 'Preise pro Person für die fünf Tage: Mehrbettzimmer 840 €, Doppelzimmer 980 €, Einzelzimmer 1.250 €. Online buchbar sind Doppel- und Einzelzimmer; einen Platz im Mehrbettzimmer fragst du unverbindlich über das Anfrageformular an. Außerhalb der Gruppenwoche kannst du von Mitte April bis Mitte Oktober einen eigenen Termin anfragen – als privates Retreat ab 2 Personen (bis 4 Personen), ab 980 € pro Person. Anreise: mit Flug, Zug, Bus oder Auto nach Split, von dort mit dem Katamaran direkt in die Altstadt von Hvar, wo du abgeholt wirst. Mit dem Auto nimmst du die Autofähre von Split nach Stari Grad und fährst selbst zum Yogahaus.',
 });
 
+// Partnerinserate SPIRITUP.TOURS (SPANDAFILM gemeinnützige UG, Berlin; Olga Dijk-Delane) – Zusage per Mail an hallo@ am 11.12.2026 11:15
+// („Ich werde diesen gerne annehmen … ab März 2027 drei Reisen, kannst sie gerne reinstellen“). Fakten von spiritup.tours (Stand 14.12.2026).
+// Pauschalreisen mit Kundengeldabsicherung + Sicherungsschein (AGB 3.1) → Online-Buchung mit Gebühr zulässig.
+// Fotos: von spiritup.tours (Handyfotos der Weihnachtsreise 2025/26, ohne Gesichter im Vordergrund), Stephan 14.12. „Yes, build them“
+// (live mit Website-Fotos); Olgas eigene Fotos (erbeten 11.12.) ersetzen sie, sobald sie kommen.
+const spiritupAnbieter: Anbieter = { name: 'SPIRITUP.TOURS', ueber: 'SPIRITUP.TOURS ist das Reiseangebot der gemeinnützigen Berliner Filmgesellschaft SPANDAFILM. Gründerin Olga Delane bringt buddhistische und hinduistische Traditionen mit Filmen, Meditationen, Events und Reisen in den deutschsprachigen Raum; die Reisen führen zu den Orten ihrer Filmreihen auf SPIRITUP.VIDEO.', eigenesAngebot: false, web: 'spiritup.tours' };
+const spiritupLeitung: Leitung[] = [{ name: 'Olga Delane', rolle: 'Dokumentarfilmerin, Gründerin von SPIRITUP.TOURS, leitet die Reise', bio: 'Olga Delane ist Dokumentarfilmerin und Gründerin der gemeinnützigen Gesellschaft SPANDAFILM und des Projekts SPIRITUP.WORLD. Seit fast zehn Jahren reist sie regelmäßig nach Indien und möchte mit ihren Reisen alle daran teilhaben lassen, die bereit sind, die Welt mit anderen Augen zu sehen.', sprachen: ['Deutsch'] }];
+const spiritupBedingungen = (rest: string) => [
+  `Anzahlung 500 € nach Vertragsschluss und Erhalt des Sicherungsscheins, ${rest}; Raten nach Absprache möglich – gezahlt wird direkt an den Veranstalter`,
+  'Bei Rücktritt verlangt der Veranstalter nur die gesetzlich zulässige angemessene Entschädigung (keine feste Stornostaffel)',
+  'Mindestteilnehmerzahl 5 Personen, wenn sie im Angebot vereinbart ist',
+  'Pauschalreise mit Kundengeldabsicherung und Sicherungsschein (Reisebedingungen von SPIRITUP.TOURS)',
+];
+const spiritupVideo = 'Drei Monate kostenloser Zugang zu SPIRITUP.VIDEO (Filmreihen wie Ramayana, Adi Shakti und Karna auf Deutsch)';
+
+alleReisen.push({
+  slug: 'maha-shivaratri-puttaparthi',
+  titel: 'Maha Shivaratri im Ashram: zehn Tage in Puttaparthi',
+  kurz: 'Die große Nacht Shivas im Ashram Prasanthi Nilayam erleben: zehn Tage mit Meditation, Mantras, Bhajans und gemeinsamer Nachtwache, dazu Tagesausflüge zu alten Tempeln wie Lepakshi – begleitet von der Dokumentarfilmerin Olga Delane.',
+  arten: ['Pilgerreise', 'Meditation & Stille'],
+  ziel: 'Indien',
+  region: 'Andhra Pradesh',
+  dauerTage: 10,
+  sprachen: ['Deutsch'],
+  bilder: ['partner/spiritup-prasanthi-nilayam-halle', 'partner/spiritup-lepakshi-nandi', 'partner/spiritup-puttaparthi-landschaft', 'partner/spiritup-tempel-ausflug', 'partner/spiritup-puttaparthi-tor'],
+  beschreibung: [
+    'Maha Shivaratri ist Shiva gewidmet, der Kraft, die Begrenzungen auflöst und Raum für Wandlung schafft. Im Ashram Prasanthi Nilayam in Puttaparthi erlebst du diese Nacht mit Meditation, Mantras, Bhajans und einer gemeinsamen Nachtwache; das offizielle Ashramprogramm steht im Mittelpunkt. Wer mag, fastet.',
+    'Die ganze Reise über wohnst du im Ashram. So bleibt neben dem Fest Zeit zum Ankommen, Vertiefen und Nachwirken: Meditation, Bhajans, persönliche Zeit und Begegnungen in der Gruppe.',
+    'Von Puttaparthi aus geht es an mindestens drei Tagen zu Orten, die mit den Filmen von SPIRITUP.VIDEO verbunden sind – zur Auswahl stehen die Nandi Hills, die Tempelkunst von Lepakshi, der Uma-Maheswara-Tempel in Yaganti, die Tempel von Tadipatri, die Horsley Hills und der Shani-Tempel in Pavagada. Welche es werden, richtet sich nach dem Ashramprogramm und den Bedingungen vor Ort.',
+  ],
+  verlauf: [
+    { tag: '01.03.', titel: 'Ankommen', text: 'Anreise mit Lufthansa und Fahrt nach Puttaparthi, Einchecken im Ashram.' },
+    { tag: '02.–09.03.', titel: 'Ashram und Maha Shivaratri', text: 'Meditation, Bhajans und das Ashramprogramm mit der großen Nacht Shivas; dazu mindestens drei Tagesausflüge zu Tempeln der Umgebung.' },
+    { tag: '10.03.', titel: 'Abreise', text: 'Rückreise nach Deutschland.' },
+  ],
+  inklusive: ['Flug mit Lufthansa', 'Indien-Visum', 'Unterkunft im Ashram, Doppelzimmer', 'Alle Fahrten vor Ort, auch mit der Autorikscha', 'Alle Eintritte und die angegebenen Ausflüge', 'Gemeinsame Meditationen nach Wunsch', spiritupVideo],
+  exklusive: ['Mahlzeiten', 'Private Rituale in Tempeln', 'Trinkgelder', 'Private Ausflüge außerhalb des Reiseplans'],
+  termine: [{ von: '2027-03-01', bis: '2027-03-10', preisDZ: 2200 }],
+  bedingungen: spiritupBedingungen('der Rest bis 01.02.2027'),
+  unterkunft: 'Ashram Prasanthi Nilayam, Doppelzimmer',
+  essen: 'Mahlzeiten nicht inklusive',
+  leitung: spiritupLeitung,
+  anbieter: spiritupAnbieter,
+  hinweis: 'Preis pro Person im Doppelzimmer inklusive Lufthansa-Flug, Visum und Unterkunft.',
+});
+
+alleReisen.push({
+  slug: 'weihnachten-suedindien-puttaparthi-arunachala',
+  titel: 'Weihnachten und Jahreswechsel in Südindien: Puttaparthi bis Arunachala',
+  kurz: 'Gut zwei Wochen über Weihnachten und Silvester: Ashram-Tage in Puttaparthi, der Tempelberg Tirumala, Silvester in Tiruvannamalai am Arunachala und die Tempel von Kanchipuram und Mahabalipuram – begleitet von der Dokumentarfilmerin Olga Delane.',
+  arten: ['Pilgerreise'],
+  ziel: 'Indien',
+  region: 'Andhra Pradesh und Tamil Nadu',
+  dauerTage: 18,
+  sprachen: ['Deutsch'],
+  bilder: ['partner/spiritup-arunachaleswarar-tempel', 'partner/spiritup-prasanthi-nilayam-halle', 'partner/spiritup-puttaparthi-landschaft', 'partner/spiritup-lepakshi-nandi', 'partner/spiritup-zug-nach-tirupati'],
+  beschreibung: [
+    'Die Weihnachtstage verbringst du im Ashram Prasanthi Nilayam in Puttaparthi: täglich Bhajans, vedische Rezitationen und Meditation im Mandir, dazu das festliche Weihnachtsprogramm. Von dort geht es zu alten Tempeln der Umgebung – Lepakshi, Tadipatri und Kadiri.',
+    'Danach fährst du mit dem Zug nach Tirupati und besuchst den Venkateshwara-Tempel in Tirumala. Den Jahreswechsel erlebst du in Tiruvannamalai am Arunachala, mit dem Arunachaleswarar-Tempel und dem Ramana-Ashram. Zum Abschluss: Kanchipuram und die Felsenheiligtümer von Mahabalipuram am Meer.',
+    'Die Reise knüpft an die Filmreihen von SPIRITUP.VIDEO an (Ramayana, Adi Shakti, Karna); bei Buchung bekommst du drei Monate Zugang dazu.',
+  ],
+  verlauf: [
+    { tag: '17.–27.12.', titel: 'Puttaparthi', text: 'Ankunft in Bangalore, Fahrt nach Puttaparthi. Ashram-Tage in Prasanthi Nilayam, Weihnachtsprogramm im Mandir, Ausflüge nach Lepakshi, Tadipatri und Kadiri.' },
+    { tag: '27.–29.12.', titel: 'Tirupati und Tirumala', text: 'Zug nach Tirupati, Besuch des Venkateshwara-Tempels auf dem Tempelberg.' },
+    { tag: '29.12.–01.01.', titel: 'Tiruvannamalai', text: 'Arunachaleswarar-Tempel, Ramana-Ashram und Silvester am Arunachala.' },
+    { tag: '01.–02.01.', titel: 'Kanchipuram und Mahabalipuram', text: 'Tempel in Kanchipuram, danach die Felsenheiligtümer am Meer.' },
+    { tag: '03.01.', titel: 'Abreise', text: 'Fahrt entlang der Küste zum Flughafen Chennai.' },
+  ],
+  inklusive: ['Flug mit Lufthansa', 'Indien-Visum', 'Unterkunft im 3-Sterne-Hotel oder im Ashram, Doppelzimmer', 'Alle Fahrten vor Ort (Zug, Taxi, Rikscha)', 'Alle Eintritte', spiritupVideo],
+  exklusive: ['Mahlzeiten', 'Private Tempelrituale', 'Trinkgelder', 'Private Zusatzausflüge'],
+  termine: [{ von: '2027-12-17', bis: '2028-01-03', preisDZ: 3490 }],
+  bedingungen: spiritupBedingungen('der Rest vor Reisebeginn'),
+  unterkunft: '3-Sterne-Hotels und Ashram, Doppelzimmer',
+  essen: 'Mahlzeiten nicht inklusive',
+  leitung: spiritupLeitung,
+  anbieter: spiritupAnbieter,
+  hinweis: 'Preis pro Person im Doppelzimmer inklusive Lufthansa-Flug.',
+});
+
+alleReisen.push({
+  slug: 'buddhas-spuren-dharamsala-bodh-gaya',
+  nurVorschau: true, // VERSTECKT, bis Olga ein eigenes Foto schickt – auf spiritup.tours gibt es für diese Reise nur ein Bild unklarer Herkunft
+  titel: 'Auf Buddhas Spuren: von Dharamsala nach Bodh Gaya und Kushinagar',
+  kurz: 'Zwei Wochen zu den großen buddhistischen Orten Nordindiens: das tibetische Exil in Dharamsala, Sarnath, Bodh Gaya, Rajgir mit dem Geiergipfel, die Klosteruniversität Nalanda und Kushinagar – begleitet von Olga Delane.',
+  arten: ['Pilgerreise', 'Meditation & Stille'],
+  ziel: 'Indien',
+  region: 'Himachal Pradesh, Uttar Pradesh und Bihar',
+  dauerTage: 14,
+  sprachen: ['Deutsch'],
+  bilder: [],
+  beschreibung: [
+    'Die Reise beginnt in Dharamsala, wo die tibetisch-buddhistische Tradition im Exil weiterlebt: im Tempelkomplex Tsuglagkhang und im Norbulingka Institute, wo Thangka-Malerei und andere Techniken weitergegeben werden.',
+    'Von dort geht es zu den Orten aus Buddhas Leben: nach Sarnath zur ersten Lehrrede, nach Bodh Gaya an den Ort seines Erwachens, auf den Geiergipfel bei Rajgir, zu den Ruinen der Klosteruniversität Nalanda und nach Kushinagar, wo Buddha der Überlieferung nach starb.',
+    'Inlandsflüge, Bahn und Transfers sind organisiert; den internationalen Flug buchst du selbst.',
+  ],
+  verlauf: [
+    { tag: '02.–04.07.', titel: 'Dharamsala und McLeod Ganj', text: 'Tibetisches Exil, Tsuglagkhang, Norbulingka Institute; drei Nächte.' },
+    { tag: '05.–07.07.', titel: 'Sarnath', text: 'Hirschpark, Dhamek-Stupa und Mulagandhakuti Vihara; drei Nächte.' },
+    { tag: '08.–11.07.', titel: 'Bodh Gaya', text: 'Der Ort von Buddhas Erwachen; vier Nächte.' },
+    { tag: '12.07.', titel: 'Rajgir und Nalanda', text: 'Geiergipfel am Vormittag, Klosteruniversität Nalanda am Nachmittag.' },
+    { tag: '13.–14.07.', titel: 'Kushinagar', text: 'Mahaparinirvana-Tempel und Ramabhar-Stupa; zwei Nächte.' },
+    { tag: '15.07.', titel: 'Rückreise', text: 'Nach Gorakhpur und mit dem Inlandsflug nach Delhi.' },
+  ],
+  inklusive: ['13 Nächte im Doppelzimmer in 3-Sterne-Hotels', 'Drei Inlandsflüge, Bahn und alle Transfers', 'Indien-Visum', 'Alle Eintritte', spiritupVideo],
+  exklusive: ['Internationaler Flug nach Delhi und zurück', 'Mahlzeiten', 'Private Rituale in Tempeln', 'Trinkgelder'],
+  termine: [{ von: '2027-07-02', bis: '2027-07-15', preisDZ: 2240, preisEZ: 2640 }],
+  bedingungen: spiritupBedingungen('der Rest vor Reisebeginn'),
+  unterkunft: '3-Sterne-Hotels, Doppelzimmer (Einzelzimmer gegen 400 € Zuschlag)',
+  essen: 'Mahlzeiten nicht inklusive',
+  leitung: spiritupLeitung,
+  anbieter: spiritupAnbieter,
+  hinweis: 'Preis pro Person im Doppelzimmer ohne internationalen Flug. Zu zweit 2.190 € pro Person, ab fünf Personen 2.140 € pro Person. Für den Rückflug ab Delhi am besten eine Puffernacht einplanen.',
+});
+
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
 alleReisen.push({
   slug: 'testreise-stille-allgaeu',
@@ -1034,7 +1148,10 @@ const gebuehrPartner: Record<string, Partial<Buchung>> = {
   'qigong-retreat-kreta-sougia': { restzahlungTageVorher: 30 },
   'qigong-retreat-korfu-arillas': { restzahlungTageVorher: 30 },
   'qigong-und-tanz-zagori': { restzahlungTageVorher: 30 },
-  'yoga-retreat-hvar-kroatien': { restzahlungTageVorher: 7 }, // AGB Bella Spiaggia: Rest spätestens 7 Tage vor Beginn
+  'yoga-retreat-hvar-kroatien': { restzahlungTageVorher: 7 },
+  'maha-shivaratri-puttaparthi': { restzahlungTageVorher: 28 }, // spiritup.tours: Restzahlung bis 01.02.2027
+  'weihnachten-suedindien-puttaparthi-arunachala': { restzahlungTageVorher: 28 }, // spiritup.tours: Rest ca. 4 Wochen vorher (2026: bis 20.11.)
+  'buddhas-spuren-dharamsala-bodh-gaya': { restzahlungTageVorher: 28 }, // AGB Bella Spiaggia: Rest spätestens 7 Tage vor Beginn
 };
 for (const r of alleReisen)
   // live: true für alle Partnerreisen (Stephan 14.12.2026: Anbieter werden informiert, keine Zustimmung abgewartet).
