@@ -8,10 +8,10 @@ const p = site.provision;
 <Base title="Partner terms" description={`Partner terms for providers on Retreatwelt: ${p} % commission, no basic fee.`}>
   <section class="section"><div class="wrap narrow prose">
     <p class="note">This is a translation for your convenience. Only the <a href="/partnerbedingungen/" hreflang="de">German version</a> is legally binding.</p>
-    <p class="note">Version: 11 December 2026 · Test phase. This version is still undergoing legal review.</p>
+    <p class="note">Version: 14 December 2026 · Test phase. This version is still undergoing legal review.</p>
     <h1>Partner terms for providers</h1>
     <h2>1. Contracting party and service</h2>
-    <p>Your contracting party is {site.betreiber.firma}, {site.betreiber.strasse}, {site.betreiber.ort} (“we”). We publish your offer on {site.name} and forward enquiries from interested people to you. This contract is concluded when you submit an offer and we approve it.</p>
+    <p>Your contracting party is {site.betreiber.firma}, {site.betreiber.strasse}, {site.betreiber.ort} (“we”). We publish your offer on {site.name}, accept online bookings for it and forward bookings and enquiries to you. This contract is concluded when you submit an offer and we approve it.</p>
     <h2>2. Your obligations as a provider</h2>
     <ul>
       <li>You are the organiser of your trips and fulfil all legal obligations, in particular, for package holidays, the insolvency protection and the pre-contractual information.</li>
@@ -20,13 +20,20 @@ const p = site.provision;
       <li>No healing promises and no misleading information.</li>
       <li>The price on {site.name} is not higher than on your own website.</li>
     </ul>
-    <h2>3. Commission</h2>
+    <h2>3. Online booking and commission</h2>
+    <p>Your commission is {p} % of the trip price (excluding flights that you do not sell yourself). Statutory VAT is already included.</p>
+    <h3>3.1 Online booking (standard case)</h3>
     <ul>
-      <li>For every booking that results from an enquiry via {site.name}, you pay {p} % of the trip price paid (excluding flights that you do not sell yourself). Statutory VAT is already included in this {p} %.</li>
-      <li>A booking counts as made “via {site.name}” if the person books with you within 12 months of their enquiry.</li>
+      <li>Guests can book your offer online on {site.name}. When they do, they pay {p} % of the trip price to us as a deposit via our payment provider Stripe. We accept this deposit as a travel intermediary in your name – you authorise us to do so with these terms – and keep it as your commission; the commission is then paid in full. You receive no invoice and do not need to transfer anything.</li>
+      <li>The deposit is part of the trip price. The guest pays the rest ({100 - p} %) directly to you, by the deadlines in your listing. The travel contract is concluded between you and the guest.</li>
+      <li>We send you every booking by email immediately. You confirm it to the guest within 48 hours or decline it. If you decline or do not respond, we refund the deposit to the guest in full.</li>
+      <li>If the guest withdraws or the trip is cancelled, your cancellation terms apply to the whole trip price, including the part the guest paid to us. We keep commission only on the amount you retain under your terms. We refund the rest of the deposit to the guest; you tell us how much you are refunding.</li>
+    </ul>
+    <h3>3.2 Enquiries that lead to a booking with you</h3>
+    <ul>
+      <li>If someone enquires via {site.name} and then books directly with you (without online booking), you also pay {p} % commission. This applies if the person books within 12 months of their enquiry.</li>
       <li>After every enquiry we check whether a booking was made. You report bookings truthfully.</li>
-      <li>The commission becomes due when the trip starts. We invoice it monthly, payable within 14 days.</li>
-      <li>If a trip is cancelled, commission is only due on the amount you retain.</li>
+      <li>This commission becomes due when the trip starts. We invoice it monthly, payable within 14 days. If the trip is cancelled, it is only due on the amount you retain.</li>
     </ul>
     <h2>4. Publication and order</h2>
     <p>We review every offer before publication and may reject offers that do not fit {site.name}. Offers are sorted by travel date; there are no paid placements. {site.betreiber.firma} also publishes its own trips; these are sorted according to the same rules and labelled “Our own trip”.</p>
