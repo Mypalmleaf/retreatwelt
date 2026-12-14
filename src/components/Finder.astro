@@ -1,16 +1,21 @@
 ---
 // Retreat-Finder (Stephan 14.12.2026: statt KI-Chatbot erst ein Klick-Quiz ohne KI, ohne Datenübertragung).
-// 6 Fragen → alle Reisen nach Übereinstimmung sortiert, mit ✓/✗ je Kriterium. Antworten bleiben im Browser-Tab
-// (sessionStorage) und stehen bewusst NICHT in der Adresszeile – sonst landen sie bei Einwilligung in Analytics/Pixel.
+// 6 Fragen → Reisen nach Übereinstimmung sortiert. Jede Antwort zeigt live, wie viele Reisen noch passen;
+// im Ergebnis steht bei jeder Karte konkret, was abweicht („Dauer: 8 Tage“).
+// Antworten bleiben im Browser-Tab (sessionStorage) und stehen bewusst NICHT in der Adresszeile –
+// sonst landen sie bei Einwilligung in Analytics/Pixel. Kein Formular, kein Tracking.
 // Werte kommen immer aus den deutschen Reisedaten (per slug), angezeigt wird die Karte in der Seitensprache.
 import Card from './Card.astro';
-import { reisen as reisenDe, preisAb, type Reise } from '../data/reisen';
-import { wortEn } from '../i18n';
+import Icon from './Icon.astro';
+import { reisen as reisenDe, preisAb, klein, euro as euroDe, type Reise } from '../data/reisen';
+import { euro as euroEn } from '../data/en/helfer';
+import { wortEn, TAG, TAG_EN } from '../i18n';
 import { site } from '../data/site';
 interface Props { reisen: Reise[]; lang?: 'de' | 'en' }
 const { reisen, lang = 'de' } = Astro.props;
 const E = lang === 'en';
 const de = Object.fromEntries(reisenDe.map((r) => [r.slug, r]));
+const euro = E ? euroEn : euroDe;
 
 // Fernreise = außerhalb Europas (Anreise mit Langstreckenflug).
 const FERN = new Set(['Indien', 'Nepal', 'Ägypten', 'Sri Lanka', 'Bali', 'Indonesien', 'Thailand', 'Marokko', 'Peru', 'Mexiko', 'Japan']);
@@ -19,9 +24,11 @@ const dauerVon = (t: number) => (t <= 5 ? 'kurz' : t <= 9 ? 'woche' : 'lang');
 // Sprache der Besucherin: Deutsch (DE-Seite) bzw. Englisch (EN-Seite). „ueb“ = Übersetzung auf Anfrage.
 const meine = E ? 'Englisch' : 'Deutsch';
 const spracheVon = (r: Reise) => (r.sprachen.includes(meine) ? 'ja' : r.uebersetzung === meine ? 'ueb' : 'nein');
+const monatName = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString(E ? TAG_EN : TAG, { month: 'long' });
 
 const daten = reisen.map((r) => {
   const d = de[r.slug];
+  const monate = [...new Set(d.termine.map((t) => monatName(t.von)))];
   return {
     r,
     art: d.arten.join('|'),
@@ -31,122 +38,163 @@ const daten = reisen.map((r) => {
     preis: preisAb(d),
     sprache: spracheVon(d),
     start: d.termine.map((t) => t.von).sort()[0],
+    // Passende Monate je Jahreszeit – die Karte zeigt nur den nächsten Termin, der kann in einer anderen Jahreszeit liegen.
+    zm: Object.fromEntries(['winter', 'fruehling', 'sommer', 'herbst'].map((z) => [z, [...new Set(d.termine.filter((t) => saisonVon(Number(t.von.slice(5, 7))) === z).map((t) => monatName(t.von)))].join(', ')])),
+    // Was abweicht – konkret, für die Zeile „Anders:“ über der Karte.
+    x: E
+      ? { art: r.arten.join(', '), wohin: r.ziel, zeit: `dates in ${monate.join(', ')}`, dauer: `${d.dauerTage} days`, sprache: `led in ${r.sprachen.join(' and ')}`, preis: `from ${euro(preisAb(d))}` }
+      : { art: d.arten.join(', '), wohin: d.ziel, zeit: `Termin im ${monate.join(', ')}`, dauer: `${d.dauerTage} Tage`, sprache: `auf ${d.sprachen.join(' und ')}`, preis: `ab ${euro(preisAb(d))}` },
   };
 });
 const zahl = (f: (x: (typeof daten)[number]) => boolean) => daten.filter(f).length;
+
+// Bild je Art: echte Fotos (eigene Reisen / Partner) oder freie Stimmungsbilder – nie KI-Bilder.
+const ART_BILD: Record<string, string> = {
+  Pilgerreise: 'reise/gruppe-vor-gopuram',
+  'Meditation & Stille': 'frei/meditation-kissen-kerzen',
+  'Yoga-Retreat': 'partner/annfee-mallorca-yoga-shala',
+  Ayurveda: 'frei/kerala-hausboot',
+  'Natur & Schamanismus': 'frei/allgaeu-morgen',
+};
 const arten = [...new Set(reisenDe.flatMap((r) => r.arten))]
-  .map((a) => ({ wert: a, n: zahl((x) => x.art.split('|').includes(a)) }))
+  .map((a) => ({ wert: a, n: zahl((x) => x.art.split('|').includes(a)), bild: ART_BILD[a] ?? reisenDe.find((r) => r.arten.includes(a))!.bilder[0] }))
   .filter((a) => a.n > 0)
   .sort((a, b) => b.n - a.n);
-const anzahl = (n: number) => (E ? (n === 1 ? '1 trip' : `${n} trips`) : n === 1 ? '1 Reise' : `${n} Reisen`);
+for (const a of arten) if (a.bild.startsWith('atmo/')) throw new Error(`Finder: KI-Bild für Art "${a.wert}" – nur echte oder freie Fotos.`);
+const bildSrc = (b: string) => `/img/${klein(b)}.jpg`;
 
-type Option = { wert: string; label: string; sub?: string };
-type Frage = { key: string; titel: string; hilfe?: string; optionen: Option[]; egal: string };
+type Option = { wert: string; label: string; sub?: string; bild?: string };
+type Frage = { key: string; kurz: string; titel: string; hilfe?: string; icon?: string; optionen: Option[]; egal: string; kacheln?: boolean };
 const T = E
   ? {
-      eyebrow: 'Retreat finder', zurueck: 'Back',
-      ergebnisAlle: 'These trips match everything you chose', ergebnisNah: 'No trip matches everything – these come closest',
-      ergebnisKeine: 'No trip matches your choice yet', ergebnisSub: 'Sorted by how well they fit, then by start date. Each card shows what matches (✓) and what doesn\'t (✗).',
-      weitere: 'Also worth a look', neu: 'Start again', liste: 'See all trips with filters',
+      eyebrow: 'Retreat finder', h1: 'Which trip suits you?',
+      lead: `Six short questions, about 30 seconds. With every answer you see how many of our ${reisen.length} trips still fit.`,
+      zurueck: 'Back', frage: 'Question', von: 'of', auswahl: 'Your answers', aendern: 'Change answers', neu: 'Start again', weitere: 'Also worth a look',
       leerT: 'Not quite what you were looking for?', leerP: 'Tell us in a few words – we will reply personally within 24 hours, even if the right trip is not listed with us.',
-      leerBtn: 'Get a personal recommendation', mail: 'Or write to us:', privat: 'Your answers stay in this browser tab – they are not sent to us or anyone else.',
-      ueb: 'translation on request', noscript: 'The retreat finder needs JavaScript. You can browse all trips with filters here:',
+      leerBtn: 'Get a personal recommendation', liste: 'See all trips with filters', mail: 'Or write to us:',
+      privat: 'Your answers stay in this browser tab – they are not sent to us or anyone else.',
+      noscript: 'The retreat finder needs JavaScript. You can browse all trips with filters here:',
       empf: '/en/trips/#empfehlung', alle: '/en/trips/',
+      js: {
+        passen1: '1 trip fits', passenN: '{n} trips fit', keine: 'none at the moment',
+        alle1: 'This trip fits everything you chose', alleN: 'These {n} trips fit everything you chose',
+        nah: 'No trip fits everything yet – these come closest', leer: 'No trip fits your choice yet', offen: 'All {n} trips',
+        passtAlles: 'Fits everything', passtTeil: 'Fits {a} of {b}', anders: 'Different:', ueb: 'translation on request', termin: 'matching date in {m}',
+      },
     }
   : {
-      eyebrow: 'Retreat-Finder', zurueck: 'Zurück',
-      ergebnisAlle: 'Diese Reisen passen in allem, was du gewählt hast', ergebnisNah: 'Keine Reise passt in allem – diese kommen am nächsten',
-      ergebnisKeine: 'Zu deiner Auswahl gibt es gerade keine Reise', ergebnisSub: 'Sortiert danach, wie gut sie passen, dann nach Reisebeginn. Bei jeder Karte siehst du, was passt (✓) und was nicht (✗).',
-      weitere: 'Auch einen Blick wert', neu: 'Neu starten', liste: 'Alle Reisen mit Filtern ansehen',
+      eyebrow: 'Retreat-Finder', h1: 'Welche Reise passt zu dir?',
+      lead: `Sechs kurze Fragen, rund 30 Sekunden. Bei jeder Antwort siehst du, wie viele unserer ${reisen.length} Reisen noch passen.`,
+      zurueck: 'Zurück', frage: 'Frage', von: 'von', auswahl: 'Deine Antworten', aendern: 'Antworten ändern', neu: 'Neu starten', weitere: 'Auch einen Blick wert',
       leerT: 'Nicht ganz das Richtige?', leerP: 'Schreib uns in ein paar Worten, was du suchst – wir antworten persönlich innerhalb von 24 Stunden, auch wenn die passende Reise nicht bei uns ist.',
-      leerBtn: 'Persönliche Empfehlung bekommen', mail: 'Oder schreib uns:', privat: 'Deine Antworten bleiben in diesem Browser-Tab – sie gehen weder an uns noch an andere.',
-      ueb: 'Übersetzung auf Anfrage', noscript: 'Der Retreat-Finder braucht JavaScript. Hier findest du alle Reisen mit Filtern:',
+      leerBtn: 'Persönliche Empfehlung bekommen', liste: 'Alle Reisen mit Filtern ansehen', mail: 'Oder schreib uns:',
+      privat: 'Deine Antworten bleiben in diesem Browser-Tab – sie gehen weder an uns noch an andere.',
+      noscript: 'Der Retreat-Finder braucht JavaScript. Hier findest du alle Reisen mit Filtern:',
       empf: '/reisen/#empfehlung', alle: '/reisen/',
+      js: {
+        passen1: '1 Reise passt', passenN: '{n} Reisen passen', keine: 'gerade keine',
+        alle1: 'Diese Reise passt in allem, was du gewählt hast', alleN: 'Diese {n} Reisen passen in allem, was du gewählt hast',
+        nah: 'Keine Reise passt in allem – diese kommen am nächsten', leer: 'Zu deiner Auswahl gibt es gerade keine Reise', offen: 'Alle {n} Reisen',
+        passtAlles: 'Passt in allem', passtTeil: 'Passt in {a} von {b}', anders: 'Anders:', ueb: 'Übersetzung auf Anfrage', termin: 'passender Termin im {m}',
+      },
     };
 const fragen: Frage[] = E
   ? [
-      { key: 'art', titel: 'What draws you right now?', optionen: arten.map((a) => ({ wert: a.wert, label: wortEn(a.wert), sub: anzahl(a.n) })), egal: "I'm open" },
-      { key: 'wohin', titel: 'Where would you like to go?', optionen: [
-          { wert: 'europa', label: 'Within Europe', sub: `Shorter journey · ${anzahl(zahl((x) => x.wohin === 'europa'))}` },
-          { wert: 'fern', label: 'Further afield', sub: `India, Nepal, Egypt … · ${anzahl(zahl((x) => x.wohin === 'fern'))}` },
+      { key: 'art', kurz: 'Type', titel: 'What draws you right now?', kacheln: true, optionen: arten.map((a) => ({ wert: a.wert, label: wortEn(a.wert), bild: a.bild })), egal: "I'm open" },
+      { key: 'wohin', kurz: 'Where', titel: 'Where would you like to go?', kacheln: true, optionen: [
+          { wert: 'europa', label: 'Within Europe', sub: 'Shorter journey', bild: 'frei/tramuntana-morgenrot' },
+          { wert: 'fern', label: 'Further afield', sub: 'India, Nepal, Egypt …', bild: 'frei/arunachala-reisfeld' },
         ], egal: "Doesn't matter" },
-      { key: 'zeit', titel: 'When do you have time?', optionen: [
+      { key: 'zeit', kurz: 'When', icon: 'kalender', titel: 'When do you have time?', optionen: [
           { wert: 'winter', label: 'Winter', sub: 'Dec – Feb' }, { wert: 'fruehling', label: 'Spring', sub: 'Mar – May' },
           { wert: 'sommer', label: 'Summer', sub: 'Jun – Aug' }, { wert: 'herbst', label: 'Autumn', sub: 'Sep – Nov' },
         ], egal: "I'm flexible" },
-      { key: 'dauer', titel: 'How long can you get away?', optionen: [
+      { key: 'dauer', kurz: 'Length', icon: 'uhr', titel: 'How long can you get away?', optionen: [
           { wert: 'kurz', label: 'A few days', sub: 'up to 5 days' }, { wert: 'woche', label: 'About a week', sub: '6 – 9 days' },
           { wert: 'lang', label: 'Longer', sub: '10 days or more' },
         ], egal: "Doesn't matter" },
-      { key: 'sprache', titel: 'Does the trip need to be led in English?', optionen: [
+      { key: 'sprache', kurz: 'Language', icon: 'sprache', titel: 'Does the trip need to be led in English?', optionen: [
           { wert: 'ja', label: 'Yes, English matters to me' },
         ], egal: 'No, other languages are fine' },
-      { key: 'preis', titel: 'What is your budget per person?', hilfe: 'For the trip itself, without flights.', optionen: [
+      { key: 'preis', kurz: 'Budget', icon: 'euro', titel: 'What is your budget per person?', hilfe: 'For the trip itself, without flights.', optionen: [
           { wert: '1000', label: 'up to €1,000' }, { wert: '2000', label: 'up to €2,000' }, { wert: '3000', label: 'up to €3,000' },
         ], egal: 'Open' },
     ]
   : [
-      { key: 'art', titel: 'Was zieht dich gerade an?', optionen: arten.map((a) => ({ wert: a.wert, label: a.wert, sub: anzahl(a.n) })), egal: 'Ich bin offen' },
-      { key: 'wohin', titel: 'Wohin soll es gehen?', optionen: [
-          { wert: 'europa', label: 'In Europa', sub: `Kürzere Anreise · ${anzahl(zahl((x) => x.wohin === 'europa'))}` },
-          { wert: 'fern', label: 'In die Ferne', sub: `Indien, Nepal, Ägypten … · ${anzahl(zahl((x) => x.wohin === 'fern'))}` },
+      { key: 'art', kurz: 'Art', titel: 'Was zieht dich gerade an?', kacheln: true, optionen: arten.map((a) => ({ wert: a.wert, label: a.wert, bild: a.bild })), egal: 'Ich bin offen' },
+      { key: 'wohin', kurz: 'Ziel', titel: 'Wohin soll es gehen?', kacheln: true, optionen: [
+          { wert: 'europa', label: 'In Europa', sub: 'Kürzere Anreise', bild: 'frei/tramuntana-morgenrot' },
+          { wert: 'fern', label: 'In die Ferne', sub: 'Indien, Nepal, Ägypten …', bild: 'frei/arunachala-reisfeld' },
         ], egal: 'Egal' },
-      { key: 'zeit', titel: 'Wann hast du Zeit?', optionen: [
+      { key: 'zeit', kurz: 'Zeit', icon: 'kalender', titel: 'Wann hast du Zeit?', optionen: [
           { wert: 'winter', label: 'Winter', sub: 'Dez. – Feb.' }, { wert: 'fruehling', label: 'Frühling', sub: 'März – Mai' },
           { wert: 'sommer', label: 'Sommer', sub: 'Juni – Aug.' }, { wert: 'herbst', label: 'Herbst', sub: 'Sept. – Nov.' },
         ], egal: 'Bin flexibel' },
-      { key: 'dauer', titel: 'Wie lange kannst du weg?', optionen: [
+      { key: 'dauer', kurz: 'Dauer', icon: 'uhr', titel: 'Wie lange kannst du weg?', optionen: [
           { wert: 'kurz', label: 'Ein paar Tage', sub: 'bis 5 Tage' }, { wert: 'woche', label: 'Etwa eine Woche', sub: '6 – 9 Tage' },
           { wert: 'lang', label: 'Länger', sub: 'ab 10 Tagen' },
         ], egal: 'Egal' },
-      { key: 'sprache', titel: 'Soll die Reise auf Deutsch begleitet werden?', optionen: [
+      { key: 'sprache', kurz: 'Sprache', icon: 'sprache', titel: 'Soll die Reise auf Deutsch begleitet werden?', optionen: [
           { wert: 'ja', label: 'Ja, Deutsch ist mir wichtig' },
         ], egal: 'Nein, Englisch ist auch okay' },
-      { key: 'preis', titel: 'Wie viel möchtest du ausgeben?', hilfe: 'Pro Person für die Reise selbst, ohne Flug.', optionen: [
+      { key: 'preis', kurz: 'Budget', icon: 'euro', titel: 'Wie viel möchtest du ausgeben?', hilfe: 'Pro Person für die Reise selbst, ohne Flug.', optionen: [
           { wert: '1000', label: 'bis 1.000 €' }, { wert: '2000', label: 'bis 2.000 €' }, { wert: '3000', label: 'bis 3.000 €' },
         ], egal: 'Offen' },
     ];
-// Kurzlabel je Kriterium für die ✓/✗-Zeile unter der Karte.
-const kurz = E
-  ? { art: Object.fromEntries(arten.map((a) => [a.wert, wortEn(a.wert)])), wohin: { europa: 'Europe', fern: 'Further afield' }, zeit: 'Season', dauer: 'Length', sprache: 'In English', preis: 'Budget' }
-  : { art: Object.fromEntries(arten.map((a) => [a.wert, a.wert])), wohin: { europa: 'Europa', fern: 'Ferne' }, zeit: 'Reisezeit', dauer: 'Dauer', sprache: 'Auf Deutsch', preis: 'Budget' };
 ---
-<div class="finder" id="finder" data-kurz={JSON.stringify(kurz)} data-t={JSON.stringify({ alle: T.ergebnisAlle, nah: T.ergebnisNah, keine: T.ergebnisKeine, ueb: T.ueb })}>
+<div class="finder" id="finder" data-t={JSON.stringify(T.js)}>
+  <header class="f-kopf">
+    <p class="eyebrow">{T.eyebrow}</p>
+    <h1>{T.h1}</h1>
+    <p class="f-lead">{T.lead}</p>
+  </header>
   <noscript><p class="note">{T.noscript} <a href={T.alle}>{T.liste}</a></p></noscript>
 
-  {fragen.map((f, i) => (
-    <section class="f-step" data-key={f.key} hidden aria-labelledby={`f-q-${f.key}`}>
-      <div class="f-top">
-        <p class="eyebrow">{T.eyebrow} · <span>{E ? `Question ${i + 1} of ${fragen.length}` : `Frage ${i + 1} von ${fragen.length}`}</span></p>
-        <div class="f-bar" aria-hidden="true"><span style={`width:${Math.round(((i + 1) / fragen.length) * 100)}%`}></span></div>
-      </div>
-      <h2 id={`f-q-${f.key}`} tabindex="-1">{f.titel}</h2>
-      {f.hilfe && <p class="muted f-hilfe">{f.hilfe}</p>}
-      <div class="f-opts" role="group" aria-labelledby={`f-q-${f.key}`}>
-        {f.optionen.map((o) => (
-          <button type="button" class="f-opt" data-wert={o.wert}><span class="f-l">{o.label}</span>{o.sub && <span class="f-s">{o.sub}</span>}</button>
-        ))}
-        <button type="button" class="f-opt f-egal" data-wert=""><span class="f-l">{f.egal}</span></button>
-      </div>
-      {i > 0 && <button type="button" class="f-back link-arrow">{T.zurueck}</button>}
-    </section>
-  ))}
+  <div class="f-panel" hidden>
+    <ol class="f-steps" aria-label={T.auswahl}>
+      {fragen.map((f, i) => (
+        <li><button type="button" class="f-crumb" data-i={i} disabled><span class="f-crumb-k">{f.kurz}</span><span class="f-crumb-v"></span></button></li>
+      ))}
+    </ol>
 
-  <section class="f-result" hidden aria-live="polite">
+    {fragen.map((f, i) => (
+      <section class="f-step" data-key={f.key} hidden aria-labelledby={`f-q-${f.key}`}>
+        <p class="f-num">{T.frage} {i + 1} {T.von} {fragen.length}</p>
+        <h2 id={`f-q-${f.key}`} tabindex="-1">{f.icon && <span class="f-ic"><Icon n={f.icon} /></span>}{f.titel}</h2>
+        {f.hilfe && <p class="muted f-hilfe">{f.hilfe}</p>}
+        <div class:list={['f-opts', f.kacheln && 'kacheln', `n${f.optionen.length + 1}`]} role="group" aria-labelledby={`f-q-${f.key}`}>
+          {f.optionen.map((o) => (
+            <button type="button" class:list={['f-opt', o.bild && 'bild']} data-wert={o.wert} aria-pressed="false">
+              {o.bild && <img src={bildSrc(o.bild)} alt="" loading={i === 0 ? 'eager' : 'lazy'} width="800" height="600" />}
+              <span class="f-txt">
+                <span class="f-l">{o.label}</span>
+                {o.sub && <span class="f-s">{o.sub}</span>}
+                <span class="f-n"></span>
+              </span>
+            </button>
+          ))}
+          <button type="button" class="f-opt f-egal" data-wert="" aria-pressed="false">
+            <span class="f-txt"><span class="f-l">{f.egal}</span><span class="f-n"></span></span>
+          </button>
+        </div>
+        {i > 0 && <button type="button" class="f-back">← {T.zurueck}</button>}
+      </section>
+    ))}
+  </div>
+
+  <section class="f-result" hidden>
     <div class="f-res-head">
-      <div>
-        <p class="eyebrow">{T.eyebrow}</p>
-        <h2 id="f-res-h" tabindex="-1"></h2>
-        <p class="muted">{T.ergebnisSub}</p>
-      </div>
+      <h2 id="f-res-h" tabindex="-1"></h2>
       <div class="f-res-actions">
-        <button type="button" class="btn secondary f-neu">{T.neu}</button>
+        <button type="button" class="btn secondary f-aendern">{T.aendern}</button>
+        <button type="button" class="f-neu">{T.neu}</button>
       </div>
     </div>
     <div class="grid f-list">
       {daten.map((x) => (
-        <div class="f-item" data-slug={x.r.slug} data-art={x.art} data-wohin={x.wohin} data-zeit={x.zeit} data-dauer={x.dauer} data-preis={x.preis} data-sprache={x.sprache} data-start={x.start}>
-          <ul class="f-why"></ul>
+        <div class="f-item" hidden data-slug={x.r.slug} data-art={x.art} data-wohin={x.wohin} data-zeit={x.zeit} data-dauer={x.dauer} data-preis={x.preis} data-sprache={x.sprache} data-start={x.start}
+             data-x={JSON.stringify(x.x)} data-zm={JSON.stringify(x.zm)}>
+          <p class="f-fit"></p>
           <Card r={x.r} lang={lang} />
         </div>
       ))}
@@ -154,10 +202,15 @@ const kurz = E
     <h3 class="f-weitere" hidden>{T.weitere}</h3>
     <div class="grid f-list2"></div>
     <div class="f-leer">
-      <h3>{T.leerT}</h3>
-      <p>{T.leerP}</p>
-      <p class="f-leer-a"><a class="btn" href={T.empf}>{T.leerBtn}</a> <a class="link-arrow" href={T.alle}>{T.liste}</a></p>
-      <p class="muted small">{T.mail} <a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a></p>
+      <div>
+        <h3>{T.leerT}</h3>
+        <p>{T.leerP}</p>
+      </div>
+      <div class="f-leer-a">
+        <a class="btn" href={T.empf}>{T.leerBtn}</a>
+        <a class="link-arrow" href={T.alle}>{T.liste}</a>
+        <p class="muted small">{T.mail} <a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a></p>
+      </div>
     </div>
   </section>
   <p class="muted small f-privat">{T.privat}</p>
@@ -165,34 +218,28 @@ const kurz = E
 
 <script>
   const root = document.getElementById('finder')!;
+  const T = JSON.parse(root.dataset.t!);
+  const panel = root.querySelector<HTMLElement>('.f-panel')!;
   const steps = [...root.querySelectorAll<HTMLElement>('.f-step')];
+  const crumbs = [...root.querySelectorAll<HTMLButtonElement>('.f-crumb')];
   const result = root.querySelector<HTMLElement>('.f-result')!;
+  const kopf = root.querySelector<HTMLElement>('.f-kopf')!;
   const items = [...root.querySelectorAll<HTMLElement>('.f-item')];
   const list = root.querySelector<HTMLElement>('.f-list')!;
   const list2 = root.querySelector<HTMLElement>('.f-list2')!;
   const weitere = root.querySelector<HTMLElement>('.f-weitere')!;
-  const kurz = JSON.parse(root.dataset.kurz!);
-  const T = JSON.parse(root.dataset.t!);
   const keys = steps.map((s) => s.dataset.key!);
   const antworten: Record<string, string> = {};
+  const fmt = (s: string, v: Record<string, number | string>) => s.replace(/\{(\w)\}/g, (_, k) => String(v[k]));
+  const passen = (n: number) => (n === 1 ? T.passen1 : fmt(T.passenN, { n }));
 
   // Antworten nur im Tab merken (zurück von einer Reiseseite → Ergebnis ist noch da).
   const SPEICHER = `rw-finder-${document.documentElement.lang}`;
   let fertig = false;
   try { const g = JSON.parse(sessionStorage.getItem(SPEICHER) || '{}'); Object.assign(antworten, g.antworten || {}); fertig = !!g.fertig; } catch {}
+  const merken = (f: boolean) => { try { sessionStorage.setItem(SPEICHER, JSON.stringify({ antworten, fertig: f })); } catch {} };
 
-  function zeigen(i: number, fokus = true) {
-    steps.forEach((s, j) => (s.hidden = j !== i));
-    result.hidden = i < steps.length;
-    if (i >= steps.length) auswerten();
-    const h = i < steps.length ? steps[i].querySelector<HTMLElement>('h2') : document.getElementById('f-res-h');
-    if (fokus) { h?.focus({ preventScroll: true }); root.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
-  }
-  function merken(f: boolean) {
-    try { sessionStorage.setItem(SPEICHER, JSON.stringify({ antworten, fertig: f })); } catch {}
-  }
-
-  // Ein Kriterium: true = passt, false = passt nicht, null = nicht gefragt / egal.
+  // Ein Kriterium: true = passt, false = passt nicht, null = egal.
   function pruefen(d: DOMStringMap, k: string, v: string): boolean | null {
     if (!v) return null;
     if (k === 'art') return d.art!.split('|').includes(v);
@@ -201,98 +248,211 @@ const kurz = E
     if (k === 'sprache') return d.sprache !== 'nein';
     return d[k] === v;
   }
-  function label(k: string, v: string, d: DOMStringMap) {
-    if (k === 'art') return kurz.art[v] ?? v;
-    if (k === 'wohin') return kurz.wohin[v];
-    if (k === 'sprache' && d.sprache === 'ueb') return `${kurz.sprache} (${T.ueb})`;
-    return kurz[k];
+  const labelVon = (k: string) =>
+    steps[keys.indexOf(k)].querySelector(`.f-opt[data-wert="${CSS.escape(antworten[k])}"] .f-l`)?.textContent ?? '';
+
+  // Live-Zahlen: wie viele Reisen passen, wenn man diese Option zu den übrigen Antworten nimmt?
+  function zaehlen(i: number) {
+    const basis = items.filter((el) => keys.every((k, j) => j === i || pruefen(el.dataset, k, antworten[k] ?? '') !== false));
+    for (const b of steps[i].querySelectorAll<HTMLButtonElement>('.f-opt')) {
+      const n = b.dataset.wert ? basis.filter((el) => pruefen(el.dataset, keys[i], b.dataset.wert!)).length : basis.length;
+      b.querySelector('.f-n')!.textContent = n ? passen(n) : T.keine;
+      b.classList.toggle('leer', n === 0);
+    }
+  }
+
+  // Schrittleiste: zeigt bisherige Antworten, beantwortete Schritte sind anklickbar.
+  function leiste(aktiv: number) {
+    crumbs.forEach((c, j) => {
+      const k = keys[j];
+      c.disabled = !(k in antworten) && j !== aktiv;
+      c.classList.toggle('aktiv', j === aktiv);
+      c.classList.toggle('fertig', k in antworten && j !== aktiv);
+      c.querySelector('.f-crumb-v')!.textContent = k in antworten ? labelVon(k) : '';
+      if (j === aktiv) c.setAttribute('aria-current', 'step'); else c.removeAttribute('aria-current');
+    });
+  }
+
+  function zeigen(i: number, fokus = true) {
+    const ergebnis = i >= steps.length;
+    steps.forEach((s, j) => (s.hidden = j !== i));
+    for (const s of steps) for (const b of s.querySelectorAll<HTMLElement>('.f-opt'))
+      b.setAttribute('aria-pressed', String(s.dataset.key! in antworten && antworten[s.dataset.key!] === b.dataset.wert));
+    panel.hidden = ergebnis;
+    result.hidden = !ergebnis;
+    kopf.classList.toggle('klein', ergebnis);
+    leiste(i);
+    if (ergebnis) auswerten();
+    else { zaehlen(i); steps[i].classList.remove('rein'); void steps[i].offsetWidth; steps[i].classList.add('rein'); }
+    if (fokus) {
+      const h = ergebnis ? document.getElementById('f-res-h') : steps[i].querySelector<HTMLElement>('h2');
+      h?.focus({ preventScroll: true });
+      const top = root.getBoundingClientRect().top + scrollY - 90;
+      if (Math.abs(scrollY - top) > 40) scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
   }
 
   function auswerten() {
     const gefragt = keys.filter((k) => antworten[k]);
+    const max = gefragt.length;
     const bewertet = items.map((el) => {
       const d = el.dataset;
-      const checks = gefragt.map((k) => ({ k, ok: pruefen(d, k, antworten[k])! }));
-      const why = el.querySelector('.f-why')!;
-      why.innerHTML = '';
-      for (const c of checks) {
-        const li = document.createElement('li');
-        li.className = c.ok ? 'ok' : 'no';
-        li.textContent = `${c.ok ? '✓' : '✗'} ${label(c.k, antworten[c.k], d)}`;
-        why.append(li);
-      }
-      why.hidden = checks.length === 0;
-      return { el, treffer: checks.filter((c) => c.ok).length, start: d.start! };
+      const x = JSON.parse(d.x!);
+      const nein = gefragt.filter((k) => !pruefen(d, k, antworten[k]));
+      const fit = el.querySelector<HTMLElement>('.f-fit')!;
+      fit.hidden = max === 0;
+      fit.className = 'f-fit ' + (nein.length === 0 ? 'voll' : 'teil');
+      fit.textContent = '';
+      const b = document.createElement('strong');
+      b.textContent = nein.length === 0 ? `✓ ${T.passtAlles}` : fmt(T.passtTeil, { a: max - nein.length, b: max });
+      fit.append(b);
+      const extra = nein.map((k) => x[k]);
+      if (nein.length) fit.append(document.createTextNode(` · ${T.anders} ${extra.join(' · ')}`));
+      if (antworten.sprache && d.sprache === 'ueb') fit.append(document.createTextNode(` · ${T.ueb}`));
+      // Nächster Termin auf der Karte liegt evtl. in einer anderen Jahreszeit → passenden Monat nennen.
+      const zm = JSON.parse(d.zm!)[antworten.zeit];
+      if (antworten.zeit && zm && !nein.includes('zeit')) fit.append(document.createTextNode(` · ${fmt(T.termin, { m: zm })}`));
+      return { el, treffer: max - nein.length, start: d.start! };
     });
     bewertet.sort((a, b) => b.treffer - a.treffer || a.start.localeCompare(b.start));
-    const max = gefragt.length;
     const voll = bewertet.filter((b) => b.treffer === max);
-    // Oben: volle Treffer – sonst die besten (höchste Trefferzahl). Darunter: höchstens 6 weitere mit mindestens einem Treffer.
-    const besteZahl = bewertet[0]?.treffer ?? 0;
-    const oben = voll.length ? voll : bewertet.filter((b) => b.treffer === besteZahl && besteZahl > 0);
-    const rest = bewertet.filter((b) => !oben.includes(b) && (b.treffer > 0 || max === 0)).slice(0, 6);
+    const beste = bewertet[0]?.treffer ?? 0;
+    // Oben: volle Treffer – sonst die besten. Darunter höchstens 6 weitere mit mindestens einem Treffer.
+    const oben = voll.length ? voll : bewertet.filter((b) => b.treffer === beste && beste > 0);
+    const rest = bewertet.filter((b) => !oben.includes(b) && b.treffer > 0).slice(0, 6);
     for (const b of bewertet) b.el.hidden = true;
     for (const b of oben) { list.append(b.el); b.el.hidden = false; }
     for (const b of rest) { list2.append(b.el); b.el.hidden = false; }
     weitere.hidden = rest.length === 0;
-    document.getElementById('f-res-h')!.textContent = voll.length ? T.alle : oben.length ? T.nah : T.keine;
+    document.getElementById('f-res-h')!.textContent =
+      max === 0 ? fmt(T.offen, { n: items.length })
+      : voll.length ? (voll.length === 1 ? T.alle1 : fmt(T.alleN, { n: voll.length }))
+      : oben.length ? T.nah : T.leer;
   }
 
   steps.forEach((s, i) => {
     for (const b of s.querySelectorAll<HTMLButtonElement>('.f-opt')) {
-      b.setAttribute('aria-pressed', String(s.dataset.key! in antworten && antworten[s.dataset.key!] === b.dataset.wert));
       b.addEventListener('click', () => {
         antworten[s.dataset.key!] = b.dataset.wert!;
         for (const o of s.querySelectorAll('.f-opt')) o.setAttribute('aria-pressed', String(o === b));
-        merken(i + 1 >= steps.length);
-        zeigen(i + 1);
+        // Weiter zur nächsten offenen Frage – wer eine Antwort ändert, muss nicht alles neu durchklicken.
+        const naechste = keys.findIndex((k, j) => j > i && !(k in antworten));
+        const ziel = naechste === -1 ? steps.length : naechste;
+        merken(ziel >= steps.length);
+        setTimeout(() => zeigen(ziel), 160);
       });
     }
     s.querySelector('.f-back')?.addEventListener('click', () => zeigen(i - 1));
   });
+  crumbs.forEach((c, j) => c.addEventListener('click', () => zeigen(j)));
+  root.querySelector('.f-aendern')!.addEventListener('click', () => zeigen(0));
   root.querySelector('.f-neu')!.addEventListener('click', () => {
     for (const k of keys) delete antworten[k];
-    for (const o of root.querySelectorAll('.f-opt')) o.setAttribute('aria-pressed', 'false');
     merken(false);
     zeigen(0);
   });
 
-  // Start: fertiger Link → gleich das Ergebnis, sonst die erste offene Frage.
+  // Start: schon fertig → Ergebnis, sonst die erste offene Frage.
   const offen = keys.findIndex((k) => !(k in antworten));
   zeigen(fertig || offen === -1 ? steps.length : offen, false);
 </script>
 
 <style>
-  .finder { scroll-margin-top: 80px; }
-  .f-step { max-width: 760px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(22px, 4vw, 44px); }
-  .f-top { display: grid; gap: 10px; margin-bottom: 18px; }
-  .f-top .eyebrow { margin: 0; }
-  .f-bar { height: 6px; background: var(--sand); border-radius: 999px; overflow: hidden; }
-  .f-bar span { display: block; height: 100%; background: var(--gold); border-radius: 999px; }
-  .f-step h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem); font-weight: 500; margin-bottom: .3em; outline: none; }
-  .f-hilfe { margin: 0 0 6px; }
-  .f-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)); gap: 10px; margin-top: 18px; }
-  .f-opt { display: grid; gap: 4px; text-align: left; min-height: 72px; padding: 16px 18px; border: 1.5px solid var(--line-strong); border-radius: var(--r); background: #fff; color: var(--ink); cursor: pointer; font: inherit; }
-  .f-opt:hover, .f-opt:focus-visible { border-color: var(--teal); background: var(--teal-tint); }
+  .finder { max-width: 1000px; margin: 0 auto; }
+  .f-kopf { text-align: center; margin: 0 auto 28px; max-width: 680px; }
+  .f-kopf h1 { font-weight: 500; font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem); margin-bottom: .3em; }
+  .f-lead { font-size: var(--fs-lead); color: var(--ink-2); margin: 0 auto; max-width: 48ch; }
+  .f-kopf.klein { margin-bottom: 8px; text-align: left; max-width: none; }
+  .f-kopf.klein h1, .f-kopf.klein .f-lead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .f-panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: 0 1px 2px rgba(40,30,20,.04), 0 12px 32px -18px rgba(40,30,20,.22); overflow: hidden; }
+
+  /* Schrittleiste: bisherige Antworten, anklickbar zum Ändern */
+  .f-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: 1px solid var(--line); background: var(--bg); }
+  .f-crumb { width: 100%; height: 100%; display: grid; gap: 2px; text-align: left; padding: 12px 14px 9px; border: 0; border-bottom: 3px solid transparent; background: none; font: inherit; color: var(--ink-2); cursor: pointer; min-height: 62px; align-content: center; }
+  .f-steps li + li .f-crumb { border-left: 1px solid var(--line); }
+  .f-crumb:disabled { cursor: default; opacity: .5; }
+  .f-crumb-k { font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .f-crumb-v { font-size: .92rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.2em; }
+  .f-crumb.fertig { border-bottom-color: var(--gold); }
+  .f-crumb.fertig .f-crumb-k::before { content: '✓ '; color: var(--teal); }
+  .f-crumb.aktiv { border-bottom-color: var(--teal); background: var(--paper); color: var(--teal); }
+  .f-crumb:not(:disabled):not(.aktiv):hover { background: var(--paper); }
+  .f-crumb:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+  @media (max-width: 720px) {
+    .f-crumb { padding: 10px 2px 7px; min-height: 0; text-align: center; justify-items: center; }
+    .f-crumb-k { font-size: .66rem; letter-spacing: 0; }
+    .f-crumb.fertig .f-crumb-k::before { content: ''; }
+    .f-crumb-v { display: none; }
+  }
+
+  .f-step { padding: clamp(22px, 4vw, 40px); }
+  .f-step.rein { animation: rein .28s ease-out; }
+  @keyframes rein { from { opacity: 0; transform: translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) { .f-step.rein { animation: none; } }
+  .f-num { margin: 0 0 6px; font-size: .95rem; font-weight: 600; color: var(--gold-ink); }
+  .f-step h2 { display: flex; align-items: center; gap: 14px; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); font-weight: 500; margin: 0 0 .2em; outline: none; }
+  .f-ic { display: inline-grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--teal-tint); color: var(--teal); }
+  .f-ic :global(svg) { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .f-hilfe { margin: 0; }
+
+  .f-opts { display: grid; gap: 12px; margin-top: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+  .f-opts.kacheln { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 720px) { .f-opts, .f-opts.kacheln { grid-template-columns: 1fr 1fr; gap: 10px; } }
+
+  .f-opt { position: relative; display: flex; align-items: flex-end; text-align: left; min-height: 104px; padding: 16px 18px; border: 1.5px solid var(--line-strong); border-radius: var(--r); background: #fff; color: var(--ink); cursor: pointer; font: inherit; overflow: hidden; transition: border-color .15s, background .15s, box-shadow .15s; }
+  .f-opt:hover { border-color: var(--teal); background: var(--teal-tint); }
+  .f-opt:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .f-opt[aria-pressed='true'] { border-color: var(--teal); background: var(--teal-tint); box-shadow: inset 0 0 0 1.5px var(--teal); }
-  .f-l { font: 600 1.1rem/1.25 var(--sans); hyphens: auto; overflow-wrap: break-word; }
+  .f-txt { display: grid; gap: 3px; position: relative; z-index: 1; }
+  .f-l { font: 600 1.12rem/1.25 var(--sans); }
   .f-s { color: var(--ink-2); font-size: .95rem; }
-  .f-egal { border-style: dashed; }
-  .f-back { margin-top: 20px; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--teal); }
-  .f-res-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 28px; }
-  .f-res-head h2 { margin-bottom: .2em; outline: none; }
-  .f-res-head .muted { margin: 0; max-width: 60ch; }
+  .f-n { font-size: .9rem; font-weight: 600; color: var(--teal); margin-top: 2px; }
+  .f-opt.leer { opacity: .55; }
+  .f-opt.leer .f-n { color: var(--ink-2); font-weight: 400; }
+  .f-egal { border-style: dashed; background: var(--bg); }
+  .f-opts:not(.kacheln) .f-egal { grid-column: 1 / -1; min-height: 56px; padding-block: 12px; align-items: center; }
+  .f-opts:not(.kacheln) .f-egal .f-txt { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+
+  /* Fotokacheln (Frage 1 und 2) */
+  .f-opt.bild { min-height: 0; aspect-ratio: 3 / 2; border: 0; padding: 16px 18px; color: #fff; background: #2a2018; }
+  .f-opt.bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.9); transition: transform .5s; }
+  .f-opt.bild::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,16,12,0) 30%, rgba(20,16,12,.8)); }
+  .f-opt.bild .f-l { font: 500 1.4rem/1.15 var(--serif); }
+  .f-opt.bild .f-s, .f-opt.bild .f-n { color: rgba(255,255,255,.95); }
+  .f-opt.bild:hover img { transform: scale(1.04); }
+  .f-opt.bild[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--teal); }
+  .kacheln .f-egal { justify-content: center; align-items: center; text-align: center; }
+  .kacheln .f-egal .f-txt { justify-items: center; }
+  @media (prefers-reduced-motion: reduce) { .f-opt.bild img, .f-opt { transition: none; } }
+  @media (max-width: 720px) {
+    .f-opt.bild { padding: 12px; }
+    .f-opt.bild .f-l { font-size: 1.12rem; }
+    .f-opt { min-height: 88px; padding: 14px; }
+    .f-l { font-size: 1.02rem; }
+  }
+
+  .f-back { margin-top: 22px; background: none; border: 0; padding: 4px 0; cursor: pointer; font: inherit; color: var(--teal); font-weight: 600; }
+
+  /* Ergebnis */
+  .f-res-head { display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 28px; }
+  .f-res-head h2 { margin: 0; outline: none; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); font-weight: 500; max-width: 28ch; }
+  .f-res-actions { display: flex; align-items: center; gap: 20px; }
+  .f-neu { background: none; border: 0; padding: 0; font: inherit; color: var(--teal); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .f-item[hidden] { display: none; }
-  .f-item { display: flex; flex-direction: column; gap: 10px; }
+  .f-item { display: flex; flex-direction: column; }
   .f-item > :global(.card) { flex: 1; }
-  .f-why { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .f-why[hidden] { display: none; }
-  .f-why li { font-size: .9rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
-  .f-why .ok { background: var(--teal-tint); color: var(--teal-dark); }
-  .f-why .no { background: var(--sand); color: var(--gold-ink); }
-  .f-weitere { margin: 48px 0 20px; font-size: 1.5rem; }
-  .f-leer { margin-top: 48px; background: var(--sand); border-radius: var(--r); padding: 28px; }
+  .f-item:has(.f-fit:not([hidden])) > :global(.card) { border-top-left-radius: 0; border-top-right-radius: 0; }
+  .f-fit { margin: 0; padding: 10px 16px; font-size: .92rem; line-height: 1.4; border-radius: var(--r) var(--r) 0 0; }
+  .f-fit[hidden] { display: none; }
+  .f-fit.voll { background: var(--teal); color: #fff; }
+  .f-fit.teil { background: var(--sand); color: var(--ink); }
+  .f-fit.teil strong { color: var(--gold-ink); }
+  .f-weitere { margin: 56px 0 20px; font-size: 1.5rem; }
+  .f-leer { margin-top: 56px; background: var(--sand); border-radius: var(--r); padding: clamp(22px, 4vw, 36px); display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px 40px; align-items: center; }
   .f-leer h3 { font-size: 1.5rem; }
-  .f-leer-a { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+  .f-leer p { margin: 0; }
+  .f-leer-a { display: grid; gap: 14px; justify-items: start; }
+  @media (max-width: 760px) { .f-leer { grid-template-columns: 1fr; } }
   .f-privat { text-align: center; margin-top: 24px; }
 </style>
