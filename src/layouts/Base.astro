@@ -86,9 +86,12 @@ const nav = E
         <span>{t.menu}</span>
       </button>
       <p class="lang-switch" aria-label={t.sprache}>
-        <a href={E ? umschalt : hier} hreflang="de" lang="de" aria-current={E ? undefined : 'true'}>DE</a>
-        <span aria-hidden="true">|</span>
-        <a href={E ? hier : umschalt} hreflang="en" lang="en" aria-current={E ? 'true' : undefined}>EN</a>
+        <a href={E ? umschalt : hier} hreflang="de" lang="de" aria-current={E ? undefined : 'true'} aria-label="Deutsch" title="Deutsch">
+          <svg viewBox="0 0 60 40" width="30" height="20" preserveAspectRatio="none" aria-hidden="true"><rect width="60" height="13.4" fill="#000" /><rect y="13.3" width="60" height="13.4" fill="#DD0000" /><rect y="26.6" width="60" height="13.4" fill="#FFCE00" /></svg>
+        </a>
+        <a href={E ? hier : umschalt} hreflang="en" lang="en" aria-current={E ? 'true' : undefined} aria-label="English" title="English">
+          <svg viewBox="0 0 60 40" width="30" height="20" preserveAspectRatio="none" aria-hidden="true"><rect width="60" height="40" fill="#012169" /><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8" /><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="3" /><path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="12" /><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7" /></svg>
+        </a>
       </p>
       <nav id="menu" class="nav" aria-label={t.hauptmenu}>
         {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
@@ -204,11 +207,13 @@ const nav = E
   .logo { display: inline-flex; align-items: center; gap: 10px; font: 600 1.4rem var(--serif); color: var(--ink); text-decoration: none; }
   .logo-img { width: 40px; height: 40px; }
   .nav { display: flex; align-items: center; gap: 28px; }
-  /* Sprachumschalter DE | EN oben rechts (Stephan 12.12.2026) – auch auf dem Handy sichtbar, neben dem Menü-Knopf */
+  /* Sprachumschalter (Flaggen) oben rechts (Stephan 12.12.2026) – auch auf dem Handy sichtbar, neben dem Menü-Knopf */
   .lang-switch { order: 3; margin: 0 0 0 4px; padding-left: 20px; border-left: 1px solid var(--line); display: flex; align-items: center; gap: 6px; font: 600 .9375rem var(--sans); color: var(--ink-2); }
-  .lang-switch a { display: inline-flex; align-items: center; min-height: 44px; min-width: 32px; justify-content: center; color: var(--ink-2); text-decoration: none; border-radius: 6px; }
-  .lang-switch a[aria-current] { color: var(--teal); text-decoration: underline; text-underline-offset: 4px; }
-  .lang-switch a:hover { color: var(--teal); }
+  /* Zwei Flaggen statt DE | EN (Stephan 14.12.2026): aktive Sprache in Farbe mit Rahmen, die andere blass, bis man drüberfährt */
+  .lang-switch a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 40px; border-radius: 6px; }
+  .lang-switch svg { display: block; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .15); opacity: .45; filter: grayscale(.6); transition: opacity .15s, filter .15s, box-shadow .15s; }
+  .lang-switch a:hover svg, .lang-switch a:focus-visible svg { opacity: 1; filter: none; }
+  .lang-switch a[aria-current] svg { opacity: 1; filter: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--teal); }
   .top-in > .nav { order: 2; margin-left: auto; }
   @media (max-width: 899px) { .lang-switch { margin-left: auto; padding-left: 0; border-left: 0; } }
   /* Schmale Handys: Platz für Logo + DE|EN + Menü – Menü-Knopf nur mit Symbol, Text bleibt für Screenreader */
