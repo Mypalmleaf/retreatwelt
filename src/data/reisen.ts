@@ -486,9 +486,9 @@ alleReisen.push({
 // Partnerinserate Lucy Ratzel Qigong (Berlin) – Freigabe per Mail an hallo@ am 12.12.2026 11:16 („Sehr gerne kannst Du alle meine Reisen
 // aufnehmen und den Frühbucherrabatt übernehmen“), mit Antworten: 5–14 Teilnehmende, Insolvenzabsicherung R+V, kein halbes DZ, Frühbucher auch
 // über Retreatwelt. Angaben von lucyratzel.com (Stand 12.12.2026). DZ-Preis p. P. = Paketpreis für 2 Personen / 2, auf volle Euro aufgerundet.
-// Fotos: von lucyratzel.com (Fotos von Costas Zissis bzw. Seminarzentrum Schöne Aussicht), live 12.12. (Stephan „Yes, use them and go live“); bessere Fotos von Costas per Google Drive folgen.
+// Fotos: von lucyratzel.com (Fotos von Costas Zissis bzw. Seminarzentrum Schöne Aussicht), live 12.12. (Stephan „Yes, use them and go live“); Kreta/Korfu/Zagori + Porträt seit 14.12. die Auswahl von Costas Zissis (Dropbox-Mail 14.12. 15:20, *_cover = Titelbild; Stephan „Yes, download“).
 const lucyAnbieter: Anbieter = { name: 'Lucy Ratzel Qigong', ueber: 'Lucy Ratzel praktiziert seit über 25 Jahren Qigong und unterrichtet Qigong und Chan Mi Gong seit 2011 hauptberuflich. Seit 2018 leitet sie mit dem Landschaftsfotografen Costas Zissis Seminarreisen in Griechenland – bisher über 30.', eigenesAngebot: false, web: 'lucyratzel.com' };
-const lucyLeitung: Leitung[] = [{ name: 'Lucy Ratzel', rolle: 'Qigong-Lehrerin, leitet das Retreat', bio: 'Lucy ist zertifizierte Kursleiterin für Qigong und Chan Mi Gong nach den Kriterien des Dachverbands DDQT. Sie praktiziert seit mehr als 25 Jahren Qigong, unterrichtet seit 2011 hauptberuflich und gibt zu den Übungen auch das Hintergrundwissen der chinesischen Tradition weiter.', sprachen: ['Deutsch'], foto: 'partner/lucy-ratzel', fotoAlt: 'Lucy Ratzel, Qigong-Lehrerin' }];
+const lucyLeitung: Leitung[] = [{ name: 'Lucy Ratzel', rolle: 'Qigong-Lehrerin, leitet das Retreat', bio: 'Lucy ist zertifizierte Kursleiterin für Qigong und Chan Mi Gong nach den Kriterien des Dachverbands DDQT. Sie praktiziert seit mehr als 25 Jahren Qigong, unterrichtet seit 2011 hauptberuflich und gibt zu den Übungen auch das Hintergrundwissen der chinesischen Tradition weiter.', sprachen: ['Deutsch'], foto: 'partner/lucy-ratzel-portrait', fotoAlt: 'Lucy Ratzel, Qigong-Lehrerin' }];
 const lucyBedingungen = [
   'Mindestens 5, höchstens 14 Teilnehmende (meist 10–12)',
   'Anzahlung 25 % mit der Buchungsbestätigung und dem Sicherungsschein (Insolvenzabsicherung über die R+V Versicherung), fällig innerhalb von 7 Tagen; der Rest spätestens 30 Tage vor Reiseantritt – gezahlt wird direkt an die Veranstalterin',
@@ -507,7 +507,7 @@ alleReisen.push({
   dauerTage: 11,
   gruppeMax: 14,
   sprachen: ['Deutsch'],
-  bilder: ['partner/lucy-kreta-strand', 'partner/lucy-kreta-qigong-meer', 'partner/lucy-kreta-thermalbecken', 'partner/lucy-kreta-boot', 'partner/lucy-kreta-olivenhain'],
+  bilder: ['partner/lucy-kreta-qigong-strand', 'partner/lucy-kreta-olivenbaeume', 'partner/lucy-kreta-felsbecken', 'partner/lucy-kreta-lissos', 'partner/lucy-kreta-schlucht'],
   beschreibung: [
     'Du wohnst und übst direkt am Meer in Sougia, einem kleinen Ort an der Südküste Kretas mit langem Strand, Schluchten und Wanderwegen. Lucy unterrichtet die Taiji-Qigong-Form Shibashi (Set 2), die geführte Ren-Bu-Meditation aus dem Chan Mi Gong, Klopfübungen, Akupressur und kleine Massagen und erklärt dazu die daoistische Sichtweise und Grundlagen der chinesischen Medizin.',
     'Geübt wird meist draußen, im Schatten alter Olivenbäume und Pinien. An zwei Tagen geht es zu natürlichen Thermalbecken und zur antiken Stätte Lissos; Costas Zissis, Landschaftsfotograf und Ortskenner, begleitet die Gruppe auf den Fahrten und Bootsfahrten. Zwei freie Tage bleiben für eigene Wanderungen oder Strandzeit.',
@@ -547,7 +547,7 @@ alleReisen.push({
   dauerTage: 8,
   gruppeMax: 14,
   sprachen: ['Deutsch'],
-  bilder: ['partner/lucy-korfu-olivenhain', 'partner/lucy-korfu-strand', 'partner/lucy-korfu-arillas', 'partner/lucy-korfu-kap-drastis', 'partner/lucy-korfu-taverne'],
+  bilder: ['partner/lucy-korfu-qigong-strand', 'partner/lucy-korfu-qigong-olivenhain', 'partner/lucy-korfu-terrasse-meerblick', 'partner/lucy-korfu-sonnenuntergang', 'partner/lucy-korfu-kap-drastis-gruppe'],
   beschreibung: [
     'Arillas ist ein ruhiger Ort an der grünen Nordwestküste Korfus, abseits großer Hotels, mit langem Sandstrand und schönen Sonnenuntergängen. Ihr übt im Schatten alter Olivenbäume und direkt am Strand; die Nachmittage sind meist frei für Strand und Pool, dazu kommen freie Tage für Ausflüge.',
     'Im Juni/Juli unterrichtet Lucy die Taiji-Qigong-Form Shibashi (Set 2), beim 10-Tage-Termin zusätzlich eine Einführung ins Shin Tai. Im August/September steht das Qigong der Fünf Elemente im Mittelpunkt. Immer dabei: die geführte Ren-Bu-Meditation, Klopfübungen, Akupressur und Hintergrundwissen zur chinesischen Tradition.',
@@ -589,7 +589,7 @@ alleReisen.push({
   dauerTage: 8,
   gruppeMax: 14,
   sprachen: ['Deutsch'],
-  bilder: ['partner/lucy-zagori-felsplateau', 'partner/lucy-zagori-fluss', 'partner/lucy-zagori-platane', 'partner/lucy-zagori-tanz'],
+  bilder: ['partner/lucy-zagori-vikos-qigong', 'partner/lucy-zagori-qigong-fluss', 'partner/lucy-zagori-meditation-wiese', 'partner/lucy-zagori-tanzkreis', 'partner/lucy-zagori-papingo-felsen'],
   beschreibung: [
     'Ihr wohnt in Aristi, einem denkmalgeschützten Bergdorf mit Blick auf die Felsplateaus der Vikos-Schlucht und die Papingo Towers. Geübt wird mit Blick auf die Berge, am Fluss im Schatten alter Platanen, in Schluchten und an alten Kraftorten; an einem Tag mit gemeinsamem Sightseeing.',
     'Im Mittelpunkt steht das Qigong der Fünf Elemente, dazu die geführte Ren-Bu-Meditation, Klopfübungen, Akupressur und Hintergrundwissen. Ein Tag gehört dem griechischen Tanz: Workshop mit Evita Theochari, abends traditionelles Tanzfest mit Live-Musik in Mikro Papingo auf 1.300 m. Freie Zeit bleibt zum Baden im Fluss, Wandern oder für die Tavernen im Dorf.',
