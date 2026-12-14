@@ -1,7 +1,7 @@
 # Erzeugt n8n/rw-buchung.json (Workflow für die Svaha-n8n). Aufruf: python3 n8n/build-rw-buchung.py
 # Online-Buchung mit Anzahlung (Stephan 10.12.2026; seit 14.12. „Anzahlung“ statt „Buchungsgebühr“): Gast zahlt online 12 % (= Provision),
 # den Rest direkt an den Anbieter. Stripe-Testmodus.
-# Mails (Texte von Stephan freigegeben 10.12.2026): nach bestätigter Zahlung je 1 Mail an Gast, Anbieter, intern,
+# Mails (Texte von Stephan freigegeben 10.12.2026, Fassung „Anzahlung“ freigegeben 14.12.2026): nach bestätigter Zahlung je 1 Mail an Gast, Anbieter, intern,
 # von hallo@retreatwelt.de (SMTP-Credential rwSmtpHallo, NIE Brevo). Testbuchungen gehen komplett nur an hallo@.
 # Anbieter-Adressen liegen NUR auf dem Server (/home/node/.n8n-files/retreatwelt/anbieter.json) – das Repo ist öffentlich.
 import json, os
