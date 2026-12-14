@@ -1,5 +1,6 @@
-// TODO Stephan: erst eintragen, wenn Stripe-Live-Schlüssel + Webhook stehen (z. B. https://n8n.svaha-digital.de/webhook/retreatwelt-buchung).
-const LIVE_BUCHUNG = '';
+// Live-Buchung (Stephan 14.12.2026): Workflow rw-buchung-live in der Svaha-n8n, Stripe-LIVE.
+// Erst pushen, wenn der Workflow eingespielt und aktiv ist und das Stripe-Live-Credential steht.
+const LIVE_BUCHUNG = 'https://n8n.svaha-digital.de/webhook/retreatwelt-buchung-live';
 
 // Zentrale Einstellungen. Name und Domain sind Platzhalter, bis Stephan entscheidet.
 export const site = {

@@ -980,7 +980,8 @@ const gebuehrPartner: Record<string, Partial<Buchung>> = {
   'qigong-und-tanz-zagori': { restzahlungTageVorher: 30 },
 };
 for (const r of alleReisen)
-  if (!r.anbieter.eigenesAngebot && !r.buchung) r.buchung = { modus: 'buchen_mit_gebuehr', ...(gebuehrPartner[r.slug] ?? {}) };
+  // live: true für alle Partnerreisen (Stephan 14.12.2026: Anbieter werden informiert, keine Zustimmung abgewartet).
+  if (!r.anbieter.eigenesAngebot && !r.buchung) r.buchung = { modus: 'buchen_mit_gebuehr', live: true, ...(gebuehrPartner[r.slug] ?? {}) };
 
 // Reihenfolge überall = nächster Reisebeginn zuerst (so steht es in den Partnerbedingungen und auf „So arbeiten wir“).
 const ersterTermin = (r: Reise) => r.termine.map((t) => t.von).sort()[0];
