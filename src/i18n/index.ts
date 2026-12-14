@@ -33,6 +33,7 @@ export const PFADE: Record<string, string> = {
   '/datenschutz/': '/en/privacy/',
   '/nutzungsbedingungen/': '/en/terms/',
   '/buchung/danke/': '/en/booking/thank-you/',
+  '/retreat-finder/': '/en/retreat-finder/',
 };
 // Themenseiten (src/data/themen.ts ↔ src/data/en/themen.ts): deutscher Slug → englischer Slug.
 export const THEMEN_SLUGS: Record<string, string> = {

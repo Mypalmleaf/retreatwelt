@@ -36,7 +36,7 @@ const lead = site.buchungAktiv
         <p class="lead">{lead}</p>
         <div class="hero-actions">
           <a class="btn" href="#reisen">Alle Reisen ansehen</a>
-          <a class="link-arrow" href="/so-funktionierts/">So funktioniert's</a>
+          <a class="link-arrow" href="/retreat-finder/">Welche Reise passt zu mir?</a>
         </div>
       </div>
       <figure class="hero-fig">
@@ -67,7 +67,7 @@ const lead = site.buchungAktiv
         <label>Sprache<select name="sprache"><option value="">Egal</option><option value="Deutsch">auf Deutsch</option><option value="Englisch">auf Englisch</option></select></label>
       </form>
       <p class="muted count" id="count" aria-live="polite"></p>
-      <div class="note" id="leer" hidden>Für diese Auswahl gibt es gerade keine Reise. Probier einen anderen Filter – es kommen laufend neue Angebote dazu. Oder <a href="/reisen/#empfehlung">lass dir passende Reisen empfehlen</a>.</div>
+      <div class="note" id="leer" hidden>Für diese Auswahl gibt es gerade keine Reise. Probier einen anderen Filter – es kommen laufend neue Angebote dazu. Oder finde mit dem <a href="/retreat-finder/">Retreat-Finder</a> heraus, was am nächsten kommt.</div>
       <div class="grid" id="liste">{reisen.map((r) => <Card r={r} />)}</div>
     </div>
   </section>

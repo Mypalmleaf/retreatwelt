@@ -38,7 +38,7 @@ const lead = site.buchungAktiv
         <p class="lead">{lead}</p>
         <div class="hero-actions">
           <a class="btn" href="#reisen">See all trips</a>
-          <a class="link-arrow" href="/en/how-it-works/">How it works</a>
+          <a class="link-arrow" href="/en/retreat-finder/">Which trip suits me?</a>
         </div>
       </div>
       <figure class="hero-fig">
@@ -69,7 +69,7 @@ const lead = site.buchungAktiv
         <label>Language<select name="sprache"><option value="">Any</option><option value="German">in German</option><option value="English">in English</option></select></label>
       </form>
       <p class="muted count" id="count" aria-live="polite"></p>
-      <div class="note" id="leer" hidden>There is no trip for this selection at the moment. Try a different filter – new trips are added all the time. Or <a href="/en/trips/#empfehlung">let us recommend suitable trips</a>.</div>
+      <div class="note" id="leer" hidden>There is no trip for this selection at the moment. Try a different filter – new trips are added all the time. Or use the <a href="/en/retreat-finder/">retreat finder</a> to see what comes closest.</div>
       <div class="grid" id="liste">{reisen.map((r) => <Card r={r} lang="en" />)}</div>
     </div>
   </section>

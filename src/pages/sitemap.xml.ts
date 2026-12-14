@@ -17,7 +17,7 @@ const ratgeberEn = Object.entries(import.meta.glob('./en/guides/*.md', { eager: 
   bilder: m.frontmatter.bild ? [m.frontmatter.bild] : [],
 }));
 const statischEn = Object.entries(PFADE).filter(([de]) => de !== '/buchung/danke/').map(([, en]) => en.slice(1));
-const statisch = ['', 'reisen/', 'so-funktionierts/', 'so-arbeiten-wir/', 'fuer-anbieter/', 'ueber-uns/', 'ratgeber/', 'impressum/', 'datenschutz/', 'nutzungsbedingungen/', 'partnerbedingungen/'];
+const statisch = ['', 'reisen/', 'so-funktionierts/', 'so-arbeiten-wir/', 'fuer-anbieter/', 'ueber-uns/', 'ratgeber/', 'impressum/', 'datenschutz/', 'nutzungsbedingungen/', 'partnerbedingungen/', 'retreat-finder/'];
 const neuester = [STAND, ...ratgeber.map((r) => r.lastmod)].sort().at(-1)!;
 
 type Eintrag = { pfad: string; lastmod: string; bilder: string[] };

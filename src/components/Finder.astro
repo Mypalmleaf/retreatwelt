@@ -1,0 +1,298 @@
+---
+// Retreat-Finder (Stephan 14.12.2026: statt KI-Chatbot erst ein Klick-Quiz ohne KI, ohne Datenübertragung).
+// 6 Fragen → alle Reisen nach Übereinstimmung sortiert, mit ✓/✗ je Kriterium. Antworten bleiben im Browser-Tab
+// (sessionStorage) und stehen bewusst NICHT in der Adresszeile – sonst landen sie bei Einwilligung in Analytics/Pixel.
+// Werte kommen immer aus den deutschen Reisedaten (per slug), angezeigt wird die Karte in der Seitensprache.
+import Card from './Card.astro';
+import { reisen as reisenDe, preisAb, type Reise } from '../data/reisen';
+import { wortEn } from '../i18n';
+import { site } from '../data/site';
+interface Props { reisen: Reise[]; lang?: 'de' | 'en' }
+const { reisen, lang = 'de' } = Astro.props;
+const E = lang === 'en';
+const de = Object.fromEntries(reisenDe.map((r) => [r.slug, r]));
+
+// Fernreise = außerhalb Europas (Anreise mit Langstreckenflug).
+const FERN = new Set(['Indien', 'Nepal', 'Ägypten', 'Sri Lanka', 'Bali', 'Indonesien', 'Thailand', 'Marokko', 'Peru', 'Mexiko', 'Japan']);
+const saisonVon = (m: number) => (m === 12 || m <= 2 ? 'winter' : m <= 5 ? 'fruehling' : m <= 8 ? 'sommer' : 'herbst');
+const dauerVon = (t: number) => (t <= 5 ? 'kurz' : t <= 9 ? 'woche' : 'lang');
+// Sprache der Besucherin: Deutsch (DE-Seite) bzw. Englisch (EN-Seite). „ueb“ = Übersetzung auf Anfrage.
+const meine = E ? 'Englisch' : 'Deutsch';
+const spracheVon = (r: Reise) => (r.sprachen.includes(meine) ? 'ja' : r.uebersetzung === meine ? 'ueb' : 'nein');
+
+const daten = reisen.map((r) => {
+  const d = de[r.slug];
+  return {
+    r,
+    art: d.arten.join('|'),
+    wohin: FERN.has(d.ziel) ? 'fern' : 'europa',
+    zeit: [...new Set(d.termine.map((t) => saisonVon(Number(t.von.slice(5, 7)))))].join('|'),
+    dauer: dauerVon(d.dauerTage),
+    preis: preisAb(d),
+    sprache: spracheVon(d),
+    start: d.termine.map((t) => t.von).sort()[0],
+  };
+});
+const zahl = (f: (x: (typeof daten)[number]) => boolean) => daten.filter(f).length;
+const arten = [...new Set(reisenDe.flatMap((r) => r.arten))]
+  .map((a) => ({ wert: a, n: zahl((x) => x.art.split('|').includes(a)) }))
+  .filter((a) => a.n > 0)
+  .sort((a, b) => b.n - a.n);
+const anzahl = (n: number) => (E ? (n === 1 ? '1 trip' : `${n} trips`) : n === 1 ? '1 Reise' : `${n} Reisen`);
+
+type Option = { wert: string; label: string; sub?: string };
+type Frage = { key: string; titel: string; hilfe?: string; optionen: Option[]; egal: string };
+const T = E
+  ? {
+      eyebrow: 'Retreat finder', zurueck: 'Back',
+      ergebnisAlle: 'These trips match everything you chose', ergebnisNah: 'No trip matches everything – these come closest',
+      ergebnisKeine: 'No trip matches your choice yet', ergebnisSub: 'Sorted by how well they fit, then by start date. Each card shows what matches (✓) and what doesn\'t (✗).',
+      weitere: 'Also worth a look', neu: 'Start again', liste: 'See all trips with filters',
+      leerT: 'Not quite what you were looking for?', leerP: 'Tell us in a few words – we will reply personally within 24 hours, even if the right trip is not listed with us.',
+      leerBtn: 'Get a personal recommendation', mail: 'Or write to us:', privat: 'Your answers stay in this browser tab – they are not sent to us or anyone else.',
+      ueb: 'translation on request', noscript: 'The retreat finder needs JavaScript. You can browse all trips with filters here:',
+      empf: '/en/trips/#empfehlung', alle: '/en/trips/',
+    }
+  : {
+      eyebrow: 'Retreat-Finder', zurueck: 'Zurück',
+      ergebnisAlle: 'Diese Reisen passen in allem, was du gewählt hast', ergebnisNah: 'Keine Reise passt in allem – diese kommen am nächsten',
+      ergebnisKeine: 'Zu deiner Auswahl gibt es gerade keine Reise', ergebnisSub: 'Sortiert danach, wie gut sie passen, dann nach Reisebeginn. Bei jeder Karte siehst du, was passt (✓) und was nicht (✗).',
+      weitere: 'Auch einen Blick wert', neu: 'Neu starten', liste: 'Alle Reisen mit Filtern ansehen',
+      leerT: 'Nicht ganz das Richtige?', leerP: 'Schreib uns in ein paar Worten, was du suchst – wir antworten persönlich innerhalb von 24 Stunden, auch wenn die passende Reise nicht bei uns ist.',
+      leerBtn: 'Persönliche Empfehlung bekommen', mail: 'Oder schreib uns:', privat: 'Deine Antworten bleiben in diesem Browser-Tab – sie gehen weder an uns noch an andere.',
+      ueb: 'Übersetzung auf Anfrage', noscript: 'Der Retreat-Finder braucht JavaScript. Hier findest du alle Reisen mit Filtern:',
+      empf: '/reisen/#empfehlung', alle: '/reisen/',
+    };
+const fragen: Frage[] = E
+  ? [
+      { key: 'art', titel: 'What draws you right now?', optionen: arten.map((a) => ({ wert: a.wert, label: wortEn(a.wert), sub: anzahl(a.n) })), egal: "I'm open" },
+      { key: 'wohin', titel: 'Where would you like to go?', optionen: [
+          { wert: 'europa', label: 'Within Europe', sub: `Shorter journey · ${anzahl(zahl((x) => x.wohin === 'europa'))}` },
+          { wert: 'fern', label: 'Further afield', sub: `India, Nepal, Egypt … · ${anzahl(zahl((x) => x.wohin === 'fern'))}` },
+        ], egal: "Doesn't matter" },
+      { key: 'zeit', titel: 'When do you have time?', optionen: [
+          { wert: 'winter', label: 'Winter', sub: 'Dec – Feb' }, { wert: 'fruehling', label: 'Spring', sub: 'Mar – May' },
+          { wert: 'sommer', label: 'Summer', sub: 'Jun – Aug' }, { wert: 'herbst', label: 'Autumn', sub: 'Sep – Nov' },
+        ], egal: "I'm flexible" },
+      { key: 'dauer', titel: 'How long can you get away?', optionen: [
+          { wert: 'kurz', label: 'A few days', sub: 'up to 5 days' }, { wert: 'woche', label: 'About a week', sub: '6 – 9 days' },
+          { wert: 'lang', label: 'Longer', sub: '10 days or more' },
+        ], egal: "Doesn't matter" },
+      { key: 'sprache', titel: 'Does the trip need to be led in English?', optionen: [
+          { wert: 'ja', label: 'Yes, English matters to me' },
+        ], egal: 'No, other languages are fine' },
+      { key: 'preis', titel: 'What is your budget per person?', hilfe: 'For the trip itself, without flights.', optionen: [
+          { wert: '1000', label: 'up to €1,000' }, { wert: '2000', label: 'up to €2,000' }, { wert: '3000', label: 'up to €3,000' },
+        ], egal: 'Open' },
+    ]
+  : [
+      { key: 'art', titel: 'Was zieht dich gerade an?', optionen: arten.map((a) => ({ wert: a.wert, label: a.wert, sub: anzahl(a.n) })), egal: 'Ich bin offen' },
+      { key: 'wohin', titel: 'Wohin soll es gehen?', optionen: [
+          { wert: 'europa', label: 'In Europa', sub: `Kürzere Anreise · ${anzahl(zahl((x) => x.wohin === 'europa'))}` },
+          { wert: 'fern', label: 'In die Ferne', sub: `Indien, Nepal, Ägypten … · ${anzahl(zahl((x) => x.wohin === 'fern'))}` },
+        ], egal: 'Egal' },
+      { key: 'zeit', titel: 'Wann hast du Zeit?', optionen: [
+          { wert: 'winter', label: 'Winter', sub: 'Dez. – Feb.' }, { wert: 'fruehling', label: 'Frühling', sub: 'März – Mai' },
+          { wert: 'sommer', label: 'Sommer', sub: 'Juni – Aug.' }, { wert: 'herbst', label: 'Herbst', sub: 'Sept. – Nov.' },
+        ], egal: 'Bin flexibel' },
+      { key: 'dauer', titel: 'Wie lange kannst du weg?', optionen: [
+          { wert: 'kurz', label: 'Ein paar Tage', sub: 'bis 5 Tage' }, { wert: 'woche', label: 'Etwa eine Woche', sub: '6 – 9 Tage' },
+          { wert: 'lang', label: 'Länger', sub: 'ab 10 Tagen' },
+        ], egal: 'Egal' },
+      { key: 'sprache', titel: 'Soll die Reise auf Deutsch begleitet werden?', optionen: [
+          { wert: 'ja', label: 'Ja, Deutsch ist mir wichtig' },
+        ], egal: 'Nein, Englisch ist auch okay' },
+      { key: 'preis', titel: 'Wie viel möchtest du ausgeben?', hilfe: 'Pro Person für die Reise selbst, ohne Flug.', optionen: [
+          { wert: '1000', label: 'bis 1.000 €' }, { wert: '2000', label: 'bis 2.000 €' }, { wert: '3000', label: 'bis 3.000 €' },
+        ], egal: 'Offen' },
+    ];
+// Kurzlabel je Kriterium für die ✓/✗-Zeile unter der Karte.
+const kurz = E
+  ? { art: Object.fromEntries(arten.map((a) => [a.wert, wortEn(a.wert)])), wohin: { europa: 'Europe', fern: 'Further afield' }, zeit: 'Season', dauer: 'Length', sprache: 'In English', preis: 'Budget' }
+  : { art: Object.fromEntries(arten.map((a) => [a.wert, a.wert])), wohin: { europa: 'Europa', fern: 'Ferne' }, zeit: 'Reisezeit', dauer: 'Dauer', sprache: 'Auf Deutsch', preis: 'Budget' };
+---
+<div class="finder" id="finder" data-kurz={JSON.stringify(kurz)} data-t={JSON.stringify({ alle: T.ergebnisAlle, nah: T.ergebnisNah, keine: T.ergebnisKeine, ueb: T.ueb })}>
+  <noscript><p class="note">{T.noscript} <a href={T.alle}>{T.liste}</a></p></noscript>
+
+  {fragen.map((f, i) => (
+    <section class="f-step" data-key={f.key} hidden aria-labelledby={`f-q-${f.key}`}>
+      <div class="f-top">
+        <p class="eyebrow">{T.eyebrow} · <span>{E ? `Question ${i + 1} of ${fragen.length}` : `Frage ${i + 1} von ${fragen.length}`}</span></p>
+        <div class="f-bar" aria-hidden="true"><span style={`width:${Math.round(((i + 1) / fragen.length) * 100)}%`}></span></div>
+      </div>
+      <h2 id={`f-q-${f.key}`} tabindex="-1">{f.titel}</h2>
+      {f.hilfe && <p class="muted f-hilfe">{f.hilfe}</p>}
+      <div class="f-opts" role="group" aria-labelledby={`f-q-${f.key}`}>
+        {f.optionen.map((o) => (
+          <button type="button" class="f-opt" data-wert={o.wert}><span class="f-l">{o.label}</span>{o.sub && <span class="f-s">{o.sub}</span>}</button>
+        ))}
+        <button type="button" class="f-opt f-egal" data-wert=""><span class="f-l">{f.egal}</span></button>
+      </div>
+      {i > 0 && <button type="button" class="f-back link-arrow">{T.zurueck}</button>}
+    </section>
+  ))}
+
+  <section class="f-result" hidden aria-live="polite">
+    <div class="f-res-head">
+      <div>
+        <p class="eyebrow">{T.eyebrow}</p>
+        <h2 id="f-res-h" tabindex="-1"></h2>
+        <p class="muted">{T.ergebnisSub}</p>
+      </div>
+      <div class="f-res-actions">
+        <button type="button" class="btn secondary f-neu">{T.neu}</button>
+      </div>
+    </div>
+    <div class="grid f-list">
+      {daten.map((x) => (
+        <div class="f-item" data-slug={x.r.slug} data-art={x.art} data-wohin={x.wohin} data-zeit={x.zeit} data-dauer={x.dauer} data-preis={x.preis} data-sprache={x.sprache} data-start={x.start}>
+          <ul class="f-why"></ul>
+          <Card r={x.r} lang={lang} />
+        </div>
+      ))}
+    </div>
+    <h3 class="f-weitere" hidden>{T.weitere}</h3>
+    <div class="grid f-list2"></div>
+    <div class="f-leer">
+      <h3>{T.leerT}</h3>
+      <p>{T.leerP}</p>
+      <p class="f-leer-a"><a class="btn" href={T.empf}>{T.leerBtn}</a> <a class="link-arrow" href={T.alle}>{T.liste}</a></p>
+      <p class="muted small">{T.mail} <a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a></p>
+    </div>
+  </section>
+  <p class="muted small f-privat">{T.privat}</p>
+</div>
+
+<script>
+  const root = document.getElementById('finder')!;
+  const steps = [...root.querySelectorAll<HTMLElement>('.f-step')];
+  const result = root.querySelector<HTMLElement>('.f-result')!;
+  const items = [...root.querySelectorAll<HTMLElement>('.f-item')];
+  const list = root.querySelector<HTMLElement>('.f-list')!;
+  const list2 = root.querySelector<HTMLElement>('.f-list2')!;
+  const weitere = root.querySelector<HTMLElement>('.f-weitere')!;
+  const kurz = JSON.parse(root.dataset.kurz!);
+  const T = JSON.parse(root.dataset.t!);
+  const keys = steps.map((s) => s.dataset.key!);
+  const antworten: Record<string, string> = {};
+
+  // Antworten nur im Tab merken (zurück von einer Reiseseite → Ergebnis ist noch da).
+  const SPEICHER = `rw-finder-${document.documentElement.lang}`;
+  let fertig = false;
+  try { const g = JSON.parse(sessionStorage.getItem(SPEICHER) || '{}'); Object.assign(antworten, g.antworten || {}); fertig = !!g.fertig; } catch {}
+
+  function zeigen(i: number, fokus = true) {
+    steps.forEach((s, j) => (s.hidden = j !== i));
+    result.hidden = i < steps.length;
+    if (i >= steps.length) auswerten();
+    const h = i < steps.length ? steps[i].querySelector<HTMLElement>('h2') : document.getElementById('f-res-h');
+    if (fokus) { h?.focus({ preventScroll: true }); root.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  }
+  function merken(f: boolean) {
+    try { sessionStorage.setItem(SPEICHER, JSON.stringify({ antworten, fertig: f })); } catch {}
+  }
+
+  // Ein Kriterium: true = passt, false = passt nicht, null = nicht gefragt / egal.
+  function pruefen(d: DOMStringMap, k: string, v: string): boolean | null {
+    if (!v) return null;
+    if (k === 'art') return d.art!.split('|').includes(v);
+    if (k === 'zeit') return d.zeit!.split('|').includes(v);
+    if (k === 'preis') return Number(d.preis) <= Number(v);
+    if (k === 'sprache') return d.sprache !== 'nein';
+    return d[k] === v;
+  }
+  function label(k: string, v: string, d: DOMStringMap) {
+    if (k === 'art') return kurz.art[v] ?? v;
+    if (k === 'wohin') return kurz.wohin[v];
+    if (k === 'sprache' && d.sprache === 'ueb') return `${kurz.sprache} (${T.ueb})`;
+    return kurz[k];
+  }
+
+  function auswerten() {
+    const gefragt = keys.filter((k) => antworten[k]);
+    const bewertet = items.map((el) => {
+      const d = el.dataset;
+      const checks = gefragt.map((k) => ({ k, ok: pruefen(d, k, antworten[k])! }));
+      const why = el.querySelector('.f-why')!;
+      why.innerHTML = '';
+      for (const c of checks) {
+        const li = document.createElement('li');
+        li.className = c.ok ? 'ok' : 'no';
+        li.textContent = `${c.ok ? '✓' : '✗'} ${label(c.k, antworten[c.k], d)}`;
+        why.append(li);
+      }
+      why.hidden = checks.length === 0;
+      return { el, treffer: checks.filter((c) => c.ok).length, start: d.start! };
+    });
+    bewertet.sort((a, b) => b.treffer - a.treffer || a.start.localeCompare(b.start));
+    const max = gefragt.length;
+    const voll = bewertet.filter((b) => b.treffer === max);
+    // Oben: volle Treffer – sonst die besten (höchste Trefferzahl). Darunter: höchstens 6 weitere mit mindestens einem Treffer.
+    const besteZahl = bewertet[0]?.treffer ?? 0;
+    const oben = voll.length ? voll : bewertet.filter((b) => b.treffer === besteZahl && besteZahl > 0);
+    const rest = bewertet.filter((b) => !oben.includes(b) && (b.treffer > 0 || max === 0)).slice(0, 6);
+    for (const b of bewertet) b.el.hidden = true;
+    for (const b of oben) { list.append(b.el); b.el.hidden = false; }
+    for (const b of rest) { list2.append(b.el); b.el.hidden = false; }
+    weitere.hidden = rest.length === 0;
+    document.getElementById('f-res-h')!.textContent = voll.length ? T.alle : oben.length ? T.nah : T.keine;
+  }
+
+  steps.forEach((s, i) => {
+    for (const b of s.querySelectorAll<HTMLButtonElement>('.f-opt')) {
+      b.setAttribute('aria-pressed', String(s.dataset.key! in antworten && antworten[s.dataset.key!] === b.dataset.wert));
+      b.addEventListener('click', () => {
+        antworten[s.dataset.key!] = b.dataset.wert!;
+        for (const o of s.querySelectorAll('.f-opt')) o.setAttribute('aria-pressed', String(o === b));
+        merken(i + 1 >= steps.length);
+        zeigen(i + 1);
+      });
+    }
+    s.querySelector('.f-back')?.addEventListener('click', () => zeigen(i - 1));
+  });
+  root.querySelector('.f-neu')!.addEventListener('click', () => {
+    for (const k of keys) delete antworten[k];
+    for (const o of root.querySelectorAll('.f-opt')) o.setAttribute('aria-pressed', 'false');
+    merken(false);
+    zeigen(0);
+  });
+
+  // Start: fertiger Link → gleich das Ergebnis, sonst die erste offene Frage.
+  const offen = keys.findIndex((k) => !(k in antworten));
+  zeigen(fertig || offen === -1 ? steps.length : offen, false);
+</script>
+
+<style>
+  .finder { scroll-margin-top: 80px; }
+  .f-step { max-width: 760px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(22px, 4vw, 44px); }
+  .f-top { display: grid; gap: 10px; margin-bottom: 18px; }
+  .f-top .eyebrow { margin: 0; }
+  .f-bar { height: 6px; background: var(--sand); border-radius: 999px; overflow: hidden; }
+  .f-bar span { display: block; height: 100%; background: var(--gold); border-radius: 999px; }
+  .f-step h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem); font-weight: 500; margin-bottom: .3em; outline: none; }
+  .f-hilfe { margin: 0 0 6px; }
+  .f-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)); gap: 10px; margin-top: 18px; }
+  .f-opt { display: grid; gap: 4px; text-align: left; min-height: 72px; padding: 16px 18px; border: 1.5px solid var(--line-strong); border-radius: var(--r); background: #fff; color: var(--ink); cursor: pointer; font: inherit; }
+  .f-opt:hover, .f-opt:focus-visible { border-color: var(--teal); background: var(--teal-tint); }
+  .f-opt[aria-pressed='true'] { border-color: var(--teal); background: var(--teal-tint); box-shadow: inset 0 0 0 1.5px var(--teal); }
+  .f-l { font: 600 1.1rem/1.25 var(--sans); hyphens: auto; overflow-wrap: break-word; }
+  .f-s { color: var(--ink-2); font-size: .95rem; }
+  .f-egal { border-style: dashed; }
+  .f-back { margin-top: 20px; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--teal); }
+  .f-res-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 28px; }
+  .f-res-head h2 { margin-bottom: .2em; outline: none; }
+  .f-res-head .muted { margin: 0; max-width: 60ch; }
+  .f-item[hidden] { display: none; }
+  .f-item { display: flex; flex-direction: column; gap: 10px; }
+  .f-item > :global(.card) { flex: 1; }
+  .f-why { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .f-why[hidden] { display: none; }
+  .f-why li { font-size: .9rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+  .f-why .ok { background: var(--teal-tint); color: var(--teal-dark); }
+  .f-why .no { background: var(--sand); color: var(--gold-ink); }
+  .f-weitere { margin: 48px 0 20px; font-size: 1.5rem; }
+  .f-leer { margin-top: 48px; background: var(--sand); border-radius: var(--r); padding: 28px; }
+  .f-leer h3 { font-size: 1.5rem; }
+  .f-leer-a { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+  .f-privat { text-align: center; margin-top: 24px; }
+</style>
