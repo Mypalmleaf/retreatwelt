@@ -3,12 +3,14 @@
 import { type Reise, euro, datum, uebersetzungText, modusAktiv } from './reisen';
 import { site, veranstalterFuer } from './site';
 import type { Frage } from '../lib/seo';
+import { durationText } from '../lib/duration';
 
 const liste = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} und ${xs[xs.length - 1]}`);
 
 export function reiseFaq(r: Reise): Frage[] {
   const f: Frage[] = [];
   const t0 = r.termine[0];
+  const frueh = r.termine.some((t) => t.frueh);
   const ezGleich = r.termine.every((t) => !t.preisEZ || t.preisEZ === t.preisDZ);
   // „je Termin“ nur, wenn alle Termine gleich viel kosten – sonst „ab“ (z. B. Mallorca Frühling/Herbst).
   const preiseGleich = r.termine.every((t) => t.preisDZ === t0.preisDZ && t.preisEZ === t0.preisEZ);
@@ -16,13 +18,21 @@ export function reiseFaq(r: Reise): Frage[] {
   const jeTermin = r.termine.length > 1 && preiseGleich ? ' (je Termin)' : '';
   f.push({
     frage: `Was kostet die Reise „${r.titel}“?`,
-    antwort: ezGleich
+    antwort: (frueh ? 'Reguläre Preise. ' : '') + (ezGleich
       ? `${ab}${euro(Math.min(...r.termine.map((t) => t.preisDZ)))} pro Person${jeTermin}, ${r.ohneUnterkunft ? 'ohne Unterkunft' : r.eigenesZimmer ? 'jede Person hat ein eigenes Zimmer' : r.termine.some((x) => x.preisEZ) ? 'im Einzel- und im Doppelzimmer gleich' : 'im Doppelzimmer'}. Nicht im Preis enthalten: ${liste(r.exklusive)}.`
-      : `${ab}${euro(Math.min(...r.termine.map((t) => t.preisDZ)))} pro Person im Doppelzimmer, ${ab}${euro(Math.min(...r.termine.filter((t) => t.preisEZ).map((t) => t.preisEZ!)))} im Einzelzimmer${jeTermin}. Nicht im Preis enthalten: ${liste(r.exklusive)}.`,
+      : `${ab}${euro(Math.min(...r.termine.map((t) => t.preisDZ)))} pro Person im Doppelzimmer${r.nurPaare ? ' bei Buchung zu zweit' : ''}, ${ab}${euro(Math.min(...r.termine.filter((t) => t.preisEZ).map((t) => t.preisEZ!)))} im Einzelzimmer${jeTermin}. Nicht im Preis enthalten: ${liste(r.exklusive)}.`),
+  });
+  if (frueh) f.push({
+    frage: 'Welche Frühbucherpreise gibt es?',
+    antwort: r.termine.filter((t) => t.frueh).map((t) => {
+      const rate = t.frueh!;
+      const zimmer = r.ohneUnterkunft ? 'ohne Unterkunft' : r.eigenesZimmer ? 'im eigenen Zimmer' : 'im Doppelzimmer';
+      return `${datum(t.von)} bis ${datum(t.bis)} – bei Buchung bis ${datum(rate.bis)} zahlst du ${euro(rate.preisDZ)} pro Person ${zimmer}${r.nurPaare ? ' bei Buchung zu zweit' : ''}${rate.preisEZ ? `, im Einzelzimmer ${euro(rate.preisEZ)}` : ''}.`;
+    }).join(' '),
   });
   f.push({
     frage: 'Wann findet die Reise statt?',
-    antwort: `${r.termine.length === 1 ? 'Termin' : 'Termine'}: ${liste(r.termine.map((t) => `${datum(t.von)} bis ${datum(t.bis)}`))}. Die Reise dauert ${r.dauerTage} Tage.`,
+    antwort: `${r.termine.length === 1 ? 'Termin' : 'Termine'}: ${liste(r.termine.map((t) => `${datum(t.von)} bis ${datum(t.bis)}`))}. Die Reise dauert ${durationText(r)}.`,
   });
   f.push({
     frage: 'In welcher Sprache wird die Reise begleitet?',
@@ -45,7 +55,7 @@ export function reiseFaq(r: Reise): Frage[] {
     frage: 'Muss ich bei der Anfrage schon etwas bezahlen?',
     // Nicht blind bedingungen[0]: bei Partnerreisen steht dort z. B. die Gruppengröße.
     antwort: !r.anbieter.eigenesAngebot && modusAktiv(r) === 'buchen_mit_gebuehr'
-      ? `Für eine Anfrage nicht – sie ist kostenlos und unverbindlich. Buchst du online, zahlst du ${site.provision} % des Reisepreises als Anzahlung über ${site.name} (im Namen von ${r.anbieter.name}) und den Rest direkt an ${r.anbieter.name}.`
+      ? `Eine Anfrage ist kostenlos und unverbindlich. Bei der Onlinebuchung zahlst du ${site.provision} % des Reisepreises über ${site.name}, auf volle Euro gerundet. ${r.anbieter.name} rechnet diese Zahlung auf den Reisepreis und auf eine vereinbarte Anzahlung an. Den offenen Betrag zahlst du direkt an ${r.anbieter.name}.`
       : r.bedingungen.find((b) => b.startsWith('Du fragst')) ?? `Nein. Deine Anfrage ist kostenlos und unverbindlich. Bezahlt wird erst, wenn du verbindlich buchst – direkt an ${r.anbieter.name}.`,
   });
   if (r.hinweis) {

@@ -4,7 +4,12 @@ import { TAG } from '../i18n';
 import { site } from './site';
 
 // ohneVorkasse: bei diesem Termin zahlst du erst nach der Reise (z. B. Chidambaram 20.02.2027, Stephan 10.12.: Veranstalter Svaha ohne Sicherungsschein).
-export type Termin = { von: string; bis: string; preisDZ: number; preisEZ?: number; ohneVorkasse?: boolean };
+type Tarif = { preisDZ: number; preisEZ?: number };
+export type Termin = Tarif & {
+  von: string; bis: string; ohneVorkasse?: boolean;
+  dauerTage?: number; // Abweichung vom Standard, nicht die Kalenderdauer mehrteiliger Kurse
+  frueh?: Tarif & { bis: string }; // einschließlich, Ortszeit Berlin
+};
 export type Tag = { tag: string; titel: string; text: string };
 export type Anbieter = { name: string; ueber: string; eigenesAngebot: boolean; web?: string };
 // Wer die Gruppe begleitet (nur echte Angaben – kein Platzhalter).
@@ -19,6 +24,9 @@ export type Reise = {
   region: string;
   dauerTage: number;
   gruppeMax?: number;
+  nurPaare?: boolean; // Doppelzimmer nur für zusammen reisende Paare
+  flugInklusive?: boolean; // internationaler Flug im Paket enthalten
+  mehrbettAnfrage?: boolean;
   sprachen: string[];
   bilder: string[];
   beschreibung: string[];
@@ -355,7 +363,7 @@ alleReisen.push({
   exklusive: ['Anreise (kein Transfer: Mietauto oder Taxi, ca. 45 Minuten ab Flughafen Palma)', 'Annullationskostenversicherung (empfohlen)'],
   termine: [
     { von: '2027-03-09', bis: '2027-03-13', preisDZ: 1560, preisEZ: 2100 },
-    { von: '2027-10-30', bis: '2027-11-04', preisDZ: 2180, preisEZ: 2750 },
+    { von: '2027-10-30', bis: '2027-11-04', dauerTage: 6, preisDZ: 2180, preisEZ: 2750 },
   ],
   bedingungen: [
     'Höchstens 16 Teilnehmende; grundlegende Yogaerfahrung wird empfohlen',
@@ -448,7 +456,7 @@ alleReisen.push({
     { tag: 'Tag 13–15', titel: 'Abschied', text: 'Freier Tag in Pokhara, Rückreise nach Kathmandu, Transfer zum Flughafen.' },
   ],
   inklusive: [
-    'Übernachtungen im Doppelzimmer mit Frühstück',
+    'Übernachtungen im gebuchten Zimmer mit Frühstück',
     'Deutschsprachige Reiseleitung',
     'Dreistündiges Ayurveda-Programm',
     'Alle Transfers von und nach Kathmandu',
@@ -485,7 +493,7 @@ alleReisen.push({
 
 // Partnerinserate Lucy Ratzel Qigong (Berlin) – Freigabe per Mail an hallo@ am 12.12.2026 11:16 („Sehr gerne kannst Du alle meine Reisen
 // aufnehmen und den Frühbucherrabatt übernehmen“), mit Antworten: 5–14 Teilnehmende, Insolvenzabsicherung R+V, kein halbes DZ, Frühbucher auch
-// über Retreatwelt. Angaben von lucyratzel.com (Stand 12.12.2026). DZ-Preis p. P. = Paketpreis für 2 Personen / 2, auf volle Euro aufgerundet.
+// über Retreatwelt. Angaben von lucyratzel.com (Stand 12.12.2026). DZ-Preis p. P. = exakter Paketpreis für 2 Personen / 2.
 // Fotos: von lucyratzel.com (Fotos von Costas Zissis bzw. Seminarzentrum Schöne Aussicht), live 12.12. (Stephan „Yes, use them and go live“); Kreta/Korfu/Zagori + Porträt seit 14.12. die Auswahl von Costas Zissis (Dropbox-Mail 14.12. 15:20, *_cover = Titelbild; Stephan „Yes, download“).
 const lucyAnbieter: Anbieter = { name: 'Lucy Ratzel Qigong', ueber: 'Lucy Ratzel praktiziert seit über 25 Jahren Qigong und unterrichtet Qigong und Chan Mi Gong seit 2011 hauptberuflich. Seit 2018 leitet sie mit dem Landschaftsfotografen Costas Zissis Seminarreisen in Griechenland – bisher über 30.', eigenesAngebot: false, web: 'lucyratzel.com' };
 const lucyLeitung: Leitung[] = [{ name: 'Lucy Ratzel', rolle: 'Qigong-Lehrerin, leitet das Retreat', bio: 'Lucy ist zertifizierte Kursleiterin für Qigong und Chan Mi Gong nach den Kriterien des Dachverbands DDQT. Sie praktiziert seit mehr als 25 Jahren Qigong, unterrichtet seit 2011 hauptberuflich und gibt zu den Übungen auch das Hintergrundwissen der chinesischen Tradition weiter.', sprachen: ['Deutsch'], foto: 'partner/lucy-ratzel-portrait', fotoAlt: 'Lucy Ratzel, Qigong-Lehrerin' }];
@@ -499,6 +507,7 @@ const lucyFruehbucher = 'Frühbucherpreis bis 31. Januar 2027 (auch bei Anfrage 
 
 alleReisen.push({
   slug: 'qigong-retreat-kreta-sougia',
+  nurPaare: true,
   titel: 'Qigong & Meditation an Kraftorten Südkretas',
   kurz: 'Elf Tage Qigong, geführte Meditation und Natur in Sougia an der Südküste Kretas – mit Übungsplätzen am Meer, unter Olivenbäumen, an Thermalbecken und an der antiken Stätte Lissos.',
   arten: ['Meditation & Stille'],
@@ -514,7 +523,7 @@ alleReisen.push({
   ],
   verlauf: [
     { tag: 'Tag 1 · Sa', titel: 'Ankommen', text: 'Anreise, Transfer ab Flughafen Chania (ca. 1:50 Std.).' },
-    { tag: 'Tag 2–10', titel: 'Qigong am Meer und an Kraftorten', text: 'Meist Morgen-Qigong um 8 Uhr, Qigong am Vormittag oder ganztags, geführte Meditation am Nachmittag; zwei Ganztage mit Fahrten zu Thermalbecken und nach Lissos. Dienstag und Freitag sind frei.' },
+    { tag: 'Tag 2–9', titel: 'Qigong am Meer und an Kraftorten', text: 'Meist Morgen-Qigong um 8 Uhr, Qigong am Vormittag oder ganztags, geführte Meditation am Nachmittag; zwei Ganztage mit Fahrten zu Thermalbecken und nach Lissos. Dienstag und Freitag sind frei.' },
     { tag: 'Tag 10 · Mo', titel: 'Abschluss', text: 'Morgen-Qigong, Qigong und Abschlusskreis.' },
     { tag: 'Tag 11 · Di', titel: 'Abreise', text: 'Transfer zum Flughafen Chania.' },
   ],
@@ -528,7 +537,7 @@ alleReisen.push({
     '1 Monat Mitgliedschaft im Online-Studio (falls du noch kein Mitglied bist)',
   ],
   exklusive: ['Flug', 'Verpflegung', 'Transfer ab Heraklion (Aufpreis 290 €)', 'Upgrade Apartment Kategorie 2 (170 €) oder Hotel (Aufpreis auf Anfrage)'],
-  termine: [{ von: '2027-05-29', bis: '2027-06-08', preisDZ: 1450, preisEZ: 1889 }],
+  termine: [{ von: '2027-05-29', bis: '2027-06-08', preisDZ: 2899 / 2, preisEZ: 1889, frueh: { bis: '2027-01-31', preisDZ: 2649 / 2, preisEZ: 1699 } }],
   bedingungen: lucyBedingungen,
   unterkunft: 'Einfaches Apartment mit Wasserkocher und Kühlschrank an der Strandpromenade, mit Meerblick; Upgrade möglich',
   essen: 'Keine Verpflegung inklusive – Tavernen direkt am Meer',
@@ -539,6 +548,7 @@ alleReisen.push({
 
 alleReisen.push({
   slug: 'qigong-retreat-korfu-arillas',
+  nurPaare: true,
   titel: 'Qigong am Meer auf Korfu',
   kurz: 'Eine Woche Qigong und geführte Meditation in Arillas im Nordwesten Korfus – morgens am Strand und unter Olivenbäumen, nachmittags Zeit für Meer und Pool. Im Juni/Juli auch als 10-Tage-Retreat.',
   arten: ['Meditation & Stille'],
@@ -558,7 +568,7 @@ alleReisen.push({
     { tag: 'Tag 8', titel: 'Abreise', text: 'Transfer zum Flughafen Korfu (beim 10-Tage-Termin an Tag 10).' },
   ],
   inklusive: [
-    '7 Übernachtungen mit Frühstück im Einzelzimmer mit Balkon (10-Tage-Termin: 9)',
+    '7 Übernachtungen mit Frühstück im gebuchten Zimmer (10-Tage-Termin: 9)',
     '4 Qigong-Tagesseminare (im Juni/Juli: 6)',
     'Transfer ab/bis Flughafen Korfu',
     'Seminarleitung für Tipps und Fragen an allen Tagen vor Ort',
@@ -567,9 +577,9 @@ alleReisen.push({
   ],
   exklusive: ['Flug', 'Mittag- und Abendessen'],
   termine: [
-    { von: '2027-06-29', bis: '2027-07-06', preisDZ: 1230, preisEZ: 1559 },
-    { von: '2027-06-29', bis: '2027-07-08', preisDZ: 1675, preisEZ: 1999 },
-    { von: '2027-08-26', bis: '2027-09-02', preisDZ: 1230, preisEZ: 1559 },
+    { von: '2027-06-29', bis: '2027-07-06', preisDZ: 2459 / 2, preisEZ: 1559, frueh: { bis: '2027-01-31', preisDZ: 2129 / 2, preisEZ: 1359 } },
+    { von: '2027-06-29', bis: '2027-07-08', dauerTage: 10, preisDZ: 3349 / 2, preisEZ: 1999, frueh: { bis: '2027-01-31', preisDZ: 2699 / 2, preisEZ: 1799 } },
+    { von: '2027-08-26', bis: '2027-09-02', preisDZ: 2459 / 2, preisEZ: 1559, frueh: { bis: '2027-01-31', preisDZ: 2129 / 2, preisEZ: 1359 } },
   ],
   bedingungen: lucyBedingungen,
   unterkunft: 'Hotel nah am Strand mit großem Pool; alle Zimmer mit Balkon oder Terrasse und Klimaanlage',
@@ -581,6 +591,7 @@ alleReisen.push({
 
 alleReisen.push({
   slug: 'qigong-und-tanz-zagori',
+  nurPaare: true,
   titel: 'Qigong & griechischer Tanz im Nationalpark Zagori',
   kurz: 'Eine Woche Qigong an Kraftorten im UNESCO-Welterbe Zagori: Felsplateaus, Vikos-Schlucht und Flussufer – mit Tanzworkshop und traditionellem Tanzfest im Bergdorf Mikro Papingo.',
   arten: ['Meditation & Stille'],
@@ -610,7 +621,7 @@ alleReisen.push({
     '1 Monat Mitgliedschaft im Online-Studio (falls du noch kein Mitglied bist)',
   ],
   exklusive: ['Flug', 'Mittag- und Abendessen', 'Ausflüge und Wanderungen an freien Tagen'],
-  termine: [{ von: '2027-09-02', bis: '2027-09-09', preisDZ: 1235, preisEZ: 1399 }],
+  termine: [{ von: '2027-09-02', bis: '2027-09-09', preisDZ: 2469 / 2, preisEZ: 1399, frueh: { bis: '2027-01-31', preisDZ: 2249 / 2, preisEZ: 1289 } }],
   bedingungen: lucyBedingungen,
   unterkunft: 'Traditionsreiches, modernisiertes Familienhotel in Aristi (evtl. Zimmer im Nachbarhotel), Frühstück gemeinsam auf der Gartenterrasse',
   essen: 'Frühstück inklusive, abends gemeinsames Essen im Dorf',
@@ -638,9 +649,9 @@ alleReisen.push({
     { tag: 'Samstag', titel: 'Seminartag', text: '10–13 und 14–17 Uhr Seminar, Abendessen, 20:30 Uhr geführte Meditation. Für Samstagmittag bringt jede*r eine Kleinigkeit mit.' },
     { tag: 'Sonntag', titel: 'Abschluss', text: '10–13 Uhr Seminar.' },
   ],
-  inklusive: ['Seminar Freitag bis Sonntag (210 €; nur Samstag 110 €)'],
-  exklusive: ['Übernachtung mit Halbpension im Seminarzentrum, pro Person und Nacht: Einzelzimmer 97 €, Doppelzimmer 77 €, Studio 107 €', 'Sauna (10 €)', 'Anreise'],
-  termine: [{ von: '2027-04-09', bis: '2027-04-11', preisDZ: 364, preisEZ: 404 }],
+  inklusive: ['Seminar Freitag bis Sonntag', 'Zwei Übernachtungen mit Halbpension im gebuchten Zimmer (direkt im Seminarhaus zu bezahlen, im Gesamtpreis enthalten)'],
+  exklusive: ['Sauna (10 €)', 'Anreise'],
+  termine: [{ von: '2027-04-09', bis: '2027-04-11', preisDZ: 364, preisEZ: 404, frueh: { bis: '2027-01-31', preisDZ: 334, preisEZ: 374 } }],
   bedingungen: [
     'Storno des Seminars: bis 14 Tage vorher kostenfrei, 13–7 Tage vorher 50 %, weniger als 7 Tage vorher keine Erstattung; Umbuchung auf einen späteren Termin möglich',
     'Gezahlt wird direkt an die Veranstalterin bzw. das Seminarhaus',
@@ -650,7 +661,7 @@ alleReisen.push({
   anforderung: 'Auch für Anfänger*innen',
   leitung: lucyLeitung,
   anbieter: lucyAnbieter,
-  hinweis: 'Gesamtpreis pro Person = Seminar 210 € plus zwei Nächte mit Halbpension (Doppelzimmer 154 €, Einzelzimmer 194 €). Frühbucherpreis für das Seminar bis 31. Januar 2027: 180 € (nur Samstag 95 €).',
+  hinweis: 'Gesamtpreis pro Person = Seminar 210 € plus zwei Nächte mit Halbpension (Doppelzimmer 154 €, Einzelzimmer 194 €). Bei Frühbuchung bis 31. Januar 2027 kostet das Seminar 180 €. Nur auf Anfrage gibt es den Samstag einzeln (110 €, Frühbucherpreis 95 €) oder ein Studio (107 € pro Nacht).',
 });
 
 // Partnerinserate Annette Assmy (Mystery School of the Soul, Berlin) – Zusage im Gespräch mit Stephan am 12.12.2026, Stephan: „direkt listen“.
@@ -686,13 +697,13 @@ alleReisen.push({
     { tag: 'Tag 6 · 04.04.', titel: 'Abschied', text: 'Dankesritual bei Sonnenaufgang am Isis-Tor, Abschlusskreis, leichtes Mittagessen, um 14 Uhr Transfer zum Flughafen.' },
   ],
   inklusive: [
-    '5 Nächte im Doppelzimmer',
+    '5 Nächte im gebuchten Zimmer',
     'Halbpension',
     'Abholung am Flughafen Assuan und Transfer zum Flughafen am Abreisetag',
     'Eintritt in den Philae-Tempel',
     'Ritualtheater, Traumarbeit und Rituale laut Programm',
   ],
-  exklusive: ['Internationaler Flug nach Kairo', 'Inlandsflug Kairo – Assuan und zurück', 'Einzelzimmer (300 € Aufpreis)', 'Trinkgeld für örtliche Guides', 'Souvenirs'],
+  exklusive: ['Internationaler Flug nach Kairo', 'Inlandsflug Kairo – Assuan und zurück', 'Trinkgeld für örtliche Guides', 'Souvenirs'],
   termine: [{ von: '2027-03-30', bis: '2027-04-04', preisDZ: 1111, preisEZ: 1411 }],
   bedingungen: [
     'Mindestens 6, höchstens 15 Teilnehmende. Ist die Mindestzahl drei Wochen vorher nicht erreicht, bekommst du schriftlich Bescheid; schon gezahlte Beträge werden auf ein späteres Retreat oder einen Workshop angerechnet',
@@ -839,7 +850,7 @@ alleReisen.push({
     'Anreise mit Flug und Fähre',
     'Massagen',
   ],
-  termine: [{ von: '2027-09-18', bis: '2027-09-25', preisDZ: 650 }],
+  termine: [{ von: '2027-09-18', bis: '2027-09-25', preisDZ: 650, frueh: { bis: '2027-05-31', preisDZ: 600 } }],
   bedingungen: [
     'Kleine Gruppe mit 8 bis 10 Teilnehmenden',
     'Die Unterkunft buchst du selbst direkt beim Meltemi Retreat und bezahlst sie vor Ort. Der Vertrag über die Unterkunft kommt nur zwischen dir und dem Haus zustande, es gelten dessen Buchungs-, Zahlungs- und Stornobedingungen. Am Yogaprogramm kannst du auch teilnehmen, wenn du woanders wohnst',
@@ -958,6 +969,7 @@ alleReisen.push({
 // Fotos: 1 von Theresa per Mail (Meditation am Kiesstrand), Rest von bella-spiaggia.com (Terrasse, Yogagruppe, Bucht, Strand, Porträt).
 alleReisen.push({
   slug: 'yoga-retreat-hvar-kroatien',
+  mehrbettAnfrage: true,
   titel: 'Retreat & Rethink – Yoga in einer stillen Bucht auf Hvar',
   kurz: 'Fünf Tage in einem kleinen Yogahaus direkt am Meer: Yoga mit Meerblick, Aerial Yoga, Meditation und Atemübungen, Küstenwanderungen zu Naturbuchten und vegetarisches Frühstück und Mittagessen – für höchstens sechs Menschen.',
   arten: ['Yoga-Retreat', 'Meditation & Stille'],
@@ -1019,6 +1031,7 @@ const spiritupVideo = 'Drei Monate kostenloser Zugang zu SPIRITUP.VIDEO (Filmrei
 
 alleReisen.push({
   slug: 'maha-shivaratri-puttaparthi',
+  flugInklusive: true,
   titel: 'Maha Shivaratri im Ashram: zehn Tage in Puttaparthi',
   kurz: 'Die große Nacht Shivas im Ashram Prasanthi Nilayam erleben: zehn Tage mit Meditation, Mantras, Bhajans und gemeinsamer Nachtwache, dazu Tagesausflüge zu alten Tempeln wie Lepakshi – begleitet von der Dokumentarfilmerin Olga Delane.',
   arten: ['Pilgerreise', 'Meditation & Stille'],
@@ -1050,6 +1063,7 @@ alleReisen.push({
 
 alleReisen.push({
   slug: 'weihnachten-suedindien-puttaparthi-arunachala',
+  flugInklusive: true,
   titel: 'Weihnachten und Jahreswechsel in Südindien: Puttaparthi bis Arunachala',
   kurz: 'Gut zwei Wochen über Weihnachten und Silvester: Ashram-Tage in Puttaparthi, der Tempelberg Tirumala, Silvester in Tiruvannamalai am Arunachala und die Tempel von Kanchipuram und Mahabalipuram – begleitet von der Dokumentarfilmerin Olga Delane.',
   arten: ['Pilgerreise'],
@@ -1171,7 +1185,13 @@ export const zimmerKurz = (r: Reise) => (r.ohneUnterkunft ? 'ohne Unterkunft' : 
 const dativ: Record<string, string> = { Deutsch: 'Deutsche', Englisch: 'Englische', Französisch: 'Französische', Spanisch: 'Spanische', Italienisch: 'Italienische' };
 export const uebersetzungText = (r: Reise) => (r.uebersetzung ? `Übersetzung ins ${dativ[r.uebersetzung] ?? r.uebersetzung} auf Anfrage` : '');
 export const preisAb = (r: Reise) => Math.min(...r.termine.map((t) => t.preisDZ));
-export const euro = (n: number) => n.toLocaleString(TAG) + ' €';
+// Public selection data. Never copy a translated price or accept amounts from a request.
+export const bookingData = (r: Reise) => ({
+  termine: r.termine, dauerTage: r.dauerTage, ohneUnterkunft: !!r.ohneUnterkunft,
+  eigenesZimmer: !!r.eigenesZimmer, nurPaare: !!r.nurPaare,
+});
+export const inquiryDate = (t: Termin) => `${datum(t.von)} – ${datum(t.bis)}`;
+export const euro = (n: number) => n.toLocaleString(TAG, { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }) + ' €';
 export const datum = (iso: string) =>
   new Date(iso + 'T12:00:00').toLocaleDateString(TAG, { day: '2-digit', month: '2-digit', year: 'numeric' });
 export const monate = (r: Reise) => [...new Set(r.termine.map((t) => t.von.slice(0, 7)))];
@@ -1193,13 +1213,24 @@ export const onlineBuchungLive = () => reisen.some((r) => modusAktiv(r) !== 'anf
 export const zeitraum = (t: Termin) => {
   const a = new Date(t.von + 'T12:00:00'), b = new Date(t.bis + 'T12:00:00');
   const m = (d: Date) => d.toLocaleDateString(TAG, { month: 'long' });
-  return a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()
+  if (a.getFullYear() !== b.getFullYear())
+    return `${a.getDate()}. ${m(a)} ${a.getFullYear()} – ${b.getDate()}. ${m(b)} ${b.getFullYear()}`;
+  return a.getMonth() === b.getMonth()
     ? `${a.getDate()}.–${b.getDate()}. ${m(b)} ${b.getFullYear()}`
     : `${a.getDate()}. ${m(a)} – ${b.getDate()}. ${m(b)} ${b.getFullYear()}`;
 };
 export const wochentag = (iso: string) =>
   new Date(iso + 'T12:00:00').toLocaleDateString(TAG, { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
 
+for (const r of alleReisen) {
+  const keys = new Set<string>();
+  for (const t of r.termine) {
+    const key = t.von + '/' + t.bis;
+    if (keys.has(key) || t.von > t.bis) throw new Error(`Ungültiger Termin: ${r.slug} ${key}`);
+    keys.add(key);
+    if (t.frueh && (t.frueh.bis > t.von || !!t.frueh.preisEZ !== !!t.preisEZ)) throw new Error(`Frühbuchertarif prüfen: ${r.slug} ${key}`);
+  }
+}
 // Regel: In Reiseangeboten nur echte Fotos – KI-Bilder (img/atmo/) brechen den Build ab.
 for (const r of reisen) for (const b of r.bilder)
   if (b.startsWith('atmo/')) throw new Error(`KI-Bild in Reise "${r.slug}": ${b} – in Reiseangeboten sind nur echte Fotos erlaubt.`);

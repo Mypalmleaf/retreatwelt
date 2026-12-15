@@ -5,6 +5,7 @@
 # von hallo@retreatwelt.de (SMTP-Credential rwSmtpHallo, NIE Brevo). Testbuchungen gehen komplett nur an hallo@.
 # Anbieter-Adressen liegen NUR auf dem Server (/home/node/.n8n-files/retreatwelt/anbieter.json) – das Repo ist öffentlich.
 import json, os, sys
+from pathlib import Path
 
 # Live-Fassung: python3 n8n/build-rw-buchung.py --live → n8n/rw-buchung-live.json
 # (eigener Webhook retreatwelt-buchung-live, Stripe-LIVE-Credential rwStripeLive, nur Reisen mit live: true, keine Testreise).
@@ -52,7 +53,11 @@ def http(name, pos, url, post=False):
     return {'parameters': p, 'name': name, 'type': 'n8n-nodes-base.httpRequest', 'typeVersion': 4.2, 'position': pos, 'credentials': CRED}
 
 
-PRUEFEN = r"""// Alles Wichtige rechnet der Server selbst – aus der Preisliste auf retreatwelt.de, nicht aus dem Browser.
+# Dieselbe Auswahl- und Preislogik wie im Browser. Der n8n-Code-Node kann das Modul nicht importieren.
+BOOKING = (Path(__file__).resolve().parents[1] / 'src/lib/booking.mjs').read_text(encoding='utf-8')
+assert 'export function quote(' in BOOKING
+PRUEFEN = BOOKING.replace('export ', '') + r"""
+// Alles Wichtige rechnet der Server selbst – aus der Preisliste auf retreatwelt.de, nicht aus dem Browser.
 const w = $('__WH__').first().json;
 const b = w.body || {}, h = w.headers || {};
 const r = $json || {};
@@ -64,13 +69,25 @@ if (b.formular !== 'buchung' || b.modus !== 'buchen_mit_gebuehr') return nein('m
 const reise = P.reisen.find((x) => x.slug === b.reise);
 if (!reise) return nein('reise');
 if (__LIVE__ && (reise.test || !reise.live)) return nein('reise');
-const t = reise.termine.find((x) => x.von === b.termin);
-if (!t) return nein('termin');
-const p = parseInt(b.personen, 10);
-if (!(p >= 1 && p <= 4)) return nein('personen');
-const zimmer = ['ez', 'dz', 'dz-teilen'].includes(b.zimmer) ? b.zimmer : 'dz';
-const einzel = zimmer === 'ez' && t.preisEZ ? t.preisEZ : t.preisDZ;
-const gesamt = einzel * p;
+const termine = reise.termineV2 ?? reise.termine;
+if (!Array.isArray(termine)) return nein('preisliste');
+// Neue Formulare senden von/bis. Ein alter Workflow erwartet termin und kann sie
+// daher auch mit zwischengespeicherten Preisen nicht versehentlich abrechnen.
+const modern = b.von !== undefined;
+if (modern && (!Array.isArray(reise.termineV2) || b.termin !== undefined || !b.bis)) return nein('termin');
+const von = modern ? b.von : b.termin;
+const starts = termine.filter((x) => x.von === von);
+// Alte Seiten schicken nur den Beginn. Bei Mehrdeutigkeit nie den ersten Treffer buchen.
+if (!modern && starts.length !== 1) return nein('termin');
+const bis = b.bis === undefined ? starts[0]?.bis : b.bis;
+if (typeof bis !== 'string' || starts.filter((x) => x.bis === bis).length !== 1) return nein('termin');
+const p = typeof b.personen === 'string' && /^[1-4]$/.test(b.personen) ? Number(b.personen) : b.personen;
+if (!Number.isInteger(p) || p < 1 || p > 4) return nein('personen');
+const zimmer = b.zimmer;
+const angebot = quote({ ...reise, termine }, von, bis, p, zimmer);
+if (!angebot) return nein('auswahl');
+const { t, sum: gesamt } = angebot;
+if (!Number.isFinite(gesamt) || gesamt <= 0 || b.preisAnzeige !== gesamt) return nein('preis');
 const gebuehr = Math.round(gesamt * P.provisionProzent / 100);
 const rest = gesamt - gebuehr;
 const email = s(b.email, 200);
@@ -100,11 +117,11 @@ f.set('line_items[0][price_data][unit_amount]', String(gebuehr * 100));
 f.set('line_items[0][price_data][product_data][name]', `Anzahlung ${P.provisionProzent} % – ${reise.titel}`);
 f.set('line_items[0][price_data][product_data][description]', `${dt(t.von)}–${dt(t.bis)}, ${p} ${p === 1 ? 'Person' : 'Personen'}. Teil des Reisepreises von ${eur(gesamt)}, angenommen im Namen von ${reise.anbieter}; den Rest von ${eur(rest)} zahlst du direkt an ${reise.anbieter}.`);
 f.set('payment_intent_data[description]', `Retreatwelt ${nr} – Anzahlung ${reise.titel}`);
-const meta = { buchungsnr: nr, reise: reise.slug, termin: t.von, personen: String(p), zimmer, gesamtpreis: String(gesamt), gebuehr: String(gebuehr), rest: String(rest), anbieter: reise.anbieter, test: String(!!reise.test) };
+const meta = { buchungsnr: nr, reise: reise.slug, termin: t.von, bis: t.bis, personen: String(p), zimmer, gesamtpreis: String(gesamt), gebuehr: String(gebuehr), rest: String(rest), anbieter: reise.anbieter, test: String(!!reise.test) };
 for (const [k, v] of Object.entries(meta)) { f.set(`metadata[${k}]`, v); f.set(`payment_intent_data[metadata][${k}]`, v); }
 f.set('success_url', `${origin}/buchung/danke/?nr=${nr}&bezahlt=1&session_id={CHECKOUT_SESSION_ID}`);
-f.set('cancel_url', `${origin}/reisen/${reise.slug}/buchen/?termin=${t.von}&p=${p}&zimmer=${zimmer}&abgebrochen=1`);
-const idemKey = ['rw', idem, reise.slug, t.von, p, zimmer, encodeURIComponent(email)].join('_').slice(0, 250);
+f.set('cancel_url', `${origin}/reisen/${reise.slug}/buchen/?termin=${t.von}&bis=${t.bis}&p=${p}&zimmer=${zimmer}&preis=${gesamt}&abgebrochen=1`);
+const idemKey = ['rw', idem, reise.slug, t.von, t.bis, p, zimmer, gesamt, encodeURIComponent(email)].join('_').slice(0, 250);
 return [{ json: {
   ok: true, nr, idemKey, stripeForm: teile.join('&'),
   buchung: { buchungsnr: nr, zeit: jetzt.toISOString(), status: 'offen', reise: reise.slug, titel: reise.titel, anbieter: reise.anbieter, test: !!reise.test,
@@ -161,7 +178,7 @@ const pad = (n) => String(n).padStart(2, '0');
 const f = berlin(new Date(new Date(zahlung.zeit).getTime() + 48 * 3600e3));
 const frist = `${TAGE[f.getUTCDay()]} ${pad(f.getUTCDate())}.${pad(f.getUTCMonth() + 1)}., ${pad(f.getUTCHours())}:${pad(f.getUTCMinutes())} Uhr`;
 const p = B.personen;
-const zimmer = { ez: p === 1 ? 'Einzelzimmer' : `${p} Einzelzimmer`, dz: p === 2 ? '1 Doppelzimmer' : 'Doppelzimmer', 'dz-teilen': 'Doppelzimmer teilen' }[B.zimmer] || 'Doppelzimmer';
+const zimmer = { ez: p === 1 ? 'Einzelzimmer' : `${p} Einzelzimmer`, dz: p === 2 ? '1 Doppelzimmer' : 'Doppelzimmer', 'dz-teilen': 'Doppelzimmer teilen', kurs: 'ohne Unterkunft', eigen: 'eigenes Zimmer pro Person' }[B.zimmer] || 'Doppelzimmer';
 const reisende = B.reisende.join(', ');
 const restFrist = B.restTage ? `spätestens ${B.restTage} Tage vor Reisebeginn` : 'rechtzeitig vor Reisebeginn';
 const A = anbieterListe[B.anbieter] || {};

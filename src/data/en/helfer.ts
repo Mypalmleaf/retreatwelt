@@ -2,7 +2,7 @@
 import { TAG_EN, wortEn } from '../../i18n';
 import type { Reise, Termin } from '../reisen';
 
-export const euro = (n: number) => '€' + n.toLocaleString(TAG_EN);
+export const euro = (n: number) => '€' + n.toLocaleString(TAG_EN, { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
 export const datum = (iso: string) =>
   new Date(iso + 'T12:00:00').toLocaleDateString(TAG_EN, { day: 'numeric', month: 'short', year: 'numeric' });
 export const zeitraum = (t: Termin) => {

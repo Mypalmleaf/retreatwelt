@@ -1,11 +1,12 @@
 // „Auf einen Blick“ und „Passt die Reise zu dir?“ – alles aus den Reisedaten abgeleitet, nichts erfunden.
 import { type Reise, euro, preisAb, imZimmer, uebersetzungText } from '../data/reisen';
+import { durationText } from './duration';
 
 export function aufEinenBlick(r: Reise) {
   const ez = r.termine.filter((t) => t.preisEZ).map((t) => t.preisEZ!);
   const zeilen: [string, string][] = [
-    ['Dauer', `${r.dauerTage} Tage, ${r.dauerTage - 1} Nächte`],
-    ['Preis', `ab ${euro(preisAb(r))} p. P. ${imZimmer(r)}${ez.length ? `, Einzelzimmer ab ${euro(Math.min(...ez))}` : ''} – Gesamtpreis inkl. aller Steuern, ohne Flug`],
+    ['Dauer', durationText(r)],
+    ['Preis', `${r.termine.some((t) => t.frueh) ? 'Regulär ' : ''}ab ${euro(preisAb(r))} p. P. ${imZimmer(r)}${r.nurPaare ? ' bei Buchung zu zweit' : ''}${ez.length ? `, Einzelzimmer ab ${euro(Math.min(...ez))}` : ''} – inkl. aller Steuern${r.flugInklusive ? ', Flug inklusive' : ''}`],
     ['Begleitung', r.sprachen.join(' und ') + (r.uebersetzung ? ` (${uebersetzungText(r)})` : '')],
   ];
   if (r.gruppeMax) zeilen.push(['Gruppe', `höchstens ${r.gruppeMax} Personen`]);
@@ -24,7 +25,7 @@ export function passtZuDir(r: Reise) {
   const aufpreise = r.termine.filter((x) => x.preisEZ).map((x) => x.preisEZ! - x.preisDZ);
   const minAuf = aufpreise.length ? Math.min(...aufpreise) : 0;
   const abAuf = aufpreise.some((a) => a !== minAuf) ? 'ab ' : '';
-  if (t.preisEZ && minAuf > 0) ja.push(`Du reist allein? Ein Einzelzimmer ist buchbar (Aufpreis ${abAuf}${euro(minAuf)}).`);
+  if (t.preisEZ && minAuf > 0) ja.push(`Du reist allein? Ein Einzelzimmer ist buchbar (${r.termine.some((x) => x.frueh) ? 'regulärer ' : ''}Aufpreis ${abAuf}${euro(minAuf)}).`);
   else if (t.preisEZ) ja.push('Du reist allein? Das Einzelzimmer kostet nicht mehr als das Doppelzimmer.');
   if (r.ziel === 'Indien' && /Flughafentransfer/.test(inkl))
     ja.push(`Zum ersten Mal in Indien? Du wirst am Flughafen abgeholt und wieder hingebracht${/Begleitung|Reisebegleitung/.test(inkl) ? ', und eine Begleitung ist die ganze Zeit dabei' : ''}.`);

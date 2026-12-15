@@ -81,12 +81,14 @@ const mName = (m: string) => new Date(m + '-15').toLocaleDateString(TAG_EN, { mo
   for (const [k, v] of params) { const el = form.elements.namedItem(k) as HTMLSelectElement | null; if (el) el.value = v; }
   function apply() {
     const f = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    const [minDays, maxDays] = f.dauer.split('-').map(Number);
     let n = 0;
     for (const c of cards) {
       const d = c.dataset;
+      const dates: { monat: string; dauer: number; preis: number }[] = JSON.parse(d.termine!);
       const show = (!f.art || d.arten!.split('|').includes(f.art)) && (!f.ziel || d.ziel === f.ziel)
-        && (!f.monat || d.monate!.split('|').includes(f.monat)) && (!f.preis || Number(d.preis) <= Number(f.preis))
-        && (!f.dauer || (Number(d.dauer) >= Number(f.dauer.split('-')[0]) && Number(d.dauer) <= Number(f.dauer.split('-')[1])))
+        && dates.some((t) => (!f.monat || t.monat === f.monat) && (!f.preis || t.preis <= Number(f.preis))
+          && (!f.dauer || (t.dauer >= minDays && t.dauer <= maxDays)))
         && (!f.sprache || d.sprachen!.split('|').includes(f.sprache));
       c.hidden = !show; if (show) n++;
     }
@@ -96,6 +98,7 @@ const mName = (m: string) => new Date(m + '-15').toLocaleDateString(TAG_EN, { mo
     history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
   }
   form.addEventListener('change', apply);
+  document.addEventListener('rw:rates', apply);
   apply();
 </script>
 

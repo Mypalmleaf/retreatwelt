@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Retreatwelt – spirituelle Reisen auf Deutsch",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "npm run build && node --test n8n/booking.test.mjs n8n/catalog.test.mjs",
     "dev": "astro dev --port 4321",
     "bilder": "node scripts/bilder.mjs",
     "build": "node scripts/bilder.mjs && astro build"
