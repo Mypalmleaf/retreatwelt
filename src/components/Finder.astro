@@ -7,15 +7,14 @@
 // Werte kommen immer aus den deutschen Reisedaten (per slug), angezeigt wird die Karte in der Seitensprache.
 import Card from './Card.astro';
 import Icon from './Icon.astro';
-import { reisen as reisenDe, preisAb, klein, euro as euroDe, type Reise } from '../data/reisen';
-import { euro as euroEn } from '../data/en/helfer';
+import { reisen as reisenDe, klein, type Reise } from '../data/reisen';
+import { durationText } from '../lib/duration';
 import { wortEn, TAG, TAG_EN } from '../i18n';
 import { site } from '../data/site';
 interface Props { reisen: Reise[]; lang?: 'de' | 'en' }
 const { reisen, lang = 'de' } = Astro.props;
 const E = lang === 'en';
 const de = Object.fromEntries(reisenDe.map((r) => [r.slug, r]));
-const euro = E ? euroEn : euroDe;
 
 // Fernreise = außerhalb Europas (Anreise mit Langstreckenflug).
 const FERN = new Set(['Indien', 'Nepal', 'Ägypten', 'Sri Lanka', 'Bali', 'Indonesien', 'Thailand', 'Marokko', 'Peru', 'Mexiko', 'Japan']);
@@ -28,22 +27,23 @@ const monatName = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateStrin
 
 const daten = reisen.map((r) => {
   const d = de[r.slug];
-  const monate = [...new Set(d.termine.map((t) => monatName(t.von)))];
   return {
     r,
     art: d.arten.join('|'),
     wohin: FERN.has(d.ziel) ? 'fern' : 'europa',
-    zeit: [...new Set(d.termine.map((t) => saisonVon(Number(t.von.slice(5, 7)))))].join('|'),
-    dauer: dauerVon(d.dauerTage),
-    preis: preisAb(d),
     sprache: spracheVon(d),
-    start: d.termine.map((t) => t.von).sort()[0],
-    // Passende Monate je Jahreszeit – die Karte zeigt nur den nächsten Termin, der kann in einer anderen Jahreszeit liegen.
-    zm: Object.fromEntries(['winter', 'fruehling', 'sommer', 'herbst'].map((z) => [z, [...new Set(d.termine.filter((t) => saisonVon(Number(t.von.slice(5, 7))) === z).map((t) => monatName(t.von)))].join(', ')])),
+    // Jahreszeit, Dauer und Preis müssen zum selben Termin gehören.
+    termine: d.termine.map((t) => ({
+      start: t.von,
+      zeit: saisonVon(Number(t.von.slice(5, 7))),
+      monat: monatName(t.von),
+      dauer: dauerVon(t.dauerTage ?? d.dauerTage),
+      tage: durationText({ ...d, termine: [t] }, E),
+    })),
     // Was abweicht – konkret, für die Zeile „Anders:“ über der Karte.
     x: E
-      ? { art: r.arten.join(', '), wohin: r.ziel, zeit: `dates in ${monate.join(', ')}`, dauer: `${d.dauerTage} days`, sprache: `led in ${r.sprachen.join(' and ')}`, preis: `from ${euro(preisAb(d))}` }
-      : { art: d.arten.join(', '), wohin: d.ziel, zeit: `Termin im ${monate.join(', ')}`, dauer: `${d.dauerTage} Tage`, sprache: `auf ${d.sprachen.join(' und ')}`, preis: `ab ${euro(preisAb(d))}` },
+      ? { art: r.arten.join(', '), wohin: r.ziel, sprache: `led in ${r.sprachen.join(' and ')}` }
+      : { art: d.arten.join(', '), wohin: d.ziel, sprache: `auf ${d.sprachen.join(' und ')}` },
   };
 });
 const zahl = (f: (x: (typeof daten)[number]) => boolean) => daten.filter(f).length;
@@ -116,7 +116,7 @@ const fragen: Frage[] = E
       { key: 'sprache', kurz: 'Language', icon: 'sprache', titel: 'Does the trip need to be led in English?', optionen: [
           { wert: 'ja', label: 'Yes, English matters to me' },
         ], egal: 'No, other languages are fine' },
-      { key: 'preis', kurz: 'Budget', icon: 'euro', titel: 'What is your budget per person?', hilfe: 'For the trip itself, without flights.', optionen: [
+      { key: 'preis', kurz: 'Budget', icon: 'euro', titel: 'What is your budget per person?', hilfe: 'We include current early booking rates. Inclusions vary by trip.', optionen: [
           { wert: '1000', label: 'up to €1,000' }, { wert: '2000', label: 'up to €2,000' }, { wert: '3000', label: 'up to €3,000' },
         ], egal: 'Open' },
     ]
@@ -137,7 +137,7 @@ const fragen: Frage[] = E
       { key: 'sprache', kurz: 'Sprache', icon: 'sprache', titel: 'Soll die Reise auf Deutsch begleitet werden?', optionen: [
           { wert: 'ja', label: 'Ja, Deutsch ist mir wichtig' },
         ], egal: 'Nein, Englisch ist auch okay' },
-      { key: 'preis', kurz: 'Budget', icon: 'euro', titel: 'Wie viel möchtest du ausgeben?', hilfe: 'Pro Person für die Reise selbst, ohne Flug.', optionen: [
+      { key: 'preis', kurz: 'Budget', icon: 'euro', titel: 'Wie viel möchtest du pro Person ausgeben?', hilfe: 'Aktuelle Frühbucherpreise zählen mit. Was enthalten ist, steht bei der Reise.', optionen: [
           { wert: '1000', label: 'bis 1.000 €' }, { wert: '2000', label: 'bis 2.000 €' }, { wert: '3000', label: 'bis 3.000 €' },
         ], egal: 'Offen' },
     ];
@@ -192,8 +192,8 @@ const fragen: Frage[] = E
     </div>
     <div class="grid f-list">
       {daten.map((x) => (
-        <div class="f-item" hidden data-slug={x.r.slug} data-art={x.art} data-wohin={x.wohin} data-zeit={x.zeit} data-dauer={x.dauer} data-preis={x.preis} data-sprache={x.sprache} data-start={x.start}
-             data-x={JSON.stringify(x.x)} data-zm={JSON.stringify(x.zm)}>
+        <div class="f-item" hidden data-slug={x.r.slug} data-art={x.art} data-wohin={x.wohin} data-sprache={x.sprache}
+             data-x={JSON.stringify(x.x)} data-termine={JSON.stringify(x.termine)}>
           <p class="f-fit"></p>
           <Card r={x.r} lang={lang} />
         </div>
@@ -225,6 +225,12 @@ const fragen: Frage[] = E
   const result = root.querySelector<HTMLElement>('.f-result')!;
   const kopf = root.querySelector<HTMLElement>('.f-kopf')!;
   const items = [...root.querySelectorAll<HTMLElement>('.f-item')];
+  // Use the same price per departure as the card, including a change at Berlin midnight.
+  function termine(el: HTMLElement): DOMStringMap[] {
+    const dates: DOMStringMap[] = JSON.parse(el.dataset.termine!);
+    const prices: { preis: number; betrag: string }[] = JSON.parse(el.querySelector<HTMLElement>('.rcard')!.dataset.termine!);
+    return dates.map((t, i) => ({ ...el.dataset, ...t, preis: String(prices[i].preis), betrag: prices[i].betrag }));
+  }
   const list = root.querySelector<HTMLElement>('.f-list')!;
   const list2 = root.querySelector<HTMLElement>('.f-list2')!;
   const weitere = root.querySelector<HTMLElement>('.f-weitere')!;
@@ -243,7 +249,6 @@ const fragen: Frage[] = E
   function pruefen(d: DOMStringMap, k: string, v: string): boolean | null {
     if (!v) return null;
     if (k === 'art') return d.art!.split('|').includes(v);
-    if (k === 'zeit') return d.zeit!.split('|').includes(v);
     if (k === 'preis') return Number(d.preis) <= Number(v);
     if (k === 'sprache') return d.sprache !== 'nein';
     return d[k] === v;
@@ -253,9 +258,11 @@ const fragen: Frage[] = E
 
   // Live-Zahlen: wie viele Reisen passen, wenn man diese Option zu den übrigen Antworten nimmt?
   function zaehlen(i: number) {
-    const basis = items.filter((el) => keys.every((k, j) => j === i || pruefen(el.dataset, k, antworten[k] ?? '') !== false));
+    const basis = items.map((el) => termine(el).filter((d) =>
+      keys.every((k, j) => j === i || pruefen(d, k, antworten[k] ?? '') !== false)
+    )).filter((dates) => dates.length);
     for (const b of steps[i].querySelectorAll<HTMLButtonElement>('.f-opt')) {
-      const n = b.dataset.wert ? basis.filter((el) => pruefen(el.dataset, keys[i], b.dataset.wert!)).length : basis.length;
+      const n = b.dataset.wert ? basis.filter((dates) => dates.some((d) => pruefen(d, keys[i], b.dataset.wert!))).length : basis.length;
       b.querySelector('.f-n')!.textContent = n ? passen(n) : T.keine;
       b.classList.toggle('leer', n === 0);
     }
@@ -296,9 +303,10 @@ const fragen: Frage[] = E
     const gefragt = keys.filter((k) => antworten[k]);
     const max = gefragt.length;
     const bewertet = items.map((el) => {
-      const d = el.dataset;
-      const x = JSON.parse(d.x!);
-      const nein = gefragt.filter((k) => !pruefen(d, k, antworten[k]));
+      const { d, nein } = termine(el).map((d) => ({
+        d, nein: gefragt.filter((k) => !pruefen(d, k, antworten[k])),
+      })).sort((a, b) => a.nein.length - b.nein.length || a.d.start!.localeCompare(b.d.start!))[0];
+      const x = { ...JSON.parse(el.dataset.x!), zeit: d.monat, dauer: d.tage, preis: d.betrag };
       const fit = el.querySelector<HTMLElement>('.f-fit')!;
       fit.hidden = max === 0;
       fit.className = 'f-fit ' + (nein.length === 0 ? 'voll' : 'teil');
@@ -310,7 +318,7 @@ const fragen: Frage[] = E
       if (nein.length) fit.append(document.createTextNode(` · ${T.anders} ${extra.join(' · ')}`));
       if (antworten.sprache && d.sprache === 'ueb') fit.append(document.createTextNode(` · ${T.ueb}`));
       // Nächster Termin auf der Karte liegt evtl. in einer anderen Jahreszeit → passenden Monat nennen.
-      const zm = JSON.parse(d.zm!)[antworten.zeit];
+      const zm = d.monat;
       if (antworten.zeit && zm && !nein.includes('zeit')) fit.append(document.createTextNode(` · ${fmt(T.termin, { m: zm })}`));
       return { el, treffer: max - nein.length, start: d.start! };
     });
@@ -355,6 +363,10 @@ const fragen: Frage[] = E
   // Start: schon fertig → Ergebnis, sonst die erste offene Frage.
   const offen = keys.findIndex((k) => !(k in antworten));
   zeigen(fertig || offen === -1 ? steps.length : offen, false);
+  document.addEventListener('rw:rates', () => {
+    if (!result.hidden) auswerten();
+    else zaehlen(steps.findIndex((step) => !step.hidden));
+  });
 </script>
 
 <style>

@@ -3,6 +3,7 @@
 // Regel wie im Deutschen: keine Angabe, die nicht auch sichtbar auf der Seite steht.
 import { veranstalterFuer, veranstalterDerReise } from '../../data/site';
 import { type Reise, preisAb } from '../../data/reisen';
+import { durationText } from '../duration';
 import { TAG_EN } from '../../i18n';
 import { BASIS, bildUrl, type Krume, type Frage } from '../seo';
 import { euro } from '../../data/en/helfer';
@@ -41,19 +42,18 @@ function veranstalter(r: Reise, von: string = r.termine[0].von) {
 /** TouristTrip für eine englische Reiseseite; r kommt aus src/data/en/reisen.ts. */
 export function reiseLd(r: Reise) {
   const url = abs(`/en/trips/${r.slug}/`);
-  // No availability: trips are on enquiry only, "InStock" would be misleading.
   const angebot = (preis: number, name: string, von: string) => ({
-    '@type': 'Offer', name, price: preis, priceCurrency: 'EUR', url: `${url}#anfrage`,
-    validThrough: von, eligibleRegion: ['DE', 'AT', 'CH'], seller: veranstalter(r, von),
+    '@type': 'Offer', name: `${r.termine.some((t) => t.frueh) ? 'Standard rate · ' : ''}${name}`, price: preis, priceCurrency: 'EUR', url: `${url}#buchen`,
+    validThrough: r.buchung?.buchungsschluss, eligibleRegion: ['DE', 'AT', 'CH'], seller: veranstalter(r, von),
   });
-  const preise = r.termine.flatMap((t) => [t.preisDZ, t.preisEZ ?? t.preisDZ]);
+  const preise = r.termine.flatMap((t) => t.preisEZ && t.preisEZ !== t.preisDZ ? [t.preisDZ, t.preisEZ] : [t.preisDZ]);
   return {
     '@context': 'https://schema.org',
     '@type': 'TouristTrip',
     '@id': `${url}#reise`,
     inLanguage: TAG_EN,
     name: r.titel,
-    description: `${r.kurz} Duration: ${r.dauerTage} days. Language: ${r.sprachen.join(', ')}.${r.gruppeMax ? ` Maximum ${r.gruppeMax} people.` : ''}`,
+    description: `${r.kurz} Duration: ${durationText(r, true)}. Language: ${r.sprachen.join(', ')}.${r.gruppeMax ? ` Maximum ${r.gruppeMax} people.` : ''}`,
     url,
     image: r.bilder.slice(0, 3).map(bildUrl),
     touristType: r.arten,
@@ -65,7 +65,7 @@ export function reiseLd(r: Reise) {
     },
     offers: {
       '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: Math.min(...preise), highPrice: Math.max(...preise),
-      offerCount: r.termine.length, url: `${url}#anfrage`,
+      offerCount: preise.length, url: `${url}#buchen`,
     },
     subTrip: r.termine.map((t) => ({
       '@type': 'Trip',
@@ -73,18 +73,18 @@ export function reiseLd(r: Reise) {
       departureTime: t.von,
       arrivalTime: t.bis,
       offers: t.preisEZ && t.preisEZ !== t.preisDZ
-        ? [angebot(t.preisDZ, r.eigenesZimmer ? 'Own room, price per person' : 'Double room, price per person', t.von), angebot(t.preisEZ, 'Single room', t.von)]
-        : [angebot(t.preisDZ, 'Price per person', t.von)],
+        ? [angebot(t.preisDZ, r.nurPaare ? 'Double room for two, price per person' : r.eigenesZimmer ? 'Own room, price per person' : 'Double room, price per person', t.von), angebot(t.preisEZ, 'Single room', t.von)]
+        : [angebot(t.preisDZ, r.ohneUnterkunft ? 'Price per person without accommodation' : r.eigenesZimmer ? 'Own room, price per person' : 'Price per person', t.von)],
     })),
   };
 }
 
 /** "from €1,560" */
-export const preisText = (r: Reise) => `from ${euro(preisAb(r))}`;
+export const preisText = (r: Reise) => `${r.termine.some((t) => t.frueh) ? 'standard rate ' : ''}from ${euro(preisAb(r))}`;
 
 /** Meta description: hard facts first (duration, region, price), then the short text; max. ~160 characters. */
 export function reiseBeschreibung(r: Reise) {
-  const kopf = `${r.dauerTage} days ${r.region}, ${preisText(r)} per person${r.gruppeMax ? `, max. ${r.gruppeMax} people` : ''}. `;
+  const kopf = `${durationText(r, true)} ${r.region}, ${preisText(r)} per person${r.gruppeMax ? `, max. ${r.gruppeMax} people` : ''}. `;
   const rest = 158 - kopf.length;
   const kurz = r.kurz.length <= rest ? r.kurz : r.kurz.slice(0, rest - 2).replace(/\s\S*$/, '') + ' …';
   return kopf + kurz;

@@ -12,6 +12,8 @@ import { reiseFaq } from '../../../data/en/faq';
 import { reiseRatgeber, standardRatgeber } from '../../../data/verlinkung';
 import { reiseLd, brotkrumen, faqSeite, reiseBeschreibung } from '../../../lib/en/seo';
 import { aufEinenBlick, passtZuDir } from '../../../lib/en/steckbrief';
+import { durationText } from '../../../lib/duration';
+import { bookingData, inquiryDate } from '../../../data/reisen';
 export function getStaticPaths() {
   return reisen.map((r) => ({ params: { slug: r.slug }, props: { r } }));
 }
@@ -20,6 +22,10 @@ const { r } = Astro.props as { r: Reise };
 const modus = site.buchungAktiv ? (r.buchung?.modus ?? 'anfrage') : 'anfrage';
 const buchbar = modus !== 'anfrage';
 const t0 = r.termine[0];
+const special = r.termine.some((t) => t.frueh);
+const priceLine = (rate: Pick<typeof t0, 'preisDZ' | 'preisEZ'>) =>
+  `${euro(rate.preisDZ)} per person ${imZimmer(r)}${r.nurPaare ? ' for two sharing' : ''}` +
+  (rate.preisEZ ? ` · Single room ${euro(rate.preisEZ)}` : '');
 const andere = reisen.filter((x) => x.slug !== r.slug).sort((a, b) => Number(b.arten.some((x) => r.arten.includes(x))) - Number(a.arten.some((x) => r.arten.includes(x)))).slice(0, 3);
 const echteFotos = r.bilder.some((b) => b.startsWith('reise/'));
 const zeile = {
@@ -67,10 +73,10 @@ const bedingungenBuchen = r.bedingungen.filter((_, i) => !de.bedingungen[i]?.sta
     <h1>{r.titel}</h1>
     <div class="facts">
       <div><span class="fl">Date</span><strong>{zeitraum(t0)}</strong></div>
-      <div><span class="fl">Duration</span><strong>{r.dauerTage} days</strong></div>
+      <div><span class="fl">Duration</span><strong>{durationText(r, true)}</strong></div>
       {r.gruppeMax && <div><span class="fl">Group</span><strong>max. {r.gruppeMax} people</strong></div>}
       <div><span class="fl">Language</span><strong><Flaggen sprachen={r.sprachen} />{r.sprachen.join(' & ')}</strong>{r.uebersetzung && <span class="small muted ueb">{uebersetzungText(r)}</span>}</div>
-      <div><span class="fl">Price</span><strong class="nowrap">from {euro(preisAb(r))} per person</strong></div>
+      <div><span class="fl">Price</span><strong class="nowrap">from <span data-from>{euro(preisAb(r))}</span> per person</strong></div>
       <a class="btn" href="#buchen">{buchbar ? 'Choose a date' : 'Enquire without obligation'}</a>
     </div>
     <p class="by muted">{r.anbieter.eigenesAngebot ? `${r.anbieter.name} (our own trip – Stephan Oesterreicher is behind both MyPalmLeaf and ${site.name}). Organiser: ${veranstText}.` : `Organiser: ${r.anbieter.name}`}</p>
@@ -126,12 +132,13 @@ const bedingungenBuchen = r.bedingungen.filter((_, i) => !de.bedingungen[i]?.sta
         <div><h2>Not included</h2><ul class="no">{r.exklusive.map((x) => <li>{x}</li>)}</ul></div>
       </div>
 
-      {(!buchbar || r.termine.length > 1) && <h2>Dates and prices</h2>}
-      {(!buchbar || r.termine.length > 1) && <div class="dates">
+      {(!buchbar || r.termine.length > 1 || special) && <h2>Dates and prices</h2>}
+      {(!buchbar || r.termine.length > 1 || special) && <div class="dates">
         {r.termine.map((t) => (
           <div class="date-row">
-            <strong>{wochentag(t.von)} – {wochentag(t.bis)}</strong>
-            <span>{r.ohneUnterkunft ? `${euro(t.preisDZ)} per person (without accommodation)` : `${r.eigenesZimmer ? 'Own room' : 'Double room'} ${euro(t.preisDZ)} per person`}{t.preisEZ && ` · Single room ${euro(t.preisEZ)}`}</span>
+            <strong>{wochentag(t.von)} – {wochentag(t.bis)} · {t.dauerTage ?? r.dauerTage} days</strong>
+            {t.frueh && <span>Early rate until {datum(t.frueh.bis)} · {priceLine(t.frueh)}</span>}
+            <span>{t.frueh && 'Standard rate · '}{priceLine(t)}</span>
             {t.ohneVorkasse && <span class="vk">No prepayment – you only pay after the trip</span>}
           </div>
         ))}
@@ -183,20 +190,20 @@ const bedingungenBuchen = r.bedingungen.filter((_, i) => !de.bedingungen[i]?.sta
       )}
     </div>
 
-    <aside class="side" id="buchen" aria-label={buchbar ? 'Book' : 'Enquire'}>
+    <aside class="side" id="buchen" data-trip={JSON.stringify(bookingData(r))} aria-label={buchbar ? 'Book' : 'Enquire'}>
       <div class="box">
         <div class="sheet-kopf"><p class="sheet-titel">{r.titel}</p><button type="button" class="sheet-zu" aria-label="Close">✕</button></div>
-        <p class="price">from <strong>{euro(preisAb(r))}</strong> <span class="muted">per person {imZimmer(r)}</span></p>
+        <p class="price">from <strong data-from>{euro(preisAb(r))}</strong> <span class="muted">per person {imZimmer(r)}{r.nurPaare && ' for two sharing'}</span></p>
         <p class="zeile">{zeile}</p>
 
         {buchbar ? (
-          <form class="form wahl" action={`/reisen/${r.slug}/buchen/`} method="get" data-termine={JSON.stringify(r.termine)}>
+          <form class="form wahl" action={`/reisen/${r.slug}/buchen/`} method="get">
             <input type="hidden" name="sprache" value="en" />
             <fieldset>
               <legend>Choose a date</legend>
               {r.termine.map((t, i) => (
-                <label class="date-card"><input type="radio" name="termin" value={t.von} checked={i === 0} />
-                  <span><strong>{wochentag(t.von)} – {wochentag(t.bis)}</strong><span class="muted">{r.dauerTage} days · from {euro(t.preisDZ)} per person</span></span>
+                <label class="date-card"><input type="radio" name="auswahl" value={t.von + '/' + t.bis} checked={i === 0} />
+                  <span><strong>{wochentag(t.von)} – {wochentag(t.bis)}</strong><span class="muted">{t.dauerTage ?? r.dauerTage} days · <span class="date-price">from {euro(t.preisDZ)} per person</span></span></span>
                 </label>
               ))}
               {r.buchung?.buchungsschluss && <p class="hint">Bookable until {datum(r.buchung?.buchungsschluss)}</p>}
@@ -210,10 +217,12 @@ const bedingungenBuchen = r.bedingungen.filter((_, i) => !de.bedingungen[i]?.sta
               </div>
               <input type="hidden" name="p" value="1" />
             </div>
-            <fieldset class="zimmer"><legend>Room</legend><div class="zimmer-opts"></div></fieldset>
+            <fieldset class="zimmer"><legend>{r.ohneUnterkunft ? 'Programme' : 'Room'}</legend><div class="zimmer-opts"></div></fieldset>
             <div class="total"><span>Total</span><strong class="sum">–</strong></div>
-            <p class="hint">Without flights and visa.</p>
-            <button class="btn block" type="submit">Book now</button>
+            {r.flugInklusive && <p class="hint">Includes the flight and visa.</p>}
+            {r.ohneUnterkunft && <p class="hint">You arrange and pay for accommodation separately.</p>}
+            {r.nurPaare && <p class="hint">A double room requires two people travelling together. Please enquire for a mix of rooms.</p>}
+            <button class="btn block" type="submit" disabled>Book now</button>
             <p class="gruppe hint" hidden>For groups of 5 or more, please write to us – we will make you an offer.</p>
             <p class="small center">Not sure yet? <a href="#anfrage" class="toggle-anfrage">Ask without obligation</a></p>
           </form>
@@ -227,13 +236,13 @@ const bedingungenBuchen = r.bedingungen.filter((_, i) => !de.bedingungen[i]?.sta
             <input type="hidden" name="reise" value={r.slug} />
             <input type="hidden" name="anbieter" value={r.anbieter.name} />
             <input type="hidden" name="sprache" value="en" />
-            <label>Date<select name="termin">{r.termine.map((t) => <option value={t.von}>{datum(t.von)} – {datum(t.bis)}</option>)}</select></label>
+            <label>Date<select name="termin">{r.termine.map((t) => <option value={inquiryDate(t)}>{datum(t.von)} – {datum(t.bis)} · {t.dauerTage ?? r.dauerTage} days</option>)}</select></label>
             <label>People<select name="personen"><option>1</option><option>2</option><option>3</option><option>4+</option></select></label>
             <label>Your name<input name="name" required autocomplete="name" /></label>
             <label>Email<input type="email" name="email" required autocomplete="email" /></label>
             <label>Your questions or wishes <span class="hint">(optional)</span><textarea name="nachricht" placeholder="What would you like to know?"></textarea></label>
             <details class="mehr"><summary>More details (optional)</summary>
-              {!r.eigenesZimmer && !r.ohneUnterkunft && <label>Room<select name="zimmer"><option value="Doppelzimmer">Double room</option><option value="Einzelzimmer">Single room</option><option value="Noch offen">Not decided yet</option></select></label>}
+              {!r.eigenesZimmer && !r.ohneUnterkunft && <label>Room<select name="zimmer"><option value="Noch offen">Not decided yet</option><option value="Doppelzimmer">Double room</option><option value="Einzelzimmer">Single room</option>{r.mehrbettAnfrage && <option value="Mehrbettzimmer">Shared room</option>}</select></label>}
               <label>Phone<input type="tel" name="telefon" autocomplete="tel" /></label>
             </details>
             <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
@@ -255,7 +264,7 @@ const bedingungenBuchen = r.bedingungen.filter((_, i) => !de.bedingungen[i]?.sta
   )}
 
   <div class="bar" aria-hidden="true">
-    <p>from <strong>{euro(preisAb(r))}</strong> per person</p>
+    <p>from <strong data-from>{euro(preisAb(r))}</strong> per person</p>
     <a class="btn" href="#buchen" tabindex="-1">{buchbar ? 'Book' : 'Enquire'}</a>
   </div>
   <FormScriptEn />
@@ -298,51 +307,8 @@ const bedingungenBuchen = r.bedingungen.filter((_, i) => !de.bedingungen[i]?.sta
   // "Unverbindlich fragen" klappt das Anfrageformular auf.
   document.querySelector('.toggle-anfrage')?.addEventListener('click', () => document.getElementById('anfrage')?.classList.remove('zu'));
 
-  // Auswahlbox: Personen, Zimmer, Gesamtpreis (nur Anzeige – der Preis wird beim Buchen neu berechnet).
-  const wahl = document.querySelector<HTMLFormElement>('form.wahl');
-  if (wahl) {
-    type T = { von: string; preisDZ: number; preisEZ?: number };
-    const termine: T[] = JSON.parse(wahl.dataset.termine!);
-    const out = wahl.querySelector('output')!;
-    const pIn = wahl.querySelector<HTMLInputElement>('input[name=p]')!;
-    const opts = wahl.querySelector<HTMLElement>('.zimmer-opts')!;
-    const sum = wahl.querySelector<HTMLElement>('.sum')!;
-    const submit = wahl.querySelector<HTMLButtonElement>('button[type=submit]')!;
-    const gruppe = wahl.querySelector<HTMLElement>('.gruppe')!;
-    const eur = (n: number) => '€' + n.toLocaleString('en-GB'); // English page: €1,560
-    let p = 1;
-    const termin = () => termine.find((t) => t.von === (wahl.querySelector<HTMLInputElement>('input[name=termin]:checked')?.value)) || termine[0];
-    function zimmerOptionen(neu = false) {
-      const t = termin();
-      const ez = t.preisEZ;
-      let o: [string, string, number][] = [];
-      if (p === 1) o = [['ez', `Single room`, ez ?? t.preisDZ], ['dz-teilen', 'Share a double room – we will look for a roommate for you', t.preisDZ]];
-      else if (p === 2) o = [['dz', 'One double room together', t.preisDZ], ['ez', 'Two single rooms', ez ?? t.preisDZ]];
-      else o = [['dz', 'Double rooms (allocation in the next step)', t.preisDZ], ['ez', 'Single rooms only', ez ?? t.preisDZ]];
-      if (!ez) o = o.filter(([k]) => k !== 'ez');
-      const prev = neu ? undefined : wahl.querySelector<HTMLInputElement>('input[name=zimmer]:checked')?.value;
-      opts.innerHTML = o.map(([k, l, pr], i) => `<label class="opt"><input type="radio" name="zimmer" value="${k}" ${(prev ? prev === k : i === 0) ? 'checked' : ''}/><span>${l}</span><span class="opt-p">${eur(pr)} per person</span></label>`).join('');
-      if (!opts.querySelector('input:checked')) (opts.querySelector('input') as HTMLInputElement).checked = true;
-      rechne();
-    }
-    function rechne() {
-      const t = termin();
-      const z = wahl.querySelector<HTMLInputElement>('input[name=zimmer]:checked')?.value;
-      const preis = z === 'ez' ? (t.preisEZ ?? t.preisDZ) : t.preisDZ;
-      sum.textContent = eur(preis * p) + (p > 1 ? ` (${p} × ${eur(preis)})` : '');
-    }
-    wahl.querySelectorAll<HTMLButtonElement>('.stepper button').forEach((b) => b.addEventListener('click', () => {
-      p = Math.max(1, Math.min(5, p + Number(b.dataset.d)));
-      out.textContent = p === 5 ? '5+' : String(p); pIn.value = String(p);
-      const gross = p >= 5;
-      gruppe.hidden = !gross; submit.hidden = gross;
-      wahl.querySelector<HTMLElement>('.zimmer')!.hidden = gross;
-      if (gross) document.getElementById('anfrage')?.classList.remove('zu');
-      zimmerOptionen(true);
-    }));
-    wahl.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).name === 'termin') zimmerOptionen(); else rechne(); });
-    zimmerOptionen();
-  }
+  import { setupSelection } from '../../../lib/selection';
+  setupSelection();
 </script>
 
 <style>

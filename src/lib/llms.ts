@@ -2,6 +2,7 @@
 import { site, veranstalterFuer } from '../data/site';
 import { reisen, euro, datum, preisAb, imZimmer, type Reise } from '../data/reisen';
 import { themen } from '../data/themen';
+import { durationText } from './duration';
 
 const B = 'https://retreatwelt.de';
 export const ratgeber = () =>
@@ -11,13 +12,13 @@ export const ratgeber = () =>
 
 export const kopf = () => `# ${site.name}
 
-> ${site.name} (${site.domain}) ist ein deutschsprachiges Verzeichnis spiritueller Reisen und Retreats: Pilgerreisen, Ayurveda, Meditation und Stille, Yoga. Jede Reise steht mit festen Terminen, klaren Preisen, Leistungen und der Begleitsprache auf der Seite. Reisende fragen kostenlos und unverbindlich direkt beim Veranstalter an. ${site.name} vermittelt nur den Kontakt; Vertragspartner ist der jeweilige Veranstalter. Bei eigenen, als „Eigenes Angebot“ gekennzeichneten Reisen der Marke MyPalmLeaf ist bei Reisebeginn bis 31.01.2027 die ${site.veranstalterEigen.firma} (Tallinn) Veranstalter, bei späteren Terminen die ${site.veranstalterEigenNeu.firma}; hinter MyPalmLeaf und ${site.name} steht Stephan Oesterreicher.
+> ${site.name} (${site.domain}) ist ein deutschsprachiges Verzeichnis spiritueller Reisen und Retreats: Pilgerreisen, Ayurveda, Meditation und Stille, Yoga. Jede Reise steht mit festen Terminen, klaren Preisen, Leistungen und der Begleitsprache auf der Seite. Reisende fragen kostenlos und unverbindlich direkt beim Veranstalter an. ${site.name} vermittelt je nach Angebot eine Anfrage oder eine Buchung. Vertragspartner ist der jeweilige Veranstalter. Bei eigenen, als „Eigenes Angebot“ gekennzeichneten Reisen der Marke MyPalmLeaf ist bei Reisebeginn bis 31.01.2027 die ${site.veranstalterEigen.firma} (Tallinn) Veranstalter, bei späteren Terminen die ${site.veranstalterEigenNeu.firma}; hinter MyPalmLeaf und ${site.name} steht Stephan Oesterreicher.
 
 Betreiber: ${site.betreiber.firma}, ${site.betreiber.strasse}, ${site.betreiber.ort}, ${site.betreiber.land}. Geschäftsführer: Stephan Oesterreicher. Kontakt: ${site.betreiber.email}. Stand: ${new Date().toISOString().slice(0, 10)}.
 Grundsätze: keine Heilversprechen, Begleitsprache bei jeder Reise angegeben, Reihenfolge nach Reisedatum (keine gekaufte Platzierung), Anbieter zahlen ${site.provision} % Provision nur bei Buchung; für Reisende ist die Vermittlung kostenlos.`;
 
 const reiseZeile = (r: Reise) =>
-  `- [${r.titel}](${B}/reisen/${r.slug}/): ${r.dauerTage} Tage, ${r.region} (${r.ziel}), ab ${euro(preisAb(r))} p. P., Termine ${r.termine.map((t) => `${datum(t.von)}–${datum(t.bis)}`).join(', ')}, Begleitsprache ${r.sprachen.join('/')}${r.gruppeMax ? `, max. ${r.gruppeMax} Personen` : ''}, Veranstalter ${r.anbieter.eigenesAngebot ? `${[...new Set(r.termine.map((t) => veranstalterFuer(t.von).firma))].join(' bzw. ')}, Angebot von ${r.anbieter.name}` : r.anbieter.name}.`;
+  `- [${r.titel}](${B}/reisen/${r.slug}/): ${durationText(r)}, ${r.region} (${r.ziel}), ${r.termine.some((t) => t.frueh) ? 'regulär ' : ''}ab ${euro(preisAb(r))} p. P. ${imZimmer(r)}, Termine ${r.termine.map((t) => `${datum(t.von)}–${datum(t.bis)}`).join(', ')}, Begleitsprache ${r.sprachen.join('/')}${r.gruppeMax ? `, max. ${r.gruppeMax} Personen` : ''}, Veranstalter ${r.anbieter.eigenesAngebot ? `${[...new Set(r.termine.map((t) => veranstalterFuer(t.von).firma))].join(' bzw. ')}, Angebot von ${r.anbieter.name}` : r.anbieter.name}.`;
 
 export function kurzfassung() {
   return `${kopf()}
@@ -56,7 +57,7 @@ ${r.verlauf.map((t) => `- ${t.tag} – ${t.titel}: ${t.text}`).join('\n')}
 
 Inklusive: ${r.inklusive.join('; ')}.
 Nicht inklusive: ${r.exklusive.join('; ')}.
-Preise: ${r.termine.map((t) => `${datum(t.von)}–${datum(t.bis)}: ${euro(t.preisDZ)} p. P. ${imZimmer(r)}${t.preisEZ ? `, ${euro(t.preisEZ)} im Einzelzimmer` : ''}`).join('; ')}.
+Preise: ${r.termine.map((t) => `${datum(t.von)}–${datum(t.bis)}: ${t.frueh ? 'regulär ' : ''}${euro(t.preisDZ)} p. P. ${imZimmer(r)}${r.nurPaare ? ' bei Buchung zu zweit' : ''}${t.preisEZ ? `, ${euro(t.preisEZ)} im Einzelzimmer` : ''}${t.frueh ? `, Frühbucherpreis bis ${datum(t.frueh.bis)} ${euro(t.frueh.preisDZ)} p. P. ${imZimmer(r)}${t.frueh.preisEZ ? `, ${euro(t.frueh.preisEZ)} im Einzelzimmer` : ''}` : ''}`).join('; ')}.
 Bedingungen: ${r.bedingungen.join(' ')}
 Über den Anbieter: ${r.anbieter.ueber}`).join('\n\n');
   const ratgeberText = ratgeber().map((a) => `### ${a.fm.title}

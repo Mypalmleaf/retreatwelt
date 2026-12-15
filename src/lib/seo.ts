@@ -1,7 +1,8 @@
 // Strukturierte Daten (JSON-LD) für Google, Bing und KI-Assistenten.
 // Alles wird aus den vorhandenen Daten erzeugt – keine Angabe, die nicht auch sichtbar auf der Seite steht.
 import { site, veranstalterFuer, veranstalterDerReise } from '../data/site';
-import { type Reise, preisAb } from '../data/reisen';
+import { type Reise, euro, preisAb } from '../data/reisen';
+import { durationText } from './duration';
 import { TAG } from '../i18n';
 
 export const BASIS = 'https://retreatwelt.de';
@@ -91,18 +92,17 @@ function veranstalter(r: Reise, von: string = r.termine[0].von) {
 
 export function reiseLd(r: Reise) {
   const url = abs(`/reisen/${r.slug}/`);
-  // Keine availability: Die Reisen sind nur auf Anfrage, „InStock“ wäre irreführend.
   const angebot = (preis: number, name: string, von: string) => ({
-    '@type': 'Offer', name, price: preis, priceCurrency: 'EUR', url: `${url}#anfrage`,
-    validThrough: von, eligibleRegion: ['DE', 'AT', 'CH'], seller: veranstalter(r, von),
+    '@type': 'Offer', name: `${r.termine.some((t) => t.frueh) ? 'Regulär · ' : ''}${name}`, price: preis, priceCurrency: 'EUR', url: `${url}#buchen`,
+    validThrough: r.buchung?.buchungsschluss, eligibleRegion: ['DE', 'AT', 'CH'], seller: veranstalter(r, von),
   });
-  const preise = r.termine.flatMap((t) => [t.preisDZ, t.preisEZ ?? t.preisDZ]);
+  const preise = r.termine.flatMap((t) => t.preisEZ && t.preisEZ !== t.preisDZ ? [t.preisDZ, t.preisEZ] : [t.preisDZ]);
   return {
     '@context': 'https://schema.org',
     '@type': 'TouristTrip',
     '@id': `${url}#reise`,
     name: r.titel,
-    description: `${r.kurz} Dauer: ${r.dauerTage} Tage. Begleitsprache: ${r.sprachen.join(', ')}.${r.gruppeMax ? ` Höchstens ${r.gruppeMax} Personen.` : ''}`,
+    description: `${r.kurz} Dauer: ${durationText(r)}. Begleitsprache: ${r.sprachen.join(', ')}.${r.gruppeMax ? ` Höchstens ${r.gruppeMax} Personen.` : ''}`,
     url,
     image: r.bilder.slice(0, 3).map(bildUrl),
     touristType: r.arten,
@@ -115,7 +115,7 @@ export function reiseLd(r: Reise) {
     },
     offers: {
       '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: Math.min(...preise), highPrice: Math.max(...preise),
-      offerCount: r.termine.length, url: `${url}#anfrage`,
+      offerCount: preise.length, url: `${url}#buchen`,
     },
     subTrip: r.termine.map((t) => ({
       '@type': 'Trip',
@@ -123,18 +123,18 @@ export function reiseLd(r: Reise) {
       departureTime: t.von,
       arrivalTime: t.bis,
       offers: t.preisEZ && t.preisEZ !== t.preisDZ
-        ? [angebot(t.preisDZ, r.eigenesZimmer ? 'Eigenes Zimmer, Preis pro Person' : 'Doppelzimmer, Preis pro Person', t.von), angebot(t.preisEZ, 'Einzelzimmer', t.von)]
-        : [angebot(t.preisDZ, 'Preis pro Person', t.von)],
+        ? [angebot(t.preisDZ, r.nurPaare ? 'Doppelzimmer für zwei, Preis pro Person' : r.eigenesZimmer ? 'Eigenes Zimmer, Preis pro Person' : 'Doppelzimmer, Preis pro Person', t.von), angebot(t.preisEZ, 'Einzelzimmer', t.von)]
+        : [angebot(t.preisDZ, r.ohneUnterkunft ? 'Preis pro Person ohne Unterkunft' : r.eigenesZimmer ? 'Eigenes Zimmer, Preis pro Person' : 'Preis pro Person', t.von)],
     })),
   };
 }
 
 // Gesamtpreis-Spanne für die Kurzbeschreibung in Suchergebnissen
-export const preisText = (r: Reise) => `ab ${preisAb(r).toLocaleString(TAG)} €`;
+export const preisText = (r: Reise) => `${r.termine.some((t) => t.frueh) ? 'regulär ' : ''}ab ${euro(preisAb(r))}`;
 
 // Meta-Description für Reiseseiten: harte Fakten zuerst (Dauer, Region, Preis), dann der Kurztext; max. ~160 Zeichen.
 export function reiseBeschreibung(r: Reise) {
-  const kopf = `${r.dauerTage} Tage ${r.region}, ${preisText(r)} p. P.${r.gruppeMax ? `, max. ${r.gruppeMax} Personen` : ''}. `;
+  const kopf = `${durationText(r)} ${r.region}, ${preisText(r)} p. P.${r.gruppeMax ? `, max. ${r.gruppeMax} Personen` : ''}. `;
   const rest = 158 - kopf.length;
   const kurz = r.kurz.length <= rest ? r.kurz : r.kurz.slice(0, rest - 2).replace(/\s\S*$/, '') + ' …';
   return kopf + kurz;

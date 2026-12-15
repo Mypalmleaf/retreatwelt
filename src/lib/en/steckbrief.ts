@@ -3,14 +3,15 @@
 // English values for ziel/sprachen); text checks that look for German words use the German trip (same slug).
 import { type Reise, preisAb, reisen as reisenDe } from '../../data/reisen';
 import { euro, datum, imZimmer, uebersetzungText } from '../../data/en/helfer';
+import { durationText } from '../duration';
 
 const deVon = (r: Reise) => reisenDe.find((x) => x.slug === r.slug) ?? r;
 
 export function aufEinenBlick(r: Reise) {
   const ez = r.termine.filter((t) => t.preisEZ).map((t) => t.preisEZ!);
   const zeilen: [string, string][] = [
-    ['Duration', `${r.dauerTage} days, ${r.dauerTage - 1} nights`],
-    ['Price', `from ${euro(preisAb(r))} per person ${imZimmer(r)}${ez.length ? `, single room from ${euro(Math.min(...ez))}` : ''} – total price incl. all taxes, without flights`],
+    ['Duration', durationText(r, true)],
+    ['Price', `${r.termine.some((t) => t.frueh) ? 'Standard rate ' : ''}from ${euro(preisAb(r))} per person ${imZimmer(r)}${r.nurPaare ? ' when booking together' : ''}${ez.length ? `, single room from ${euro(Math.min(...ez))}` : ''} – taxes included${r.flugInklusive ? ', including flights' : ''}`],
     ['Language', r.sprachen.join(' and ') + (r.uebersetzung ? ` (${uebersetzungText(r)})` : '')],
   ];
   if (r.gruppeMax) zeilen.push(['Group', `maximum ${r.gruppeMax} people`]);
@@ -30,7 +31,7 @@ export function passtZuDir(r: Reise) {
   const aufpreise = r.termine.filter((x) => x.preisEZ).map((x) => x.preisEZ! - x.preisDZ);
   const minAuf = aufpreise.length ? Math.min(...aufpreise) : 0;
   const abAuf = aufpreise.some((a) => a !== minAuf) ? 'from ' : '';
-  if (t.preisEZ && minAuf > 0) ja.push(`Travelling alone? You can book a single room (supplement ${abAuf}${euro(minAuf)}).`);
+  if (t.preisEZ && minAuf > 0) ja.push(`Travelling alone? You can book a single room (${r.termine.some((x) => x.frueh) ? 'standard ' : ''}supplement ${abAuf}${euro(minAuf)}).`);
   else if (t.preisEZ) ja.push('Travelling alone? The single room costs no more than the double room.');
   if (de.ziel === 'Indien' && /Flughafentransfer/.test(inkl))
     ja.push(`First time in India? You are picked up at the airport and taken back again${/Begleitung|Reisebegleitung/.test(inkl) ? ', and a guide is with you the whole time' : ''}.`);

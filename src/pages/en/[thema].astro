@@ -2,6 +2,7 @@
 import { TAG_EN, RATGEBER_SLUGS } from '../../i18n';
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
+import { durationText } from '../../lib/duration';
 import { preisAb, reisen as reisenDe } from '../../data/reisen';
 import { reisen } from '../../data/en/reisen';
 import { euro, datum } from '../../data/en/helfer';
@@ -31,12 +32,12 @@ const artikel = t.ratgeber
 // Price, date and language questions come from the trip data so they never go out of date.
 const faq = [...(t.faq ?? [])];
 if (t.stichwort && passend.length > 0) {
-  const ohneFlug = passend.every((r) => (deVon(r.slug)?.exklusive ?? []).some((x) => /Flug|Flüge/.test(x)));
+  const regular = passend.some((r) => r.termine.some((t) => t.frueh));
   const min = Math.min(...passend.map(preisAb));
-  const termine = passend.map((r) => `${r.titel}${/\bdays?\b/i.test(r.titel) ? '' : ` (${r.dauerTage} days)`}: ${r.termine.map((x) => `${datum(x.von)}–${datum(x.bis)}`).join(', ')}`).join('; ');
+  const termine = passend.map((r) => `${r.titel}${/\bdays?\b/i.test(r.titel) ? '' : ` (${durationText(r, true)})`}: ${r.termine.map((x) => `${datum(x.von)}–${datum(x.bis)}`).join(', ')}`).join('; ');
   faq.unshift({
     frage: `How much does a guided ${t.stichwort} cost, and when are the dates?`,
-    antwort: `The ${passend.length === 1 ? 'trip' : 'trips'} on this page ${passend.length === 1 ? 'costs' : 'cost'} from ${euro(min)} per person${passend.every((r) => r.eigenesZimmer) ? ' in your own room' : passend.some((r) => r.eigenesZimmer) ? '' : ' in a double room'}${ohneFlug ? ', without international flights' : ''}. Dates: ${termine}.`,
+    antwort: `${regular ? 'Standard rates' : 'Prices'} start at ${euro(min)} per person${passend.every((r) => r.eigenesZimmer) ? ' in your own room' : passend.some((r) => r.eigenesZimmer || r.ohneUnterkunft) ? '' : ' in a double room'}. Dates: ${termine}.`,
   });
   faq.push({
     frage: passend.length === 1 ? 'In which language is the trip led?' : 'In which languages are the trips led?',

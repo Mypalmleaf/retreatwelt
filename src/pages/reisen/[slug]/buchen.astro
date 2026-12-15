@@ -1,8 +1,8 @@
 ---
 import { TAG } from '../../../i18n';
-// Buchungsstrecke (2 Schritte). Wird nur gebaut, wenn PUBLIC_BUCHUNG=1 (siehe site.ts).
+// Zwei Schritte für aktivierte Buchungen.
 import Base from '../../../layouts/Base.astro';
-import { reisen, type Reise, euro, wochentag, modusAktiv } from '../../../data/reisen';
+import { reisen, type Reise, bookingData, modusAktiv } from '../../../data/reisen';
 import { site, veranstalterFuer } from '../../../data/site';
 export function getStaticPaths() {
   return reisen.filter((r) => modusAktiv(r) !== 'anfrage').map((r) => ({ params: { slug: r.slug }, props: { r } }));
@@ -18,12 +18,16 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
   <section class="wrap buchen">
     {!site.endpoints.buchung && <p class="note test">Vorschau / Testmodus: Es wird nichts gebucht und nichts gesendet.</p>}
 
-    <div class="strip" data-reise={JSON.stringify({ slug: r.slug, titel: r.titel, termine: r.termine, anbieter: r.anbieter.name, modus })}>
+    <div class="strip" data-reise={JSON.stringify({ slug: r.slug, titel: r.titel, ...bookingData(r), anbieter: r.anbieter.name, modus, endpoint: site.endpoints.buchung, anzProzent: r.buchung?.anzahlungProzent ?? 20, gebProzent: site.provision, TAG })}>
       <p><strong>{r.titel}</strong><br /><span class="strip-sel muted">–</span> · <strong class="strip-sum">–</strong></p>
       <a href={`/reisen/${r.slug}/#buchen`}>ändern</a>
     </div>
 
-    <form class="form schritt" id="s1" novalidate>
+    <p class="note" role="alert" id="auswahl-fehler" hidden>
+      Der Termin, das Zimmer oder der Preis ist nicht mehr eindeutig.
+      <a href={`/reisen/${r.slug}/#buchen`}>Bitte wähle deine Reise noch einmal aus.</a>
+    </p>
+    <form class="form schritt" id="s1" hidden novalidate>
       <p class="eyebrow">Schritt 1 von 2 – dauert etwa 2 Minuten</p>
       <h1>Wer reist mit?</h1>
 
@@ -62,7 +66,7 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
 
       <div class="pruef">
         <div class="pk"><h2>Deine Reise</h2><a href={`/reisen/${r.slug}/#buchen`}>ändern</a></div>
-        <p><strong>{r.titel}</strong><br /><span class="p-termin"></span> · {r.dauerTage} Tage · {r.region}, {r.ziel}<br /><span class="muted">Veranstalter: {veranstalter}</span></p>
+        <p><strong>{r.titel}</strong><br /><span class="p-termin"></span> · <span class="p-tage"></span> Tage · {r.region}, {r.ziel}<br /><span class="muted">Veranstalter: {veranstalter}</span></p>
         <p class="small"><strong>Inklusive:</strong> {r.inklusive.join(' · ')}</p>
         <p class="small"><strong>Nicht inklusive:</strong> {r.exklusive.join(' · ')}</p>
 
@@ -75,16 +79,16 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
         <h2>Preis</h2>
         <div class="preis-tab"><span class="p-zeile"></span><span class="p-zeile-sum"></span></div>
         <div class="preis-tab gesamt"><strong>Gesamtpreis</strong><strong class="p-sum"></strong></div>
-        <p class="hint">Reisepreis inkl. aller Steuern und Gebühren.</p>
+        <p class="hint">{r.ohneUnterkunft ? 'Programmpreis ohne Unterkunft.' : 'Reisepreis inkl. aller Steuern und Gebühren.'} <span class="p-frueh"></span></p>
 
         <h2>Zahlung</h2>
         {modus === 'buchen_ohne_vorkasse'
           ? <p><strong>Keine Anzahlung.</strong> Du bekommst nach der Reise eine Rechnung per E-Mail und zahlst sie innerhalb von 14 Tagen per Überweisung.</p>
           : modus === 'buchen_mit_gebuehr'
           ? <>
-              <div class="preis-tab"><span>Jetzt online: Anzahlung ({site.provision} %)</span><strong class="p-geb"></strong></div>
+              <div class="preis-tab"><span>Jetzt online: Anzahlung ({site.provision} %, auf volle Euro gerundet)</span><strong class="p-geb"></strong></div>
               <div class="preis-tab"><span>Später direkt an {r.anbieter.name}</span><span class="p-rest"></span></div>
-              <p class="small">Die Anzahlung ist <strong>Teil deines Reisepreises</strong> – die Reise wird dadurch nicht teurer. {site.name} ({site.betreiber.firma}) nimmt sie als Reisevermittler im Namen von {r.anbieter.name} an; Veranstalter und dein Vertragspartner ist {r.anbieter.name}. Den Rest zahlst du direkt an {r.anbieter.name}{r.buchung?.restzahlungTageVorher ? `, spätestens ${r.buchung.restzahlungTageVorher} Tage vor Reisebeginn` : ''}; wie, schreibt dir der Anbieter mit seiner Bestätigung. Bestätigt er deine Buchung nicht innerhalb von 48 Stunden, bekommst du die Anzahlung komplett zurück. Du zahlst sicher über Stripe (Karte, Apple Pay, Google Pay und weitere).</p>
+              <p class="small">Die Anzahlung ist <strong>Teil deines Reisepreises</strong> – die Reise wird dadurch nicht teurer. {site.name} ({site.betreiber.firma}) nimmt sie als Reisevermittler im Namen von {r.anbieter.name} an; Veranstalter und dein Vertragspartner ist {r.anbieter.name}. Die Anzahlung wird auf die vom Anbieter verlangte Zahlung angerechnet. Den Rest zahlst du direkt an {r.anbieter.name}{r.buchung?.restzahlungTageVorher ? `, spätestens ${r.buchung.restzahlungTageVorher} Tage vor Reisebeginn` : ''}; wie, schreibt dir der Anbieter mit seiner Bestätigung. Bestätigt er deine Buchung nicht innerhalb von 48 Stunden, bekommst du die Anzahlung komplett zurück. Du zahlst sicher über Stripe (Karte, Apple Pay, Google Pay und weitere).</p>
             </>
           : <p>Anzahlung jetzt: <strong class="p-anz"></strong> ({r.buchung?.anzahlungProzent ?? 20} %). Den Rest zahlst du bis {r.buchung?.restzahlungTageVorher ?? 30} Tage vor Reisebeginn. Du zahlst sicher über Stripe (Karte, SEPA-Lastschrift, Apple Pay, Google Pay). {r.buchung?.sicherungsscheinUrl && <a href={r.buchung?.sicherungsscheinUrl}>Sicherungsschein ansehen</a>}</p>}
 
@@ -109,103 +113,137 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
   </section>
 </Base>
 
-<script define:vars={{ endpoint: site.endpoints.buchung, anzProzent: r.buchung?.anzahlungProzent ?? 20, gebProzent: site.provision, TAG }}>
-  const eur = (n) => n.toLocaleString(TAG) + ' €';
-  const dt = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString(TAG, { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
-  const strip = document.querySelector('.strip');
-  const R = JSON.parse(strip.dataset.reise);
+<script>
+  import { quote } from '../../../lib/booking.mjs';
+  import { onBookingDayChange } from '../../../lib/bookingDay';
+  import { roomText, money as eur } from '../../../lib/selection';
+  const strip = document.querySelector<HTMLElement>('.strip')!;
+  const R = JSON.parse(strip.dataset.reise!);
+  const { endpoint, anzProzent, gebProzent, TAG } = R;
+  const dt = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString(TAG, { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
   const q = new URLSearchParams(location.search);
-  const t = R.termine.find((x) => x.von === q.get('termin')) || R.termine[0];
-  const p = Math.min(4, Math.max(1, parseInt(q.get('p') || '1', 10) || 1));
-  const zimmer = q.get('zimmer') || (p === 1 ? 'ez' : 'dz');
-  const einzel = zimmer === 'ez' && t.preisEZ ? t.preisEZ : t.preisDZ;
-  const sum = einzel * p;
-  const zText = { ez: p === 1 ? 'Einzelzimmer' : `${p} Einzelzimmer`, dz: p === 2 ? '1 Doppelzimmer' : 'Doppelzimmer', 'dz-teilen': 'Doppelzimmer teilen' }[zimmer] || 'Doppelzimmer';
-  const sel = `${dt(t.von)} – ${dt(t.bis)} · ${p} ${p === 1 ? 'Person' : 'Personen'}, ${zText}`;
-  strip.querySelector('.strip-sel').textContent = sel;
-  strip.querySelector('.strip-sum').textContent = eur(sum);
-  window.rwTrack?.('begin_checkout', { id: R.slug, name: R.titel, anbieter: R.anbieter, value: sum });
-
-  const key = 'rw-buchung-' + R.slug;
-  if (q.get('abgebrochen') === '1') { const n = document.createElement('p'); n.className = 'note'; n.textContent = 'Die Zahlung wurde abgebrochen – es ist nichts gebucht und nichts abgebucht. Du kannst es einfach noch einmal versuchen.'; strip.insertAdjacentElement('afterend', n); }
-  const s1 = document.getElementById('s1'), s2 = document.getElementById('s2');
-  // Mitreisende: nur Vor- und Nachname
-  const mr = s1.querySelector('.mitreisende');
-  for (let i = 2; i <= p; i++) {
-    mr.insertAdjacentHTML('beforeend', `<fieldset class="block"><legend>Person ${i}</legend><div class="row"><label>Vorname<input name="vorname${i}" required /></label><label>Nachname<input name="nachname${i}" required /></label></div><p class="hint">Bitte genau wie im Reisepass.</p></fieldset>`);
+  const p = Number(q.get('p'));
+  const zimmer = q.get('zimmer') || '';
+  const result = quote(R, q.get('termin'), q.get('bis'), p, zimmer);
+  if (!result || (q.has('preis') && Number(q.get('preis')) !== result.sum)) {
+    document.getElementById('auswahl-fehler')!.hidden = false;
+  } else {
+    startCheckout(result);
   }
-  // Eingaben merken, damit "Zurück" nichts verliert
-  try { const alt = JSON.parse(sessionStorage.getItem(key) || '{}'); for (const [k, v] of Object.entries(alt)) { const el = s1.elements.namedItem(k); if (el && 'value' in el) el.value = v; } } catch {}
-  s1.addEventListener('input', () => sessionStorage.setItem(key, JSON.stringify(Object.fromEntries(new FormData(s1)))));
 
-  // Fehler im Klartext neben dem Feld, geprüft beim Verlassen
-  function pruefe(el) {
-    let msg = '';
-    if (el.required && !el.value.trim()) msg = 'Bitte ausfüllen.';
-    else if (el.type === 'email' && el.value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value)) msg = 'Bitte prüfe die E-Mail-Adresse (z. B. name@beispiel.de).';
-    let m = el.parentElement.querySelector('.feld-fehler');
-    if (msg) { if (!m) { m = document.createElement('span'); m.className = 'feld-fehler'; el.insertAdjacentElement('afterend', m); } m.textContent = msg; el.setAttribute('aria-invalid', 'true'); }
-    else { m?.remove(); el.removeAttribute('aria-invalid'); }
-    return !msg;
-  }
-  s1.addEventListener('focusout', (e) => { if (e.target.matches('input[required]')) pruefe(e.target); });
+  function startCheckout({ t, einzel, sum, frueh }: NonNullable<ReturnType<typeof quote>>) {
+    const zText = roomText(zimmer, p);
+    const sel = `${dt(t.von)} – ${dt(t.bis)} · ${p} ${p === 1 ? 'Person' : 'Personen'}, ${zText}`;
+    strip.querySelector('.strip-sel')!.textContent = sel;
+    strip.querySelector('.strip-sum')!.textContent = eur(sum);
+    window.rwTrack?.('begin_checkout', { id: R.slug, name: R.titel, anbieter: R.anbieter, value: sum });
 
-  let daten = {};
-  s1.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const felder = [...s1.querySelectorAll('input[required]')];
-    const ok = felder.map(pruefe).every(Boolean);
-    const f = s1.querySelector('.fehler');
-    if (!ok) { f.hidden = false; f.textContent = 'Bitte prüfe die markierten Felder.'; s1.querySelector('[aria-invalid]')?.focus(); return; }
-    f.hidden = true;
-    daten = Object.fromEntries(new FormData(s1));
-    const namen = [`${daten.vorname} ${daten.nachname} (du)`];
-    for (let i = 2; i <= p; i++) namen.push(`${daten['vorname' + i]} ${daten['nachname' + i]}`);
-    s2.querySelector('.p-termin').textContent = `${dt(t.von)} – ${dt(t.bis)}`;
-    s2.querySelector('.p-reisende').textContent = `${namen.join(' · ')} — Zimmer: ${zText}`;
-    s2.querySelector('.p-kontakt').textContent = `${daten.email} · ${daten.telefon} · ${daten.strasse}, ${daten.plz} ${daten.ort}, ${daten.land}`;
-    s2.querySelector('.p-zeile').textContent = `${p} × ${zText.includes('Einzel') ? 'Einzelzimmer' : 'Doppelzimmer'} à ${eur(einzel)}`;
-    s2.querySelector('.p-zeile-sum').textContent = eur(sum);
-    s2.querySelector('.p-sum').textContent = eur(sum);
-    const anz = s2.querySelector('.p-anz'); if (anz) anz.textContent = eur(Math.round(sum * anzProzent / 100));
-    // Gebühr wie auf dem Server: kaufmännisch auf ganze Euro gerundet (der Server rechnet selbst nach)
-    const geb = Math.round(sum * gebProzent / 100);
-    const gEl = s2.querySelector('.p-geb'); if (gEl) { gEl.textContent = eur(geb); s2.querySelector('.p-rest').textContent = eur(sum - geb); }
-    if (R.modus === 'buchen_mit_gebuehr') s2.querySelector('.buchen-btn').textContent = `Buchen und ${eur(geb)} bezahlen`;
-    s1.hidden = true; s2.hidden = false; window.scrollTo(0, 0); s2.querySelector('h1').focus?.();
-  });
-  document.querySelectorAll('.zurueck').forEach((b) => b.addEventListener('click', () => { s2.hidden = true; s1.hidden = false; window.scrollTo(0, 0); }));
-  document.querySelectorAll('.entwurf').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); alert('Entwurf: Dieses Dokument wird vor dem Freischalten ergänzt.'); }));
-
-  // Idempotenz: eine Kennung pro Formular-Sitzung gegen Doppelbuchungen
-  const idem = sessionStorage.getItem(key + '-id') || (crypto.randomUUID?.() || String(Date.now()));
-  sessionStorage.setItem(key + '-id', idem);
-
-  s2.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const f = s2.querySelector('.fehler');
-    if (!s2.elements.namedItem('agb').checked) { f.hidden = false; f.textContent = 'Bitte bestätige, dass du Formblatt und Reisebedingungen erhalten hast.'; return; }
-    f.hidden = true;
-    const btn = s2.querySelector('.buchen-btn'); btn.disabled = true; btn.textContent = 'Wird gebucht …';
-    window.rwTrack?.('add_payment_info', { id: R.slug, name: R.titel, anbieter: R.anbieter, value: sum });
-    const payload = { ...daten, formular: 'buchung', modus: R.modus, reise: R.slug, anbieter: R.anbieter, termin: t.von, personen: p, zimmer, preisAnzeige: sum, idempotenz: idem, seite: location.pathname };
-    try {
-      let nr = 'TEST-' + idem.slice(0, 6).toUpperCase(), checkoutUrl = '';
-      if (endpoint) {
-        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-        if (!res.ok) throw new Error(String(res.status));
-        const j = await res.json(); nr = j.buchungsnr; checkoutUrl = j.checkoutUrl || '';
-      }
-      sessionStorage.setItem('rw-danke', JSON.stringify({ nr, vorname: daten.vorname, titel: R.titel, termin: `${dt(t.von)} – ${dt(t.bis)}`, personen: p, sum: eur(sum), modus: R.modus, checkoutUrl, anbieter: R.anbieter, test: !endpoint, slug: R.slug, wert: sum, geb: Math.round(sum * gebProzent / 100) }));
-      sessionStorage.removeItem(key);
-      // Buchungsgebühr: direkt weiter zur Stripe-Bezahlseite; zurück kommt der Gast auf /buchung/danke/
-      if (R.modus === 'buchen_mit_gebuehr' && checkoutUrl) { location.href = checkoutUrl; return; }
-      location.href = '/buchung/danke/?nr=' + encodeURIComponent(nr);
-    } catch {
-      f.hidden = false; f.textContent = 'Das hat leider nicht geklappt – es wurde nichts gebucht. Bitte versuch es noch einmal oder schreib uns.';
-      btn.disabled = false; btn.textContent = R.modus === 'buchen_mit_gebuehr' ? 'Buchen und bezahlen' : 'Zahlungspflichtig buchen';
+    const key = ['rw-buchung', R.slug, t.von, t.bis, p, zimmer, sum].join('-');
+    if (q.get('abgebrochen') === '1') { const n = document.createElement('p'); n.className = 'note'; n.textContent = 'Die Zahlung wurde abgebrochen – es ist nichts gebucht und nichts abgebucht. Du kannst es einfach noch einmal versuchen.'; strip.insertAdjacentElement('afterend', n); }
+    const s1 = document.querySelector<HTMLFormElement>('#s1')!, s2 = document.querySelector<HTMLFormElement>('#s2')!;
+    // Mitreisende: nur Vor- und Nachname
+    const mr = s1.querySelector('.mitreisende')!;
+    for (let i = 2; i <= p; i++) {
+      mr.insertAdjacentHTML('beforeend', `<fieldset class="block"><legend>Person ${i}</legend><div class="row"><label>Vorname<input name="vorname${i}" required /></label><label>Nachname<input name="nachname${i}" required /></label></div><p class="hint">Bitte genau wie im Reisepass.</p></fieldset>`);
     }
-  });
+    // Eingaben merken, damit "Zurück" nichts verliert
+    try { const alt = JSON.parse(sessionStorage.getItem(key) || '{}'); for (const [k, v] of Object.entries(alt)) { const el = s1.elements.namedItem(k); if (el && 'value' in el) el.value = String(v); } } catch {}
+    s1.addEventListener('input', () => {
+      try { sessionStorage.setItem(key, JSON.stringify(Object.fromEntries(new FormData(s1)))); } catch {}
+    });
+
+    // Fehler im Klartext neben dem Feld, geprüft beim Verlassen
+    function pruefe(el) {
+      let msg = '';
+      if (el.required && !el.value.trim()) msg = 'Bitte ausfüllen.';
+      else if (el.type === 'email' && el.value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value)) msg = 'Bitte prüfe die E-Mail-Adresse (z. B. name@beispiel.de).';
+      let m = el.parentElement.querySelector('.feld-fehler');
+      if (msg) { if (!m) { m = document.createElement('span'); m.className = 'feld-fehler'; el.insertAdjacentElement('afterend', m); } m.textContent = msg; el.setAttribute('aria-invalid', 'true'); }
+      else { m?.remove(); el.removeAttribute('aria-invalid'); }
+      return !msg;
+    }
+    s1.addEventListener('focusout', (e) => { if (e.target.matches('input[required]')) pruefe(e.target); });
+
+    let daten: Record<string, FormDataEntryValue> = {};
+    s1.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const felder = [...s1.querySelectorAll('input[required]')];
+      const ok = felder.map(pruefe).every(Boolean);
+      const f = s1.querySelector('.fehler');
+      if (!ok) { f.hidden = false; f.textContent = 'Bitte prüfe die markierten Felder.'; s1.querySelector('[aria-invalid]')?.focus(); return; }
+      f.hidden = true;
+      daten = Object.fromEntries(new FormData(s1));
+      const namen = [`${daten.vorname} ${daten.nachname} (du)`];
+      for (let i = 2; i <= p; i++) namen.push(`${daten['vorname' + i]} ${daten['nachname' + i]}`);
+      s2.querySelector('.p-termin').textContent = `${dt(t.von)} – ${dt(t.bis)}`;
+      s2.querySelector('.p-tage')!.textContent = String(t.dauerTage ?? R.dauerTage);
+      s2.querySelector('.p-frueh')!.textContent = frueh ? 'Frühbucherpreis bis ' + dt(t.frueh.bis) + '.' : '';
+      s2.querySelector('.p-reisende')!.textContent = namen.join(' · ') + ' — ' + zText;
+      s2.querySelector('.p-kontakt').textContent = `${daten.email} · ${daten.telefon} · ${daten.strasse}, ${daten.plz} ${daten.ort}, ${daten.land}`;
+      s2.querySelector('.p-zeile').textContent = `${p} × ${eur(einzel)} (${zText})`;
+      s2.querySelector('.p-zeile-sum').textContent = eur(sum);
+      s2.querySelector('.p-sum').textContent = eur(sum);
+      const anz = s2.querySelector('.p-anz'); if (anz) anz.textContent = eur(Math.round(sum * anzProzent / 100));
+      // Gebühr wie auf dem Server: kaufmännisch auf ganze Euro gerundet (der Server rechnet selbst nach)
+      const geb = Math.round(sum * gebProzent / 100);
+      const gEl = s2.querySelector('.p-geb'); if (gEl) { gEl.textContent = eur(geb); s2.querySelector('.p-rest').textContent = eur(sum - geb); }
+      if (R.modus === 'buchen_mit_gebuehr') s2.querySelector('.buchen-btn').textContent = `Buchen und ${eur(geb)} bezahlen`;
+      s1.hidden = true; s2.hidden = false; window.scrollTo(0, 0); s2.querySelector('h1').focus?.();
+    });
+    document.querySelectorAll('.zurueck').forEach((b) => b.addEventListener('click', () => { s2.hidden = true; s1.hidden = false; window.scrollTo(0, 0); }));
+    document.querySelectorAll('.entwurf').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); alert('Entwurf: Dieses Dokument wird vor dem Freischalten ergänzt.'); }));
+
+    // Idempotenz: eine Kennung pro Formular-Sitzung gegen Doppelbuchungen
+    let idem = crypto.randomUUID?.() || String(Date.now());
+    try {
+      idem = sessionStorage.getItem(key + '-id') || idem;
+      sessionStorage.setItem(key + '-id', idem);
+    } catch { /* Bei gesperrtem Speicher bleibt die Kennung im Formular erhalten. */ }
+
+    s2.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = s2.querySelector('.fehler');
+      if (!s2.elements.namedItem('agb').checked) { f.hidden = false; f.textContent = 'Bitte bestätige, dass du Formblatt und Reisebedingungen erhalten hast.'; return; }
+      f.hidden = true;
+      const btn = s2.querySelector('.buchen-btn'); btn.disabled = true; btn.textContent = 'Wird gebucht …';
+      window.rwTrack?.('add_payment_info', { id: R.slug, name: R.titel, anbieter: R.anbieter, value: sum });
+      const payload = { ...daten, formular: 'buchung', modus: R.modus, reise: R.slug, anbieter: R.anbieter, von: t.von, bis: t.bis, personen: p, zimmer, preisAnzeige: sum, idempotenz: idem, seite: location.pathname };
+      try {
+        let nr = 'TEST-' + idem.slice(0, 6).toUpperCase(), checkoutUrl = '';
+        if (endpoint) {
+          const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          const j = await res.json();
+          if (res.status === 400 && ['termin', 'preis', 'auswahl'].includes(j.grund)) {
+            document.getElementById('auswahl-fehler')!.hidden = false;
+            s2.hidden = true;
+            window.scrollTo(0, 0);
+            return;
+          }
+          if (!res.ok || !j.buchungsnr || (R.modus === 'buchen_mit_gebuehr' && !j.checkoutUrl?.startsWith('https://checkout.stripe.com/'))) throw new Error('Buchung fehlgeschlagen');
+          nr = j.buchungsnr; checkoutUrl = j.checkoutUrl || '';
+        }
+        try {
+          sessionStorage.setItem('rw-danke', JSON.stringify({ nr, vorname: daten.vorname, titel: R.titel, termin: `${dt(t.von)} – ${dt(t.bis)}`, personen: p, sum: eur(sum), modus: R.modus, checkoutUrl, anbieter: R.anbieter, test: !endpoint, slug: R.slug, wert: sum, geb: Math.round(sum * gebProzent / 100) }));
+          sessionStorage.removeItem(key);
+          sessionStorage.removeItem(key + '-id');
+        } catch { /* Die Weiterleitung zur Zahlung funktioniert auch ohne Speicher. */ }
+        // Buchungsgebühr: direkt weiter zur Stripe-Bezahlseite; zurück kommt der Gast auf /buchung/danke/
+        if (R.modus === 'buchen_mit_gebuehr' && checkoutUrl) { location.href = checkoutUrl; return; }
+        location.href = '/buchung/danke/?nr=' + encodeURIComponent(nr);
+      } catch {
+        f.hidden = false; f.textContent = 'Wir konnten die Buchung nicht bestätigen. Bitte prüfe deine Angaben oder schreib uns, bevor du es erneut versuchst.';
+        btn.disabled = false; btn.textContent = R.modus === 'buchen_mit_gebuehr' ? 'Buchen und bezahlen' : 'Zahlungspflichtig buchen';
+      }
+    });
+    if (frueh) onBookingDayChange(now => {
+      if (quote(R, t.von, t.bis, p, zimmer, now)?.sum !== sum) {
+        s1.hidden = s2.hidden = true;
+        document.getElementById('auswahl-fehler')!.hidden = false;
+        window.scrollTo(0, 0);
+      }
+    });
+    s1.hidden = false;
+  }
 </script>
 
 <style>
@@ -228,6 +266,7 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
   .pk { display: flex; justify-content: space-between; align-items: baseline; }
   .linkbtn { background: none; border: 0; padding: 8px 0; color: var(--teal); font: 600 1rem var(--sans); text-decoration: underline; cursor: pointer; }
   .preis-tab { display: flex; justify-content: space-between; gap: 12px; }
+  .preis-tab > :last-child { white-space: nowrap; }
   .gesamt { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; font-size: 1.15rem; }
   .unter { font-weight: 600; color: var(--teal); margin: -4px 0 0; }
   .kontakt { text-align: center; margin-top: 28px; }
