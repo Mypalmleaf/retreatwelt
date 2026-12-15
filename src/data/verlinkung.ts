@@ -6,6 +6,7 @@ export const reiseRatgeber: Record<string, string[]> = {
   'ayurveda-retreat-kerala-panchakarma': ['ayurveda-kur-kerala', 'ayurveda-indien-oder-sri-lanka', 'amritapuri-ashram', 'retreat-kosten', 'retreat-krankenkasse', 'serioeses-retreat-erkennen'],
   'palmblattlesung-chidambaram-reise': ['palmblattbibliothek-indien-besuchen', 'pilgerreise-indien', 'fuenf-elemente-tempel-suedindien', 'auroville-besuchen', 'packliste-pilgerreise-indien'],
   // Partnerreisen (Ratgeber Dez. 2026): Alleinreisende, Kosten, Prüffragen
+  'essenzcoaching-neo-vipassana-huebenthal': ['schweigeretreat-wochenende', 'erstes-retreat', 'retreat-kosten'],
   'frauenwoche-ferragudo-algarve': ['allein-ins-retreat', 'serioeses-retreat-erkennen', 'retreat-kosten'],
   'jivamukti-yoga-retreat-mallorca': ['yogareise-mallorca', 'allein-ins-retreat', 'retreat-kosten'],
   'qigong-wochenende-lindwedel-hannover': ['schweigeretreat-wochenende', 'erstes-retreat', 'digital-detox-retreat', 'retreat-kosten'],

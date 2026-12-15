@@ -11,6 +11,15 @@ const trips = feed.reisen.filter(trip => trip.live && !trip.test);
 const rooms = ['dz', 'ez', 'dz-teilen', 'kurs', 'eigen'];
 const term = (slug, end) => trips.find(r => r.slug === slug).termineV2.find(t => t.bis === end);
 
+test('Anfrageangebote bleiben außerhalb der Online-Zahlung', () => {
+  for (const slug of ['frauenwoche-ferragudo-algarve', 'essenzcoaching-neo-vipassana-huebenthal']) {
+    assert.ok(!feed.reisen.some(r => r.slug === slug), slug);
+    const page = readFileSync(new URL('../dist/reisen/' + slug + '/index.html', import.meta.url), 'utf8');
+    assert.match(page, /data-formular="anfrage"/);
+    assert.ok(!page.includes('/reisen/' + slug + '/buchen/'), slug);
+  }
+});
+
 test('Programme, Pauschalpreise und beide Frühbucherfristen', () => {
   const fixtures = [
     // slug, departure end, early and regular prices per double room (or programme), single prices

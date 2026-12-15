@@ -385,6 +385,7 @@ alleReisen.push({
 // Fotos: 4 Hotelfotos (vom Hotel One2Seven an Sandra zur Verfügung gestellt) + Porträt, per WeTransfer 11.12.2026. Live 11.12. (Stephan „Yes, both“).
 alleReisen.push({
   slug: 'frauenwoche-ferragudo-algarve',
+  buchung: { modus: 'anfrage' },
   titel: 'Auszeit am Atlantik: Frauenwoche in Ferragudo, Algarve',
   kurz: 'Eine Woche mit Meditation, bewusstem Atmen und Vijnana Yoga für höchstens sechs Frauen im Fischerdorf Ferragudo – begleitet von einer Berlinerin, die seit über 30 Jahren an der Algarve lebt.',
   arten: ['Meditation & Stille', 'Yoga-Retreat'],
@@ -1130,6 +1131,51 @@ alleReisen.push({
   hinweis: 'Preis pro Person im Doppelzimmer ohne internationalen Flug. Zu zweit 2.190 € pro Person, ab fünf Personen 2.140 € pro Person. Für den Rückflug ab Delhi am besten eine Puffernacht einplanen.',
 });
 
+// Essenzcoaching – zwei Programme am selben Ort. Der Preis gilt nur für den Kurs.
+alleReisen.push({
+  slug: 'essenzcoaching-neo-vipassana-huebenthal',
+  titel: 'Meditation und Yoga auf Gut Hübenthal bei Witzenhausen',
+  kurz: 'Im Februar lernst du bei „Die Kraft der Stille“ die Neo-Vipassana-Meditation kennen. Im Oktober steht Yoga im Mittelpunkt. Beide Wochenenden verbringst du mit Claudia Irion und Alfons Claes auf Gut Hübenthal.',
+  arten: ['Meditation & Stille', 'Yoga-Retreat'],
+  ziel: 'Deutschland',
+  region: 'Witzenhausen, Nordhessen',
+  dauerTage: 3,
+  gruppeMax: 20,
+  sprachen: ['Deutsch'],
+  ohneUnterkunft: true,
+  bilder: ['partner/huebenthal-hof', 'partner/huebenthal-bank', 'partner/huebenthal-speisesaal', 'partner/huebenthal-teich', 'partner/huebenthal-rosen'],
+  beschreibung: [
+    'Hinter dem Seminarhaus Parimal beginnt der Wald. Am Samstagnachmittag gehst du mit der Gruppe nach draußen. Beim achtsamen Gehen probierst du aus, wie sich die Aufmerksamkeit aus der Meditation mit in die Bewegung nehmen lässt.',
+    'Vom 26. bis 28. Februar übst du, im Sitzen Gedanken, Gefühle und Körperempfindungen wahrzunehmen. Du wechselst zwischen stiller Meditation, Yoga und Kundalini-Bewegungsmeditation. Für Fragen zu deiner Praxis gibt es Zeit im Einzelgespräch. Du kannst auch ohne Vorerfahrung teilnehmen.',
+    'Vom 15. bis 17. Oktober findet das Yoga-Wochenende „Juicy Yoga, Silence & The Joy of Life“ statt. Nach der Yogastunde am Morgen wechseln sich stilles Sitzen und Bewegung ab. Am Abend kommt die Gruppe wieder zusammen.',
+  ],
+  verlauf: [
+    { tag: 'Freitag', titel: 'Ankommen auf dem Gut', text: 'Ab 15 Uhr kannst du einchecken. Im Februar beginnt das Wochenende mit Bewegungsmeditation, im Oktober mit Yoga. Nach dem Abendessen lernt ihr euch kennen und meditiert kurz zusammen.' },
+    { tag: 'Samstag', titel: 'Vom Übungsraum in den Wald', text: 'Die erste Einheit beginnt vor dem Frühstück. Danach folgen Yoga und Meditation. Nachmittags geht ihr gemeinsam in den Wald. Im Februar folgt eine weitere Bewegungsmeditation. Den Abend verbringt ihr in der Gruppe.' },
+    { tag: 'Sonntag', titel: 'Die Praxis vertiefen', text: 'Nach der Morgeneinheit und dem Frühstück hast du noch einmal Zeit für Yoga und Meditation. Nach dem Mittagessen endet die Abschlussrunde gegen 14 Uhr.' },
+  ],
+  inklusive: ['Angeleitete Meditation und Yoga', 'Achtsamkeitsspaziergang im Wald', 'Im Februar auch Einzelgespräche zur Meditationspraxis'],
+  exklusive: ['Zwei Übernachtungen und vegetarische Vollpension im Parimal Gut Hübenthal', 'An- und Abreise'],
+  termine: [
+    { von: '2027-02-26', bis: '2027-02-28', preisDZ: 180 },
+    { von: '2027-10-15', bis: '2027-10-17', preisDZ: 180 },
+  ],
+  bedingungen: [
+    'Die Kursgebühr beträgt 180 € pro Person und Wochenende. Bei einer Absage berechnet Essenzcoaching dafür keine Stornogebühr.',
+    'Unterkunft und Verpflegung buchst du separat beim Parimal Gut Hübenthal. Dafür gelten die Stornobedingungen des Hauses.',
+  ],
+  unterkunft: 'Parimal Gut Hübenthal, Einzel- bis Sechsbettzimmer separat buchbar',
+  essen: 'Vegetarische Vollpension im Zimmerpreis enthalten',
+  anforderung: 'Auch für den Einstieg in die Meditation geeignet',
+  leitung: [
+    { name: 'Raji Claudia Irion', rolle: 'Yoga', bio: 'Claudia unterrichtet Yoga in der Sivananda-Tradition und praktiziert auch Ashtanga und Jivamukti Yoga.', sprachen: ['Deutsch'] },
+    { name: 'Kushad Alfons Claes', rolle: 'Meditation', bio: 'Alfons ist Diplom-Pädagoge, Coach und Meditationslehrer. Er begleitet dich bei der Neo-Vipassana-Praxis.', sprachen: ['Deutsch'] },
+  ],
+  anbieter: { name: 'Essenzcoaching', ueber: 'Claudia Irion und Alfons Claes leiten gemeinsam Yoga- und Meditationswochenenden auf Gut Hübenthal bei Witzenhausen.', eigenesAngebot: false, web: 'essenzcoaching.de' },
+  buchung: { modus: 'anfrage' },
+  hinweis: 'Zum Kurs für 180 € kommen je nach Zimmer etwa 82,50 bis 124 € pro Person und Nacht für Unterkunft und Vollpension hinzu. Mit zwei Nächten sind das insgesamt etwa 345 bis 428 € pro Person, zuzüglich Anreise. Den genauen Zimmerpreis bestätigt dir das Seminarhaus.',
+});
+
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
 alleReisen.push({
   slug: 'testreise-stille-allgaeu',
@@ -1157,7 +1203,6 @@ alleReisen.push({
 // Neue Partnerreisen bekommen das automatisch, aber erst mit live: true wird es auf der Seite sichtbar.
 // restzahlungTageVorher = Restzahlung laut Bedingungen des Anbieters.
 const gebuehrPartner: Record<string, Partial<Buchung>> = {
-  'frauenwoche-ferragudo-algarve': { restzahlungTageVorher: 30 },
   'yogareise-nepal-kathmandu-pokhara': { restzahlungTageVorher: 30 },
   'qigong-retreat-kreta-sougia': { restzahlungTageVorher: 30 },
   'qigong-retreat-korfu-arillas': { restzahlungTageVorher: 30 },
