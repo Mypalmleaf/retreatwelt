@@ -193,6 +193,8 @@ Der schwierigste Moment kommt oft am Montag. Die Stille vom Wochenende verfliegt
 
 ## Gibt es auf retreatwelt.de ein Wochenende mit Meditation?
 
-Auf retreatwelt.de findest du derzeit ein [Qigong-Wochenende bei Hannover](/reisen/qigong-wochenende-lindwedel-hannover/) vom 9. bis 11. April 2027. Es ist kein Schweigeretreat, sondern ein Seminar zur Qigong-Übungsreihe Shi Ba Shi mit einer geführten Meditation an jedem Abend, auch für Anfängerinnen und Anfänger. Weitere Angebote mit Zeiten der Stille findest du unter [Reisen](/reisen/).
+Auf [Gut Hübenthal bei Witzenhausen](/reisen/essenzcoaching-neo-vipassana-huebenthal/) kannst du vom 26. bis 28. Februar 2027 die Neo-Vipassana-Meditation ausprobieren. Neben den stillen Phasen gibt es Yoga, einen Spaziergang im Wald und Zeit für Fragen im Einzelgespräch. Der Kurs kostet 180 €. Für zwei Nächte mit vegetarischer Vollpension kommen je nach Zimmer etwa 165 bis 248 € hinzu.
+
+Auf retreatwelt.de findest du auch ein [Qigong-Wochenende bei Hannover](/reisen/qigong-wochenende-lindwedel-hannover/) vom 9. bis 11. April 2027. Es ist kein Schweigeretreat, sondern ein Seminar zur Qigong-Übungsreihe Shi Ba Shi mit einer geführten Meditation an jedem Abend, auch für Anfängerinnen und Anfänger. Weitere Angebote mit Zeiten der Stille findest du unter [Reisen](/reisen/).
 
 Ein Wochenende in Stille ist ein guter Anfang. Du musst danach nichts können und nichts erreicht haben. Wenn du am Sonntag etwas langsamer nach Hause fährst als am Freitag hin, hat es sich schon gelohnt.
