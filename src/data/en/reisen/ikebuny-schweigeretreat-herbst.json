@@ -1,0 +1,55 @@
+{
+  "anbieterUeber": "Regina Hörner has explored philosophy, meditation and yoga for around 30 years. Since 2020 she has run silent and breathwork retreats under the name IKEBUNY. Her silent retreats follow the cycle of the year and are designed for people with little experience.",
+  "anforderung": "Suitable without meditation experience. You help with cooking for about an hour a day.",
+  "bedingungen": [
+    "You pay the programme fee by invoice after booking, within 7 days.",
+    "Cancel up to 30 days before the start and the programme fee is refunded minus a 20% handling fee. The venue’s own terms apply to accommodation and meals."
+  ],
+  "beschreibung": [
+    "Holding on is easy, letting go is hard – of people, phases of life, plans or images of ourselves. As the leaves fall, this silent retreat invites you to meet change with openness instead of resistance, and to trust your own capacity to change.",
+    "The heart of the retreat is gentle yoga and a well-paced meditation practice that works without prior experience: you sit several times a day, usually for no more than 25 minutes at a time. Short reflections, stories, journaling and walks together complement the silence. You stay silent for much of each day.",
+    "The Naturhaus Schorfheide is a lovingly restored listed house at the edge of the Schorfheide biosphere reserve. You stay in simple, cosy rooms with shared bathrooms, a clay stove provides the heat, and the wood-fired outdoor sauna is lit once during the retreat. There are two warm organic vegetarian and vegan meals a day. The group prepares the meals together. This is part of the programme as a mindful activity and takes about an hour a day. Snacks are available before, between and after meals. Klandorf station is just a few minutes’ walk away."
+  ],
+  "essen": "Two warm organic vegetarian and vegan meals a day, cooked together",
+  "exklusive": [
+    "Accommodation and meals (€225 in a double room, paid in cash on site)",
+    "Single room supplement €250",
+    "Towels (please bring your own)",
+    "Travel to Klandorf station"
+  ],
+  "hinweis": "The price covers the programme. Accommodation and meals cost €225 for the whole retreat in a double room, paid in cash on site. A single room is available for a €250 supplement.",
+  "inklusive": [
+    "Guided meditation and gentle yoga",
+    "Contemplative input, journaling and walks together",
+    "Time for sharing and questions",
+    "A one-to-one conversation if you wish",
+    "One outdoor sauna session"
+  ],
+  "kurz": "Four quiet autumn days at the Naturhaus Schorfheide north of Berlin: meditation, gentle yoga and reflections on change, impermanence and the art of letting go. Held in German.",
+  "leitung": [
+    {
+      "bio": "Regina has explored philosophy, meditation and yoga for around 30 years and has led silent and breathwork retreats since 2020.",
+      "rolle": "Leads the retreat"
+    }
+  ],
+  "region": "Schorfheide, north of Berlin",
+  "titel": "Embrace change and let go – autumn silent retreat in the Schorfheide",
+  "unterkunft": "Naturhaus Schorfheide: double rooms with shared bathrooms, single rooms for a supplement",
+  "verlauf": [
+    {
+      "tag": "Arrival day",
+      "text": "Arrive by late afternoon; the retreat begins around 4 to 5 pm. A short introduction, then the silence begins.",
+      "titel": "Arrive and settle into silence"
+    },
+    {
+      "tag": "The days in between",
+      "text": "Meditation and gentle yoga several times a day, with short reflections, journaling and walks. You stay silent for much of the day.",
+      "titel": "Sitting, walking, being silent"
+    },
+    {
+      "tag": "Day 4",
+      "text": "A final practice together and a sharing circle. The retreat ends around 1 pm.",
+      "titel": "Coming out of the silence"
+    }
+  ]
+}
