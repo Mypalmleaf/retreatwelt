@@ -1,0 +1,81 @@
+{
+  "anbieterUeber": "Phil and Elaine Brennan run Celtic Ways Ireland themselves. They offer small-group pilgrimages and private tours across Ireland.",
+  "anforderung": "No particular belief needed. The tour is in English.",
+  "bedingungen": [
+    "A 20% deposit secures your place. The balance is due three months before travel.",
+    "Celtic Ways Ireland will share its cancellation terms with your offer.",
+    "The crossing to Skellig Michael depends on the weather."
+  ],
+  "beschreibung": [
+    "This journey follows in the footsteps of Ireland’s ancestors. In Kildare you visit Brigid’s holy well and Solas Bhríde; on the Hill of Tara and the Hill of Uisneach, the ancient royal and gathering places. At Lough Gur you stand in an ancient stone circle, and by boat you travel to Innisfallen and, weather permitting, out to Skellig Michael.",
+    "Lorraine, a heritage storyteller and cultural interpreter, guides the whole tour. Folklorist Heather joins on two days. Phil and Elaine Brennan are your hosts and guides, and Phil introduces the Christian tradition at sites such as Kildare. The journey asks for no particular belief and leaves plenty of room to reflect.",
+    "Along the way you meet today’s Ireland too: an evening of Celtic music and dance, a farm and a chocolate maker with tastings, a mindful walk at Gougane Barra and, to close, the monastic city of Glendalough."
+  ],
+  "essen": "Breakfast and dinner. Vegetarian, vegan and other diets on request.",
+  "exklusive": [
+    "Single room supplement €1,200",
+    "Flights and insurance",
+    "Lunches",
+    "Drinks and tips"
+  ],
+  "hinweis": "Price per person sharing a double room; single room supplement €1,200; flights not included. The group is small, ideally 6 to 7 people; larger groups of 12 or more travel in a bigger coach.",
+  "inklusive": [
+    "11 nights B&B and dinner every evening",
+    "Phil and Elaine Brennan as hosts and guides",
+    "Luxury coach transfers throughout",
+    "Guest guides, bespoke tours and cultural experiences",
+    "Tasting and tour at a farm and at the Bean and Goose Chocolate Company",
+    "Boat trips to Innisfallen and Skellig Michael",
+    "A Celtic Steps evening and a Celtic gala evening"
+  ],
+  "kurz": "A small-group journey with storytellers to Ireland’s ancient and sacred sites: from Kildare and the Hill of Tara via Lough Gur and Skellig Michael to Glendalough.",
+  "leitung": [
+    {
+      "bio": "Lorraine tells the stories and myths of the places you visit and guides the group throughout the tour.",
+      "rolle": "Heritage storyteller and cultural interpreter, guides the whole tour"
+    },
+    {
+      "bio": "Phil and Elaine run Celtic Ways Ireland. Phil holds a PhD in spirituality and introduces the Christian tradition at sites such as Kildare.",
+      "rolle": "Hosts and guides"
+    },
+    {
+      "bio": "Heather is a heritage storyteller and folklorist who joins the group on days four and five.",
+      "rolle": "Folklorist, joins for two days"
+    }
+  ],
+  "region": "From Dublin via Kerry and Cork to Wicklow",
+  "titel": "The Living Land Tour – twelve days through sacred Ireland",
+  "unterkunft": "Hotels and guesthouses, including the Royal Marine Hotel in Dún Laoghaire and the Gougane Barra Hotel. Single rooms for a supplement.",
+  "verlauf": [
+    {
+      "tag": "Days 1–2",
+      "text": "Welcome dinner at the Royal Marine Hotel in Dún Laoghaire. In Kildare: Solas Bhríde, St Brigid’s Cathedral, Brigid’s holy well and making a Brigid’s cross.",
+      "titel": "Dún Laoghaire and Kildare"
+    },
+    {
+      "tag": "Days 3–4",
+      "text": "Fourknocks, the Hill of Tara and the Hill of Uisneach, overnight in Kilmallock. At Lough Gur: stone circle, dolmen and early Christian church ruins.",
+      "titel": "Tara, Uisneach and Lough Gur"
+    },
+    {
+      "tag": "Days 5–6",
+      "text": "Muckross Abbey, a boat to Innisfallen and Killarney National Park, two nights in Portmagee. Crossing to Skellig Michael, weather permitting, otherwise along the Skellig Coast.",
+      "titel": "Killarney and Skellig Michael"
+    },
+    {
+      "tag": "Days 7–8",
+      "text": "Kerry Cliffs, Valentia Island and Kenmare stone circle. Two nights at Gougane Barra with a mindful walk to St Finbarr’s island oratory.",
+      "titel": "Ring of Kerry and Gougane Barra"
+    },
+    {
+      "tag": "Days 9–11",
+      "text": "Boat trip at Dunmore East, a farm and a chocolate maker with tastings, farewell dinner. In Glendalough: the monastic city and free time.",
+      "titel": "Waterford, Wexford and Glendalough"
+    },
+    {
+      "tag": "Day 12",
+      "text": "Transfer to Dublin Airport.",
+      "titel": "Departure"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "anbieterUeber": "Regina Hörner has explored philosophy, meditation and yoga for around 30 years. Since 2020 she has run silent and breathwork retreats under the name IKEBUNY. Her silent retreats follow the cycle of the year and are designed for people with little experience.",
+  "anforderung": "Suitable without meditation experience",
+  "bedingungen": [
+    "You pay the programme fee by invoice after booking, within 7 days.",
+    "Cancel up to 30 days before the start and the programme fee is refunded minus a 20% handling fee. The venue’s own terms apply to accommodation and meals.",
+    "The retreat may be cancelled if too few people sign up. In that case the programme fee is refunded in full."
+  ],
+  "beschreibung": [
+    "Before the year really picks up speed, this silent retreat invites you not to rush back into doing, but to listen inwards: what truly matters to you, and where do you want to direct yourself? From what shows up in the silence, a personal intention can emerge – not a rigid resolution, but an inner direction.",
+    "The heart of the retreat is gentle yoga and a well-paced meditation practice that works without prior experience: you sit several times a day, usually for no more than 25 minutes at a time. Short reflections, stories, journaling and walks together complement the silence. You stay silent for much of each day.",
+    "The Rosenwaldhof sits quietly at the edge of a forest south of Berlin, right by a nature reserve: simple rooms, some with private bathrooms, a bright conservatory, a large garden and paths into the woods and down to the Havel. Meals are organic, vegetarian and vegan. From Berlin it takes less than an hour by train to Götz station, where a shuttle brings you to the door."
+  ],
+  "essen": "Three warm organic vegetarian and vegan meals a day (included in the accommodation price)",
+  "exklusive": [
+    "Accommodation and meals (billed directly by the Rosenwaldhof)",
+    "Bed linen (bring your own or rent on site)",
+    "Travel and shuttle from Götz station"
+  ],
+  "hinweis": "The price covers the programme. The Rosenwaldhof bills accommodation and three meals a day directly: for three nights €294 in a double room or a single room with shared bathroom, €354 in a single room with private bathroom.",
+  "inklusive": [
+    "Guided meditation and gentle yoga",
+    "Contemplative input, journaling and walks together",
+    "Time for sharing and questions",
+    "A one-to-one conversation if you wish"
+  ],
+  "kurz": "Four quiet days in early March at the Rosenwaldhof south of Berlin: meditation, gentle yoga and contemplative input to give the year a conscious direction. Beginners welcome. Held in German.",
+  "leitung": [
+    {
+      "bio": "Regina has explored philosophy, meditation and yoga for around 30 years and has led silent and breathwork retreats since 2020.",
+      "rolle": "Leads the retreat"
+    }
+  ],
+  "region": "Brandenburg, south of Berlin",
+  "titel": "Set an intention for the year – silent retreat by the forest near Berlin",
+  "unterkunft": "Rosenwaldhof: double rooms, single rooms with shared or private bathroom",
+  "verlauf": [
+    {
+      "tag": "Arrival day",
+      "text": "Arrive by late afternoon; the retreat begins around 4 to 5 pm. A short introduction, then the silence begins.",
+      "titel": "Arrive and settle into silence"
+    },
+    {
+      "tag": "The days in between",
+      "text": "Meditation and gentle yoga several times a day, with short reflections, journaling and walks. You stay silent for much of the day.",
+      "titel": "Sitting, walking, being silent"
+    },
+    {
+      "tag": "Day 4",
+      "text": "A final practice together and a sharing circle. The retreat ends around 1 pm.",
+      "titel": "Coming out of the silence"
+    }
+  ]
+}

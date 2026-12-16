@@ -1176,6 +1176,708 @@ alleReisen.push({
   hinweis: 'Zum Kurs für 180 € kommen je nach Zimmer etwa 82,50 bis 124 € pro Person und Nacht für Unterkunft und Vollpension hinzu. Mit zwei Nächten sind das insgesamt etwa 345 bis 428 € pro Person, zuzüglich Anreise. Den genauen Zimmerpreis bestätigt dir das Seminarhaus.',
 });
 
+alleReisen.push({
+  "anbieter": {
+    "eigenesAngebot": false,
+    "name": "IKEBUNY",
+    "ueber": "Regina Hörner beschäftigt sich seit rund 30 Jahren mit Philosophie, Meditation und Yoga und gestaltet seit 2020 unter dem Namen IKEBUNY Schweige- und Breathwork-Retreats. Ihre stillen Retreats orientieren sich am Jahreskreis und sind bewusst für Menschen mit wenig Vorerfahrung gedacht.",
+    "web": "ikebuny.com"
+  },
+  "anforderung": "Auch ohne Meditationserfahrung geeignet",
+  "arten": [
+    "Meditation & Stille",
+    "Yoga-Retreat"
+  ],
+  "bedingungen": [
+    "Die Seminargebühr zahlst du per Rechnung nach der Buchung, Zahlfrist 7 Tage.",
+    "Storno bis 30 Tage vor Beginn: Erstattung der Seminargebühr abzüglich 20 % Bearbeitungsgebühr. Für Unterkunft und Verpflegung gelten die Bedingungen des Seminarhauses.",
+    "Bei zu wenigen Teilnehmenden kann das Retreat abgesagt werden. Dann bekommst du die Seminargebühr voll zurück."
+  ],
+  "beschreibung": [
+    "Bevor das Jahr richtig Fahrt aufnimmt, lädt dieses Schweigeretreat dazu ein, nicht gleich wieder ins Tun zu gehen, sondern nach innen zu lauschen: Was ist dir wirklich wichtig, wohin möchtest du dich ausrichten? Aus dem, was sich in der Stille zeigt, darf eine persönliche Intention entstehen – kein starrer Vorsatz, sondern eine innere Richtung.",
+    "Im Mittelpunkt stehen sanftes Yoga und eine gut dosierte Meditationspraxis, die auch ohne Vorerfahrung trägt: Ihr sitzt mehrmals täglich, meist nicht länger als 25 Minuten am Stück. Kurze Denkanstöße, Geschichten, Journaling und gemeinsame Spaziergänge ergänzen die Stille. Über weite Teile der Tage wird geschwiegen.",
+    "Der Rosenwaldhof liegt still am Waldrand südlich von Berlin, direkt an einem Naturschutzgebiet: einfache Zimmer, teils mit eigenem Bad, ein heller Wintergarten, ein großer Garten und Wege in den Wald und zur Havel. Gekocht wird vegetarisch-vegan in Bio-Qualität. Von Berlin bist du in unter einer Stunde mit der Bahn am Bahnhof Götz, von dort fährt ein Shuttle bis vor die Tür."
+  ],
+  "bilder": [
+    "partner/ikebuny-schweigeretreat-jahresbeginn-1-3e72b1191338",
+    "partner/ikebuny-schweigeretreat-jahresbeginn-2-e2646dcfbbfd",
+    "partner/ikebuny-schweigeretreat-jahresbeginn-3-3df947e79847",
+    "partner/ikebuny-schweigeretreat-jahresbeginn-4-5d6477874865",
+    "partner/ikebuny-schweigeretreat-jahresbeginn-5-95d90a539cee"
+  ],
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "dauerTage": 4,
+  "essen": "Drei warme vegetarisch-vegane Bio-Mahlzeiten am Tag (im Preis für Unterkunft und Verpflegung)",
+  "exklusive": [
+    "Unterkunft und Verpflegung (rechnet der Rosenwaldhof direkt ab)",
+    "Bettwäsche (mitbringen oder vor Ort leihen)",
+    "Anreise und Shuttle ab Bahnhof Götz"
+  ],
+  "gruppeMax": 15,
+  "hinweis": "Der Preis gilt für das Seminar. Unterkunft und drei Mahlzeiten am Tag rechnet der Rosenwaldhof direkt ab: für drei Nächte 294 € im Doppelzimmer oder Einzelzimmer mit geteiltem Bad, 354 € im Einzelzimmer mit eigenem Bad.",
+  "inklusive": [
+    "Angeleitete Meditation und sanftes Yoga",
+    "Kontemplative Impulse, Journaling, gemeinsame Spaziergänge",
+    "Raum für Austausch und Fragen",
+    "Auf Wunsch ein Einzelgespräch"
+  ],
+  "kurz": "Vier stille Tage Anfang März im Rosenwaldhof südlich von Berlin: Meditation, sanftes Yoga und kontemplative Impulse, um dem Jahr eine bewusste Richtung zu geben – auch für Einsteiger.",
+  "leitung": [
+    {
+      "bio": "Regina beschäftigt sich seit rund 30 Jahren mit Philosophie, Meditation und Yoga und leitet seit 2020 Schweige- und Breathwork-Retreats.",
+      "name": "Regina Hörner",
+      "rolle": "Leitet das Retreat",
+      "sprachen": [
+        "Deutsch"
+      ]
+    }
+  ],
+  "ohneUnterkunft": true,
+  "region": "Brandenburg, südlich von Berlin",
+  "slug": "ikebuny-schweigeretreat-jahresbeginn",
+  "sprachen": [
+    "Deutsch"
+  ],
+  "termine": [
+    {
+      "bis": "2027-03-08",
+      "preisDZ": 245,
+      "von": "2027-03-05"
+    }
+  ],
+  "titel": "Intention setzen & Ausrichtung finden – Schweigeretreat am Waldrand",
+  "unterkunft": "Rosenwaldhof: Doppelzimmer, Einzelzimmer mit geteiltem oder eigenem Bad",
+  "verlauf": [
+    {
+      "tag": "Anreisetag",
+      "text": "Anreise bis zum späten Nachmittag, Beginn gegen 16 bis 17 Uhr. Ihr lernt euch kurz kennen, dann beginnt die Stille.",
+      "titel": "Ankommen und still werden"
+    },
+    {
+      "tag": "Die Tage dazwischen",
+      "text": "Mehrmals täglich Meditation und sanftes Yoga, dazu kurze Impulse, Journaling und Spaziergänge. Über weite Teile des Tages wird geschwiegen.",
+      "titel": "Schweigen, sitzen, gehen"
+    },
+    {
+      "tag": "Tag 4",
+      "text": "Letzte gemeinsame Praxis und Austausch in der Gruppe. Das Retreat endet gegen 13 Uhr.",
+      "titel": "Aus der Stille zurückkehren"
+    }
+  ],
+  "ziel": "Deutschland"
+});
+
+alleReisen.push({
+  "anbieter": {
+    "eigenesAngebot": false,
+    "name": "IKEBUNY",
+    "ueber": "Regina Hörner beschäftigt sich seit rund 30 Jahren mit Philosophie, Meditation und Yoga und gestaltet seit 2020 unter dem Namen IKEBUNY Schweige- und Breathwork-Retreats. Ihre stillen Retreats orientieren sich am Jahreskreis und sind bewusst für Menschen mit wenig Vorerfahrung gedacht.",
+    "web": "ikebuny.com"
+  },
+  "anforderung": "Auch ohne Meditationserfahrung geeignet",
+  "arten": [
+    "Meditation & Stille",
+    "Yoga-Retreat"
+  ],
+  "bedingungen": [
+    "Die Seminargebühr zahlst du per Rechnung nach der Buchung, Zahlfrist 7 Tage.",
+    "Storno bis 30 Tage vor Beginn: Erstattung der Seminargebühr abzüglich 20 % Bearbeitungsgebühr. Für Unterkunft und Verpflegung gelten die Bedingungen des Seminarhauses."
+  ],
+  "beschreibung": [
+    "Mitten im Jahr bewusst ins Schweigen zu gehen heißt, sich fernab vom Alltag selbst zu begegnen. Dieses Retreat lädt dazu ein, die eigene Mitte wiederzufinden und zu stärken – einen inneren Halt, von dem aus du mit mehr Klarheit, Gelassenheit und Vertrauen zurück in die Welt gehst.",
+    "Im Mittelpunkt stehen sanftes Yoga und eine gut dosierte Meditationspraxis, die auch ohne Vorerfahrung trägt: Ihr sitzt mehrmals täglich, meist nicht länger als 25 Minuten am Stück. Kurze Denkanstöße, Geschichten, Journaling und gemeinsame Spaziergänge ergänzen die Stille. Über weite Teile der Tage wird geschwiegen.",
+    "Der Rosenwaldhof liegt still am Waldrand südlich von Berlin, direkt an einem Naturschutzgebiet: einfache Zimmer, teils mit eigenem Bad, ein heller Wintergarten, ein großer Garten und Wege in den Wald und zur Havel. Gekocht wird vegetarisch-vegan in Bio-Qualität. Von Berlin bist du in unter einer Stunde mit der Bahn am Bahnhof Götz, von dort fährt ein Shuttle bis vor die Tür. Im Frühsommer laden Garten, Wald und Havelufer besonders zum stillen Draußensein ein."
+  ],
+  "bilder": [
+    "partner/ikebuny-schweigeretreat-fruehsommer-1-e2646dcfbbfd",
+    "partner/ikebuny-schweigeretreat-fruehsommer-2-3e72b1191338",
+    "partner/ikebuny-schweigeretreat-fruehsommer-3-3df947e79847",
+    "partner/ikebuny-schweigeretreat-fruehsommer-4-5d6477874865",
+    "partner/ikebuny-schweigeretreat-fruehsommer-5-95d90a539cee"
+  ],
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "dauerTage": 5,
+  "essen": "Drei warme vegetarisch-vegane Bio-Mahlzeiten am Tag (im Preis für Unterkunft und Verpflegung)",
+  "exklusive": [
+    "Unterkunft und Verpflegung (rechnet der Rosenwaldhof direkt ab)",
+    "Bettwäsche (mitbringen oder vor Ort leihen)",
+    "Anreise und Shuttle ab Bahnhof Götz"
+  ],
+  "gruppeMax": 12,
+  "hinweis": "Der Preis gilt für das Seminar. Unterkunft und drei Mahlzeiten am Tag rechnet der Rosenwaldhof direkt ab: für vier Nächte 372 € im Doppelzimmer oder Einzelzimmer mit geteiltem Bad, 452 € im Einzelzimmer mit eigenem Bad, 272 € im eigenen Zelt oder Campervan.",
+  "inklusive": [
+    "Angeleitete Meditation und sanftes Yoga",
+    "Kontemplative Impulse, Journaling, gemeinsame Spaziergänge",
+    "Raum für Austausch und Fragen",
+    "Auf Wunsch ein Einzelgespräch"
+  ],
+  "kurz": "Fünf stille Tage im Mai im Rosenwaldhof südlich von Berlin: Meditation, sanftes Yoga und Impulse, um zur eigenen Mitte zurückzufinden – auch ohne Meditationserfahrung.",
+  "leitung": [
+    {
+      "bio": "Regina beschäftigt sich seit rund 30 Jahren mit Philosophie, Meditation und Yoga und leitet seit 2020 Schweige- und Breathwork-Retreats.",
+      "name": "Regina Hörner",
+      "rolle": "Leitet das Retreat",
+      "sprachen": [
+        "Deutsch"
+      ]
+    }
+  ],
+  "ohneUnterkunft": true,
+  "region": "Brandenburg, südlich von Berlin",
+  "slug": "ikebuny-schweigeretreat-fruehsommer",
+  "sprachen": [
+    "Deutsch"
+  ],
+  "termine": [
+    {
+      "bis": "2027-05-17",
+      "preisDZ": 287,
+      "von": "2027-05-13"
+    }
+  ],
+  "titel": "Mitte stärken & Balance finden – Schweigeretreat im Frühsommer",
+  "unterkunft": "Rosenwaldhof: Doppelzimmer, Einzelzimmer mit geteiltem oder eigenem Bad, auch Zelt oder Campervan",
+  "verlauf": [
+    {
+      "tag": "Anreisetag",
+      "text": "Anreise bis zum späten Nachmittag, Beginn gegen 16 bis 17 Uhr. Ihr lernt euch kurz kennen, dann beginnt die Stille.",
+      "titel": "Ankommen und still werden"
+    },
+    {
+      "tag": "Die Tage dazwischen",
+      "text": "Mehrmals täglich Meditation und sanftes Yoga, dazu kurze Impulse, Journaling und Spaziergänge. Über weite Teile des Tages wird geschwiegen.",
+      "titel": "Schweigen, sitzen, gehen"
+    },
+    {
+      "tag": "Tag 5",
+      "text": "Letzte gemeinsame Praxis und Austausch in der Gruppe. Das Retreat endet gegen 13 Uhr.",
+      "titel": "Aus der Stille zurückkehren"
+    }
+  ],
+  "ziel": "Deutschland"
+});
+
+alleReisen.push({
+  "anbieter": {
+    "eigenesAngebot": false,
+    "name": "IKEBUNY",
+    "ueber": "Regina Hörner beschäftigt sich seit rund 30 Jahren mit Philosophie, Meditation und Yoga und gestaltet seit 2020 unter dem Namen IKEBUNY Schweige- und Breathwork-Retreats. Ihre stillen Retreats orientieren sich am Jahreskreis und sind bewusst für Menschen mit wenig Vorerfahrung gedacht.",
+    "web": "ikebuny.com"
+  },
+  "anforderung": "Auch ohne Meditationserfahrung geeignet. Etwa eine Stunde am Tag hilfst du beim Kochen mit.",
+  "arten": [
+    "Meditation & Stille",
+    "Yoga-Retreat"
+  ],
+  "bedingungen": [
+    "Die Seminargebühr zahlst du per Rechnung nach der Buchung, Zahlfrist 7 Tage.",
+    "Storno bis 30 Tage vor Beginn: Erstattung der Seminargebühr abzüglich 20 % Bearbeitungsgebühr. Für Unterkunft und Verpflegung gelten die Bedingungen des Seminarhauses."
+  ],
+  "beschreibung": [
+    "Festhalten fällt leicht, Loslassen schwer – an Menschen, Lebensphasen, Plänen oder Bildern von uns selbst. Wenn draußen die Blätter fallen, lädt dieses Schweigeretreat dazu ein, dem Wandel nicht mit Widerstand, sondern mit Offenheit zu begegnen und Vertrauen in die eigene Wandlungsfähigkeit zu fassen.",
+    "Im Mittelpunkt stehen sanftes Yoga und eine gut dosierte Meditationspraxis, die auch ohne Vorerfahrung trägt: Ihr sitzt mehrmals täglich, meist nicht länger als 25 Minuten am Stück. Kurze Denkanstöße, Geschichten, Journaling und gemeinsame Spaziergänge ergänzen die Stille. Über weite Teile der Tage wird geschwiegen.",
+    "Das Naturhaus Schorfheide ist ein liebevoll saniertes, denkmalgeschütztes Haus am Rand des Biosphärenreservats Schorfheide. Ihr wohnt in einfachen, gemütlichen Zimmern mit Gemeinschaftsbädern, ein Lehmofen heizt, und einmal wird die holzbeheizte Außensauna angefeuert. Es gibt zwei warme vegetarisch-vegane Bio-Mahlzeiten am Tag. Die Gruppe bereitet die Mahlzeiten gemeinsam zu. Das ist als achtsames Tun Teil des Programms und dauert etwa eine Stunde am Tag. Davor, dazwischen und danach gibt es individuelle Snack-Möglichkeiten. Vom Bahnhof Klandorf sind es nur wenige Minuten zu Fuß."
+  ],
+  "bilder": [
+    "partner/ikebuny-schweigeretreat-herbst-1-7ab963a8fafb",
+    "partner/ikebuny-schweigeretreat-herbst-2-ff0a28f62456",
+    "partner/ikebuny-schweigeretreat-herbst-3-ffe4c7a050ac",
+    "partner/ikebuny-schweigeretreat-herbst-4-5e1848c19485",
+    "partner/ikebuny-schweigeretreat-herbst-5-d96c1601c14f"
+  ],
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "dauerTage": 4,
+  "essen": "Zwei warme vegetarisch-vegane Bio-Mahlzeiten am Tag, gemeinsam zubereitet",
+  "exklusive": [
+    "Unterkunft und Verpflegung (225 € im Doppelzimmer, vor Ort bar)",
+    "Einzelzimmer-Aufpreis 250 €",
+    "Handtücher (bitte mitbringen)",
+    "Anreise bis Bahnhof Klandorf"
+  ],
+  "gruppeMax": 12,
+  "hinweis": "Der Preis gilt für das Seminar. Unterkunft und Verpflegung kosten 225 € für das ganze Retreat im Doppelzimmer und werden vor Ort bar bezahlt. Ein Einzelzimmer ist gegen 250 € Aufpreis möglich.",
+  "inklusive": [
+    "Angeleitete Meditation und sanftes Yoga",
+    "Kontemplative Impulse, Journaling, gemeinsame Spaziergänge",
+    "Raum für Austausch und Fragen",
+    "Auf Wunsch ein Einzelgespräch",
+    "Einmal Außensauna"
+  ],
+  "kurz": "Vier stille Herbsttage im Naturhaus Schorfheide nördlich von Berlin: Meditation, sanftes Yoga und Impulse rund um Wandel, Vergänglichkeit und die Kunst des Loslassens.",
+  "leitung": [
+    {
+      "bio": "Regina beschäftigt sich seit rund 30 Jahren mit Philosophie, Meditation und Yoga und leitet seit 2020 Schweige- und Breathwork-Retreats.",
+      "name": "Regina Hörner",
+      "rolle": "Leitet das Retreat",
+      "sprachen": [
+        "Deutsch"
+      ]
+    }
+  ],
+  "ohneUnterkunft": true,
+  "region": "Schorfheide, nördlich von Berlin",
+  "slug": "ikebuny-schweigeretreat-herbst",
+  "sprachen": [
+    "Deutsch"
+  ],
+  "termine": [
+    {
+      "bis": "2027-10-10",
+      "preisDZ": 245,
+      "von": "2027-10-07"
+    }
+  ],
+  "titel": "Wandel annehmen & loslassen – Schweigeretreat im Herbst",
+  "unterkunft": "Naturhaus Schorfheide: Doppelzimmer mit Gemeinschaftsbad, Einzelzimmer gegen Aufpreis",
+  "verlauf": [
+    {
+      "tag": "Anreisetag",
+      "text": "Anreise bis zum späten Nachmittag, Beginn gegen 16 bis 17 Uhr. Ihr lernt euch kurz kennen, dann beginnt die Stille.",
+      "titel": "Ankommen und still werden"
+    },
+    {
+      "tag": "Die Tage dazwischen",
+      "text": "Mehrmals täglich Meditation und sanftes Yoga, dazu kurze Impulse, Journaling und Spaziergänge. Über weite Teile des Tages wird geschwiegen.",
+      "titel": "Schweigen, sitzen, gehen"
+    },
+    {
+      "tag": "Tag 4",
+      "text": "Letzte gemeinsame Praxis und Austausch in der Gruppe. Das Retreat endet gegen 13 Uhr.",
+      "titel": "Aus der Stille zurückkehren"
+    }
+  ],
+  "ziel": "Deutschland"
+});
+
+alleReisen.push({
+  "anbieter": {
+    "eigenesAngebot": false,
+    "name": "IKEBUNY",
+    "ueber": "Regina Hörner beschäftigt sich seit rund 30 Jahren mit Philosophie, Meditation und Yoga und gestaltet seit 2020 unter dem Namen IKEBUNY Schweige- und Breathwork-Retreats. Ihre stillen Retreats orientieren sich am Jahreskreis und sind bewusst für Menschen mit wenig Vorerfahrung gedacht.",
+    "web": "ikebuny.com"
+  },
+  "anforderung": "Körperliche und psychische Stabilität. Etwa eine Stunde am Tag hilfst du beim Kochen mit.",
+  "arten": [
+    "Meditation & Stille"
+  ],
+  "bedingungen": [
+    "Die Seminargebühr zahlst du per Rechnung nach der Buchung, Zahlfrist 7 Tage.",
+    "Storno bis 30 Tage vor Beginn: Erstattung der Seminargebühr abzüglich 20 % Bearbeitungsgebühr. Für Unterkunft und Verpflegung gelten die Bedingungen des Seminarhauses.",
+    "Breathwork ist intensiv und setzt körperliche und psychische Stabilität voraus. Bei Herz-Kreislauf-Erkrankungen, Bluthochdruck, Epilepsie, Schwangerschaft, psychiatrischen Diagnosen und einigen weiteren Erkrankungen sprich bitte vorher mit Regina."
+  ],
+  "beschreibung": [
+    "Der Jahreswechsel ist eine Schwelle zwischen dem, was war, und dem, was werden will. In diesem Retreat nutzt ihr diesen Moment mit dem Atem: Der verbundene Atem bringt in Bewegung, was festsitzt, und öffnet zugleich für die eigene Intuition – wie ein inneres Aufräumen, das Platz für Neues macht.",
+    "Ihr geht dreimal auf eine Atemreise mit Conscious Connected Breathwork, die Sessions werden langsam länger (jeweils ein bis zwei Stunden). Danach bleibt viel Zeit, um wieder anzukommen und das Erlebte mit Übungen und im Austausch zu verarbeiten. Kontemplative Körperarbeit, Meditation und Gespräche in der Gruppe rahmen die Atemarbeit. Die Gruppe bleibt mit höchstens sechs Menschen bewusst klein.",
+    "Das Tonhaus Rhön ist ein kleines, familiengeführtes Haus am Rand der Rhön, schlicht und auf Gemeinschaft ausgelegt: warmer Seminarraum, Gästezimmer mit Gemeinschaftsbädern, offene Küche, Kamin und ein großer Garten mit Bachlauf. Wiesen und Waldwege beginnen direkt vor der Tür. Es gibt zwei warme vegetarisch-vegane Bio-Mahlzeiten am Tag. Die Gruppe bereitet die Mahlzeiten gemeinsam zu. Das ist als achtsames Tun Teil des Programms und dauert etwa eine Stunde am Tag. Davor, dazwischen und danach gibt es individuelle Snack-Möglichkeiten. Ohne Auto kommst du mit dem Bus ab Bahnhof Fulda."
+  ],
+  "bilder": [
+    "partner/ikebuny-breathwork-neubeginn-rhoen-1-521618908436",
+    "partner/ikebuny-breathwork-neubeginn-rhoen-2-973660bceed0",
+    "partner/ikebuny-breathwork-neubeginn-rhoen-3-84aaa6ca93ed",
+    "partner/ikebuny-breathwork-neubeginn-rhoen-4-bf4ee464b017",
+    "partner/ikebuny-breathwork-neubeginn-rhoen-5-62024d48db65"
+  ],
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "dauerTage": 4,
+  "essen": "Zwei warme vegetarisch-vegane Bio-Mahlzeiten am Tag, gemeinsam zubereitet",
+  "exklusive": [
+    "Unterkunft und Verpflegung (vor Ort bar)",
+    "Bettwäsche und Handtücher (bitte mitbringen)",
+    "Anreise (Bus ab Fulda)"
+  ],
+  "gruppeMax": 6,
+  "hinweis": "Der Preis gilt für das Seminar. Unterkunft und Verpflegung zahlst du vor Ort bar: 295 € im Einzelzimmer, 180 € im Doppelzimmer (nur wenn alle Zimmer belegt sind).",
+  "inklusive": [
+    "Drei angeleitete Atemreisen (Conscious Connected Breathwork)",
+    "Übungen zur Vorbereitung und Integration",
+    "Kontemplative Körperarbeit und Meditation",
+    "Raum für Austausch und Fragen",
+    "Auf Wunsch ein Einzelgespräch"
+  ],
+  "kurz": "Vier Tage Atemarbeit in kleiner Gruppe im Tonhaus Rhön: drei Atemreisen, Körperarbeit und Meditation, um an der Schwelle zum neuen Jahr Altes abzugeben und Raum für Neues zu schaffen.",
+  "leitung": [
+    {
+      "bio": "Regina beschäftigt sich seit rund 30 Jahren mit Philosophie, Meditation und Yoga und leitet seit 2020 Schweige- und Breathwork-Retreats.",
+      "name": "Regina Hörner",
+      "rolle": "Leitet das Retreat",
+      "sprachen": [
+        "Deutsch"
+      ]
+    }
+  ],
+  "nichtFuer": [
+    "Atemarbeit ist kein Ersatz für eine Psychotherapie oder medizinische Behandlung."
+  ],
+  "ohneUnterkunft": true,
+  "region": "Rhön, Hessen",
+  "slug": "ikebuny-breathwork-neubeginn-rhoen",
+  "sprachen": [
+    "Deutsch"
+  ],
+  "termine": [
+    {
+      "bis": "2027-01-10",
+      "preisDZ": 245,
+      "von": "2027-01-07"
+    }
+  ],
+  "titel": "Altes loslassen, Neues einladen – Breathwork-Retreat zum Jahresbeginn in der Rhön",
+  "unterkunft": "Tonhaus Rhön: Einzelzimmer, Doppelzimmer nur wenn alle Zimmer belegt sind",
+  "verlauf": [
+    {
+      "tag": "Anreisetag",
+      "text": "Anreise ins Tonhaus Rhön, Beginn gegen 15 bis 16 Uhr. Ihr lernt euch kennen und bereitet euch mit ersten Übungen auf die Atemarbeit vor.",
+      "titel": "Ankommen"
+    },
+    {
+      "tag": "Tag 2 und 3",
+      "text": "Atemreisen mit Conscious Connected Breathwork, die langsam länger werden. Dazwischen Körperarbeit, Meditation und viel Zeit zum Nachspüren und für den Austausch.",
+      "titel": "Atemreisen und Integration"
+    },
+    {
+      "tag": "Abreisetag",
+      "text": "Die dritte Atemreise oder ihre Integration, Abschlussrunde. Das Retreat endet gegen 12 bis 13 Uhr.",
+      "titel": "Abschluss"
+    }
+  ],
+  "ziel": "Deutschland"
+});
+
+alleReisen.push({
+  "anbieter": {
+    "eigenesAngebot": false,
+    "name": "IKEBUNY",
+    "ueber": "Regina Hörner beschäftigt sich seit rund 30 Jahren mit Philosophie, Meditation und Yoga und gestaltet seit 2020 unter dem Namen IKEBUNY Schweige- und Breathwork-Retreats. Ihre stillen Retreats orientieren sich am Jahreskreis und sind bewusst für Menschen mit wenig Vorerfahrung gedacht.",
+    "web": "ikebuny.com"
+  },
+  "anforderung": "Körperliche und psychische Stabilität",
+  "arten": [
+    "Meditation & Stille"
+  ],
+  "bedingungen": [
+    "Die Seminargebühr zahlst du per Rechnung nach der Buchung, Zahlfrist 7 Tage.",
+    "Storno bis 30 Tage vor Beginn: Erstattung der Seminargebühr abzüglich 20 % Bearbeitungsgebühr. Für Unterkunft und Verpflegung gelten die Bedingungen des Seminarhauses.",
+    "Breathwork ist intensiv und setzt körperliche und psychische Stabilität voraus. Bei Herz-Kreislauf-Erkrankungen, Bluthochdruck, Epilepsie, Schwangerschaft, psychiatrischen Diagnosen und einigen weiteren Erkrankungen sprich bitte vorher mit Regina."
+  ],
+  "beschreibung": [
+    "Jede Atemreise führt nach innen – mal still, mal stürmisch, oft überraschend. Dieses Retreat ist ein Raum zur Selbsterforschung: Gedanken, Erinnerungen, Gefühle und innere Anteile dürfen sich zeigen, jenseits von Rollen und Erwartungen. Es geht nicht darum, etwas zu erreichen, sondern bei dir zu sein und zu spüren, was du wirklich brauchst.",
+    "Ihr geht dreimal auf eine Atemreise mit Conscious Connected Breathwork, die Sessions werden langsam länger (jeweils ein bis zwei Stunden). Danach bleibt viel Zeit, um wieder anzukommen und das Erlebte mit Übungen und im Austausch zu verarbeiten. Kontemplative Körperarbeit, Meditation und Gespräche in der Gruppe rahmen die Atemarbeit. Die Gruppe bleibt mit höchstens sechs Menschen bewusst klein.",
+    "Ihr seid zu Gast bei Yoga Vidya in Bad Meinberg, einem großen spirituellen Seminarzentrum mit Ashram-Atmosphäre. Die Gruppe hat einen eigenen Seminarraum. Wer mag, geht morgens oder abends zum Satsang mit Meditation, Mantrasingen und Vortrag. Die Zimmer sind einfach, das Essen ist bio und vegan-vegetarisch: Brunch und Abendessen, dazu Obst und Snacks."
+  ],
+  "bilder": [
+    "partner/ikebuny-breathwork-selbstfindung-bad-meinberg-1-f721bf766ec4",
+    "partner/ikebuny-breathwork-selbstfindung-bad-meinberg-2-817f90a96a4a",
+    "partner/ikebuny-breathwork-selbstfindung-bad-meinberg-3-887fce853683",
+    "partner/ikebuny-breathwork-selbstfindung-bad-meinberg-4-1c401800ea5e",
+    "partner/ikebuny-breathwork-selbstfindung-bad-meinberg-5-08c951c63d21"
+  ],
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "dauerTage": 4,
+  "essen": "Bio, vegan-vegetarisch: Brunch und Abendessen, dazu Obst und Snacks",
+  "exklusive": [
+    "Unterkunft und Verpflegung (rechnet Yoga Vidya direkt ab)",
+    "Bettwäsche und Handtücher (mitbringen oder vor Ort leihen)",
+    "Anreise"
+  ],
+  "gruppeMax": 6,
+  "hinweis": "Der Preis gilt für das Seminar. Unterkunft und Verpflegung rechnet Yoga Vidya nach der Buchung direkt ab, für den ganzen Aufenthalt: 243,50 € im Einzelzimmer, 177,25 € im Doppelzimmer, 141,25 € im Vierbettzimmer, 120 € mit Wohnmobil oder Zelt bzw. als Auswärtsgast.",
+  "inklusive": [
+    "Drei angeleitete Atemreisen (Conscious Connected Breathwork)",
+    "Übungen zur Vorbereitung und Integration",
+    "Kontemplative Körperarbeit und Meditation",
+    "Raum für Austausch und Fragen",
+    "Auf Wunsch ein Einzelgespräch",
+    "Auf Wunsch Satsang bei Yoga Vidya"
+  ],
+  "kurz": "Vier Tage Atemarbeit in kleiner Gruppe bei Yoga Vidya in Bad Meinberg: drei Atemreisen, Körperarbeit und Meditation zur Selbsterforschung – mit der Möglichkeit, am Satsang im Ashram teilzunehmen.",
+  "leitung": [
+    {
+      "bio": "Regina beschäftigt sich seit rund 30 Jahren mit Philosophie, Meditation und Yoga und leitet seit 2020 Schweige- und Breathwork-Retreats.",
+      "name": "Regina Hörner",
+      "rolle": "Leitet das Retreat",
+      "sprachen": [
+        "Deutsch"
+      ]
+    }
+  ],
+  "nichtFuer": [
+    "Atemarbeit ist kein Ersatz für eine Psychotherapie oder medizinische Behandlung."
+  ],
+  "ohneUnterkunft": true,
+  "region": "Teutoburger Wald, Nordrhein-Westfalen",
+  "slug": "ikebuny-breathwork-selbstfindung-bad-meinberg",
+  "sprachen": [
+    "Deutsch"
+  ],
+  "termine": [
+    {
+      "bis": "2027-04-04",
+      "preisDZ": 245,
+      "von": "2027-04-01"
+    }
+  ],
+  "titel": "Tauch tief ein in dein Selbst – Breathwork-Retreat bei Yoga Vidya",
+  "unterkunft": "Yoga Vidya: Einzel-, Doppel- oder Vierbettzimmer, auch Wohnmobil oder Zelt",
+  "verlauf": [
+    {
+      "tag": "Anreisetag",
+      "text": "Anreise ins Yoga Vidya Bad Meinberg, Beginn gegen 15 bis 16 Uhr. Ihr lernt euch kennen und bereitet euch mit ersten Übungen auf die Atemarbeit vor.",
+      "titel": "Ankommen"
+    },
+    {
+      "tag": "Tag 2 und 3",
+      "text": "Atemreisen mit Conscious Connected Breathwork, die langsam länger werden. Dazwischen Körperarbeit, Meditation und viel Zeit zum Nachspüren und für den Austausch.",
+      "titel": "Atemreisen und Integration"
+    },
+    {
+      "tag": "Abreisetag",
+      "text": "Die dritte Atemreise oder ihre Integration, Abschlussrunde. Das Retreat endet gegen 12 bis 13 Uhr.",
+      "titel": "Abschluss"
+    }
+  ],
+  "ziel": "Deutschland"
+});
+
+alleReisen.push({
+  "anbieter": {
+    "eigenesAngebot": false,
+    "name": "Yoga Waves and Bowls",
+    "ueber": "Heike Schünemann und Imke Cyll entwickeln gemeinsam Retreats am Meer, die Yoga, Pilates und Klangentspannung verbinden.",
+    "web": "yogawavesandbowls.com"
+  },
+  "anforderung": "Für Einsteigerinnen und Einsteiger wie für Geübte",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "bedingungen": [
+    "Veranstalter und Vertragspartner ist das Active Paradise. An das Active Paradise zahlst du auch den vollen Reisepreis.",
+    "Die Zahlung wird bei der Buchung fällig.",
+    "Für eine Stornierung gelten die Vertragsbedingungen des Active Paradise.",
+    "Höchstens 16 Teilnehmende. Das Retreat findet auch mit einer kleineren Gruppe statt."
+  ],
+  "beschreibung": [
+    "Das Active Paradise liegt auf der sonnigen Westseite La Palmas, eine Autostunde vom Flughafen. Du wohnst in einer von sechs Villen mit je zwei Doppelzimmern, eigenem Infinity-Pool und Meerblick. Die Sessions finden auf einer 110 m² großen Yogaterrasse über dem Atlantik statt.",
+    "Heike unterrichtet Yoga und leitet Sound Baths mit Klangschalen, Imke bringt Pilates ein. Morgens gibt es täglich eine Yoga- oder Pilates-Session, nachmittags wechseln geführte Wanderungen, weitere Einheiten und Klangentspannung. Die Woche kreist um die Frage, was du loslassen und welche Routinen du ins neue Jahr mitnehmen möchtest.",
+    "Vorkenntnisse brauchst du nicht. Alle Einheiten sind für Einsteigerinnen und Einsteiger wie für Geübte gestaltet."
+  ],
+  "bilder": [
+    "partner/yoga-waves-bowls-la-palma-1-731a1d2aab75",
+    "partner/yoga-waves-bowls-la-palma-2-2b4c26a24444",
+    "partner/yoga-waves-bowls-la-palma-3-3ba19aa6c013",
+    "partner/yoga-waves-bowls-la-palma-4-bcb144f86015",
+    "partner/yoga-waves-bowls-la-palma-5-cf55b20753ee"
+  ],
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "dauerTage": 8,
+  "essen": "Vegetarische Halbpension",
+  "exklusive": [
+    "Flug nach La Palma",
+    "Mietwagen oder Transfer",
+    "Mittagessen",
+    "Zusatzangebote wie eine Körperhaltungsanalyse"
+  ],
+  "gruppeMax": 16,
+  "hinweis": "Preis pro Person im geteilten Doppelzimmer mit vegetarischer Halbpension, im Einzelzimmer 1.990 €. Eine Begleitperson ohne Programm zahlt 1.190 €. Flug und Transfer sind nicht enthalten.",
+  "inklusive": [
+    "Yoga, Pilates und Sound Baths laut Programm",
+    "Geführte Wanderungen",
+    "Sieben Nächte in einer Villa mit Infinity-Pool und Meerblick",
+    "Vegetarische Halbpension (Frühstück und Abendessen)",
+    "Obst und Gemüse aus dem Garten",
+    "Yoga-, Pilates- und Trainingsequipment"
+  ],
+  "kurz": "Eine Woche zum Jahresstart im Active Paradise: Yoga und Pilates mit Atlantikblick, Klangschalen-Entspannung, geführte Wanderungen und Villen mit Infinity-Pool.",
+  "leitung": [
+    {
+      "bio": "Heike ist Yogalehrerin (200 Stunden, Yoga Alliance) aus Hamburg und leitet Klangentspannungen mit Klangschalen.",
+      "name": "Heike Schünemann",
+      "rolle": "Yoga und Sound Baths",
+      "sprachen": [
+        "Deutsch"
+      ]
+    },
+    {
+      "bio": "Imke ist ausgebildete STOTT-Pilates-Trainerin.",
+      "name": "Imke Cyll",
+      "rolle": "Pilates",
+      "sprachen": [
+        "Deutsch"
+      ]
+    }
+  ],
+  "region": "La Palma, Kanaren",
+  "slug": "yoga-waves-bowls-la-palma",
+  "sprachen": [
+    "Deutsch"
+  ],
+  "termine": [
+    {
+      "bis": "2027-01-16",
+      "preisDZ": 1590,
+      "preisEZ": 1990,
+      "von": "2027-01-09"
+    }
+  ],
+  "titel": "Island Renew – Yoga, Pilates und Sound Baths auf La Palma",
+  "unterkunft": "Villen mit je zwei Doppelzimmern, eigenem Infinity-Pool und Meerblick. Einzelzimmer gegen Aufpreis.",
+  "verlauf": [
+    {
+      "tag": "Samstag",
+      "text": "Check-in ab 15 Uhr, Willkommensmeditation, erste Yoga- oder Pilates-Session und gemeinsames Abendessen.",
+      "titel": "Ankommen"
+    },
+    {
+      "tag": "Sonntag bis Freitag",
+      "text": "Um 8:30 Uhr Yoga oder Pilates, danach Frühstück. Mittags hast du frei. Ab 16 Uhr Wanderung, Yoga, Pilates oder Sound Bath, abends gemeinsames Essen.",
+      "titel": "Bewegung, Klang und Natur"
+    },
+    {
+      "tag": "Samstag",
+      "text": "Letzte Session, Frühstück und Check-out bis 11 Uhr.",
+      "titel": "Abschied"
+    }
+  ],
+  "ziel": "Spanien"
+});
+
+alleReisen.push({
+  "anbieter": {
+    "eigenesAngebot": false,
+    "name": "Celtic Ways Ireland",
+    "ueber": "Phil und Elaine Brennan führen Celtic Ways Ireland selbst. Sie bieten Pilgerreisen in kleinen Gruppen und private Touren durch ganz Irland an.",
+    "web": "celticwaysireland.com"
+  },
+  "anforderung": "Kein bestimmter Glaube nötig. Die Reise ist auf Englisch.",
+  "arten": [
+    "Pilgerreise"
+  ],
+  "bedingungen": [
+    "Mit einer Anzahlung von 20 % ist dein Platz sicher. Der Rest ist drei Monate vor der Reise fällig.",
+    "Die Stornobedingungen nennt dir Celtic Ways Ireland mit dem Angebot.",
+    "Die Überfahrt nach Skellig Michael findet nur bei passendem Wetter statt."
+  ],
+  "beschreibung": [
+    "Diese Reise folgt den Spuren der Ahnen Irlands. In Kildare besuchst du Brigids heilige Quelle und Solas Bhríde, auf dem Hill of Tara und dem Hill of Uisneach die alten Königs- und Versammlungsorte. Am Lough Gur stehst du in einem alten Steinkreis, mit dem Boot geht es nach Innisfallen und, wenn das Wetter es zulässt, hinaus nach Skellig Michael.",
+    "Lorraine, Geschichtenerzählerin und Kulturvermittlerin, begleitet die ganze Reise. An zwei Tagen kommt die Folkloristin Heather dazu. Phil und Elaine Brennan sind Gastgeber und Begleiter. Phil führt an Orten wie Kildare in die christliche Tradition ein. Einen bestimmten Glauben setzt die Reise nicht voraus, sie lässt viel Raum zum Nachspüren.",
+    "Dazwischen erlebst du das Irland von heute: einen Abend mit keltischer Musik und Tanz, einen Bauernhof und eine Schokoladenmanufaktur mit Verkostung, einen achtsamen Spaziergang in Gougane Barra und zum Abschluss die Klosterstadt Glendalough. Die Reise ist auf Englisch."
+  ],
+  "bilder": [
+    "partner/celtic-ways-living-land-tour-1-1cf800c7a06b",
+    "partner/celtic-ways-living-land-tour-2-fab7c7c00c6b",
+    "partner/celtic-ways-living-land-tour-3-32ca4ea2e568",
+    "partner/celtic-ways-living-land-tour-4-0611b3ddacc0",
+    "partner/celtic-ways-living-land-tour-5-7793d6eaeed1"
+  ],
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "dauerTage": 12,
+  "essen": "Frühstück und Abendessen. Vegetarisch, vegan und andere Ernährungsformen auf Anfrage.",
+  "exklusive": [
+    "Einzelzimmer-Zuschlag 1.200 €",
+    "Flüge und Versicherung",
+    "Mittagessen",
+    "Getränke und Trinkgeld"
+  ],
+  "hinweis": "Preis pro Person im Doppelzimmer, Einzelzimmer 1.200 € Aufpreis, ohne Flug. Die Gruppe ist klein, ideal sind 6 bis 7 Personen. Größere Gruppen ab 12 Personen reisen im größeren Bus. Die Reise ist auf Englisch.",
+  "inklusive": [
+    "Elf Nächte mit Frühstück und jeden Abend ein Abendessen",
+    "Phil und Elaine Brennan als Gastgeber und Begleiter",
+    "Transfers im komfortablen Reisebus während der ganzen Reise",
+    "Gastführerinnen, eigens zusammengestellte Führungen und kulturelle Erlebnisse",
+    "Verkostung und Führung auf einer Farm und bei der Bean and Goose Chocolate Company",
+    "Bootsfahrten nach Innisfallen und Skellig Michael",
+    "Ein Abend mit irischem Tanz und ein keltischer Galaabend"
+  ],
+  "kurz": "Eine Kleingruppenreise mit Geschichtenerzählerinnen zu den alten und heiligen Stätten Irlands: von Kildare und dem Hill of Tara über Lough Gur und Skellig Michael bis nach Glendalough.",
+  "leitung": [
+    {
+      "bio": "Lorraine erzählt die Geschichten und Mythen der Orte, die ihr besucht, und führt die Gruppe durch die ganze Reise.",
+      "name": "Lorraine",
+      "rolle": "Geschichtenerzählerin und Kulturvermittlerin, begleitet die ganze Reise",
+      "sprachen": [
+        "Englisch"
+      ]
+    },
+    {
+      "bio": "Phil und Elaine führen Celtic Ways Ireland. Phil hat in Spiritualität promoviert und führt an Orten wie Kildare in die christliche Tradition ein.",
+      "name": "Phil und Elaine Brennan",
+      "rolle": "Gastgeber und Begleiter",
+      "sprachen": [
+        "Englisch"
+      ]
+    },
+    {
+      "bio": "Heather ist Geschichtenerzählerin und Folkloristin und begleitet die Gruppe am vierten und fünften Tag.",
+      "name": "Heather",
+      "rolle": "Folkloristin, an zwei Tagen dabei",
+      "sprachen": [
+        "Englisch"
+      ]
+    }
+  ],
+  "region": "Von Dublin über Kerry und Cork nach Wicklow",
+  "slug": "celtic-ways-living-land-tour",
+  "sprachen": [
+    "Englisch"
+  ],
+  "termine": [
+    {
+      "bis": "2027-04-17",
+      "preisDZ": 6000,
+      "preisEZ": 7200,
+      "von": "2027-04-06"
+    }
+  ],
+  "titel": "The Living Land Tour – zwölf Tage zu den heiligen Orten Irlands",
+  "unterkunft": "Hotels und Gästehäuser, u. a. Royal Marine Hotel in Dún Laoghaire und Gougane Barra Hotel. Einzelzimmer gegen Aufpreis.",
+  "verlauf": [
+    {
+      "tag": "Tag 1–2",
+      "text": "Willkommensabendessen im Royal Marine Hotel in Dún Laoghaire. In Kildare Solas Bhríde, die St Brigid’s Cathedral, Brigids heilige Quelle und das Flechten eines Brigid-Kreuzes.",
+      "titel": "Dún Laoghaire und Kildare"
+    },
+    {
+      "tag": "Tag 3–4",
+      "text": "Fourknocks, der Hill of Tara und der Hill of Uisneach, Übernachtung in Kilmallock. Am Lough Gur Steinkreis, Dolmen und frühchristliche Kirchenruinen.",
+      "titel": "Tara, Uisneach und Lough Gur"
+    },
+    {
+      "tag": "Tag 5–6",
+      "text": "Muckross Abbey, Bootsfahrt nach Innisfallen und der Killarney National Park, zwei Nächte in Portmagee. Überfahrt nach Skellig Michael, wenn das Wetter es zulässt, sonst entlang der Skellig-Küste.",
+      "titel": "Killarney und Skellig Michael"
+    },
+    {
+      "tag": "Tag 7–8",
+      "text": "Kerry Cliffs, Valentia Island und der Steinkreis von Kenmare. Zwei Nächte in Gougane Barra mit achtsamem Spaziergang zur Inselkapelle des heiligen Finbarr.",
+      "titel": "Ring of Kerry und Gougane Barra"
+    },
+    {
+      "tag": "Tag 9–11",
+      "text": "Bootsfahrt bei Dunmore East, Bauernhof und Schokoladenmanufaktur mit Verkostung, Abschiedsessen. In Glendalough die Klosterstadt und freie Zeit.",
+      "titel": "Waterford, Wexford und Glendalough"
+    },
+    {
+      "tag": "Tag 12",
+      "text": "Transfer zum Flughafen Dublin.",
+      "titel": "Abreise"
+    }
+  ],
+  "ziel": "Irland"
+});
+
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
 alleReisen.push({
   slug: 'testreise-stille-allgaeu',

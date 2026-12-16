@@ -1,0 +1,62 @@
+{
+  "anbieterUeber": "Heike Schünemann and Imke Cyll create seaside retreats that combine yoga, Pilates and sound relaxation.",
+  "anforderung": "For beginners and experienced practitioners alike",
+  "bedingungen": [
+    "The tour operator and contracting party is Active Paradise. You also pay the full price to Active Paradise.",
+    "Payment is due on booking.",
+    "Active Paradise’s terms apply to cancellations.",
+    "No more than 16 participants. The retreat also goes ahead with a smaller group."
+  ],
+  "beschreibung": [
+    "Active Paradise lies on the sunny west side of La Palma, an hour’s drive from the airport. You stay in one of six villas, each with two double rooms, its own infinity pool and a sea view. Sessions take place on a 110 m² yoga deck above the Atlantic.",
+    "Heike teaches yoga and leads sound baths with singing bowls, and Imke brings Pilates. Every morning there is a yoga or Pilates session; in the afternoons, guided hikes, further sessions and sound relaxation alternate. The week revolves around what you want to let go of and which routines you want to take into the new year.",
+    "No previous experience is needed. All sessions are designed for beginners and experienced practitioners alike."
+  ],
+  "essen": "Vegetarian half board",
+  "exklusive": [
+    "Flight to La Palma",
+    "Rental car or transfer",
+    "Lunch",
+    "Extras such as a posture analysis"
+  ],
+  "hinweis": "Price per person in a shared double room with vegetarian half board; €1,990 in a single room. A companion not joining the programme pays €1,190. Flights and transfers are not included.",
+  "inklusive": [
+    "Yoga, Pilates and sound baths as per programme",
+    "Guided hikes",
+    "Seven nights in a villa with infinity pool and sea view",
+    "Vegetarian half board (breakfast and dinner)",
+    "Fruit and vegetables from the garden",
+    "Yoga, Pilates and training equipment"
+  ],
+  "kurz": "A week to start the year at Active Paradise: yoga and Pilates overlooking the Atlantic, singing bowl relaxation, guided hikes and villas with infinity pools. Held in German.",
+  "leitung": [
+    {
+      "bio": "Heike is a yoga teacher (200 hours, Yoga Alliance) from Hamburg and leads sound relaxation sessions with singing bowls.",
+      "rolle": "Yoga and sound baths"
+    },
+    {
+      "bio": "Imke is a qualified STOTT Pilates instructor.",
+      "rolle": "Pilates"
+    }
+  ],
+  "region": "La Palma, Canary Islands",
+  "titel": "Island Renew – yoga, Pilates and sound baths on La Palma",
+  "unterkunft": "Villas with two double rooms each, a private infinity pool and sea view. Single rooms for a supplement.",
+  "verlauf": [
+    {
+      "tag": "Saturday",
+      "text": "Check-in from 3 pm, welcome meditation, a first yoga or Pilates session and dinner together.",
+      "titel": "Arrival"
+    },
+    {
+      "tag": "Sunday to Friday",
+      "text": "Yoga or Pilates at 8:30 am, then breakfast. Middays are free. From 4 pm a hike, yoga, Pilates or a sound bath, then dinner together.",
+      "titel": "Movement, sound and nature"
+    },
+    {
+      "tag": "Saturday",
+      "text": "A last session, breakfast and check-out by 11 am.",
+      "titel": "Departure"
+    }
+  ]
+}
