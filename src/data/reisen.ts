@@ -2244,6 +2244,281 @@ alleReisen.push({
   "ziel": "Tibet"
 });
 
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "anbieter": {
+    "name": "Centro de Retiros de Yoga y Meditación Pirineo (Casa Marterena)",
+    "ueber": "Das Retreatzentrum in Arrieta in Navarra veranstaltet seit elf Jahren Yoga- und Meditationsretreats in den Pyrenäen. Jon Pedro Usandizaga leitet die Retreats.",
+    "eigenesAngebot": false,
+    "web": "retirosyogapirineo.com"
+  },
+  "anforderung": "Keine Vorerfahrung nötig, die Übungen gibt es in sanften und in tieferen Varianten. Geleitet wird auf Spanisch, bei Bedarf mit Übersetzung ins Englische und Französische.",
+  "arten": [
+    "Yoga-Retreat",
+    "Meditation & Stille"
+  ],
+  "bedingungen": [
+    "Buchung mit 50 % Anzahlung.",
+    "Die Stornobedingungen nennt das Retreatzentrum mit dem Angebot."
+  ],
+  "beschreibung": [
+    "Die Casa Marterena ist ein restauriertes Steinhaus aus dem 13. Jahrhundert in Arrieta, am Rand des Irati-Waldes in den Pyrenäen Navarras. Seit elf Jahren finden hier Yoga- und Meditationsretreats statt. Jon leitet sie: Er ist Psychologe und übt seit über 30 Jahren Yoga und Meditation.",
+    "Der Tag beginnt mit Meditation und Hatha- oder Kundalini-Yoga. Dazu kommen Atemübungen, Yoga Nidra, Entspannung mit Gong-Klängen, achtsame Spaziergänge im Wald und am Abend ein Satsang, ein Austausch in der Runde. Von der Abendmeditation bis nach dem Frühstück ist es still im Haus. Je nach Termin liegt der Schwerpunkt mehr auf Stille, Wandern oder Natur.",
+    "Die Retreats werden auf Spanisch geleitet und bei Bedarf gleichzeitig ins Englische und Französische übersetzt. Jon spricht kein Deutsch – du solltest dich also auf Englisch, Französisch oder Spanisch wohlfühlen. Die meisten Gäste kommen allein."
+  ],
+  "bilder": [],
+  "dauerTage": 3,
+  "essen": "Vegetarische, glutenfreie Vollpension nach ayurvedischen Grundsätzen, mit Gemüse aus dem eigenen Garten und von Höfen aus der Umgebung. Kräutertee gibt es den ganzen Tag.",
+  "exklusive": [
+    "Anreise (Bus ab Pamplona Richtung Espinal; Fahrgemeinschaften stimmen die Gäste in einer WhatsApp-Gruppe ab)"
+  ],
+  "gruppeMax": 18,
+  "hinweis": "Preis pro Person mit Vollpension. Der Preis im Doppelzimmer gilt für ein Zimmer mit zwei Betten, im Einzelzimmer hast du ein eigenes Bad im Zimmer. Für Frauen gibt es außerdem ein Dreibettzimmer mit Bad auf dem Flur, etwas günstiger. Die meisten Termine sind Wochenenden von Freitag bis Sonntag; über Silvester, Ostern, den 1. Mai, im Juli, August, Oktober und Dezember gibt es längere Retreats von vier bis sechs Tagen im selben Rhythmus. Geleitet wird auf Spanisch mit Übersetzung ins Englische und Französische, nicht ins Deutsche. Höchstens 18 Gäste.",
+  "inklusive": [
+    "Übernachtung im Einzelzimmer mit Bad oder im Zimmer mit zwei Betten (Bad im Zimmer oder auf dem Flur, je nach Buchungsreihenfolge)",
+    "Vegetarische, ayurvedisch inspirierte Vollpension und Kräutertee",
+    "Alle Yoga-, Meditations- und Entspannungseinheiten und die Spaziergänge",
+    "Unfall- und Haftpflichtversicherung"
+  ],
+  "kurz": "Wochenenden und längere Retreats mit Yoga, Meditation und Spaziergängen im Irati-Wald, in einem restaurierten Haus aus dem 13. Jahrhundert. Auf Spanisch, mit Übersetzung ins Englische und Französische.",
+  "leitung": [
+    {
+      "name": "Jon Pedro Usandizaga",
+      "rolle": "Leitet die Retreats",
+      "bio": "Jon ist Psychologe und übt seit über 30 Jahren Yoga und Meditation. Er leitet auf Spanisch; übersetzt wird bei Bedarf ins Englische und Französische.",
+      "sprachen": [
+        "Spanisch"
+      ]
+    }
+  ],
+  "mehrbettAnfrage": true,
+  "nichtFuer": [
+    "Wer ein Retreat auf Deutsch sucht."
+  ],
+  "passt": [
+    "Du suchst ein ruhiges Wochenende mit Yoga, Meditation und Wald.",
+    "Du fühlst dich auf Englisch, Französisch oder Spanisch wohl."
+  ],
+  "region": "Navarra, Pyrenäen",
+  "slug": "retiros-yoga-pirineo-casa-marterena",
+  "sprachen": [
+    "Spanisch"
+  ],
+  "termine": [
+    {
+      "von": "2026-12-31",
+      "bis": "2027-01-03",
+      "preisDZ": 640,
+      "preisEZ": 740,
+      "dauerTage": 4
+    },
+    {
+      "von": "2027-01-08",
+      "bis": "2027-01-10",
+      "preisDZ": 370,
+      "preisEZ": 450
+    },
+    {
+      "von": "2027-01-15",
+      "bis": "2027-01-17",
+      "preisDZ": 370,
+      "preisEZ": 450
+    },
+    {
+      "von": "2027-01-22",
+      "bis": "2027-01-24",
+      "preisDZ": 370,
+      "preisEZ": 450
+    },
+    {
+      "von": "2027-02-12",
+      "bis": "2027-02-14",
+      "preisDZ": 370,
+      "preisEZ": 450
+    },
+    {
+      "von": "2027-02-26",
+      "bis": "2027-02-28",
+      "preisDZ": 370,
+      "preisEZ": 450
+    },
+    {
+      "von": "2027-03-05",
+      "bis": "2027-03-07",
+      "preisDZ": 370,
+      "preisEZ": 450
+    },
+    {
+      "von": "2027-03-12",
+      "bis": "2027-03-14",
+      "preisDZ": 370,
+      "preisEZ": 450
+    },
+    {
+      "von": "2027-03-24",
+      "bis": "2027-03-28",
+      "preisDZ": 710,
+      "preisEZ": 940,
+      "dauerTage": 5
+    },
+    {
+      "von": "2027-04-16",
+      "bis": "2027-04-18",
+      "preisDZ": 390,
+      "preisEZ": 470
+    },
+    {
+      "von": "2027-04-30",
+      "bis": "2027-05-03",
+      "preisDZ": 620,
+      "preisEZ": 680,
+      "dauerTage": 4
+    },
+    {
+      "von": "2027-05-14",
+      "bis": "2027-05-16",
+      "preisDZ": 390,
+      "preisEZ": 470
+    },
+    {
+      "von": "2027-05-21",
+      "bis": "2027-05-23",
+      "preisDZ": 390,
+      "preisEZ": 470
+    },
+    {
+      "von": "2027-07-02",
+      "bis": "2027-07-04",
+      "preisDZ": 390,
+      "preisEZ": 470
+    },
+    {
+      "von": "2027-07-09",
+      "bis": "2027-07-11",
+      "preisDZ": 390,
+      "preisEZ": 470
+    },
+    {
+      "von": "2027-07-13",
+      "bis": "2027-07-18",
+      "preisDZ": 970,
+      "preisEZ": 1070,
+      "dauerTage": 6
+    },
+    {
+      "von": "2027-07-20",
+      "bis": "2027-07-25",
+      "preisDZ": 970,
+      "preisEZ": 1070,
+      "dauerTage": 6
+    },
+    {
+      "von": "2027-07-30",
+      "bis": "2027-08-01",
+      "preisDZ": 390,
+      "preisEZ": 470
+    },
+    {
+      "von": "2027-08-06",
+      "bis": "2027-08-08",
+      "preisDZ": 390,
+      "preisEZ": 470
+    },
+    {
+      "von": "2027-08-10",
+      "bis": "2027-08-15",
+      "preisDZ": 970,
+      "preisEZ": 1070,
+      "dauerTage": 6
+    },
+    {
+      "von": "2027-08-20",
+      "bis": "2027-08-22",
+      "preisDZ": 390,
+      "preisEZ": 470
+    },
+    {
+      "von": "2027-08-27",
+      "bis": "2027-08-29",
+      "preisDZ": 390,
+      "preisEZ": 470
+    },
+    {
+      "von": "2027-09-03",
+      "bis": "2027-09-05",
+      "preisDZ": 390,
+      "preisEZ": 470
+    },
+    {
+      "von": "2027-09-10",
+      "bis": "2027-09-12",
+      "preisDZ": 390,
+      "preisEZ": 470
+    },
+    {
+      "von": "2027-10-08",
+      "bis": "2027-10-12",
+      "preisDZ": 690,
+      "preisEZ": 770,
+      "dauerTage": 5
+    },
+    {
+      "von": "2027-10-22",
+      "bis": "2027-10-24",
+      "preisDZ": 410,
+      "preisEZ": 480
+    },
+    {
+      "von": "2027-11-05",
+      "bis": "2027-11-07",
+      "preisDZ": 390,
+      "preisEZ": 480
+    },
+    {
+      "von": "2027-11-12",
+      "bis": "2027-11-14",
+      "preisDZ": 390,
+      "preisEZ": 470
+    },
+    {
+      "von": "2027-11-19",
+      "bis": "2027-11-21",
+      "preisDZ": 390,
+      "preisEZ": 480
+    },
+    {
+      "von": "2027-12-03",
+      "bis": "2027-12-06",
+      "preisDZ": 560,
+      "preisEZ": 610,
+      "dauerTage": 4
+    }
+  ],
+  "titel": "Yoga und Meditation in der Casa Marterena – Retreats in den Pyrenäen Navarras",
+  "uebersetzung": "Englisch",
+  "unterkunft": "Zimmer in einem restaurierten Steinhaus aus dem 13. Jahrhundert: Einzelzimmer mit eigenem Bad oder Zimmer mit zwei Betten, Bad im Zimmer oder auf dem Flur.",
+  "verlauf": [
+    {
+      "tag": "Freitag",
+      "titel": "Ankommen",
+      "text": "Anreise zwischen 17 und 17:30 Uhr, Abendessen und eine erste Meditation."
+    },
+    {
+      "tag": "Samstag",
+      "titel": "Yoga, Wald und Stille",
+      "text": "Um 8 Uhr Meditation und Yoga, danach Frühstück und ein Spaziergang im Wald. Nach dem Mittagessen Ruhezeit, um 17 Uhr Entspannung, Atemübungen und Klang. Nach dem Abendessen Satsang."
+    },
+    {
+      "tag": "Sonntag",
+      "titel": "Abschluss",
+      "text": "Meditation und Yoga am Morgen, Abreise gegen 13 Uhr nach dem Brunch."
+    }
+  ],
+  "ziel": "Spanien"
+});
+
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
 alleReisen.push({
   slug: 'testreise-stille-allgaeu',
