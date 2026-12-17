@@ -1,0 +1,91 @@
+{
+  "anbieterUeber": "MOSKITO Adventures is a small tour operator near Leipzig, founded and run by Christian Hertel, who guides in Tibet himself. For more than 20 years MOSKITO has run group trips in Tibet and has accompanied over 400 guests on the Kailash kora.",
+  "anforderung": "Normal to good fitness and sure footing. The kora reaches 5,636 m, with stages of up to ten hours’ walking. 15 days of acclimatisation beforehand.",
+  "bedingungen": [
+    "The trip runs with at least 8 participants. If that number is not reached 28 days before departure, MOSKITO may cancel the trip.",
+    "MOSKITO Adventures will share its deposit and cancellation terms with your offer.",
+    "The trip is not suitable for people with reduced mobility."
+  ],
+  "beschreibung": [
+    "The journey begins in Lhasa with the pilgrim circuit on the Barkhor, the Jokhang temple, the Potala and the remote cave monastery of Drak Yerpa, where great teachers of Tibetan Buddhism meditated. Via Yamdrok Tso, Gyantse with its Kumbum and Shigatse with Tashilhunpo monastery you travel to Rongbuk monastery below the north face of Everest.",
+    "In western Tibet you visit the sacred lake Manasarovar, Tirthapuri, the Garuda valley with the Bön monastery of Gurugyam, and the ruins of the kingdoms of Shangshung and Guge. The high point is the three-day kora around Mount Kailash, revered by Buddhists, Hindus, Jains and Bön followers as the centre of the world: about 51 kilometres, with nights at Diraphuk and Zutrulphuk monasteries and the Dölma La pass at 5,636 metres.",
+    "Before the kora you have 15 days to acclimatise. You travel in a small group with a MOSKITO tour leader and a Tibetan team of drivers, cook and yak herders. The late-May departure falls in Saga Dawa, the holiest month of the Tibetan year."
+  ],
+  "essen": "Breakfast every day, lunch and dinner as listed. Tibetan food along the way; in the camps the team cooks.",
+  "exklusive": [
+    "Train to the airport (Rail & Fly €94)",
+    "Meals not listed",
+    "Tips for the Tibetan team (about €130)",
+    "Sleeping bag, sleeping mat and personal expenses",
+    "Chinese visa if required (about €190)"
+  ],
+  "hinweis": "Price per person in a double room or shared tent, including flights from Frankfurt. Single room: €420 supplement for hotels and tents, €75 for tents only. The late-April, late-May and late-June departures are led by Jack from and to Lhasa, in English with good German. The other departures are led by Christian Hertel and Matthias Lienert in German.",
+  "inklusive": [
+    "Flights Frankfurt – Chengdu – Lhasa and back, including taxes and surcharges",
+    "9 nights in mid-range hotels, 8 in simple guesthouses (some shared rooms), 4 in two-person tents and 1 in a shared tent",
+    "Meals as listed: 22 breakfasts, 16 lunches, 14 dinners",
+    "All transfers, drives, entrance fees and guided visits as listed",
+    "MOSKITO tour leader and a Tibetan team of driver, cook and yak herders",
+    "Tibet entry permit and camping equipment"
+  ],
+  "kurz": "From the monasteries of Lhasa via Shigatse and the north side of Everest to sacred Mount Kailash: with a three-day kora over the Dölma La and the old kingdoms of western Tibet.",
+  "leitung": [
+    {
+      "rolle": "Founder of MOSKITO Adventures, leads the departure from 27 August",
+      "bio": "Christian studied in Hong Kong, speaks Chinese and some Tibetan, and has travelled Asia since 2003. He founded MOSKITO Adventures and guides in Tibet himself."
+    },
+    {
+      "rolle": "Himalaya tour leader, leads the departures from 16 July and 17 September",
+      "bio": "Matthias works as a paramedic and climbs high-altitude routes in the Alps. For MOSKITO he leads trips to the Himalaya and the Karakoram."
+    },
+    {
+      "rolle": "Tibetan tour leader, leads the first three departures from and to Lhasa",
+      "bio": "Jack has been a tour leader for more than 15 years and accompanies almost every MOSKITO trip in Tibet. He speaks Tibetan, Chinese and English and has learned good German in recent years."
+    }
+  ],
+  "region": "Lhasa, Shigatse, western Tibet and Kailash",
+  "titel": "Tibet and the Kailash Kora – 25 days on pilgrim paths across the roof of the world",
+  "unterkunft": "Mid-range hotels in the towns, simple guesthouses (some shared rooms, no showers on the kora) and tents. Single rooms for a supplement, not in the guesthouses.",
+  "verlauf": [
+    {
+      "tag": "Days 1–2",
+      "titel": "Flight to Lhasa",
+      "text": "Direct flight from Frankfurt to Chengdu, then across the plateau to Lhasa (3,600 m). A first pilgrim circuit on the Barkhor around the Jokhang."
+    },
+    {
+      "tag": "Days 3–5",
+      "titel": "Lhasa",
+      "text": "The Jokhang temple, the Potala Palace and an excursion to the cave monastery of Drak Yerpa."
+    },
+    {
+      "tag": "Days 6–8",
+      "titel": "Gyantse, Shigatse and Everest",
+      "text": "Yamdrok Tso, the Kumbum in Gyantse, Tashilhunpo monastery in Shigatse and Rongbuk monastery below the north face of Everest."
+    },
+    {
+      "tag": "Days 9–11",
+      "titel": "Highlands and Manasarovar",
+      "text": "A tent camp at Lake Peikutso, the sand dunes of Paryang and arrival at the sacred lake Manasarovar."
+    },
+    {
+      "tag": "Days 12–15",
+      "titel": "Western Tibet",
+      "text": "Tirthapuri, the Garuda valley, the kingdom of Shangshung, the Sutlej canyon and the ruins of Tsaparang and Guge."
+    },
+    {
+      "tag": "Days 16–19",
+      "titel": "Kailash kora",
+      "text": "Drive to Darchen (4,620 m), then three days around Kailash: Diraphuk, the Dölma La (5,636 m) and Zutrulphuk with Milarepa’s meditation cave. Then on to Saga."
+    },
+    {
+      "tag": "Days 20–23",
+      "titel": "Sakya and back to Lhasa",
+      "text": "Sakya monastery with its great library, Shigatse and the drive back to Lhasa."
+    },
+    {
+      "tag": "Days 24–25",
+      "titel": "Journey home",
+      "text": "Return flight via Beijing or Chengdu, arriving on the morning of day 25."
+    }
+  ]
+}

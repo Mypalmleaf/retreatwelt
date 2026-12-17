@@ -1,0 +1,66 @@
+{
+  "anbieterUeber": "Haus Gries near Wilhelmsthal in the Franconian Forest is where the Gries Way began, developed by Fr Franz Jalics SJ (1927–2021). The house is run by the Jesuits and offers around 22 contemplative retreats a year, most of them ten days long.",
+  "anforderung": "No previous experience needed. The retreats are Christian and lead into the Jesus Prayer. They are held in German.",
+  "bedingungen": [
+    "You pay by bank transfer once you receive the participant list, at the latest 30 days before the course.",
+    "Cancellation less than four weeks before: €100; less than two weeks before: €200. From the day before the course the full course fee is due. Haus Gries recommends travel cancellation insurance.",
+    "The course is attended in full: arriving later or leaving early is not possible.",
+    "A reduced price is possible on request."
+  ],
+  "beschreibung": [
+    "Haus Gries in the Franconian Forest is where Fr Franz Jalics SJ developed the Gries Way. His contemplative retreats lead you step by step into resting silently before God and into the Jesus Prayer. The whole course is held in silence, and across the day you meditate for four to five hours together with the group.",
+    "Each day you are invited to a conversation with your retreat guide, and there is a service with a talk on contemplative prayer. To balance the sitting there is an hour of body-awareness exercises and time for walks in nature. Everyone helps for an hour a day in the kitchen, the house or the garden.",
+    "The courses are for people who want to get to know this path and for those who want to deepen it. No previous experience is needed. Life in the house is simple, and you stay in a single room. The retreats are held in German."
+  ],
+  "essen": "Vegetarian full board, vegan at lunch, regional and organic where possible. Please mention intolerances when you register.",
+  "exklusive": [
+    "Travel (nearest station Kronach, then bus to Steinberg or taxi)"
+  ],
+  "hinweis": "Price per person for accommodation, full board and course fee. You stay in a single room; a double room is available at the same price on request. The February course is for experienced participants, and the March course is the Easter course with the Holy Week liturgies. On average around 26 people take part. The retreats are in German.",
+  "inklusive": [
+    "Single room with washbasin (shower and WC along the corridor), in the new building or a log cabin depending on availability",
+    "Vegetarian full board, vegan at lunch",
+    "Course fee and spiritual accompaniment by the Haus Gries team",
+    "A daily one-to-one conversation",
+    "Meditation stools, cushions and blankets, bed linen and towels"
+  ],
+  "kurz": "Ten days of silence in the house where the Gries Way began: group meditation, an introduction to the Jesus Prayer and a daily one-to-one conversation in the Franconian Forest.",
+  "leitung": [
+    {
+      "rolle": "Head of Haus Gries, accompanies several courses himself",
+      "bio": "Lutz Müller is a Jesuit and runs Haus Gries. Among others he accompanies the New Year course 2026/27, the Easter course and the July 2027 course."
+    },
+    {
+      "rolle": "Two or three spiritual guides per course",
+      "bio": "Each course is led by one male and one female spiritual guide, some by three people. The Haus Gries course programme shows who accompanies which date."
+    }
+  ],
+  "nichtFuer": [
+    "Anyone who wants to join for only part of the course.",
+    "Anyone expecting comforts such as a private bathroom."
+  ],
+  "passt": [
+    "You want to get to know contemplative prayer or deepen a path you have begun.",
+    "You are looking for ten days of real silence with personal accompaniment."
+  ],
+  "region": "Franconian Forest, Upper Franconia",
+  "titel": "Contemplative retreats at Haus Gries – silence and the Jesus Prayer after Franz Jalics",
+  "unterkunft": "Simple single rooms with washbasin in the main house, the new building or a log cabin. No smoking in the house or grounds, and no pets.",
+  "verlauf": [
+    {
+      "tag": "Arrival day",
+      "titel": "Arriving",
+      "text": "Arrival between 3 and 6 pm. The course begins at 6 pm with dinner and an introduction."
+    },
+    {
+      "tag": "The course days",
+      "titel": "Silence and meditation",
+      "text": "Silence throughout, four to five hours of group meditation, an introduction to the Jesus Prayer, a daily one-to-one conversation and a service. Plus body awareness, walks and an hour of helping in the house."
+    },
+    {
+      "tag": "Departure day",
+      "titel": "Closing",
+      "text": "The course ends after breakfast at around 9 am."
+    }
+  ]
+}

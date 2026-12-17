@@ -104,6 +104,6 @@ export const WOERTER_EN: Record<string, string> = {
   // Länder
   Indien: 'India', Spanien: 'Spain', Portugal: 'Portugal', Nepal: 'Nepal', Griechenland: 'Greece',
   Deutschland: 'Germany', Ägypten: 'Egypt', Irland: 'Ireland', Österreich: 'Austria', Schweiz: 'Switzerland',
-  Italien: 'Italy', Frankreich: 'France', Kroatien: 'Croatia', Sri: 'Sri', 'Sri Lanka': 'Sri Lanka', Bali: 'Bali', Indonesien: 'Indonesia',
+  Italien: 'Italy', Frankreich: 'France', Kroatien: 'Croatia', Sri: 'Sri', 'Sri Lanka': 'Sri Lanka', Bali: 'Bali', Indonesien: 'Indonesia', Tibet: 'Tibet', Chinesisch: 'Chinese', Tibetisch: 'Tibetan',
 };
 export const wortEn = (w: string) => WOERTER_EN[w] ?? w;

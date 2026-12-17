@@ -1878,6 +1878,372 @@ alleReisen.push({
   "ziel": "Irland"
 });
 
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "anbieter": {
+    "name": "Haus Gries (Deutsche Region der Jesuiten)",
+    "ueber": "Haus Gries bei Wilhelmsthal im Frankenwald ist der Ursprungsort des Grieser Weges, den P. Franz Jalics SJ (1927–2021) entwickelt hat. Das Haus wird von den Jesuiten getragen und bietet das ganze Jahr über rund 22 meist zehntägige kontemplative Exerzitien an.",
+    "eigenesAngebot": false,
+    "web": "haus-gries.de"
+  },
+  "anforderung": "Keine Vorerfahrung nötig. Die Exerzitien sind christlich geprägt und führen zum Jesusgebet.",
+  "arten": [
+    "Meditation & Stille"
+  ],
+  "bedingungen": [
+    "Du zahlst nach Erhalt der Teilnehmerliste per Überweisung, spätestens 30 Tage vor Kursbeginn.",
+    "Absage weniger als vier Wochen vorher: 100 €, weniger als zwei Wochen vorher: 200 €. Ab dem Tag vor Kursbeginn wird die Kursgebühr fällig. Haus Gries empfiehlt eine Reiserücktrittsversicherung.",
+    "Der Kurs wird ganz besucht: Spätere Anreise oder frühere Abreise ist nicht möglich.",
+    "Eine Ermäßigung ist nach Rücksprache möglich."
+  ],
+  "beschreibung": [
+    "Haus Gries im Frankenwald ist der Ort, an dem P. Franz Jalics SJ den Grieser Weg entwickelt hat. Seine kontemplativen Exerzitien führen dich Schritt für Schritt ins stille Verweilen vor Gott und zum Jesusgebet. Während des ganzen Kurses wird geschwiegen, über den Tag verteilt meditierst du vier bis fünf Stunden gemeinsam mit der Gruppe.",
+    "Jeden Tag bist du zu einem Gespräch mit deiner Begleiterin oder deinem Begleiter eingeladen, dazu kommt ein Gottesdienst mit einer Ansprache zum kontemplativen Beten. Zum Ausgleich gibt es eine Stunde Übungen zur Körperwahrnehmung und Zeit für Spaziergänge in der Natur. Alle helfen täglich eine Stunde in Küche, Haus oder Garten mit.",
+    "Die Kurse sind für Menschen gedacht, die diesen Weg kennenlernen möchten, und ebenso für alle, die ihn vertiefen wollen. Vorerfahrung brauchst du nicht. Das Leben im Haus ist einfach, du wohnst im Einzelzimmer."
+  ],
+  "bilder": [
+    "partner/haus-gries-kontemplative-exerzitien-1-08b11c749804",
+    "partner/haus-gries-kontemplative-exerzitien-2-16dc6a98a210",
+    "partner/haus-gries-kontemplative-exerzitien-3-48896277e1f8",
+    "partner/haus-gries-kontemplative-exerzitien-4-7f6a9bcd1e9b",
+    "partner/haus-gries-kontemplative-exerzitien-5-b4a8093b4e5d"
+  ],
+  "dauerTage": 11,
+  "eigenesZimmer": true,
+  "essen": "Vegetarische Vollpension, mittags vegan, möglichst regional und biologisch. Unverträglichkeiten bitte bei der Anmeldung angeben.",
+  "exklusive": [
+    "Anreise (nächster Bahnhof Kronach, dann Bus nach Steinberg oder Taxi)"
+  ],
+  "hinweis": "Preis pro Person für Übernachtung, Vollpension und Kursgebühr. Du wohnst im Einzelzimmer, auf Wunsch gibt es zum selben Preis auch ein Doppelzimmer. Der Kurs im Februar ist für Geübte, der Kurs im März ist der Osterkurs mit den Liturgien der Karwoche. Im Schnitt nehmen rund 26 Personen teil.",
+  "inklusive": [
+    "Übernachtung im Einzelzimmer mit Waschbecken (Dusche und WC auf dem Flur), im Neubau oder in einer Blockhütte nach Verfügbarkeit",
+    "Vegetarische Vollpension, mittags vegan",
+    "Kursgebühr und geistliche Begleitung durch das Team von Haus Gries",
+    "Tägliches Begleitgespräch",
+    "Meditationshocker, Sitzkissen und Decken, Bettwäsche und Handtücher"
+  ],
+  "kurz": "Zehn Tage Schweigen im Haus, in dem der Grieser Weg entstanden ist: Meditation in der Gruppe, Hinführung zum Jesusgebet und ein tägliches Begleitgespräch im Frankenwald.",
+  "leitung": [
+    {
+      "name": "P. Lutz Müller SJ",
+      "rolle": "Leiter von Haus Gries, begleitet selbst mehrere Kurse",
+      "bio": "Lutz Müller ist Jesuit und leitet Haus Gries. Er begleitet unter anderem den Kurs über den Jahreswechsel 2026/27, den Osterkurs und den Kurs im Juli 2027.",
+      "sprachen": [
+        "Deutsch"
+      ]
+    },
+    {
+      "name": "Das Begleitteam von Haus Gries",
+      "rolle": "Zwei bis drei geistliche Begleiterinnen und Begleiter je Kurs",
+      "bio": "Jeder Kurs wird von einem geistlichen Begleiter und einer Begleiterin angeleitet, manche von drei Personen. Wer welchen Termin begleitet, steht im Kursprogramm von Haus Gries.",
+      "sprachen": [
+        "Deutsch"
+      ]
+    }
+  ],
+  "nichtFuer": [
+    "Wer nur einen Teil des Kurses mitmachen möchte.",
+    "Wer Komfort wie ein eigenes Bad erwartet."
+  ],
+  "passt": [
+    "Du möchtest das kontemplative Beten kennenlernen oder einen begonnenen Weg vertiefen.",
+    "Du suchst zehn Tage echtes Schweigen mit persönlicher Begleitung."
+  ],
+  "region": "Frankenwald, Oberfranken",
+  "slug": "haus-gries-kontemplative-exerzitien",
+  "sprachen": [
+    "Deutsch"
+  ],
+  "termine": [
+    {
+      "von": "2026-12-27",
+      "bis": "2027-01-06",
+      "preisDZ": 900
+    },
+    {
+      "von": "2027-01-31",
+      "bis": "2027-02-09",
+      "preisDZ": 810,
+      "dauerTage": 10
+    },
+    {
+      "von": "2027-02-16",
+      "bis": "2027-02-27",
+      "preisDZ": 990,
+      "dauerTage": 12
+    },
+    {
+      "von": "2027-03-18",
+      "bis": "2027-03-28",
+      "preisDZ": 900
+    },
+    {
+      "von": "2027-04-29",
+      "bis": "2027-05-09",
+      "preisDZ": 900
+    },
+    {
+      "von": "2027-06-04",
+      "bis": "2027-06-12",
+      "preisDZ": 720,
+      "dauerTage": 9
+    },
+    {
+      "von": "2027-06-18",
+      "bis": "2027-06-26",
+      "preisDZ": 720,
+      "dauerTage": 9
+    },
+    {
+      "von": "2027-07-01",
+      "bis": "2027-07-10",
+      "preisDZ": 810,
+      "dauerTage": 10
+    },
+    {
+      "von": "2027-07-20",
+      "bis": "2027-07-31",
+      "preisDZ": 990,
+      "dauerTage": 12
+    },
+    {
+      "von": "2027-08-20",
+      "bis": "2027-08-31",
+      "preisDZ": 990,
+      "dauerTage": 12
+    },
+    {
+      "von": "2027-09-17",
+      "bis": "2027-09-26",
+      "preisDZ": 810,
+      "dauerTage": 10
+    },
+    {
+      "von": "2027-10-01",
+      "bis": "2027-10-10",
+      "preisDZ": 810,
+      "dauerTage": 10
+    },
+    {
+      "von": "2027-10-14",
+      "bis": "2027-10-23",
+      "preisDZ": 810,
+      "dauerTage": 10
+    },
+    {
+      "von": "2027-11-10",
+      "bis": "2027-11-20",
+      "preisDZ": 900
+    },
+    {
+      "von": "2027-11-25",
+      "bis": "2027-12-04",
+      "preisDZ": 810,
+      "dauerTage": 10
+    },
+    {
+      "von": "2027-12-27",
+      "bis": "2028-01-06",
+      "preisDZ": 900
+    }
+  ],
+  "titel": "Kontemplative Exerzitien in Haus Gries – Schweigen und Jesusgebet nach Franz Jalics",
+  "unterkunft": "Einfache Einzelzimmer mit Waschbecken im Haupthaus, im Neubau oder in einer Blockhütte. Rauchen ist im Haus und auf dem Gelände nicht erlaubt, Haustiere sind nicht möglich.",
+  "verlauf": [
+    {
+      "tag": "Anreisetag",
+      "titel": "Ankommen",
+      "text": "Anreise zwischen 15 und 18 Uhr. Der Kurs beginnt um 18 Uhr mit dem Abendessen und einer Einführung."
+    },
+    {
+      "tag": "Die Kurstage",
+      "titel": "Schweigen und Meditation",
+      "text": "Durchgehendes Schweigen, vier bis fünf Stunden Meditation in der Gruppe, Hinführung zum Jesusgebet, tägliches Begleitgespräch und Gottesdienst. Dazu Körperwahrnehmung, Spaziergänge und eine Stunde Mithilfe im Haus."
+    },
+    {
+      "tag": "Abreisetag",
+      "titel": "Abschluss",
+      "text": "Der Kurs endet nach dem Frühstück gegen 9 Uhr."
+    }
+  ],
+  "ziel": "Deutschland"
+});
+
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "anbieter": {
+    "name": "MOSKITO Adventures",
+    "ueber": "MOSKITO Adventures ist ein kleiner Reiseveranstalter bei Leipzig, gegründet und geleitet von Christian Hertel, der selbst als Reiseleiter in Tibet unterwegs ist. Seit über 20 Jahren führt MOSKITO Gruppenreisen in Tibet durch und hat mehr als 400 Gäste auf der Kailash-Kora begleitet.",
+    "eigenesAngebot": false,
+    "web": "moskito-adventures.de"
+  },
+  "anforderung": "Normale bis gute Kondition und Trittsicherheit. Die Kora führt bis auf 5.636 m, mit Etappen von bis zu zehn Stunden Gehzeit. 15 Tage Akklimatisierung vorher.",
+  "arten": [
+    "Pilgerreise"
+  ],
+  "bedingungen": [
+    "Die Reise findet ab 8 Teilnehmenden statt. Ist diese Zahl 28 Tage vor Reisebeginn nicht erreicht, kann MOSKITO die Reise absagen.",
+    "Anzahlung und Stornobedingungen nennt dir MOSKITO Adventures mit dem Angebot.",
+    "Die Reise ist für Menschen mit eingeschränkter Mobilität nicht geeignet."
+  ],
+  "beschreibung": [
+    "Die Reise beginnt in Lhasa mit der Pilgerrunde auf dem Barkhor, dem Jokhang-Tempel, dem Potala und dem abgelegenen Höhlenkloster Drak Yerpa, in dem große Lehrer des tibetischen Buddhismus meditiert haben. Über den Yamdrok Tso, Gyantse mit dem Kumbum und Shigatse mit dem Kloster Tashilhunpo geht es zum Rongbuk-Kloster an der Nordwand des Everest.",
+    "Im Westen Tibets besuchst du den heiligen See Manasarovar, Tirthapuri, das Garuda-Tal mit dem Bön-Kloster Gurugyam und die Ruinen der Königreiche Shangshung und Guge. Höhepunkt ist die dreitägige Kora um den Kailash, den Buddhisten, Hindus, Jains und Bön-Anhänger als Zentrum der Welt verehren: rund 51 Kilometer mit Übernachtungen an den Klöstern Diraphuk und Zutrulphuk und dem Dölma La auf 5.636 Metern.",
+    "Bevor es auf die Kora geht, hast du 15 Tage Zeit, dich an die Höhe zu gewöhnen. Unterwegs bist du mit kleiner Gruppe, einer MOSKITO-Reiseleitung und einem tibetischen Team mit Fahrern, Koch und Yakleuten. Der Termin Ende Mai fällt in den Saga-Dawa-Monat, die heiligste Zeit des tibetischen Jahres."
+  ],
+  "bilder": [
+    "partner/moskito-tibet-kailash-1-ea49d52f9a95",
+    "partner/moskito-tibet-kailash-2-0a057b211a48",
+    "partner/moskito-tibet-kailash-3-0b85bd67c056",
+    "partner/moskito-tibet-kailash-4-33e578893fc9",
+    "partner/moskito-tibet-kailash-5-fdca16bcae6e"
+  ],
+  "dauerTage": 25,
+  "essen": "Frühstück an allen Tagen, Mittag- und Abendessen laut Programm. Unterwegs gibt es tibetische Küche, in den Camps kocht das eigene Team.",
+  "exklusive": [
+    "Zug zum Flughafen (Rail & Fly 94 €)",
+    "Nicht genannte Mahlzeiten",
+    "Trinkgeld für das tibetische Team (etwa 130 €)",
+    "Schlafsack, Isomatte und persönliche Ausgaben",
+    "China-Visum, falls nötig (etwa 190 €)"
+  ],
+  "flugInklusive": true,
+  "gruppeMax": 12,
+  "hinweis": "Preis pro Person im Doppelzimmer bzw. Zweierzelt, inklusive Flug ab Frankfurt. Einzelzimmer: 420 € Aufpreis für Hotels und Zelt, 75 € nur für das Zelt. Die Termine Ende April, Ende Mai und Ende Juni leitet Jack ab und bis Lhasa, auf Englisch mit guten Deutschkenntnissen. Die übrigen Termine leiten Christian Hertel und Matthias Lienert auf Deutsch.",
+  "inklusive": [
+    "Flüge Frankfurt – Chengdu – Lhasa und zurück, inklusive Steuern und Zuschläge",
+    "9 Nächte in Mittelklassehotels, 8 in einfachen Gästehäusern (teils Mehrbettzimmer), 4 im Zweierzelt und 1 im Gemeinschaftszelt",
+    "Mahlzeiten laut Programm: 22 × Frühstück, 16 × Mittagessen, 14 × Abendessen",
+    "Alle Transfers, Fahrten, Eintritte und Führungen laut Programm",
+    "MOSKITO-Reiseleitung und tibetisches Team mit Fahrer, Koch und Yakleuten",
+    "Einreiseerlaubnis für Tibet und Campingausrüstung"
+  ],
+  "kurz": "Von den Klöstern Lhasas über Shigatse und die Everest-Nordseite bis zum heiligen Berg Kailash: mit dreitägiger Kora über den Dölma La und den alten Königreichen im Westen Tibets.",
+  "leitung": [
+    {
+      "name": "Christian Hertel",
+      "rolle": "Gründer von MOSKITO Adventures, leitet den Termin ab 27. August",
+      "bio": "Christian hat in Hongkong studiert, spricht Chinesisch und etwas Tibetisch und bereist Asien seit 2003. Er hat MOSKITO Adventures gegründet und ist selbst als Reiseleiter in Tibet unterwegs.",
+      "sprachen": [
+        "Deutsch",
+        "Englisch",
+        "Chinesisch"
+      ]
+    },
+    {
+      "name": "Matthias Lienert",
+      "rolle": "Reiseleiter Himalaya, leitet die Termine ab 16. Juli und ab 17. September",
+      "bio": "Matthias ist hauptberuflich Notfallsanitäter und in den Alpen auf Hochtouren unterwegs. Für MOSKITO leitet er Reisen in den Himalaya und den Karakorum.",
+      "sprachen": [
+        "Deutsch"
+      ]
+    },
+    {
+      "name": "Jack (Dhondrup)",
+      "rolle": "Tibetischer Reiseleiter, leitet die ersten drei Termine ab und bis Lhasa",
+      "bio": "Jack ist seit über 15 Jahren Reiseleiter und begleitet fast alle MOSKITO-Reisen in Tibet. Er spricht Tibetisch, Chinesisch und Englisch und hat in den letzten Jahren gut Deutsch gelernt.",
+      "sprachen": [
+        "Englisch",
+        "Deutsch",
+        "Tibetisch"
+      ]
+    }
+  ],
+  "region": "Lhasa, Shigatse, Westtibet und Kailash",
+  "slug": "moskito-tibet-kailash",
+  "sprachen": [
+    "Deutsch",
+    "Englisch"
+  ],
+  "termine": [
+    {
+      "von": "2027-04-30",
+      "bis": "2027-05-24",
+      "preisDZ": 5150,
+      "preisEZ": 5570
+    },
+    {
+      "von": "2027-05-28",
+      "bis": "2027-06-21",
+      "preisDZ": 5480,
+      "preisEZ": 5900
+    },
+    {
+      "von": "2027-06-25",
+      "bis": "2027-07-19",
+      "preisDZ": 5480,
+      "preisEZ": 5900
+    },
+    {
+      "von": "2027-07-16",
+      "bis": "2027-08-09",
+      "preisDZ": 5480,
+      "preisEZ": 5900
+    },
+    {
+      "von": "2027-08-27",
+      "bis": "2027-09-20",
+      "preisDZ": 5480,
+      "preisEZ": 5900
+    },
+    {
+      "von": "2027-09-17",
+      "bis": "2027-10-11",
+      "preisDZ": 5480,
+      "preisEZ": 5900
+    }
+  ],
+  "titel": "Tibet und Kailash-Kora – 25 Tage auf Pilgerwegen über das Dach der Welt",
+  "unterkunft": "Mittelklassehotels in den Städten, einfache Gästehäuser (teils Mehrbettzimmer, auf der Kora ohne Dusche) und Zelte. Einzelzimmer gegen Aufpreis, nicht in den Gästehäusern.",
+  "verlauf": [
+    {
+      "tag": "Tag 1–2",
+      "titel": "Flug nach Lhasa",
+      "text": "Direktflug von Frankfurt nach Chengdu, weiter über das Hochplateau nach Lhasa (3.600 m). Erste Pilgerrunde auf dem Barkhor um den Jokhang."
+    },
+    {
+      "tag": "Tag 3–5",
+      "titel": "Lhasa",
+      "text": "Jokhang-Tempel, Potala-Palast und ein Ausflug zum Höhlenkloster Drak Yerpa."
+    },
+    {
+      "tag": "Tag 6–8",
+      "titel": "Gyantse, Shigatse und Everest",
+      "text": "Yamdrok Tso, der Kumbum in Gyantse, das Kloster Tashilhunpo in Shigatse und das Rongbuk-Kloster an der Everest-Nordwand."
+    },
+    {
+      "tag": "Tag 9–11",
+      "titel": "Hochland und Manasarovar",
+      "text": "Zeltcamp am Peikutso-See, Sanddünen von Paryang und Ankunft am heiligen See Manasarovar."
+    },
+    {
+      "tag": "Tag 12–15",
+      "titel": "Westtibet",
+      "text": "Tirthapuri, das Garuda-Tal, das Königreich Shangshung, der Sutlej-Canyon und die Ruinen von Tsaparang und Guge."
+    },
+    {
+      "tag": "Tag 16–19",
+      "titel": "Kailash-Kora",
+      "text": "Fahrt nach Darchen (4.620 m), dann drei Tage um den Kailash: Diraphuk, der Dölma La (5.636 m) und Zutrulphuk mit der Meditationshöhle Milarepas. Danach Fahrt nach Saga."
+    },
+    {
+      "tag": "Tag 20–23",
+      "titel": "Sakya und zurück nach Lhasa",
+      "text": "Das Kloster Sakya mit seiner großen Bibliothek, Shigatse und die Rückfahrt nach Lhasa."
+    },
+    {
+      "tag": "Tag 24–25",
+      "titel": "Heimreise",
+      "text": "Rückflug über Peking oder Chengdu, Ankunft am Morgen des 25. Tages."
+    }
+  ],
+  "ziel": "Tibet"
+});
+
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
 alleReisen.push({
   slug: 'testreise-stille-allgaeu',
