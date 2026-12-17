@@ -1,0 +1,24 @@
+name: PR checks
+# Runs the same build + tests the author runs by hand, BEFORE a merge to main
+# publishes the site. The job name "checks" is what the main ruleset will require.
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # "npm test" = build (images + astro) + n8n booking/catalog tests
+      - run: npm test
