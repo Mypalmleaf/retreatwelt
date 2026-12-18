@@ -1206,7 +1206,8 @@ alleReisen.push({
     "partner/ikebuny-schweigeretreat-jahresbeginn-5-95d90a539cee"
   ],
   "buchung": {
-    "modus": "anfrage"
+    "modus": "buchen_mit_gebuehr",
+    "live": true
   },
   "dauerTage": 4,
   "essen": "Drei warme vegetarisch-vegane Bio-Mahlzeiten am Tag (im Preis für Unterkunft und Verpflegung)",
@@ -1298,7 +1299,8 @@ alleReisen.push({
     "partner/ikebuny-schweigeretreat-fruehsommer-5-95d90a539cee"
   ],
   "buchung": {
-    "modus": "anfrage"
+    "modus": "buchen_mit_gebuehr",
+    "live": true
   },
   "dauerTage": 5,
   "essen": "Drei warme vegetarisch-vegane Bio-Mahlzeiten am Tag (im Preis für Unterkunft und Verpflegung)",
@@ -1390,7 +1392,8 @@ alleReisen.push({
     "partner/ikebuny-schweigeretreat-herbst-5-d96c1601c14f"
   ],
   "buchung": {
-    "modus": "anfrage"
+    "modus": "buchen_mit_gebuehr",
+    "live": true
   },
   "dauerTage": 4,
   "essen": "Zwei warme vegetarisch-vegane Bio-Mahlzeiten am Tag, gemeinsam zubereitet",
@@ -1484,7 +1487,8 @@ alleReisen.push({
     "partner/ikebuny-breathwork-neubeginn-rhoen-5-62024d48db65"
   ],
   "buchung": {
-    "modus": "anfrage"
+    "modus": "buchen_mit_gebuehr",
+    "live": true
   },
   "dauerTage": 4,
   "essen": "Zwei warme vegetarisch-vegane Bio-Mahlzeiten am Tag, gemeinsam zubereitet",
@@ -1580,7 +1584,8 @@ alleReisen.push({
     "partner/ikebuny-breathwork-selbstfindung-bad-meinberg-5-08c951c63d21"
   ],
   "buchung": {
-    "modus": "anfrage"
+    "modus": "buchen_mit_gebuehr",
+    "live": true
   },
   "dauerTage": 4,
   "essen": "Bio, vegan-vegetarisch: Brunch und Abendessen, dazu Obst und Snacks",
@@ -1880,7 +1885,9 @@ alleReisen.push({
 
 alleReisen.push({
   "buchung": {
-    "modus": "anfrage"
+    "modus": "buchen_mit_gebuehr",
+    "live": true,
+    "restzahlungTageVorher": 30
   },
   "anbieter": {
     "name": "Haus Gries (Deutsche Region der Jesuiten)",
@@ -2073,7 +2080,8 @@ alleReisen.push({
 
 alleReisen.push({
   "buchung": {
-    "modus": "anfrage"
+    "modus": "buchen_mit_gebuehr",
+    "live": true
   },
   "anbieter": {
     "name": "MOSKITO Adventures",
