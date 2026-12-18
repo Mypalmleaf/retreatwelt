@@ -2254,7 +2254,8 @@ alleReisen.push({
 
 alleReisen.push({
   "buchung": {
-    "modus": "anfrage"
+    "modus": "buchen_mit_gebuehr",
+    "live": true
   },
   "anbieter": {
     "name": "Centro de Retiros de Yoga y Meditación Pirineo (Casa Marterena)",
