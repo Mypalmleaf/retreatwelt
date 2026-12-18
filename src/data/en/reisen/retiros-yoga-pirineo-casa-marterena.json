@@ -1,0 +1,58 @@
+{
+  "anbieterUeber": "The retreat centre in Arrieta, Navarre, has run yoga and meditation retreats in the Pyrenees for eleven years. Jon Pedro Usandizaga leads the retreats.",
+  "anforderung": "No previous experience needed; every practice has gentle and deeper variations. Retreats are led in Spanish, with English and French translation as needed.",
+  "bedingungen": [
+    "Booking with a 50% deposit.",
+    "The retreat centre will share its cancellation terms with your offer."
+  ],
+  "beschreibung": [
+    "Casa Marterena is a restored 13th-century stone house in Arrieta, at the edge of the Irati forest in the Navarre Pyrenees. Yoga and meditation retreats have been held here for eleven years. Jon leads them: he is a psychologist and has practised yoga and meditation for more than 30 years.",
+    "The day begins with meditation and Hatha or Kundalini yoga. There is also breathwork, Yoga Nidra, relaxation with gong sounds, mindful walks in the forest and, in the evening, satsang – a shared conversation in the group. From evening meditation until after breakfast the house is quiet. Depending on the date, the focus leans more towards silence, hiking or nature.",
+    "The retreats are led in Spanish and translated simultaneously into English and French as needed. Jon does not speak German, so you should feel comfortable in English, French or Spanish. Most guests come on their own."
+  ],
+  "essen": "Vegetarian, gluten-free full board based on Ayurvedic principles, with produce from the centre's own garden and local farms. Herbal tea all day.",
+  "exklusive": [
+    "Travel (bus from Pamplona towards Espinal; guests arrange shared rides in a WhatsApp group)"
+  ],
+  "hinweis": "Price per person with full board. The double-room price is for a room with two beds; a single room has its own bathroom in the room. For women there is also a triple room with the bathroom in the hallway, at a slightly lower price. Most dates are weekends from Friday to Sunday; over New Year, Easter, 1 May and in July, August, October and December there are longer retreats of four to six days with the same rhythm. Led in Spanish with English and French translation, not German. No more than 18 guests.",
+  "inklusive": [
+    "Single room with bathroom, or a room with two beds (bathroom in the room or in the hallway, by booking order)",
+    "Vegetarian, Ayurvedic-inspired full board and herbal tea",
+    "All yoga, meditation and relaxation sessions and the walks",
+    "Accident and liability insurance"
+  ],
+  "kurz": "Weekends and longer retreats with yoga, meditation and walks in the Irati forest, in a restored 13th-century house. In Spanish, with English and French translation.",
+  "leitung": [
+    {
+      "rolle": "Leads the retreats",
+      "bio": "Jon is a psychologist and has practised yoga and meditation for more than 30 years. He teaches in Spanish; English and French translation is provided as needed."
+    }
+  ],
+  "nichtFuer": [
+    "Anyone looking for a retreat in German."
+  ],
+  "passt": [
+    "You want a quiet weekend of yoga, meditation and forest.",
+    "You feel comfortable in English, French or Spanish."
+  ],
+  "region": "Navarre Pyrenees",
+  "titel": "Yoga and meditation at Casa Marterena – retreats in the Navarre Pyrenees",
+  "unterkunft": "Rooms in a restored 13th-century stone house: single rooms with their own bathroom, or rooms with two beds and a bathroom in the room or in the hallway.",
+  "verlauf": [
+    {
+      "tag": "Friday",
+      "titel": "Arriving",
+      "text": "Arrival between 5 and 5:30 pm, dinner and a first meditation."
+    },
+    {
+      "tag": "Saturday",
+      "titel": "Yoga, forest and silence",
+      "text": "Meditation and yoga at 8 am, then breakfast and a walk in the forest. Rest after lunch; at 5 pm relaxation, breathwork and sound. Satsang after dinner."
+    },
+    {
+      "tag": "Sunday",
+      "titel": "Closing",
+      "text": "Meditation and yoga in the morning, departure around 1 pm after brunch."
+    }
+  ]
+}
