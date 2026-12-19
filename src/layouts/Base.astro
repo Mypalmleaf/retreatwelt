@@ -120,6 +120,7 @@ const nav = E
           <a href={h('/indien/')}>{t.indien}</a>
           <a href={E ? '/en/pilgrimage-south-india/' : '/pilgerreise-suedindien/'}>{E ? 'Pilgrimage South India' : 'Pilgerreise Südindien'}</a>
           <a href={E ? '/en/ayurveda-cure-india/' : '/ayurveda-kur-indien/'}>{E ? 'Ayurveda cure in India' : 'Ayurveda-Kur in Indien'}</a>
+          {!E && <><a href="/schweigeretreat/">Schweigeretreat</a><a href="/qigong-retreat/">Qigong-Retreat</a><a href="/retreat-silvester/">Retreat über Silvester</a><a href="/retreat-ostern/">Retreat an Ostern</a></>}
           <a href={h('/ratgeber/')}>{t.ratgeber}</a>
           <a href={h('/so-funktionierts/')}>{t.sofunk}</a>
           <a href={h('/ueber-uns/')}>{t.wer}</a>

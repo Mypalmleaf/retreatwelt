@@ -8,6 +8,8 @@ geaendert: "2026-12-13"
 lesezeit: 13
 reihenfolge: 5
 reisenArt: "Meditation & Stille"
+reisenSlugs: ["haus-gries-kontemplative-exerzitien", "ikebuny-schweigeretreat-jahresbeginn", "ikebuny-schweigeretreat-fruehsommer", "ikebuny-schweigeretreat-herbst"]
+kaufSeite: { url: "/schweigeretreat/", text: "Alle Schweigeretreat-Termine 2027" }
 thema: "Stille & Natur"
 bild: "atmo/stille-kreuzgang"
 bildAlt: "Leerer Kreuzgang mit Rundbögen, Bank und kahlem Baum im Morgenlicht"

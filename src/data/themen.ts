@@ -3,7 +3,9 @@ import { icon } from '../lib/icons';
 // Nur Themen anlegen, zu denen es echte Angebote gibt (leere Kategorieseiten schaden bei Google).
 export type Thema = {
   slug: string; titel: string; h1: string; description: string;
-  intro: string[]; filter: { art?: string; ziel?: string; region?: string }; ratgeber: string[];
+  intro: string[]; filter: { art?: string; ziel?: string; region?: string; slugs?: string[]; zeitraeume?: { von: string; bis: string }[] }; ratgeber: string[];
+  // slugs: genau diese Reisen. zeitraeume: nur Reisen mit einem Termin, der ein Zeitfenster berührt (Anlass-Seiten wie Silvester, Ostern).
+  preisFrage?: string; // ersetzt „Was kostet eine begleitete {stichwort} …“, wenn der Artikel nicht passt
   // Optional: Abschnitte (HTML erlaubt, nur eigene Texte), „Ist das was für dich?“ und FAQ (→ FAQPage).
   abschnitte?: { h2: string; html: string }[];
   passt?: { ja: string[]; nein: string[] };
@@ -167,5 +169,57 @@ export const themen: Thema[] = [
     stichwort: 'Ayurveda-Kur in Indien',
     filter: { art: 'Ayurveda', ziel: 'Indien' },
     ratgeber: ['ayurveda-kur-kerala', 'ayurveda-indien-oder-sri-lanka', 'amritapuri-ashram', 'pilgerreise-indien', 'retreat-krankenkasse', 'serioeses-retreat-erkennen', 'retreat-kosten'],
+  },
+  {
+    slug: 'schweigeretreat',
+    titel: 'Schweigeretreat buchen: Termine 2027 in Deutschland',
+    h1: 'Schweigeretreats in Deutschland',
+    description: 'Schweigeretreats in Deutschland mit festen Terminen 2027: Exerzitien im Frankenwald, Schweigetage in Brandenburg. Klare Preise, direkt buchen oder anfragen.',
+    intro: [
+      'Ein Schweigeretreat ist eine begleitete Zeit, in der du mit anderen zusammen still bist: Meditation, Gehen, Essen, alles ohne Gespräche. Hier findest du Schweigeretreats in Deutschland mit festen Terminen, vom langen Wochenende bis zu zwölf Tagen.',
+      'Bei jeder Reise stehen Preis, Leistungen und Begleitsprache. Ob du direkt online buchst oder unverbindlich anfragst, steht ebenfalls dabei.',
+    ],
+    filter: { slugs: ['haus-gries-kontemplative-exerzitien', 'ikebuny-schweigeretreat-jahresbeginn', 'ikebuny-schweigeretreat-fruehsommer', 'ikebuny-schweigeretreat-herbst'] },
+    preisFrage: 'Was kostet ein Schweigeretreat, und wann sind die Termine?',
+    ratgeber: ['schweigeretreat-deutschland', 'schweigeretreat-wochenende', 'kloster-auf-zeit', 'erstes-retreat', 'retreat-kosten'],
+  },
+  {
+    slug: 'retreat-silvester',
+    titel: 'Retreat über Silvester & zum Jahresbeginn',
+    h1: 'Retreats über Silvester und zum Jahresbeginn',
+    description: 'Retreats über Silvester und zum Jahresbeginn: Stille, Yoga, Breathwork und Pilgerreisen von Deutschland bis Nepal und Indien. Feste Termine, klare Preise.',
+    intro: [
+      'Den Jahreswechsel bewusst begehen statt feiern: Hier findest du Retreats und begleitete Reisen, die über Silvester laufen oder direkt zum Jahresbeginn starten.',
+      'Bei jeder Reise stehen Termine, Preis, Leistungen und Begleitsprache. Ob du direkt online buchst oder unverbindlich anfragst, steht ebenfalls dabei.',
+    ],
+    filter: { zeitraeume: [{ von: '2026-12-20', bis: '2027-01-10' }, { von: '2027-12-20', bis: '2028-01-10' }] },
+    preisFrage: 'Was kostet ein Retreat über Silvester, und wann sind die Termine?',
+    ratgeber: ['rauhnaechte-retreat', 'schweigeretreat-deutschland', 'allein-ins-retreat', 'retreat-kosten'],
+  },
+  {
+    slug: 'retreat-ostern',
+    titel: 'Retreat an Ostern 2027: Termine & Preise',
+    h1: 'Retreats rund um Ostern 2027',
+    description: 'Retreats rund um Ostern 2027: Osterkurs im Schweigen, Breathwork, Ritualtheater in Ägypten, heilige Orte Irlands, Qigong. Feste Termine, klare Preise.',
+    intro: [
+      'Ostersonntag ist 2027 am 28. März. Hier findest du Retreats und begleitete Reisen, die in der Zeit davor und in den zwei Wochen danach stattfinden. In vielen Bundesländern liegen die Osterferien in diesem Zeitraum, prüf die Termine deines Bundeslands.',
+      'Bei jeder Reise stehen Preis, Leistungen und Begleitsprache. Ob du direkt online buchst oder unverbindlich anfragst, steht ebenfalls dabei.',
+    ],
+    filter: { zeitraeume: [{ von: '2027-03-19', bis: '2027-04-11' }] },
+    preisFrage: 'Was kostet ein Retreat an Ostern 2027, und wann sind die Termine?',
+    ratgeber: ['erstes-retreat', 'allein-ins-retreat', 'retreat-kosten', 'serioeses-retreat-erkennen'],
+  },
+  {
+    slug: 'qigong-retreat',
+    titel: 'Qigong-Retreat & Qigong-Reise 2027',
+    h1: 'Qigong-Retreats und Qigong-Reisen',
+    description: 'Qigong-Retreats 2027 auf Kreta, Korfu und in Zagori (Griechenland) sowie ein Qigong-Wochenende bei Hannover. Feste Termine, klare Preise, Begleitsprache angegeben.',
+    intro: [
+      'Qigong verbindet langsame Bewegung, Atem und Aufmerksamkeit. Auf einer Qigong-Reise übst du täglich in der Gruppe, oft draußen, und hast dazwischen Zeit für den Ort.',
+      'Hier findest du Qigong-Retreats mit festen Terminen in Griechenland und Deutschland. Bei jeder Reise stehen Preis, Leistungen und Begleitsprache.',
+    ],
+    filter: { slugs: ['qigong-retreat-kreta-sougia', 'qigong-retreat-korfu-arillas', 'qigong-und-tanz-zagori', 'qigong-wochenende-lindwedel-hannover'] },
+    preisFrage: 'Was kostet ein Qigong-Retreat, und wann sind die Termine?',
+    ratgeber: ['erstes-retreat', 'retreat-kosten', 'allein-ins-retreat', 'serioeses-retreat-erkennen'],
   },
 ];

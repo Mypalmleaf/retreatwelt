@@ -12,6 +12,8 @@ bildAlt: "Kloster Andechs in Bayern über einer Löwenzahnwiese"
 bildNachweis: "Foto: Niko Lewman / Unsplash"
 reihenfolge: 5
 reisenArt: "Meditation & Stille"
+reisenSlugs: ["haus-gries-kontemplative-exerzitien", "ikebuny-schweigeretreat-jahresbeginn", "ikebuny-schweigeretreat-fruehsommer", "ikebuny-schweigeretreat-herbst"]
+kaufSeite: { url: "/schweigeretreat/", text: "Alle Schweigeretreat-Termine 2027" }
 quellen:
   - "Vipassana-Meditation: Verhaltensregeln und Tagesablauf der 10-Tage-Kurse – https://www.dhamma.org/de/about/code"
   - "Vipassana-Meditation: Kursplan Dhamma Dvara, Triebel – https://www.dhamma.org/de/schedules/schdvara"

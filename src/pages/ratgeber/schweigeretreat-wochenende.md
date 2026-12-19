@@ -12,6 +12,8 @@ bildAlt: "Ein Schotterweg führt durch einen Laubwald auf helles, warmes Licht z
 bildNachweis: "Foto: Pascal Debrunner / Unsplash"
 reihenfolge: 15
 reisenArt: "Meditation & Stille"
+reisenSlugs: ["haus-gries-kontemplative-exerzitien", "ikebuny-schweigeretreat-jahresbeginn", "ikebuny-schweigeretreat-fruehsommer", "ikebuny-schweigeretreat-herbst"]
+kaufSeite: { url: "/schweigeretreat/", text: "Alle Schweigeretreat-Termine 2027" }
 quellen:
   - "Retreathaus Kluse Compane: Schweigeretreat – Meditationswochenende (abgerufen 13.12.2026) – https://www.klusecompane.de/meditationswochenende/"
   - "Wege zum Sein: Meditationswochenende im Schweigen – Kraft der Stille (abgerufen 13.12.2026) – https://www.wegezumsein.com/wochenendkurse/meditationswochenende/"
