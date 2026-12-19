@@ -2081,7 +2081,8 @@ alleReisen.push({
 alleReisen.push({
   "buchung": {
     "modus": "buchen_mit_gebuehr",
-    "live": true
+    "live": true,
+    "restzahlungTageVorher": 28
   },
   "anbieter": {
     "name": "MOSKITO Adventures",
@@ -2095,7 +2096,8 @@ alleReisen.push({
   ],
   "bedingungen": [
     "Die Reise findet ab 8 Teilnehmenden statt. Ist diese Zahl 28 Tage vor Reisebeginn nicht erreicht, kann MOSKITO die Reise absagen.",
-    "Anzahlung und Stornobedingungen nennt dir MOSKITO Adventures mit dem Angebot.",
+    "Anzahlung 20 % mit der Buchungsbestätigung von MOSKITO (per Rechnung); bei Online-Buchung sind 12 % davon schon bezahlt. Den Rest zahlst du bis 28 Tage vor Reisebeginn.",
+    "Rücktritt: keine Pauschalstaffel. MOSKITO berechnet die Entschädigung einzeln nach dem Reisepreis abzüglich ersparter Aufwendungen und anderweitiger Verwendung der Leistungen und begründet sie auf Wunsch (Reisebedingungen 5.3–5.5). Du kannst nachweisen, dass sie niedriger ist.",
     "Die Reise ist für Menschen mit eingeschränkter Mobilität nicht geeignet."
   ],
   "beschreibung": [
@@ -2134,6 +2136,8 @@ alleReisen.push({
   "leitung": [
     {
       "name": "Christian Hertel",
+      "foto": "partner/moskito-leitung-1-bf650c3a1d1c",
+      "fotoAlt": "Christian Hertel, Reiseleiter",
       "rolle": "Gründer von MOSKITO Adventures, leitet den Termin ab 27. August",
       "bio": "Christian hat in Hongkong studiert, spricht Chinesisch und etwas Tibetisch und bereist Asien seit 2003. Er hat MOSKITO Adventures gegründet und ist selbst als Reiseleiter in Tibet unterwegs.",
       "sprachen": [
@@ -2144,6 +2148,8 @@ alleReisen.push({
     },
     {
       "name": "Matthias Lienert",
+      "foto": "partner/moskito-leitung-2-ebb0461e1080",
+      "fotoAlt": "Matthias Lienert, Reiseleiter",
       "rolle": "Reiseleiter Himalaya, leitet die Termine ab 16. Juli und ab 17. September",
       "bio": "Matthias ist hauptberuflich Notfallsanitäter und in den Alpen auf Hochtouren unterwegs. Für MOSKITO leitet er Reisen in den Himalaya und den Karakorum.",
       "sprachen": [
@@ -2152,6 +2158,8 @@ alleReisen.push({
     },
     {
       "name": "Jack (Dhondrup)",
+      "foto": "partner/moskito-leitung-3-3a74548dcbc3",
+      "fotoAlt": "Jack (Dhondrup), Reiseleiter",
       "rolle": "Tibetischer Reiseleiter, leitet die ersten drei Termine ab und bis Lhasa",
       "bio": "Jack ist seit über 15 Jahren Reiseleiter und begleitet fast alle MOSKITO-Reisen in Tibet. Er spricht Tibetisch, Chinesisch und Englisch und hat in den letzten Jahren gut Deutsch gelernt.",
       "sprachen": [
@@ -2250,6 +2258,252 @@ alleReisen.push({
     }
   ],
   "ziel": "Tibet"
+});
+
+// Live 19.12.2026 (Stephan Frage-Dialog „Build + send“): Zenklausen ×2 (Markus Wilsing, Freigabe + Fotos uid 158), Johanna Hector (Zusage uid 162, Fotos von ihrer Retreat-Seite auf ihr Angebot).
+alleReisen.push({
+  "slug": "zenklausen-ostern-in-stille",
+  "titel": "Ostern in Stille – Zen-Einkehr in den Zenklausen in der Eifel",
+  "kurz": "Vier Tage Meditation, Schweigen und Natur über Ostern – in einer eigenen kleinen Klause, mit höchstens acht Gästen.",
+  "arten": [
+    "Meditation & Stille"
+  ],
+  "ziel": "Deutschland",
+  "region": "Eifel, Rheinland-Pfalz",
+  "dauerTage": 4,
+  "gruppeMax": 8,
+  "nurPaare": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "bilder": [
+    "partner/zenklausen-1-fdcb9b137b6f",
+    "partner/zenklausen-2-cf8e266b5469",
+    "partner/zenklausen-3-2e86cd41024f",
+    "partner/zenklausen-4-0d4f1a37aa39",
+    "partner/zenklausen-5-732f179c35a4",
+    "partner/zenklausen-6-8551b5e91de0"
+  ],
+  "beschreibung": [
+    "Über die Ostertage laden die Zenklausen zu einer meditativen Auszeit ein: geführte Meditationen im Zendo, achtsame Körperübungen, Schweigen und ruhige Zeiten für dich selbst. Der Ablauf folgt einem klaren Bogen vom Ankommen über Tage der Einkehr bis zum stillen Abschluss.",
+    "Du wohnst in einer eigenen kleinen Klause mit Küche, Kaminofen, Bad und Garten. Die Anlage in Leidenborn liegt abgeschieden in der Eifel, mit Zen-Garten, Gongplatz und Wegen durch Wald und Wiesen.",
+    "Das Seminar eignet sich auch ohne Meditationserfahrung. Auf Wunsch lässt sich ein persönliches Einzelgespräch einplanen."
+  ],
+  "verlauf": [
+    {
+      "tag": "Anreisetag",
+      "titel": "Ankommen",
+      "text": "Ankommen ab 15:30 Uhr, Beginn um 18 Uhr im Zendo mit einer ersten meditativen Praxis."
+    },
+    {
+      "tag": "Tage der Einkehr",
+      "titel": "Meditation und Stille",
+      "text": "Meditation morgens und abends, achtsame Bewegung in der Natur, Schweigen und ruhige Mittagsphasen für den Rückzug."
+    },
+    {
+      "tag": "Abschlusstag",
+      "titel": "Abschluss",
+      "text": "Abschließende Praxis, Zeit zur Integration und ruhige Abreise bis 11:30 Uhr."
+    }
+  ],
+  "inklusive": [
+    "3 Nächte in einer eigenen Klause (45 m²) mit Bad",
+    "Vegetarische Vollverpflegung und Getränke",
+    "Seminar und geführte Meditationen",
+    "Meditationsmatten und -kissen",
+    "Nutzung von Zendo und Zen-Anlage",
+    "Endreinigung"
+  ],
+  "exklusive": [
+    "Anreise",
+    "Strom nach Verbrauch (etwa 1–2 € pro Tag)",
+    "Heizzuschlag 10 € pro Klause und Nacht (1. November bis 31. März)",
+    "Einzelgespräch auf Wunsch (80 € / 60 Minuten)"
+  ],
+  "termine": [
+    {
+      "von": "2027-03-26",
+      "bis": "2027-03-29",
+      "preisDZ": 658,
+      "preisEZ": 744
+    }
+  ],
+  "bedingungen": [
+    "Bezahlung nach Rechnung der Zenklausen im Voraus. Bei Online-Buchung sind 12 % schon als Anzahlung bezahlt und werden angerechnet.",
+    "Storno: bis 30 Tage vorher 75 % Erstattung, 29–15 Tage vorher 50 %, ab 14 Tagen vorher keine Erstattung; Umbuchung 50 €.",
+    "Doppelklausen nur für Gäste, die sich kennen – wahlweise mit zwei getrennten Einzelbetten oder einem Doppelbett."
+  ],
+  "anbieter": {
+    "name": "Zenklausen",
+    "ueber": "Seit 1992 sind die Zenklausen ein Rückzugsort für Stille und Meditation in der Eifel. Sechs kleine Klausen, ein Zendo und ein naturnaher Zen-Garten bieten Raum für höchstens acht Gäste – für Seminare, individuelle Einkehr und längere Retreats. Geleitet werden sie von Markus Wilsing und Veronika Coumont.",
+    "eigenesAngebot": false,
+    "web": "zenklausen.com"
+  },
+  "hinweis": "Preis pro Person in der Doppelklause (für zwei Gäste, die sich kennen); Einzelklause 744 €. Unterkunft, vegetarische Vollverpflegung und Seminar sind enthalten.",
+  "essen": "Vegetarische Vollverpflegung mit Getränken.",
+  "unterkunft": "Eine eigene Klause (45 m²) mit Bad, Küche, Kaminofen und kleinem Garten – ohne Nachbarn hinter der Wand und ohne Fernseher. Einzelklause oder Doppelklause für zwei Gäste, die sich kennen."
+});
+
+alleReisen.push({
+  "slug": "zenklausen-schweige-retreat",
+  "titel": "Schweige-Retreat – sieben Tage Stille in den Zenklausen in der Eifel",
+  "kurz": "Eine Woche gemeinsames Schweigen, Meditation und Natur – behutsam angeleitet, in einer eigenen kleinen Klause, mit höchstens acht Gästen.",
+  "arten": [
+    "Meditation & Stille"
+  ],
+  "ziel": "Deutschland",
+  "region": "Eifel, Rheinland-Pfalz",
+  "dauerTage": 7,
+  "gruppeMax": 8,
+  "nurPaare": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "bilder": [
+    "partner/zenklausen-1-fdcb9b137b6f",
+    "partner/zenklausen-2-cf8e266b5469",
+    "partner/zenklausen-3-2e86cd41024f",
+    "partner/zenklausen-4-0d4f1a37aa39",
+    "partner/zenklausen-5-732f179c35a4",
+    "partner/zenklausen-6-8551b5e91de0"
+  ],
+  "beschreibung": [
+    "Für ein paar Tage nichts erklären, auf nichts reagieren und nicht erreichbar sein: Dieses Retreat lädt dich ein, aus dem Alltag auszusteigen und dich der Stille anzuvertrauen. Meditation im Zendo, achtsame Bewegung, Zeit in der Natur und Phasen des Rückzugs geben den Tagen einen ruhigen Rahmen.",
+    "Der Weg ins Schweigen geschieht Schritt für Schritt und angeleitet. Eine klare Tagesstruktur und die gemeinsame Praxis geben Halt – Schweigen heißt hier nicht, allein gelassen zu werden. Meditationserfahrung ist nicht nötig.",
+    "Du wohnst in einer eigenen 45-m²-Klause mit Bad, abgeschieden in der Eifel, mit Zen-Garten und Wegen durch Wald und Wiesen. Auf Wunsch lässt sich ein persönliches Einzelgespräch einplanen. Wer mag, reist früher an oder bleibt länger."
+  ],
+  "verlauf": [
+    {
+      "tag": "Anreisetag",
+      "titel": "Ankommen",
+      "text": "Ankommen ab 15:30 Uhr, um 18 Uhr Beginn im Zendo: Einstimmung und bewusster Eintritt in die Zeit des Schweigens."
+    },
+    {
+      "tag": "Tage der Stille",
+      "titel": "Schweigen und Meditation",
+      "text": "Meditation, achtsame Bewegung und Schweigen, dazu viel Raum für Ruhe, Natur und persönliche Einkehr."
+    },
+    {
+      "tag": "Abreisetag",
+      "titel": "Abschluss",
+      "text": "Abschließende Meditation, sanfter Übergang aus der Stille und gemeinsamer Ausklang; Abreise gegen 11:30 Uhr."
+    }
+  ],
+  "inklusive": [
+    "6 Nächte in einer eigenen Klause (45 m²) mit Bad",
+    "Vegetarische Verpflegung je nach gewählter Variante",
+    "Seminar und geführte Meditationen",
+    "Meditationsmatten und -kissen",
+    "Nutzung von Zendo und Zen-Anlage",
+    "Endreinigung"
+  ],
+  "exklusive": [
+    "Anreise",
+    "Strom nach Verbrauch (etwa 1–2 € pro Tag)",
+    "Einzelgespräch auf Wunsch (80 € / 60 Minuten)"
+  ],
+  "termine": [
+    {
+      "von": "2027-10-25",
+      "bis": "2027-10-31",
+      "preisDZ": 769,
+      "preisEZ": 933
+    }
+  ],
+  "bedingungen": [
+    "Bezahlung nach Rechnung der Zenklausen im Voraus. Bei Online-Buchung sind 12 % schon als Anzahlung bezahlt und werden angerechnet.",
+    "Storno: bis 30 Tage vorher 75 % Erstattung, 29–15 Tage vorher 50 %, ab 14 Tagen vorher keine Erstattung; Umbuchung 50 €.",
+    "Doppelklausen nur für Gäste, die sich kennen – wahlweise mit zwei getrennten Einzelbetten oder einem Doppelbett."
+  ],
+  "anbieter": {
+    "name": "Zenklausen",
+    "ueber": "Seit 1992 sind die Zenklausen ein Rückzugsort für Stille und Meditation in der Eifel. Sechs kleine Klausen, ein Zendo und ein naturnaher Zen-Garten bieten Raum für höchstens acht Gäste – für Seminare, individuelle Einkehr und längere Retreats. Geleitet werden sie von Markus Wilsing und Veronika Coumont.",
+    "eigenesAngebot": false,
+    "web": "zenklausen.com"
+  },
+  "hinweis": "Preis pro Person in der Doppelklause (für zwei Gäste, die sich kennen) mit Selbstversorgung; Einzelklause 933 €. Mit Frühstück und Abendbrot oder nur Mittagessen 889 € (Einzelklause 1.053 €), mit vegetarischer Vollverpflegung 1.033 € (Einzelklause 1.197 €).",
+  "essen": "Wahlweise Selbstversorgung in deiner Klause, Frühstück und Abendbrot oder nur Mittagessen, oder vegetarische Vollverpflegung.",
+  "unterkunft": "Eine eigene Klause (45 m²) mit Bad, Küche, Kaminofen und kleinem Garten – ohne Nachbarn hinter der Wand und ohne Fernseher. Einzelklause oder Doppelklause für zwei Gäste, die sich kennen."
+});
+
+alleReisen.push({
+  "slug": "johanna-hector-algarve-embodiment",
+  "titel": "Home Within – Yoga & Embodiment im Monte Velho an der Costa Vicentina",
+  "kurz": "Fünf Nächte im Öko-Retreat Monte Velho mit Embodiment Yoga, kreativen Workshops und Zeit für Ruhe, hoch über dem Atlantik.",
+  "arten": [
+    "Yoga-Retreat",
+    "Meditation & Stille"
+  ],
+  "ziel": "Portugal",
+  "region": "Westalgarve, Naturpark Costa Vicentina",
+  "dauerTage": 6,
+  "gruppeMax": 16,
+  "mehrbettAnfrage": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "bilder": [
+    "partner/johanna-hector-algarve-embodiment-1-db0280ac5813",
+    "partner/johanna-hector-algarve-embodiment-2-438493ecb191",
+    "partner/johanna-hector-algarve-embodiment-3-648956ec1e53",
+    "partner/johanna-hector-algarve-embodiment-4-341f8934ff6d",
+    "partner/johanna-hector-algarve-embodiment-5-9d7638e51ab9"
+  ],
+  "beschreibung": [
+    "An der wilden Westalgarve verbringst du fünf Nächte im Monte Velho, einem familiengeführten, autarken Öko-Retreat auf einem Hügel mit Blick auf den Atlantik. Der Tag beginnt mit Yoga und Meditation; Embodiment Yoga lädt dich ein, die Yogaphilosophie ganz direkt im Körper zu erleben.",
+    "Vier Workshops verbinden dich mit Intuition und Kreativität – mit freiem Malen, Schreiben, Singen, Tanzen und Austausch. Abends gibt es Yin Yoga, eine Teezeremonie oder Kirtan. Die Küche ist biologisch und vegetarisch, und am Nachmittag bleibt viel freie Zeit für Strand, Lesen oder Ruhe."
+  ],
+  "verlauf": [
+    {
+      "tag": "Beispieltag",
+      "titel": "Ein Tag im Retreat",
+      "text": "7:30 Yoga und Meditation, 9 Uhr Frühstück, 11 Uhr Workshop, 13 Uhr Mittagessen, 14–17:30 freie Zeit, 17:30 Yin Yoga, Teezeremonie oder Kirtan, 19 Uhr Abendessen."
+    }
+  ],
+  "inklusive": [
+    "5 Übernachtungen im Monte Velho",
+    "Alle Mahlzeiten und Getränke, biologisch und vegetarisch",
+    "1–2 Yogaeinheiten täglich",
+    "4 kreative Workshops"
+  ],
+  "exklusive": [
+    "An- und Abreise",
+    "Einzelsitzungen und Massagen"
+  ],
+  "termine": [
+    {
+      "von": "2027-04-25",
+      "bis": "2027-04-30",
+      "preisDZ": 1450,
+      "preisEZ": 1650
+    }
+  ],
+  "bedingungen": [
+    "Anmeldung verbindlich mit 50 % Anzahlung; Ratenzahlung möglich. Bei Online-Buchung sind 12 % schon als Anzahlung bezahlt und werden angerechnet.",
+    "Storno bis 2 Monate vorher 50 %, bis 2 Wochen vorher 80 %, danach 100 % des Preises.",
+    "Volle Rückerstattung, wenn der Platz nachbesetzt werden kann."
+  ],
+  "anbieter": {
+    "name": "Johanna Hector – Yoga & Embodiment",
+    "ueber": "Johanna Hector unterrichtet seit über zehn Jahren Yoga und begleitet Menschen im körperorientierten Coaching. Sie gibt Kurse in Freiburg und online und leitet Retreats, in denen Natur und Gemeinschaft eine große Rolle spielen.",
+    "eigenesAngebot": false,
+    "web": "johanna-hector-coaching.com"
+  },
+  "hinweis": "Preis pro Person im Doppel- oder geteilten Zweibettzimmer; Einzelbelegung 1.650 €. Ein Bett im 3er/4er-Zimmer kostet 1.350 € (bitte als Anfrage). Enthalten sind 5 Nächte, alle Mahlzeiten und Getränke, Yoga und 4 Workshops.",
+  "essen": "Biologische, vegetarische Küche; alle Mahlzeiten und Getränke sind enthalten.",
+  "unterkunft": "Monte Velho Retreat Centre, ein familiengeführtes, autarkes Öko-Retreat in Alleinlage im Naturpark Costa Vicentina. 3er/4er-Zimmer, Doppel- oder Zweibettzimmer oder Einzelbelegung.",
+  "leitung": [
+    {
+      "name": "Johanna Hector",
+      "rolle": "Yogalehrerin und Embodiment Coach, leitet das Retreat",
+      "bio": "Johanna unterrichtet seit über zehn Jahren Yoga und begleitet Menschen im körperorientierten Coaching. Sie gibt Kurse in Freiburg und online.",
+      "sprachen": [
+        "Deutsch"
+      ],
+      "foto": "partner/johanna-hector-portrait-1-fbefcb94afe1",
+      "fotoAlt": "Johanna Hector, Yogalehrerin"
+    }
+  ]
 });
 
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
