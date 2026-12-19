@@ -3,7 +3,8 @@
   "anforderung": "Normal to good fitness and sure footing. The kora reaches 5,636 m, with stages of up to ten hours’ walking. 15 days of acclimatisation beforehand.",
   "bedingungen": [
     "The trip runs with at least 8 participants. If that number is not reached 28 days before departure, MOSKITO may cancel the trip.",
-    "MOSKITO Adventures will share its deposit and cancellation terms with your offer.",
+    "Deposit of 20 % with MOSKITO's booking confirmation (by invoice); for online bookings, 12 % of it is already paid. The balance is due 28 days before departure.",
+    "Cancellation: no fixed scale. MOSKITO calculates compensation individually from the trip price minus saved costs and other use of the services, and explains it on request (travel terms 5.3–5.5). You may show that it is lower.",
     "The trip is not suitable for people with reduced mobility."
   ],
   "beschreibung": [
@@ -32,15 +33,18 @@
   "leitung": [
     {
       "rolle": "Founder of MOSKITO Adventures, leads the departure from 27 August",
-      "bio": "Christian studied in Hong Kong, speaks Chinese and some Tibetan, and has travelled Asia since 2003. He founded MOSKITO Adventures and guides in Tibet himself."
+      "bio": "Christian studied in Hong Kong, speaks Chinese and some Tibetan, and has travelled Asia since 2003. He founded MOSKITO Adventures and guides in Tibet himself.",
+      "fotoAlt": "Christian Hertel, tour leader"
     },
     {
       "rolle": "Himalaya tour leader, leads the departures from 16 July and 17 September",
-      "bio": "Matthias works as a paramedic and climbs high-altitude routes in the Alps. For MOSKITO he leads trips to the Himalaya and the Karakoram."
+      "bio": "Matthias works as a paramedic and climbs high-altitude routes in the Alps. For MOSKITO he leads trips to the Himalaya and the Karakoram.",
+      "fotoAlt": "Matthias Lienert, tour leader"
     },
     {
       "rolle": "Tibetan tour leader, leads the first three departures from and to Lhasa",
-      "bio": "Jack has been a tour leader for more than 15 years and accompanies almost every MOSKITO trip in Tibet. He speaks Tibetan, Chinese and English and has learned good German in recent years."
+      "bio": "Jack has been a tour leader for more than 15 years and accompanies almost every MOSKITO trip in Tibet. He speaks Tibetan, Chinese and English and has learned good German in recent years.",
+      "fotoAlt": "Jack (Dhondrup), tour leader"
     }
   ],
   "region": "Lhasa, Shigatse, western Tibet and Kailash",
