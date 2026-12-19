@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Allein ins Retreat: So wird dein erstes Mal ohne Begleitung entspannt"
-seoTitel: "Allein ins Retreat: Tipps für Alleinreisende"
+seoTitel: "Retreat-Urlaub allein: Tipps für Alleinreisende"
 description: "Allein ins Retreat? Das ist normal und oft leichter als gedacht. Gruppengröße, Einzelzimmer, Sicherheit für Frauen, Fragen an den Veranstalter und Packliste."
 kurztitel: "Allein ins Retreat"
 datum: "2026-12-12"
@@ -77,7 +77,7 @@ Welche Form dir liegt, hängt davon ab, wie viel Gemeinschaft du dir wünschst.
 
 **Eine kleine Frauengruppe** ist für viele der sanfteste Einstieg. In der Frauenwoche in Ferragudo sind höchstens sechs Frauen dabei. Das gemeinsame Programm läuft vormittags von 9 bis 13 Uhr, mit Meditation, Vijnana Yoga, bewusstem Atmen und Austausch. Die Nachmittage sind frei, und laut Ausschreibung gilt: alles kann, nichts muss. Die Leiterin Sandra Bärenfeldt stammt aus Berlin und lebt seit über 30 Jahren an der Algarve.
 
-**Ein Retreat mit Stille** passt, wenn du vor allem zur Ruhe kommen willst. Auf Mallorca beginnt der Tag im Holistic Resort Cal Reiet mit Meditation und Jivamukti Yoga, bis zum Mittagessen bleibt es still. Wer allein kommt, muss hier also gar nicht erst Small Talk machen.
+**Ein Retreat mit Stille** passt, wenn du vor allem zur Ruhe kommen willst. Auf Mallorca beginnt der Tag im Holistic Resort Cal Reiet mit Meditation und Jivamukti Yoga, bis zum Mittagessen bleibt es still. Wer allein kommt, muss hier also gar nicht erst Small Talk machen. Wie ein ganzes Schweigeretreat abläuft und was es kostet, liest du im Ratgeber [Schweigeretreat in Deutschland](/ratgeber/schweigeretreat-deutschland/).
 
 **Eine begleitete Rundreise** nimmt dir bei Fernreisen die meiste Organisation ab. Bei den Südindien-Pilgerreisen von MyPalmLeaf zum Beispiel sind die Flughafentransfers und alle Fahrten vor Ort enthalten, und Stephan begleitet die Gruppe selbst, zusammen mit dem Team vor Ort.
 

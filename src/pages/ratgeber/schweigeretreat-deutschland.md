@@ -1,8 +1,8 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Schweigeretreat in Deutschland: Ablauf, Regeln, Kosten – und für wen es passt"
-seoTitel: "Schweigeretreat in Deutschland: Ablauf, Kosten, Regeln"
-description: "Schweigeretreat in Deutschland: typischer Tagesablauf, Regeln wie Handyabgabe, echte Preisbeispiele von Spende bis rund 1.160 € und für wen es passt."
+seoTitel: "Schweigeretreat (Silent Retreat) in Deutschland"
+description: "Schweigeretreat bzw. Silent Retreat in Deutschland: Tagesablauf, Regeln wie Handyabgabe, echte Preise von Spende bis rund 1.160 € und für wen es passt."
 datum: "2026-12-10"
 thema: "Stille & Natur"
 geaendert: "2026-12-13"

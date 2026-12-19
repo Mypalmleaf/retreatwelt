@@ -2,8 +2,8 @@
 layout: ../../../layouts/en/Guide.astro
 de: "kloster-auf-zeit"
 title: "Monastery stay: how it works, what it costs and how to find the right monastery"
-seoTitel: "Monastery stay in Germany: how it works, costs"
-description: "Monastery stay (“Kloster auf Zeit”): daily routine, who can join, real prices from donation to €1,480 and suitable monasteries by region, from Schleswig-Holstein to Bavaria."
+seoTitel: "Monastery stays: what they cost, how to join"
+description: "Live in a monastery for a weekend or a few weeks: what a day looks like, who can join, real prices from €80 to €1,480, plus free and donation-based stays."
 datum: "2026-12-10"
 geaendert: "2026-12-13"
 lesezeit: 13
