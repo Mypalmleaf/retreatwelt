@@ -2260,8 +2260,12 @@ alleReisen.push({
   "ziel": "Tibet"
 });
 
+// Zenklausen 20.12.2026: nur Anfrage (Sonderabsprache 13.12.: 7,5 % nach Aufenthalt, Buchung/Zahlung direkt; Wunsch Wilsing uid 168).
 // Live 19.12.2026 (Stephan Frage-Dialog „Build + send“): Zenklausen ×2 (Markus Wilsing, Freigabe + Fotos uid 158), Johanna Hector (Zusage uid 162, Fotos von ihrer Retreat-Seite auf ihr Angebot).
 alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
   "slug": "zenklausen-ostern-in-stille",
   "titel": "Ostern in Stille – Zen-Einkehr in den Zenklausen in der Eifel",
   "kurz": "Vier Tage Meditation, Schweigen und Natur über Ostern – in einer eigenen kleinen Klause, mit höchstens acht Gästen.",
@@ -2329,7 +2333,7 @@ alleReisen.push({
     }
   ],
   "bedingungen": [
-    "Bezahlung nach Rechnung der Zenklausen im Voraus. Bei Online-Buchung sind 12 % schon als Anzahlung bezahlt und werden angerechnet.",
+    "Buchung und Bezahlung direkt bei den Zenklausen, nach deren Rechnung im Voraus.",
     "Storno: bis 30 Tage vorher 75 % Erstattung, 29–15 Tage vorher 50 %, ab 14 Tagen vorher keine Erstattung; Umbuchung 50 €.",
     "Doppelklausen nur für Gäste, die sich kennen – wahlweise mit zwei getrennten Einzelbetten oder einem Doppelbett."
   ],
@@ -2345,6 +2349,9 @@ alleReisen.push({
 });
 
 alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
   "slug": "zenklausen-schweige-retreat",
   "titel": "Schweige-Retreat – sieben Tage Stille in den Zenklausen in der Eifel",
   "kurz": "Eine Woche gemeinsames Schweigen, Meditation und Natur – behutsam angeleitet, in einer eigenen kleinen Klause, mit höchstens acht Gästen.",
@@ -2411,7 +2418,7 @@ alleReisen.push({
     }
   ],
   "bedingungen": [
-    "Bezahlung nach Rechnung der Zenklausen im Voraus. Bei Online-Buchung sind 12 % schon als Anzahlung bezahlt und werden angerechnet.",
+    "Buchung und Bezahlung direkt bei den Zenklausen, nach deren Rechnung im Voraus.",
     "Storno: bis 30 Tage vorher 75 % Erstattung, 29–15 Tage vorher 50 %, ab 14 Tagen vorher keine Erstattung; Umbuchung 50 €.",
     "Doppelklausen nur für Gäste, die sich kennen – wahlweise mit zwei getrennten Einzelbetten oder einem Doppelbett."
   ],
