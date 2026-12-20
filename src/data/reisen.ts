@@ -2513,6 +2513,483 @@ alleReisen.push({
   ]
 });
 
+alleReisen.push({
+  "slug": "cave-of-the-heart-karuna-3-days-silence",
+  "titel": "Drei Tage Schweigen im Karuna Retreat Center, Monchique",
+  "kurz": "Fünf Termine im Jahr 2027: ein kurzes Schweige-Retreat mit Hridaya-Meditation, Hatha Yoga und Vorträgen.",
+  "arten": [
+    "Meditation & Stille",
+    "Yoga-Retreat"
+  ],
+  "ziel": "Portugal",
+  "region": "Algarve, Serra de Monchique",
+  "dauerTage": 5,
+  "gruppeMax": 33,
+  "sprachen": [
+    "Englisch"
+  ],
+  "bilder": [
+    "partner/cave-of-the-heart-karuna-3-days-silence-1-2ad0e7f0958c",
+    "partner/cave-of-the-heart-karuna-3-days-silence-2-8a25e827b71d",
+    "partner/cave-of-the-heart-karuna-3-days-silence-3-228136695702",
+    "partner/cave-of-the-heart-karuna-3-days-silence-4-26db5d3f47cd",
+    "partner/cave-of-the-heart-karuna-3-days-silence-5-0f7e8c420c03"
+  ],
+  "beschreibung": [
+    "Vier Nächte im Karuna Retreat Center in der Serra de Monchique an der westlichen Algarve, mit drei vollen Tagen im Schweigen zwischen An- und Abreise. Der Flughafen Faro ist gut eine Stunde Autofahrt entfernt.",
+    "Im Mittelpunkt der Retreats steht die Hridaya-Meditation: Die Aufmerksamkeit richtet sich auf das Spirituelle Herz; Hridaya ist das Sanskrit-Wort für Herz. Die Lehren stammen zunächst aus der yogischen Tradition und von der Frage „Wer bin ich?“, wie Sri Ramana Maharshi sie gestellt hat, mit Fäden aus Advaita Vedanta und Kashmir-Shaivismus.",
+    "Das Edle Schweigen gilt vom Morgen nach der Anreise bis zum Abschlusskreis: Niemand spricht, der Blickkontakt wird beiseitegelassen und die Handys bleiben aus. Du kannst den Lehrenden jederzeit eine Notiz schreiben.",
+    "Wer zum ersten Mal dabei ist, sitzt neben langjährig Meditierenden, und du brauchst keine Vorerfahrung. Wenn du vor dem Ende abreisen müsstest, wähle besser einen anderen Termin, denn der Abschluss gehört zum Retreat."
+  ],
+  "verlauf": [
+    {
+      "tag": "Jeder volle Tag",
+      "titel": "Meditation, Yoga und Vortrag",
+      "text": "Vier Meditationen in der Halle, immer gemeinsam als eine Gruppe: vor dem Frühstück, spät am Vormittag, eine lange am Nachmittag und am Abend. Dazwischen gibt es eine Hridaya-Hatha-Yoga-Stunde und einen Vortrag, und nach dem Abendessen eine Runde, in der schriftlich eingereichte Fragen ohne Namen beantwortet werden. Lange Pausen bleiben für Ruhe und Spaziergänge im Freien."
+    },
+    {
+      "tag": "Anreisetag",
+      "titel": "Ankommen",
+      "text": "Check-in zwischen 13:45 und 15:15 Uhr, um 16 Uhr die Orientierung. Das Edle Schweigen beginnt am nächsten Morgen."
+    },
+    {
+      "tag": "Abschluss",
+      "titel": "Abschlusskreis",
+      "text": "Am letzten Morgen wird das Schweigen nach dem Frühstück mit einer Dankbarkeitsmeditation und einem Austauschkreis beendet; das Programm endet gegen 11:30 Uhr, und um 13 Uhr wird ein Mittagessen angeboten. Am 14.–18. April und 19.–23. Mai endet das Schweigen stattdessen am letzten Abend, und alle reisen nach dem Frühstück ab, ohne Mittagessen."
+    }
+  ],
+  "inklusive": [
+    "Unterkunft im Zimmer für zwei oder drei Personen, mit Gemeinschaftsbädern",
+    "Vegane Mahlzeiten mit vegetarischen Optionen, vor Ort gekocht",
+    "Hridaya-Meditationen, Hatha-Yoga-Stunden, Vorträge und die abendliche Fragenrunde"
+  ],
+  "exklusive": [
+    "An- und Abreise zum Veranstaltungsort"
+  ],
+  "termine": [
+    {
+      "von": "2027-04-14",
+      "bis": "2027-04-18",
+      "preisDZ": 488
+    },
+    {
+      "von": "2027-05-19",
+      "bis": "2027-05-23",
+      "preisDZ": 488
+    },
+    {
+      "von": "2027-07-15",
+      "bis": "2027-07-19",
+      "preisDZ": 488
+    },
+    {
+      "von": "2027-08-26",
+      "bis": "2027-08-30",
+      "preisDZ": 488
+    },
+    {
+      "von": "2027-11-24",
+      "bis": "2027-11-28",
+      "preisDZ": 488
+    }
+  ],
+  "bedingungen": [
+    "Eine Anzahlung von 12 % zahlst du online über Retreatwelt; den Rest zahlst du bei der Anreise in bar, in Euro, an den Veranstalter.",
+    "Bei Absage 28 Tage oder mehr vor Beginn werden 8 € einbehalten, der Rest der Anzahlung wird erstattet.",
+    "Bei Absage 14 bis 27 Tage vorher werden 60 € einbehalten und der Rest erstattet, oder die Buchung wird kostenlos auf einen anderen Termin verschoben.",
+    "Bei Absage 0 bis 13 Tage vorher bleibt die Anzahlung beim Veranstalter, oder die Buchung wird gegen 40 € auf einen anderen Termin verschoben.",
+    "Bei vorzeitiger Abreise gibt es keine Erstattung.",
+    "Bitte komm am ersten Tag im Check-in-Fenster von 13:45 bis 15:15 Uhr an und plane, bis zum Ende zu bleiben, denn der Abschluss gehört zum Retreat."
+  ],
+  "anbieter": {
+    "name": "Cave of the Heart Retreats",
+    "ueber": "Die meisten Retreats leitet Ricardo Marticorena, viele davon zusammen mit Juliana. Ricardo hat Cave of the Heart Retreats 2022 gegründet.",
+    "eigenesAngebot": false,
+    "web": "caveoftheheartretreats.com"
+  },
+  "hinweis": "Preis pro Person im Zimmer für zwei oder drei Personen mit Gemeinschaftsbädern. Gruppe bis zu 33 Personen. Der Flughafen Faro ist gut eine Stunde Autofahrt entfernt.",
+  "essen": "Vegan mit vegetarischen Optionen, vor Ort gekocht.",
+  "unterkunft": "Karuna Retreat Center in der Serra de Monchique: Zimmer für zwei oder drei Personen mit Gemeinschaftsbädern.",
+  "leitung": [
+    {
+      "name": "Ricardo Marticorena",
+      "rolle": "Gründer von Cave of the Heart Retreats, leitet die meisten Retreats",
+      "bio": "Ricardo Marticorena hat Cave of the Heart Retreats 2022 gegründet. Die meisten Retreats leitet er, viele davon zusammen mit Juliana.",
+      "sprachen": [
+        "Englisch"
+      ]
+    }
+  ]
+});
+
+alleReisen.push({
+  "slug": "cave-of-the-heart-silent-retreat-algarve",
+  "titel": "Fünf Tage Schweigen im Karuna Retreat Center, Monchique",
+  "kurz": "Zwei Termine im Jahr 2027: ein Schweige-Retreat mit Hridaya-Meditation, Hatha Yoga und Vorträgen, fünf volle Tage.",
+  "arten": [
+    "Meditation & Stille",
+    "Yoga-Retreat"
+  ],
+  "ziel": "Portugal",
+  "region": "Algarve, Serra de Monchique",
+  "dauerTage": 7,
+  "gruppeMax": 20,
+  "sprachen": [
+    "Englisch"
+  ],
+  "bilder": [
+    "partner/cave-of-the-heart-silent-retreat-algarve-1-2ad0e7f0958c",
+    "partner/cave-of-the-heart-silent-retreat-algarve-2-8a25e827b71d",
+    "partner/cave-of-the-heart-silent-retreat-algarve-3-228136695702",
+    "partner/cave-of-the-heart-silent-retreat-algarve-4-26db5d3f47cd",
+    "partner/cave-of-the-heart-silent-retreat-algarve-5-0f7e8c420c03"
+  ],
+  "beschreibung": [
+    "Sechs Nächte im Karuna Retreat Center in der Serra de Monchique an der westlichen Algarve, mit fünf vollen Tagen im Schweigen. Jeder Termin beginnt am selben Tag wie das Zehn-Tage-Retreat, und beide Gruppen teilen sich das Haus.",
+    "Im Mittelpunkt der Retreats steht die Hridaya-Meditation: Die Aufmerksamkeit richtet sich auf das Spirituelle Herz; Hridaya ist das Sanskrit-Wort für Herz. Die Lehren stammen zunächst aus der yogischen Tradition und von der Frage „Wer bin ich?“, wie Sri Ramana Maharshi sie gestellt hat, mit Fäden aus Advaita Vedanta und Kashmir-Shaivismus.",
+    "Das Edle Schweigen gilt vom Morgen nach der Anreise bis zum Abschlusskreis: Niemand spricht, der Blickkontakt wird beiseitegelassen und die Handys bleiben aus. Du kannst den Lehrenden jederzeit eine Notiz schreiben.",
+    "Wer zum ersten Mal dabei ist, sitzt neben langjährig Meditierenden, und du brauchst keine Vorerfahrung. Wenn du vor dem Ende abreisen müsstest, wähle besser einen anderen Termin, denn der Abschluss gehört zum Retreat."
+  ],
+  "verlauf": [
+    {
+      "tag": "Jeder volle Tag",
+      "titel": "Meditation, Yoga und Vortrag",
+      "text": "Vier Meditationen in der Halle, immer gemeinsam als eine Gruppe: vor dem Frühstück, spät am Vormittag, eine lange am Nachmittag und am Abend. Dazwischen gibt es eine Hridaya-Hatha-Yoga-Stunde und einen Vortrag, und nach dem Abendessen eine Runde, in der schriftlich eingereichte Fragen ohne Namen beantwortet werden. Lange Pausen bleiben für Ruhe und Spaziergänge im Freien."
+    },
+    {
+      "tag": "Anreisetag",
+      "titel": "Ankommen",
+      "text": "Check-in zwischen 13:45 und 15:15 Uhr, um 16 Uhr die Orientierung. Das Edle Schweigen beginnt am nächsten Morgen."
+    },
+    {
+      "tag": "Abschluss",
+      "titel": "Abschlusskreis",
+      "text": "Das Schweigen wird am letzten Abend mit einer Dankbarkeitsmeditation und einem Austauschkreis beendet; am letzten Morgen gibt es Frühstück, und vor der Abreise wird ein Mittagessen angeboten."
+    }
+  ],
+  "inklusive": [
+    "Unterkunft im Zimmer für zwei oder drei Personen, mit Gemeinschaftsbädern",
+    "Vegane Mahlzeiten mit vegetarischen Optionen, vor Ort gekocht",
+    "Hridaya-Meditationen, Hatha-Yoga-Stunden, Vorträge und die abendliche Fragenrunde"
+  ],
+  "exklusive": [
+    "An- und Abreise zum Veranstaltungsort"
+  ],
+  "termine": [
+    {
+      "von": "2027-05-05",
+      "bis": "2027-05-11",
+      "preisDZ": 648
+    },
+    {
+      "von": "2027-10-04",
+      "bis": "2027-10-10",
+      "preisDZ": 648
+    }
+  ],
+  "bedingungen": [
+    "Eine Anzahlung von 12 % zahlst du online über Retreatwelt; den Rest zahlst du bei der Anreise in bar, in Euro, an den Veranstalter.",
+    "Bei Absage 28 Tage oder mehr vor Beginn werden 8 € einbehalten, der Rest der Anzahlung wird erstattet.",
+    "Bei Absage 14 bis 27 Tage vorher werden 60 € einbehalten und der Rest erstattet, oder die Buchung wird kostenlos auf einen anderen Termin verschoben.",
+    "Bei Absage 0 bis 13 Tage vorher bleibt die Anzahlung beim Veranstalter, oder die Buchung wird gegen 40 € auf einen anderen Termin verschoben.",
+    "Bei vorzeitiger Abreise gibt es keine Erstattung.",
+    "Bitte komm am ersten Tag im Check-in-Fenster von 13:45 bis 15:15 Uhr an und plane, bis zum Ende zu bleiben, denn der Abschluss gehört zum Retreat."
+  ],
+  "anbieter": {
+    "name": "Cave of the Heart Retreats",
+    "ueber": "Die meisten Retreats leitet Ricardo Marticorena, viele davon zusammen mit Juliana. Ricardo hat Cave of the Heart Retreats 2022 gegründet.",
+    "eigenesAngebot": false,
+    "web": "caveoftheheartretreats.com"
+  },
+  "hinweis": "Preis pro Person im Zimmer für zwei oder drei Personen mit Gemeinschaftsbädern. Gruppe bis zu 20 Personen.",
+  "essen": "Vegan mit vegetarischen Optionen, vor Ort gekocht.",
+  "unterkunft": "Karuna Retreat Center in der Serra de Monchique: Zimmer für zwei oder drei Personen mit Gemeinschaftsbädern.",
+  "leitung": [
+    {
+      "name": "Ricardo Marticorena",
+      "rolle": "Gründer von Cave of the Heart Retreats, leitet die meisten Retreats",
+      "bio": "Ricardo Marticorena hat Cave of the Heart Retreats 2022 gegründet. Die meisten Retreats leitet er, viele davon zusammen mit Juliana.",
+      "sprachen": [
+        "Englisch"
+      ]
+    }
+  ]
+});
+
+alleReisen.push({
+  "slug": "cave-of-the-heart-karuna-10-days-silence",
+  "titel": "Zehn Tage Schweigen im Karuna Retreat Center, Monchique",
+  "kurz": "Zwei Termine im Jahr 2027: ein Zehn-Tage-Schweige-Retreat mit der ganzen Abfolge der Lehren.",
+  "arten": [
+    "Meditation & Stille",
+    "Yoga-Retreat"
+  ],
+  "ziel": "Portugal",
+  "region": "Algarve, Serra de Monchique",
+  "dauerTage": 12,
+  "gruppeMax": 33,
+  "sprachen": [
+    "Englisch"
+  ],
+  "bilder": [
+    "partner/cave-of-the-heart-karuna-10-days-silence-1-2ad0e7f0958c",
+    "partner/cave-of-the-heart-karuna-10-days-silence-2-8a25e827b71d",
+    "partner/cave-of-the-heart-karuna-10-days-silence-3-228136695702",
+    "partner/cave-of-the-heart-karuna-10-days-silence-4-26db5d3f47cd",
+    "partner/cave-of-the-heart-karuna-10-days-silence-5-0f7e8c420c03"
+  ],
+  "beschreibung": [
+    "Elf Nächte im Karuna Retreat Center in der Serra de Monchique an der westlichen Algarve, mit zehn vollen Tagen im Schweigen – genug Zeit für die ganze Abfolge der Lehren. Die Fünf-Tage-Gruppe beginnt am selben Tag und teilt sich das Haus.",
+    "Im Mittelpunkt der Retreats steht die Hridaya-Meditation: Die Aufmerksamkeit richtet sich auf das Spirituelle Herz; Hridaya ist das Sanskrit-Wort für Herz. Die Lehren stammen zunächst aus der yogischen Tradition und von der Frage „Wer bin ich?“, wie Sri Ramana Maharshi sie gestellt hat, mit Fäden aus Advaita Vedanta und Kashmir-Shaivismus.",
+    "Das Edle Schweigen gilt vom Morgen nach der Anreise bis zum Abschlusskreis: Niemand spricht, der Blickkontakt wird beiseitegelassen und die Handys bleiben aus. Du kannst den Lehrenden jederzeit eine Notiz schreiben.",
+    "Wer zum ersten Mal dabei ist, sitzt neben langjährig Meditierenden, und du brauchst keine Vorerfahrung. Wenn du vor dem Ende abreisen müsstest, wähle besser einen anderen Termin, denn der Abschluss gehört zum Retreat."
+  ],
+  "verlauf": [
+    {
+      "tag": "Jeder volle Tag",
+      "titel": "Meditation, Yoga und Vortrag",
+      "text": "Vier Meditationen in der Halle, immer gemeinsam als eine Gruppe: vor dem Frühstück, spät am Vormittag, eine lange am Nachmittag und am Abend. Dazwischen gibt es eine Hridaya-Hatha-Yoga-Stunde und einen Vortrag, und nach dem Abendessen eine Runde, in der schriftlich eingereichte Fragen ohne Namen beantwortet werden. Lange Pausen bleiben für Ruhe und Spaziergänge im Freien."
+    },
+    {
+      "tag": "Anreisetag",
+      "titel": "Ankommen",
+      "text": "Check-in zwischen 13:45 und 15:15 Uhr, um 16 Uhr die Orientierung. Das Edle Schweigen beginnt am nächsten Morgen."
+    },
+    {
+      "tag": "Abschluss",
+      "titel": "Abschlusskreis",
+      "text": "Das Schweigen wird am letzten Abend mit einer Dankbarkeitsmeditation und einem Austauschkreis beendet. Im Mai wird am letzten Tag ein Mittagessen angeboten; im Oktober reisen alle nach dem Frühstück ab, ohne Mittagessen."
+    }
+  ],
+  "inklusive": [
+    "Unterkunft im Zimmer für zwei oder drei Personen, mit Gemeinschaftsbädern",
+    "Vegane Mahlzeiten mit vegetarischen Optionen, vor Ort gekocht",
+    "Hridaya-Meditationen, Hatha-Yoga-Stunden, Vorträge und die abendliche Fragenrunde"
+  ],
+  "exklusive": [
+    "An- und Abreise zum Veranstaltungsort"
+  ],
+  "termine": [
+    {
+      "von": "2027-05-05",
+      "bis": "2027-05-16",
+      "preisDZ": 968
+    },
+    {
+      "von": "2027-10-04",
+      "bis": "2027-10-15",
+      "preisDZ": 968
+    }
+  ],
+  "bedingungen": [
+    "Eine Anzahlung von 12 % zahlst du online über Retreatwelt; den Rest zahlst du bei der Anreise in bar, in Euro, an den Veranstalter.",
+    "Bei Absage 28 Tage oder mehr vor Beginn werden 8 € einbehalten, der Rest der Anzahlung wird erstattet.",
+    "Bei Absage 14 bis 27 Tage vorher werden 60 € einbehalten und der Rest erstattet, oder die Buchung wird kostenlos auf einen anderen Termin verschoben.",
+    "Bei Absage 0 bis 13 Tage vorher bleibt die Anzahlung beim Veranstalter, oder die Buchung wird gegen 40 € auf einen anderen Termin verschoben.",
+    "Bei vorzeitiger Abreise gibt es keine Erstattung.",
+    "Bitte komm am ersten Tag im Check-in-Fenster von 13:45 bis 15:15 Uhr an und plane, bis zum Ende zu bleiben, denn der Abschluss gehört zum Retreat."
+  ],
+  "anbieter": {
+    "name": "Cave of the Heart Retreats",
+    "ueber": "Die meisten Retreats leitet Ricardo Marticorena, viele davon zusammen mit Juliana. Ricardo hat Cave of the Heart Retreats 2022 gegründet.",
+    "eigenesAngebot": false,
+    "web": "caveoftheheartretreats.com"
+  },
+  "hinweis": "Preis pro Person im Zimmer für zwei oder drei Personen mit Gemeinschaftsbädern. Gruppe bis zu 33 Personen, zusammen mit der Fünf-Tage-Gruppe, die am selben Tag beginnt.",
+  "essen": "Vegan mit vegetarischen Optionen, vor Ort gekocht.",
+  "unterkunft": "Karuna Retreat Center in der Serra de Monchique: Zimmer für zwei oder drei Personen mit Gemeinschaftsbädern.",
+  "leitung": [
+    {
+      "name": "Ricardo Marticorena",
+      "rolle": "Gründer von Cave of the Heart Retreats, leitet die meisten Retreats",
+      "bio": "Ricardo Marticorena hat Cave of the Heart Retreats 2022 gegründet. Die meisten Retreats leitet er, viele davon zusammen mit Juliana.",
+      "sprachen": [
+        "Englisch"
+      ]
+    }
+  ]
+});
+
+alleReisen.push({
+  "slug": "cave-of-the-heart-retiro-do-bosque-january",
+  "titel": "Fünf Tage Schweigen im Retiro do Bosque, Minde, im Januar",
+  "kurz": "4.–10. Januar 2027: ein Schweige-Retreat in einem beheizten Haus mit Kamin.",
+  "arten": [
+    "Meditation & Stille",
+    "Yoga-Retreat"
+  ],
+  "ziel": "Portugal",
+  "region": "Zentralportugal, Minde",
+  "dauerTage": 7,
+  "gruppeMax": 18,
+  "mehrbettAnfrage": true,
+  "sprachen": [
+    "Englisch"
+  ],
+  "bilder": [
+    "partner/cave-of-the-heart-retiro-do-bosque-january-1-6e9344099bb3",
+    "partner/cave-of-the-heart-retiro-do-bosque-january-2-6657599b58b5",
+    "partner/cave-of-the-heart-retiro-do-bosque-january-3-5ccf57b004d3",
+    "partner/cave-of-the-heart-retiro-do-bosque-january-4-3400210b1edd",
+    "partner/cave-of-the-heart-retiro-do-bosque-january-5-b63e148edb0b"
+  ],
+  "beschreibung": [
+    "Sechs Nächte im Retiro do Bosque, einem Retreathaus bei Minde in Zentralportugal, nicht weit von Fátima, mit fünf vollen Tagen im Schweigen. Das Haus ist beheizt und hat einen Kamin, was zum Winter passt.",
+    "Im Mittelpunkt der Retreats steht die Hridaya-Meditation: Die Aufmerksamkeit richtet sich auf das Spirituelle Herz; Hridaya ist das Sanskrit-Wort für Herz. Die Lehren stammen zunächst aus der yogischen Tradition und von der Frage „Wer bin ich?“, wie Sri Ramana Maharshi sie gestellt hat, mit Fäden aus Advaita Vedanta und Kashmir-Shaivismus.",
+    "Das Edle Schweigen gilt vom Morgen nach der Anreise bis zum Abschlusskreis: Niemand spricht, der Blickkontakt wird beiseitegelassen und die Handys bleiben aus. Du kannst den Lehrenden jederzeit eine Notiz schreiben.",
+    "Wer zum ersten Mal dabei ist, sitzt neben langjährig Meditierenden, und du brauchst keine Vorerfahrung. Wenn du vor dem Ende abreisen müsstest, wähle besser einen anderen Termin, denn der Abschluss gehört zum Retreat."
+  ],
+  "verlauf": [
+    {
+      "tag": "Jeder volle Tag",
+      "titel": "Meditation, Yoga und Vortrag",
+      "text": "Vier Meditationen in der Halle, immer gemeinsam als eine Gruppe: vor dem Frühstück, spät am Vormittag, eine lange am Nachmittag und am Abend. Dazwischen gibt es eine Hridaya-Hatha-Yoga-Stunde und einen Vortrag, und nach dem Abendessen eine Runde, in der schriftlich eingereichte Fragen ohne Namen beantwortet werden. Lange Pausen bleiben für Ruhe und Spaziergänge im Freien."
+    },
+    {
+      "tag": "Anreisetag",
+      "titel": "Ankommen",
+      "text": "Check-in zwischen 13:45 und 15:15 Uhr, um 16 Uhr die Orientierung. Das Edle Schweigen beginnt am nächsten Morgen."
+    },
+    {
+      "tag": "Abschluss",
+      "titel": "Abschlusskreis",
+      "text": "Das Schweigen wird am letzten Abend, Samstag, 9. Januar, mit einer Dankbarkeitsmeditation und einem Austauschkreis beendet; am Sonntag, 10. Januar, reisen alle nach dem Frühstück ab, ohne Mittagessen."
+    }
+  ],
+  "inklusive": [
+    "Unterkunft im Doppelzimmer (oder im Zimmer für drei bis fünf Personen), jedes Zimmer mit eigenem Bad",
+    "Vegane Mahlzeiten mit vegetarischen Optionen, vor Ort gekocht",
+    "Hridaya-Meditationen, Hatha-Yoga-Stunden, Vorträge und die abendliche Fragenrunde"
+  ],
+  "exklusive": [
+    "An- und Abreise zum Veranstaltungsort"
+  ],
+  "termine": [
+    {
+      "von": "2027-01-04",
+      "bis": "2027-01-10",
+      "preisDZ": 675
+    }
+  ],
+  "bedingungen": [
+    "Eine Anzahlung von 12 % zahlst du online über Retreatwelt; den Rest zahlst du bei der Anreise in bar, in Euro, an den Veranstalter.",
+    "Bei Absage 28 Tage oder mehr vor Beginn werden 8 € einbehalten, der Rest der Anzahlung wird erstattet.",
+    "Bei Absage 14 bis 27 Tage vorher werden 60 € einbehalten und der Rest erstattet, oder die Buchung wird kostenlos auf einen anderen Termin verschoben.",
+    "Bei Absage 0 bis 13 Tage vorher bleibt die Anzahlung beim Veranstalter, oder die Buchung wird gegen 40 € auf einen anderen Termin verschoben.",
+    "Bei vorzeitiger Abreise gibt es keine Erstattung.",
+    "Bitte komm am ersten Tag im Check-in-Fenster von 13:45 bis 15:15 Uhr an und plane, bis zum Ende zu bleiben, denn der Abschluss gehört zum Retreat."
+  ],
+  "anbieter": {
+    "name": "Cave of the Heart Retreats",
+    "ueber": "Die meisten Retreats leitet Ricardo Marticorena, viele davon zusammen mit Juliana. Ricardo hat Cave of the Heart Retreats 2022 gegründet.",
+    "eigenesAngebot": false,
+    "web": "caveoftheheartretreats.com"
+  },
+  "hinweis": "Preis pro Person im Doppelzimmer; ein Bett im Zimmer für drei bis fünf Personen kostet 555 € und wird als Anfrage gebucht. Jedes Zimmer hat ein eigenes Bad. Gruppe bis zu 18 Personen. Der Flughafen Lissabon ist gut eine Stunde Autofahrt entfernt. Freie Plätze gibt es noch in Doppelzimmern und in Zimmern für drei bis fünf Personen.",
+  "essen": "Vegan mit vegetarischen Optionen, vor Ort gekocht.",
+  "unterkunft": "Retiro do Bosque bei Minde: Doppelzimmer oder Zimmer für drei bis fünf Personen, jedes mit eigenem Bad. Das Haus ist beheizt und hat einen Kamin.",
+  "leitung": [
+    {
+      "name": "Ricardo Marticorena",
+      "rolle": "Gründer von Cave of the Heart Retreats, leitet die meisten Retreats",
+      "bio": "Ricardo Marticorena hat Cave of the Heart Retreats 2022 gegründet. Die meisten Retreats leitet er, viele davon zusammen mit Juliana.",
+      "sprachen": [
+        "Englisch"
+      ]
+    }
+  ]
+});
+
+alleReisen.push({
+  "slug": "cave-of-the-heart-retiro-do-bosque-june",
+  "titel": "Drei Tage Schweigen im Retiro do Bosque, Minde, im Juni",
+  "kurz": "16.–20. Juni 2027: ein kurzes Schweige-Retreat mit Wald rund ums Haus.",
+  "arten": [
+    "Meditation & Stille",
+    "Yoga-Retreat"
+  ],
+  "ziel": "Portugal",
+  "region": "Zentralportugal, Minde",
+  "dauerTage": 5,
+  "gruppeMax": 18,
+  "mehrbettAnfrage": true,
+  "sprachen": [
+    "Englisch"
+  ],
+  "bilder": [
+    "partner/cave-of-the-heart-retiro-do-bosque-june-1-6e9344099bb3",
+    "partner/cave-of-the-heart-retiro-do-bosque-june-2-6657599b58b5",
+    "partner/cave-of-the-heart-retiro-do-bosque-june-3-5ccf57b004d3",
+    "partner/cave-of-the-heart-retiro-do-bosque-june-4-3400210b1edd",
+    "partner/cave-of-the-heart-retiro-do-bosque-june-5-b63e148edb0b"
+  ],
+  "beschreibung": [
+    "Vier Nächte im Retiro do Bosque bei Minde in Zentralportugal, mit drei vollen Tagen im Schweigen und Wald rund um das Haus für die Pausen.",
+    "Im Mittelpunkt der Retreats steht die Hridaya-Meditation: Die Aufmerksamkeit richtet sich auf das Spirituelle Herz; Hridaya ist das Sanskrit-Wort für Herz. Die Lehren stammen zunächst aus der yogischen Tradition und von der Frage „Wer bin ich?“, wie Sri Ramana Maharshi sie gestellt hat, mit Fäden aus Advaita Vedanta und Kashmir-Shaivismus.",
+    "Das Edle Schweigen gilt vom Morgen nach der Anreise bis zum Abschlusskreis: Niemand spricht, der Blickkontakt wird beiseitegelassen und die Handys bleiben aus. Du kannst den Lehrenden jederzeit eine Notiz schreiben.",
+    "Wer zum ersten Mal dabei ist, sitzt neben langjährig Meditierenden, und du brauchst keine Vorerfahrung. Wenn du vor dem Ende abreisen müsstest, wähle besser einen anderen Termin, denn der Abschluss gehört zum Retreat."
+  ],
+  "verlauf": [
+    {
+      "tag": "Jeder volle Tag",
+      "titel": "Meditation, Yoga und Vortrag",
+      "text": "Vier Meditationen in der Halle, immer gemeinsam als eine Gruppe: vor dem Frühstück, spät am Vormittag, eine lange am Nachmittag und am Abend. Dazwischen gibt es eine Hridaya-Hatha-Yoga-Stunde und einen Vortrag, und nach dem Abendessen eine Runde, in der schriftlich eingereichte Fragen ohne Namen beantwortet werden. Lange Pausen bleiben für Ruhe und Spaziergänge im Freien."
+    },
+    {
+      "tag": "Anreisetag",
+      "titel": "Ankommen",
+      "text": "Check-in zwischen 13:45 und 15:15 Uhr, um 16 Uhr die Orientierung. Das Edle Schweigen beginnt am nächsten Morgen."
+    },
+    {
+      "tag": "Abschluss",
+      "titel": "Abschlusskreis",
+      "text": "Am letzten Morgen, Sonntag, 20. Juni, wird das Schweigen nach dem Frühstück mit einer Dankbarkeitsmeditation und einem Austauschkreis beendet; das Programm endet gegen 11:30 Uhr, ohne Mittagessen."
+    }
+  ],
+  "inklusive": [
+    "Unterkunft im Doppelzimmer (oder im Zimmer für drei bis fünf Personen), jedes Zimmer mit eigenem Bad",
+    "Vegane Mahlzeiten mit vegetarischen Optionen, vor Ort gekocht",
+    "Hridaya-Meditationen, Hatha-Yoga-Stunden, Vorträge und die abendliche Fragenrunde"
+  ],
+  "exklusive": [
+    "An- und Abreise zum Veranstaltungsort"
+  ],
+  "termine": [
+    {
+      "von": "2027-06-16",
+      "bis": "2027-06-20",
+      "preisDZ": 584
+    }
+  ],
+  "bedingungen": [
+    "Eine Anzahlung von 12 % zahlst du online über Retreatwelt; den Rest zahlst du bei der Anreise in bar, in Euro, an den Veranstalter.",
+    "Bei Absage 28 Tage oder mehr vor Beginn werden 8 € einbehalten, der Rest der Anzahlung wird erstattet.",
+    "Bei Absage 14 bis 27 Tage vorher werden 60 € einbehalten und der Rest erstattet, oder die Buchung wird kostenlos auf einen anderen Termin verschoben.",
+    "Bei Absage 0 bis 13 Tage vorher bleibt die Anzahlung beim Veranstalter, oder die Buchung wird gegen 40 € auf einen anderen Termin verschoben.",
+    "Bei vorzeitiger Abreise gibt es keine Erstattung.",
+    "Bitte komm am ersten Tag im Check-in-Fenster von 13:45 bis 15:15 Uhr an und plane, bis zum Ende zu bleiben, denn der Abschluss gehört zum Retreat."
+  ],
+  "anbieter": {
+    "name": "Cave of the Heart Retreats",
+    "ueber": "Die meisten Retreats leitet Ricardo Marticorena, viele davon zusammen mit Juliana. Ricardo hat Cave of the Heart Retreats 2022 gegründet.",
+    "eigenesAngebot": false,
+    "web": "caveoftheheartretreats.com"
+  },
+  "hinweis": "Preis pro Person im Doppelzimmer; ein Bett im Zimmer für drei bis fünf Personen kostet 488 € und wird als Anfrage gebucht. Jedes Zimmer hat ein eigenes Bad. Gruppe bis zu 18 Personen. Der Flughafen Lissabon ist gut eine Stunde Autofahrt entfernt.",
+  "essen": "Vegan mit vegetarischen Optionen, vor Ort gekocht.",
+  "unterkunft": "Retiro do Bosque bei Minde: Doppelzimmer oder Zimmer für drei bis fünf Personen, jedes mit eigenem Bad. Wald rund um das Haus.",
+  "leitung": [
+    {
+      "name": "Ricardo Marticorena",
+      "rolle": "Gründer von Cave of the Heart Retreats, leitet die meisten Retreats",
+      "bio": "Ricardo Marticorena hat Cave of the Heart Retreats 2022 gegründet. Die meisten Retreats leitet er, viele davon zusammen mit Juliana.",
+      "sprachen": [
+        "Englisch"
+      ]
+    }
+  ]
+});
+
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
 alleReisen.push({
   slug: 'testreise-stille-allgaeu',
