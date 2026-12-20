@@ -2513,115 +2513,6 @@ alleReisen.push({
   ]
 });
 
-// Live 20.12.2026 (Stephan: „Live with the 2 photos“): Yogitrip Tarifa, Zusage Marion Bachinger uid 173, nur Anfrage (so im Anschreiben 14.12. zugesagt), 2 Fotos von yogitrip.com.
-alleReisen.push({
-  "buchung": {
-    "modus": "anfrage"
-  },
-  "slug": "yogitrip-tarifa-yoga-wandern",
-  "titel": "Yoga & Wandern in Tarifa – zwischen Atlantik und Mittelmeer",
-  "kurz": "Eine Woche Yoga, Qigong und Atempraxis an der Südspitze Europas, mit vier Wanderungen über Strände, Dünen und Hügel mit Blick nach Afrika.",
-  "arten": [
-    "Yoga-Retreat",
-    "Meditation & Stille"
-  ],
-  "ziel": "Spanien",
-  "region": "Andalusien, Costa de la Luz",
-  "dauerTage": 8,
-  "sprachen": [
-    "Deutsch"
-  ],
-  "bilder": [
-    "partner/yogitrip-tarifa-yoga-wandern-1-ba73bd81c05b",
-    "partner/yogitrip-tarifa-yoga-wandern-2-32024bc19392"
-  ],
-  "beschreibung": [
-    "Tarifa ist der südlichste Punkt des europäischen Festlands: Von hier blickst du über die Straße von Gibraltar nach Afrika. Du wohnst im Cortijo las Piñas, einer Apart-Hotelanlage im Landhausstil im Naturpark del Estrecho, mit Palmengarten und Pool – der Strand von Valdevaqueros mit seinen großen Dünen liegt 800 m entfernt.",
-    "Die Tage beginnen mit Yoga, Qigong oder Atempraxis und Meditation, am Abend folgt oft Yoga bei Sonnenuntergang. Vier mehrstündige Wanderungen führen dich über einsame Buchten, durch Pinienwälder und in die Hügel bei La Peña, einmal mit einer Naturmeditation unterwegs. Marion Bachinger bringt zudem ihren selbst entwickelten Yogawalk® am Strand ein.",
-    "Dazwischen bleibt Zeit für Strand, Pool und einen Bummel durch die Altstadt von Tarifa."
-  ],
-  "verlauf": [
-    {
-      "tag": "Tag 1",
-      "titel": "Ankommen",
-      "text": "Anreise über Málaga, Kennenlernen und Programmbesprechung."
-    },
-    {
-      "tag": "Tag 2",
-      "titel": "Buchten und Wälder",
-      "text": "Morgenyoga, Strandwanderung über Buchten und durch Wälder, Yoga bei Sonnenuntergang."
-    },
-    {
-      "tag": "Tag 3",
-      "titel": "Hügel von La Peña",
-      "text": "Qigong und Meditation bei Sonnenaufgang, Wanderung in den Hügeln von La Peña mit Naturmeditation, Flow am Abend."
-    },
-    {
-      "tag": "Tag 4",
-      "titel": "Tarifa",
-      "text": "Yoga am Morgen, freier Ausflug nach Tarifa, Qigong vor dem Abendessen."
-    },
-    {
-      "tag": "Tag 5",
-      "titel": "Dünen und Pinien",
-      "text": "Yoga zum Sonnenaufgang, etwa dreistündige Wanderung durch Dünen und Pinienwälder mit Blick auf die Meerenge."
-    },
-    {
-      "tag": "Tag 6",
-      "titel": "Yogawalk®",
-      "text": "Morgenmeditation und Atempraxis, Yogawalk® am Strand, Yoga zum Sonnenuntergang."
-    },
-    {
-      "tag": "Tag 7",
-      "titel": "Valdevaqueros",
-      "text": "Shaolin-Praxis am Morgen, Wanderung zur Düne von Valdevaqueros."
-    },
-    {
-      "tag": "Tag 8",
-      "titel": "Abreise",
-      "text": "Frühstück und Abreise."
-    }
-  ],
-  "inklusive": [
-    "7 Übernachtungen im Cortijo las Piñas im Doppelzimmer",
-    "Frühstücksbuffet",
-    "Yoga, Qigong, Atempraxis und Meditationen laut Programm",
-    "Geführte Wanderungen"
-  ],
-  "exklusive": [
-    "Flug und Transfer ab/bis Málaga (Sammeltransfer auf Anfrage)",
-    "Mittag- und Abendessen",
-    "Einzelzimmerzuschlag 250 €"
-  ],
-  "termine": [
-    {
-      "von": "2027-11-14",
-      "bis": "2027-11-21",
-      "preisDZ": 1790,
-      "preisEZ": 2040
-    },
-    {
-      "von": "2027-12-26",
-      "bis": "2028-01-01",
-      "preisDZ": 1990,
-      "preisEZ": 2240,
-      "dauerTage": 7
-    }
-  ],
-  "bedingungen": [
-    "Storno: 50 % bis 12 Wochen vor Beginn, 80 % von 12 bis 8 Wochen, 100 % ab 8 Wochen vor Beginn; 50 € Bearbeitungsgebühr.",
-    "Mindestteilnehmerzahl 8 Personen; Absage durch den Veranstalter bis 10 Tage vor Beginn möglich.",
-    "Vertragspartner ist die TigerTrip Sarl, Agadir. Buchung und Zahlung laufen direkt über Yogitrip."
-  ],
-  "anbieter": {
-    "name": "Yogitrip",
-    "ueber": "Yogitrip ist ein österreichisch geführter Anbieter von Yogareisen mit über 15 Jahren Erfahrung, vor allem in Marokko (Sahara, Marrakesch, Atlantikküste) und in Tarifa. Organisatorin Marion Bachinger spricht Deutsch, Englisch und Französisch und hat die Walkiness®-Methode mit Yogawalk® entwickelt.",
-    "eigenesAngebot": false,
-    "web": "yogitrip.com"
-  },
-  "hinweis": "Preis pro Person im Doppelzimmer mit Frühstücksbuffet; Einzelzimmer 250 € Zuschlag. Mittag- und Abendessen sowie die Anreise sind nicht enthalten.",
-  "essen": "Frühstücksbuffet inklusive; Mittag- und Abendessen nicht im Preis.",
-  "unterkunft": "Cortijo las Piñas, Apart-Hotelanlage im Landhausstil im Naturpark del Estrecho mit Palmengarten und Pool, 800 m vom Strand von Valdevaqueros. Doppel- oder Einzelzimmer."
 alleReisen.push({
   "slug": "cave-of-the-heart-karuna-3-days-silence",
   "titel": "Drei Tage Schweigen im Karuna Retreat Center, Monchique",
@@ -3097,6 +2988,117 @@ alleReisen.push({
       ]
     }
   ]
+});
+
+// Live 20.12.2026 (Stephan: „Live with the 2 photos“): Yogitrip Tarifa, Zusage Marion Bachinger uid 173, nur Anfrage (so im Anschreiben 14.12. zugesagt), 2 Fotos von yogitrip.com.
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yogitrip-tarifa-yoga-wandern",
+  "titel": "Yoga & Wandern in Tarifa – zwischen Atlantik und Mittelmeer",
+  "kurz": "Eine Woche Yoga, Qigong und Atempraxis an der Südspitze Europas, mit vier Wanderungen über Strände, Dünen und Hügel mit Blick nach Afrika.",
+  "arten": [
+    "Yoga-Retreat",
+    "Meditation & Stille"
+  ],
+  "ziel": "Spanien",
+  "region": "Andalusien, Costa de la Luz",
+  "dauerTage": 8,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "bilder": [
+    "partner/yogitrip-tarifa-yoga-wandern-1-ba73bd81c05b",
+    "partner/yogitrip-tarifa-yoga-wandern-2-32024bc19392"
+  ],
+  "beschreibung": [
+    "Tarifa ist der südlichste Punkt des europäischen Festlands: Von hier blickst du über die Straße von Gibraltar nach Afrika. Du wohnst im Cortijo las Piñas, einer Apart-Hotelanlage im Landhausstil im Naturpark del Estrecho, mit Palmengarten und Pool – der Strand von Valdevaqueros mit seinen großen Dünen liegt 800 m entfernt.",
+    "Die Tage beginnen mit Yoga, Qigong oder Atempraxis und Meditation, am Abend folgt oft Yoga bei Sonnenuntergang. Vier mehrstündige Wanderungen führen dich über einsame Buchten, durch Pinienwälder und in die Hügel bei La Peña, einmal mit einer Naturmeditation unterwegs. Marion Bachinger bringt zudem ihren selbst entwickelten Yogawalk® am Strand ein.",
+    "Dazwischen bleibt Zeit für Strand, Pool und einen Bummel durch die Altstadt von Tarifa."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Ankommen",
+      "text": "Anreise über Málaga, Kennenlernen und Programmbesprechung."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Buchten und Wälder",
+      "text": "Morgenyoga, Strandwanderung über Buchten und durch Wälder, Yoga bei Sonnenuntergang."
+    },
+    {
+      "tag": "Tag 3",
+      "titel": "Hügel von La Peña",
+      "text": "Qigong und Meditation bei Sonnenaufgang, Wanderung in den Hügeln von La Peña mit Naturmeditation, Flow am Abend."
+    },
+    {
+      "tag": "Tag 4",
+      "titel": "Tarifa",
+      "text": "Yoga am Morgen, freier Ausflug nach Tarifa, Qigong vor dem Abendessen."
+    },
+    {
+      "tag": "Tag 5",
+      "titel": "Dünen und Pinien",
+      "text": "Yoga zum Sonnenaufgang, etwa dreistündige Wanderung durch Dünen und Pinienwälder mit Blick auf die Meerenge."
+    },
+    {
+      "tag": "Tag 6",
+      "titel": "Yogawalk®",
+      "text": "Morgenmeditation und Atempraxis, Yogawalk® am Strand, Yoga zum Sonnenuntergang."
+    },
+    {
+      "tag": "Tag 7",
+      "titel": "Valdevaqueros",
+      "text": "Shaolin-Praxis am Morgen, Wanderung zur Düne von Valdevaqueros."
+    },
+    {
+      "tag": "Tag 8",
+      "titel": "Abreise",
+      "text": "Frühstück und Abreise."
+    }
+  ],
+  "inklusive": [
+    "7 Übernachtungen im Cortijo las Piñas im Doppelzimmer",
+    "Frühstücksbuffet",
+    "Yoga, Qigong, Atempraxis und Meditationen laut Programm",
+    "Geführte Wanderungen"
+  ],
+  "exklusive": [
+    "Flug und Transfer ab/bis Málaga (Sammeltransfer auf Anfrage)",
+    "Mittag- und Abendessen",
+    "Einzelzimmerzuschlag 250 €"
+  ],
+  "termine": [
+    {
+      "von": "2027-11-14",
+      "bis": "2027-11-21",
+      "preisDZ": 1790,
+      "preisEZ": 2040
+    },
+    {
+      "von": "2027-12-26",
+      "bis": "2028-01-01",
+      "preisDZ": 1990,
+      "preisEZ": 2240,
+      "dauerTage": 7
+    }
+  ],
+  "bedingungen": [
+    "Storno: 50 % bis 12 Wochen vor Beginn, 80 % von 12 bis 8 Wochen, 100 % ab 8 Wochen vor Beginn; 50 € Bearbeitungsgebühr.",
+    "Mindestteilnehmerzahl 8 Personen; Absage durch den Veranstalter bis 10 Tage vor Beginn möglich.",
+    "Vertragspartner ist die TigerTrip Sarl, Agadir. Buchung und Zahlung laufen direkt über Yogitrip."
+  ],
+  "anbieter": {
+    "name": "Yogitrip",
+    "ueber": "Yogitrip ist ein österreichisch geführter Anbieter von Yogareisen mit über 15 Jahren Erfahrung, vor allem in Marokko (Sahara, Marrakesch, Atlantikküste) und in Tarifa. Organisatorin Marion Bachinger spricht Deutsch, Englisch und Französisch und hat die Walkiness®-Methode mit Yogawalk® entwickelt.",
+    "eigenesAngebot": false,
+    "web": "yogitrip.com"
+  },
+  "hinweis": "Preis pro Person im Doppelzimmer mit Frühstücksbuffet; Einzelzimmer 250 € Zuschlag. Mittag- und Abendessen sowie die Anreise sind nicht enthalten.",
+  "essen": "Frühstücksbuffet inklusive; Mittag- und Abendessen nicht im Preis.",
+  "unterkunft": "Cortijo las Piñas, Apart-Hotelanlage im Landhausstil im Naturpark del Estrecho mit Palmengarten und Pool, 800 m vom Strand von Valdevaqueros. Doppel- oder Einzelzimmer."
 });
 
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
