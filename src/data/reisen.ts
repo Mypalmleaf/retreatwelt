@@ -2488,7 +2488,8 @@ alleReisen.push({
   "bedingungen": [
     "Anmeldung verbindlich mit 50 % Anzahlung; Ratenzahlung möglich. Bei Online-Buchung sind 12 % schon als Anzahlung bezahlt und werden angerechnet.",
     "Storno bis 2 Monate vorher 50 %, bis 2 Wochen vorher 80 %, danach 100 % des Preises.",
-    "Volle Rückerstattung, wenn der Platz nachbesetzt werden kann."
+    "Volle Rückerstattung, wenn der Platz nachbesetzt werden kann.",
+    "Der Restbetrag muss spätestens 4 Wochen vor Retreat-Beginn bei Johanna eingegangen sein."
   ],
   "anbieter": {
     "name": "Johanna Hector – Yoga & Embodiment",
@@ -2521,6 +2522,9 @@ alleReisen.push({
     "Meditation & Stille",
     "Yoga-Retreat"
   ],
+  "buchung": {
+    "modus": "anfrage"
+  },
   "ziel": "Portugal",
   "region": "Algarve, Serra de Monchique",
   "dauerTage": 5,
@@ -2594,7 +2598,7 @@ alleReisen.push({
     }
   ],
   "bedingungen": [
-    "Eine Anzahlung von 12 % zahlst du online über Retreatwelt; den Rest zahlst du bei der Anreise in bar, in Euro, an den Veranstalter.",
+    "Anmeldung und Bezahlung laufen direkt mit dem Veranstalter; den Rest zahlst du bei der Anreise in bar, in Euro.",
     "Bei Absage 28 Tage oder mehr vor Beginn werden 8 € einbehalten, der Rest der Anzahlung wird erstattet.",
     "Bei Absage 14 bis 27 Tage vorher werden 60 € einbehalten und der Rest erstattet, oder die Buchung wird kostenlos auf einen anderen Termin verschoben.",
     "Bei Absage 0 bis 13 Tage vorher bleibt die Anzahlung beim Veranstalter, oder die Buchung wird gegen 40 € auf einen anderen Termin verschoben.",
@@ -2623,13 +2627,16 @@ alleReisen.push({
 });
 
 alleReisen.push({
-  "slug": "cave-of-the-heart-silent-retreat-algarve",
+  "slug": "cave-of-the-heart-karuna-5-days-silence",
   "titel": "Fünf Tage Schweigen im Karuna Retreat Center, Monchique",
   "kurz": "Zwei Termine im Jahr 2027: ein Schweige-Retreat mit Hridaya-Meditation, Hatha Yoga und Vorträgen, fünf volle Tage.",
   "arten": [
     "Meditation & Stille",
     "Yoga-Retreat"
   ],
+  "buchung": {
+    "modus": "anfrage"
+  },
   "ziel": "Portugal",
   "region": "Algarve, Serra de Monchique",
   "dauerTage": 7,
@@ -2688,7 +2695,7 @@ alleReisen.push({
     }
   ],
   "bedingungen": [
-    "Eine Anzahlung von 12 % zahlst du online über Retreatwelt; den Rest zahlst du bei der Anreise in bar, in Euro, an den Veranstalter.",
+    "Anmeldung und Bezahlung laufen direkt mit dem Veranstalter; den Rest zahlst du bei der Anreise in bar, in Euro.",
     "Bei Absage 28 Tage oder mehr vor Beginn werden 8 € einbehalten, der Rest der Anzahlung wird erstattet.",
     "Bei Absage 14 bis 27 Tage vorher werden 60 € einbehalten und der Rest erstattet, oder die Buchung wird kostenlos auf einen anderen Termin verschoben.",
     "Bei Absage 0 bis 13 Tage vorher bleibt die Anzahlung beim Veranstalter, oder die Buchung wird gegen 40 € auf einen anderen Termin verschoben.",
@@ -2724,6 +2731,9 @@ alleReisen.push({
     "Meditation & Stille",
     "Yoga-Retreat"
   ],
+  "buchung": {
+    "modus": "anfrage"
+  },
   "ziel": "Portugal",
   "region": "Algarve, Serra de Monchique",
   "dauerTage": 12,
@@ -2782,7 +2792,7 @@ alleReisen.push({
     }
   ],
   "bedingungen": [
-    "Eine Anzahlung von 12 % zahlst du online über Retreatwelt; den Rest zahlst du bei der Anreise in bar, in Euro, an den Veranstalter.",
+    "Anmeldung und Bezahlung laufen direkt mit dem Veranstalter; den Rest zahlst du bei der Anreise in bar, in Euro.",
     "Bei Absage 28 Tage oder mehr vor Beginn werden 8 € einbehalten, der Rest der Anzahlung wird erstattet.",
     "Bei Absage 14 bis 27 Tage vorher werden 60 € einbehalten und der Rest erstattet, oder die Buchung wird kostenlos auf einen anderen Termin verschoben.",
     "Bei Absage 0 bis 13 Tage vorher bleibt die Anzahlung beim Veranstalter, oder die Buchung wird gegen 40 € auf einen anderen Termin verschoben.",
@@ -3135,6 +3145,7 @@ const gebuehrPartner: Record<string, Partial<Buchung>> = {
   'yoga-retreat-hvar-kroatien': { restzahlungTageVorher: 7 },
   'maha-shivaratri-puttaparthi': { restzahlungTageVorher: 28 }, // spiritup.tours: Restzahlung bis 01.02.2027
   'weihnachten-suedindien-puttaparthi-arunachala': { restzahlungTageVorher: 28 }, // spiritup.tours: Rest ca. 4 Wochen vorher (2026: bis 20.11.)
+  'johanna-hector-algarve-embodiment': { restzahlungTageVorher: 28 }, // Johanna per Mail 20.12.2026: Rest bis 4 Wochen vor Beginn
   'buddhas-spuren-dharamsala-bodh-gaya': { restzahlungTageVorher: 28 }, // AGB Bella Spiaggia: Rest spätestens 7 Tage vor Beginn
 };
 for (const r of alleReisen)
