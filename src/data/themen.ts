@@ -174,12 +174,28 @@ export const themen: Thema[] = [
     slug: 'schweigeretreat',
     titel: 'Schweigeretreat buchen: Termine 2027 in Deutschland',
     h1: 'Schweigeretreats in Deutschland',
-    description: 'Schweigeretreats in Deutschland mit festen Terminen 2027: Exerzitien im Frankenwald, Schweigetage in Brandenburg. Klare Preise, direkt buchen oder anfragen.',
+    description: 'Schweigeretreats in Deutschland mit festen Terminen 2027: Exerzitien im Frankenwald, Zen in der Eifel, Schweigetage südlich von Berlin. Ab 245 €, direkt buchen oder anfragen.',
     intro: [
       'Ein Schweigeretreat ist eine begleitete Zeit, in der du mit anderen zusammen still bist: Meditation, Gehen, Essen, alles ohne Gespräche. Hier findest du Schweigeretreats in Deutschland mit festen Terminen, vom langen Wochenende bis zu zwölf Tagen.',
       'Bei jeder Reise stehen Preis, Leistungen und Begleitsprache. Ob du direkt online buchst oder unverbindlich anfragst, steht ebenfalls dabei.',
     ],
-    filter: { slugs: ['haus-gries-kontemplative-exerzitien', 'ikebuny-schweigeretreat-jahresbeginn', 'ikebuny-schweigeretreat-fruehsommer', 'ikebuny-schweigeretreat-herbst'] },
+    abschnitte: [
+      {
+        h2: 'Welches Schweigeretreat passt zu dir?',
+        html: `<ul class="fact-row">
+<li><strong>Christliche Kontemplation</strong><span>Haus Gries im Frankenwald: 9 bis 12 Tage nach dem Grieser Weg, mit täglichem Begleitgespräch, 15 Termine 2027.</span></li>
+<li><strong>Zen</strong><span>Zenklausen in der Eifel: sieben Tage Schweigen im Oktober oder Ostern in Stille.</span></li>
+<li><strong>Zum Einstieg</strong><span>Rosenwaldhof südlich von Berlin: vier bis fünf Tage mit Meditation, sanftem Yoga und Impulsen, ab 245 €.</span></li>
+</ul>
+<p>Wie ein Tag im Schweigen abläuft, welche Regeln gelten und wann ein Retreat gerade nicht passt, liest du im Ratgeber <a href="/ratgeber/schweigeretreat-deutschland/">Schweigeretreat in Deutschland</a>. Für ein kurzes erstes Mal: <a href="/ratgeber/schweigeretreat-wochenende/">Schweigeretreat am Wochenende</a>.</p>`,
+      },
+    ],
+    faq: [
+      { frage: 'Wie lange dauert ein Schweigeretreat?', antwort: 'Von einem langen Wochenende bis zu zehn Tagen und mehr. Die Retreats auf dieser Seite dauern vier bis zwölf Tage.' },
+      { frage: 'Ist ein Schweigeretreat für Anfänger geeignet?', antwort: 'Ja, wenn du ein kurzes, angeleitetes Format wählst. Das Schweigeretreat im Frühsommer im Rosenwaldhof etwa ist ausdrücklich auch ohne Meditationserfahrung offen. Längere Exerzitien und Zen-Retreats setzen teils Erfahrung voraus; frag im Zweifel beim Veranstalter nach.' },
+      { frage: 'Darf ich während des Schweigeretreats mit der Leitung sprechen?', antwort: 'In den meisten Formaten ja, etwa in kurzen Einzelgesprächen. Im Haus Gries gehört ein tägliches Begleitgespräch dazu. Untereinander sprechen die Teilnehmenden nicht.' },
+    ],
+    filter: { slugs: ['haus-gries-kontemplative-exerzitien', 'zenklausen-schweige-retreat', 'zenklausen-ostern-in-stille', 'ikebuny-schweigeretreat-jahresbeginn', 'ikebuny-schweigeretreat-fruehsommer', 'ikebuny-schweigeretreat-herbst'] },
     preisFrage: 'Was kostet ein Schweigeretreat, und wann sind die Termine?',
     ratgeber: ['schweigeretreat-deutschland', 'schweigeretreat-wochenende', 'kloster-auf-zeit', 'erstes-retreat', 'retreat-kosten'],
   },
