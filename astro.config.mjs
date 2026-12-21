@@ -7,5 +7,11 @@ export default defineConfig({
   site: 'https://retreatwelt.de',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'always' },
+  // 21.12.2026 Cave of the Heart: 5-Tage-Seite umbenannt, alte Adressen leiten weiter.
+  redirects: {
+    '/reisen/cave-of-the-heart-silent-retreat-algarve/': '/reisen/cave-of-the-heart-karuna-5-days-silence/',
+    '/reisen/cave-of-the-heart-silent-retreat-algarve/buchen/': '/reisen/cave-of-the-heart-karuna-5-days-silence/buchen/',
+    '/en/trips/cave-of-the-heart-silent-retreat-algarve/': '/en/trips/cave-of-the-heart-karuna-5-days-silence/',
+  },
   integrations: [webpBilder(), sprachPfade()],
 });
