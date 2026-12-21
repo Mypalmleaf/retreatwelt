@@ -22,8 +22,11 @@ const { frontmatter: f, headings = [] } = Astro.props as { frontmatter: any; hea
 // At most 3 matching trips; without a match the next dates, so no article ends in a dead end.
 const ziel = f.reisenZiel ? wortEn(f.reisenZiel) : '';
 const art = f.reisenArt ? wortEn(f.reisenArt) : '';
-const treffer = reisen.filter((r) => (ziel && r.ziel === ziel) || (art && r.arten.includes(art)));
-const passend = (treffer.length > 0 ? treffer : reisen).slice(0, 3);
+// reisenSlugs: exactly these trips, in this order (same as the German Ratgeber layout).
+const treffer = f.reisenSlugs?.length
+  ? f.reisenSlugs.map((s: string) => reisen.find((r) => r.slug === s)).filter(Boolean) as typeof reisen
+  : reisen.filter((r) => (ziel && r.ziel === ziel) || (art && r.arten.includes(art)));
+const passend = (treffer.length > 0 ? treffer : reisen).slice(0, f.reisenSlugs?.length ? 6 : 3);
 const passendTitel = treffer.length > 0 ? 'Trips that fit' : 'Current trips with fixed dates';
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const lang = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString(TAG_EN, { day: 'numeric', month: 'long', year: 'numeric' });

@@ -1,17 +1,18 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Yogareise nach Mallorca: beste Reisezeit, Regionen, Kosten und worauf du achten solltest"
-seoTitel: "Yogareise Mallorca: Reisezeit, Regionen, Kosten"
-description: "Yogareise nach Mallorca: Klimadaten für jeden Monat, die passenden Regionen, echte Preise für eine Yogawoche und worauf du vor der Buchung achten solltest."
+seoTitel: "Yoga-Retreat Mallorca 2027: Reisezeit, Kosten, Termine"
+description: "Yoga-Retreat und Yogaurlaub auf Mallorca: Klima für jeden Monat, Yoga im Winter, Regionen, echte Preise und ein Retreat mit festen Terminen 2027."
 datum: "2026-12-10"
 thema: "Yoga"
-geaendert: "2026-12-10"
+geaendert: "2026-12-21"
 lesezeit: 7
 bild: "frei/mallorca-kueste"
 bildAlt: "Felsküste im Norden Mallorcas im Morgenlicht"
 bildNachweis: "Foto: Tim Diercks / Pexels"
 reihenfolge: 6
 reisenArt: "Yoga-Retreat"
+reisenSlugs: ["jivamukti-yoga-retreat-mallorca", "yoga-waves-bowls-la-palma", "yogitrip-tarifa-yoga-wandern"]
 quellen:
   - "AEMET (spanischer Wetterdienst): Klimanormalwerte Palma de Mallorca Flughafen, 1981–2010 – https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=B278&k=bal"
   - "UNESCO: Kulturlandschaft Serra de Tramuntana, Welterbe-Beschluss 2011 – https://whc.unesco.org/en/decisions/4305"
@@ -28,6 +29,8 @@ kurz:
   - "Kläre vor der Buchung, welche Mahlzeiten und ob Transfer und Übernachtungssteuer (Ecotasa) im Preis enthalten sind."
   - "Mit einem Pass oder Ausweis aus Deutschland, Österreich oder der Schweiz brauchst du <strong>kein Visum</strong>."
 faq:
+  - frage: "Kann man im Winter auf Mallorca Yoga machen?"
+    antwort: "Ja. Von Dezember bis Februar liegen die Höchstwerte am Flughafen Palma laut AEMET im Mittel bei 15 bis 16 °C, nachts bei 4 bis 5 °C. Geübt wird dann meist drinnen; frag vorher, ob Yogaraum und Zimmer geheizt sind. Angenehmer wird es ab März."
   - frage: "Wie viele Yogaeinheiten hat eine Yogawoche auf Mallorca?"
     antwort: "Bei mehreren Angeboten im Artikel sind es zwei Einheiten am Tag, eine am Morgen und eine am Nachmittag oder frühen Abend. Auf einer der Fincas dauern sie jeweils etwa anderthalb Stunden."
   - frage: "Was ist die Ecotasa auf Mallorca?"
@@ -138,6 +141,23 @@ Ist die Yogawoche eine Pauschalreise, etwa weil Unterkunft und Yogaprogramm zusa
 <li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></span><strong>Ist der Yogaraum geheizt oder klimatisiert?</strong><span>Im Juli und im Winter ist das wichtig.</span></li>
 <li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><strong>Wie komme ich vom Flughafen hin?</strong><span>Gibt es einen Transfer, eine Mitfahrgruppe oder brauche ich ein Taxi?</span></li>
 </ul>
+
+## Yoga im Winter: November bis März auf Mallorca
+
+Auch außerhalb der Saison ist Mallorca für eine Yogawoche gut geeignet, solange du weißt, worauf du dich einlässt. Laut AEMET liegen die Höchstwerte am Flughafen Palma von Dezember bis Februar im Mittel bei 15 bis 16 °C, nachts sind es 4 bis 5 °C. Die Sonne scheint dann rund 150 bis 165 Stunden im Monat. Im März sind es schon 17,5 °C und gut 200 Sonnenstunden, im November 19 °C.
+
+Für dich heißt das: Morgens und abends übst du eher drinnen, mittags kannst du draußen sitzen oder wandern. Frag vorher, ob der Yogaraum und die Zimmer geheizt sind; viele Fincas sind für den Sommer gebaut. Dafür sind Flüge und Unterkünfte günstiger, und die Insel ist ruhig. Wer im Januar sicher Wärme will, ist auf den Kanaren besser aufgehoben, etwa beim [Yoga-Retreat auf La Palma](/reisen/yoga-waves-bowls-la-palma/) vom 9. bis 16. Januar 2027.
+
+## Yoga-Retreat auf Mallorca mit festen Terminen 2027
+
+Das [Jivamukti-Yoga-Retreat auf Mallorca](/reisen/jivamukti-yoga-retreat-mallorca/) mit Anne-Sophie Fenner findet im Holistic Resort Cal Reiet statt, einem ruhigen Haus in mediterranen Gärten, etwa 15 Minuten vom Meer. Der Tag beginnt mit Meditation und einer Jivamukti-Klasse, bis zum Mittagessen wird geschwiegen, nachmittags folgen Restorative Yoga und Atembewusstsein, abends Yoga Nidra. Begleitet wird auf Deutsch und Englisch.
+
+| Termin | Dauer | Doppelzimmer | Einzelzimmer |
+|---|---|---|---|
+| 09.–13.03.2027 | 5 Tage | ab&nbsp;1.560&nbsp;€ | ab&nbsp;2.100&nbsp;€ |
+| 30.10.–04.11.2027 | 6 Tage | ab&nbsp;2.180&nbsp;€ | ab&nbsp;2.750&nbsp;€ |
+
+Preise laut Inserat, Stand Dezember 2026. Was enthalten ist und wie du buchst, steht auf der Reiseseite.
 
 ## Für wen sich eine Yogareise nach Mallorca eignet
 

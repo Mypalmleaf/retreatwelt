@@ -1,18 +1,18 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Schweigeretreat in Deutschland: Ablauf, Regeln, Kosten – und für wen es passt"
-seoTitel: "Schweigeretreat (Silent Retreat) in Deutschland"
-description: "Schweigeretreat bzw. Silent Retreat in Deutschland: Tagesablauf, Regeln wie Handyabgabe, echte Preise von Spende bis rund 1.160 € und für wen es passt."
+seoTitel: "Schweigeretreat Deutschland 2027: Ablauf, Kosten, Termine"
+description: "Schweigeretreat (Silent Retreat) in Deutschland: Tagesablauf, Regeln, echte Preise und Schweigeretreats mit festen Terminen 2027, vom Wochenende bis zu zwölf Tagen."
 datum: "2026-12-10"
 thema: "Stille & Natur"
-geaendert: "2026-12-13"
+geaendert: "2026-12-21"
 lesezeit: 7
 bild: "frei/kloster-andechs"
 bildAlt: "Kloster Andechs in Bayern über einer Löwenzahnwiese"
 bildNachweis: "Foto: Niko Lewman / Unsplash"
 reihenfolge: 5
 reisenArt: "Meditation & Stille"
-reisenSlugs: ["haus-gries-kontemplative-exerzitien", "ikebuny-schweigeretreat-jahresbeginn", "ikebuny-schweigeretreat-fruehsommer", "ikebuny-schweigeretreat-herbst"]
+reisenSlugs: ["haus-gries-kontemplative-exerzitien", "zenklausen-schweige-retreat", "zenklausen-ostern-in-stille", "ikebuny-schweigeretreat-jahresbeginn", "ikebuny-schweigeretreat-fruehsommer", "ikebuny-schweigeretreat-herbst"]
 kaufSeite: { url: "/schweigeretreat/", text: "Alle Schweigeretreat-Termine 2027" }
 quellen:
   - "Vipassana-Meditation: Verhaltensregeln und Tagesablauf der 10-Tage-Kurse – https://www.dhamma.org/de/about/code"
@@ -30,6 +30,8 @@ kurz:
   - "Für den Einstieg passt ein kurzes, angeleitetes Format wie ein Achtsamkeitsretreat. Zen-Sesshins und manche Retreats setzen Erfahrung voraus."
   - "Ein Schweigeretreat ersetzt keine ärztliche oder psychotherapeutische Behandlung. Wenn du in einer Krise steckst, sprich vorher mit Fachleuten."
 faq:
+  - frage: "Wo gibt es 2027 Schweigeretreats in Deutschland mit festen Terminen?"
+    antwort: "Zum Beispiel im Haus Gries im Frankenwald (Kontemplative Exerzitien, 9 bis 12 Tage, ab 720 Euro), in den Zenklausen in der Eifel (Schweige-Retreat im Oktober, Ostern in Stille im März) und im Rosenwaldhof südlich von Berlin (drei Schweigeretreats von vier bis fünf Tagen, ab 245 Euro). Was im Preis enthalten ist, steht bei jeder Reise."
   - frage: "Wie sieht ein Tag im Schweigeretreat aus?"
     antwort: "Beim Vipassana-Kurs beginnt der Tag um 4 Uhr, Nachtruhe ist um 21:30 Uhr, dazwischen meditierst du rund zehn Stunden. Achtsamkeitsretreats sind meist sanfter, mit Bodyscan, achtsamem Yoga, Sitz- und Gehmeditation."
   - frage: "Was kostet ein Vipassana-Kurs?"
@@ -112,6 +114,21 @@ Wenn du kein angeleitetes Programm brauchst, sondern einfach stille Tage, ist ei
 
 Die Anreise kommt jeweils dazu. Ein günstiges Retreat in der Nähe kann am Ende also weniger kosten als ein billigeres weiter weg.
 
+## Schweigeretreats in Deutschland mit festen Terminen 2027
+
+Diese Schweigeretreats kannst du bei uns direkt ansehen. Bei jeder Reise stehen Termine, Leistungen, Begleitsprache und wer der Veranstalter ist. Die Preise sind Ab-Preise laut Inserat, Stand Dezember 2026. Was genau enthalten ist, steht jeweils auf der Reiseseite.
+
+| Retreat | Ort | Dauer | Termine 2027 | ab |
+|---|---|---|---|---|
+| [Kontemplative Exerzitien im Haus Gries](/reisen/haus-gries-kontemplative-exerzitien/) | Frankenwald, Oberfranken | 9–12 Tage | 15 Termine, das ganze Jahr | 720&nbsp;€ |
+| [Schweige-Retreat in den Zenklausen](/reisen/zenklausen-schweige-retreat/) | Eifel, Rheinland-Pfalz | 7 Tage | 25.–31.10. | 769&nbsp;€ |
+| [Ostern in Stille in den Zenklausen](/reisen/zenklausen-ostern-in-stille/) | Eifel, Rheinland-Pfalz | 4 Tage | 26.–29.03. | 658&nbsp;€ |
+| [Schweigeretreat am Waldrand: Intention setzen](/reisen/ikebuny-schweigeretreat-jahresbeginn/) | Brandenburg, südlich von Berlin | 4 Tage | 05.–08.03. | 245&nbsp;€ |
+| [Schweigeretreat im Frühsommer](/reisen/ikebuny-schweigeretreat-fruehsommer/) | Brandenburg, südlich von Berlin | 5 Tage | 13.–17.05. | 287&nbsp;€ |
+| [Schweigeretreat im Herbst](/reisen/ikebuny-schweigeretreat-herbst/) | Brandenburg, südlich von Berlin | 4 Tage | 07.–10.10. | 245&nbsp;€ |
+
+Die Exerzitien im Haus Gries folgen dem Grieser Weg von P. Franz Jalics, also christlicher Kontemplation mit täglichem Begleitgespräch. Die Zenklausen kommen aus der Zen-Tradition. Im Rosenwaldhof wechseln Meditation, sanftes Yoga und Impulse ab; das Retreat im Frühsommer ist ausdrücklich auch ohne Meditationserfahrung offen. Alle Termine auf einen Blick findest du unter [Schweigeretreats 2027](/schweigeretreat/).
+
 ## Für Einsteigerinnen ist ein kurzes, angeleitetes Format der beste Anfang
 
 Nicht jedes Schweigeretreat ist für den Einstieg gedacht. Die Sesshin am Benediktushof etwa richtet sich ausdrücklich an Menschen, die schon länger regelmäßig Zen praktizieren. Für das Schweige-Retreat bei Kassel wird Meditationserfahrung vorausgesetzt, zum Beispiel ein MBSR-Kurs. Das MBSR-Retreat im Odenwald steht dagegen Menschen mit und ohne Meditationserfahrung offen.
@@ -145,7 +162,7 @@ Ein guter Veranstalter fragt das ohnehin ab und bietet ein Vorgespräch an. Wora
 - **Rechne mit Unruhe:** Langeweile, Müdigkeit oder innerer Widerstand können auftauchen. Bleib freundlich mit dir und sprich mit der Leitung, wenn es zu viel wird.
 - **Plane einen ruhigen Tag danach:** Direkt vom Retreat ins Büro ist hart.
 
-Auf retreatwelt.de findest du eine kleine Auswahl an Reisen, darunter Pilgerreisen nach Südindien mit Zeiten der Stille und ein Yoga-Retreat auf Mallorca, bei dem bis zum Mittagessen geschwiegen wird. Neue Angebote kommen laufend dazu. Schau unter [Reisen](/reisen/) oder lies weiter im [Ratgeber](/ratgeber/), zum Beispiel, [was ein Retreat kostet](/ratgeber/retreat-kosten/).
+Wenn du ein konkretes Retreat suchst: Alle [Schweigeretreats in Deutschland mit Terminen 2027](/schweigeretreat/) stehen auf einer Seite, vom Wochenende im Rosenwaldhof bis zu den zwölftägigen Exerzitien im Haus Gries. Wenn du lieber im Süden schweigst, schau dir die [Stille-Retreats an der Algarve](/reisen/cave-of-the-heart-karuna-5-days-silence/) an. Oder lies weiter im [Ratgeber](/ratgeber/), zum Beispiel, [was ein Retreat kostet](/ratgeber/retreat-kosten/).
 
 ## Häufige Fragen
 

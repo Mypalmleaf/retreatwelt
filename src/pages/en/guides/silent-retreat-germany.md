@@ -2,17 +2,18 @@
 layout: ../../../layouts/en/Guide.astro
 de: "schweigeretreat-deutschland"
 title: "Silent retreat in Germany: daily routine, rules, costs – and who it suits"
-seoTitel: "Silent retreat in Germany: routine, rules, costs"
-description: "Silent retreat in Germany: a typical daily routine, rules such as handing in your phone, real price examples from a donation to around €1,160, and who it suits."
+seoTitel: "Silent retreat Germany 2027: routine, costs, dates"
+description: "Silent retreat in Germany: daily routine, rules, real prices and silent retreats with fixed dates in 2027, from a long weekend to twelve days."
 datum: "2026-12-10"
 thema: "Silence & nature"
-geaendert: "2026-12-13"
+geaendert: "2026-12-21"
 lesezeit: 7
 bild: "frei/kloster-andechs"
 bildAlt: "Andechs Abbey in Bavaria above a meadow of dandelions"
 bildNachweis: "Photo: Niko Lewman / Unsplash"
 reihenfolge: 5
 reisenArt: "Meditation & Stille"
+reisenSlugs: ["haus-gries-kontemplative-exerzitien", "zenklausen-schweige-retreat", "zenklausen-ostern-in-stille", "ikebuny-schweigeretreat-jahresbeginn", "ikebuny-schweigeretreat-fruehsommer", "ikebuny-schweigeretreat-herbst"]
 quellen:
   - "Vipassana-Meditation: Verhaltensregeln und Tagesablauf der 10-Tage-Kurse – https://www.dhamma.org/de/about/code"
   - "Vipassana-Meditation: Kursplan Dhamma Dvara, Triebel – https://www.dhamma.org/de/schedules/schdvara"
@@ -111,6 +112,21 @@ If you don't need a guided programme but simply some quiet days, a monastery gue
 
 Travel comes on top in each case. So a reasonably priced retreat nearby can end up costing less than a cheaper one further away.
 
+## Silent retreats in Germany with fixed dates in 2027
+
+You can look at these silent retreats directly on Retreatwelt. Each listing states the dates, what is included, the language it is led in and who the organiser is. Prices are "from" prices as listed, as of December 2026. Most of these retreats are led in German, so check the language on each page.
+
+| Retreat | Location | Length | Dates 2027 | from |
+|---|---|---|---|---|
+| [Contemplative retreat at Haus Gries](/en/trips/haus-gries-kontemplative-exerzitien/) | Franconian Forest, Upper Franconia | 9–12 days | 15 dates, all year | €720 |
+| [Silent retreat at the Zenklausen](/en/trips/zenklausen-schweige-retreat/) | Eifel, Rhineland-Palatinate | 7 days | 25–31 Oct | €769 |
+| [Easter in silence at the Zenklausen](/en/trips/zenklausen-ostern-in-stille/) | Eifel, Rhineland-Palatinate | 4 days | 26–29 Mar | €658 |
+| [Silent retreat at the forest edge: setting an intention](/en/trips/ikebuny-schweigeretreat-jahresbeginn/) | Brandenburg, south of Berlin | 4 days | 5–8 Mar | €245 |
+| [Silent retreat in early summer](/en/trips/ikebuny-schweigeretreat-fruehsommer/) | Brandenburg, south of Berlin | 5 days | 13–17 May | €287 |
+| [Silent retreat in autumn](/en/trips/ikebuny-schweigeretreat-herbst/) | Brandenburg, south of Berlin | 4 days | 7–10 Oct | €245 |
+
+If you would rather keep silence in English and in the sun, the [Karuna silent retreats in the Algarve](/en/trips/cave-of-the-heart-karuna-5-days-silence/) in Portugal are led in English.
+
 ## For beginners, a short, guided format is the best start
 
 Not every silent retreat is meant for beginners. The sesshin at the Benediktushof, for example, is explicitly aimed at people who have been practising Zen regularly for some time. For the silent retreat near Kassel, meditation experience is required, for example an MBSR course. The MBSR retreat in the Odenwald, on the other hand, is open to people with and without meditation experience.
@@ -144,7 +160,7 @@ A good organiser will ask about this anyway and offer a preliminary conversation
 - **Expect restlessness:** Boredom, tiredness or inner resistance may come up. Be kind to yourself and talk to the teachers if it gets too much.
 - **Plan a quiet day afterwards:** Going straight from the retreat to the office is hard.
 
-On retreatwelt.de you will find a small selection of trips, including pilgrimages to South India with times of silence and a yoga retreat on Mallorca where silence is kept until lunch. New offers are added all the time. Take a look under [Trips](/en/trips/) or read on in our [Guides](/en/guides/), for example about [what a retreat costs](/en/guides/retreat-costs/).
+If you are looking for a specific retreat, the table above lists silent retreats in Germany with dates in 2027, from four days south of Berlin to twelve days at Haus Gries. New offers are added all the time. Take a look under [Trips](/en/trips/) or read on in our [Guides](/en/guides/), for example about [what a retreat costs](/en/guides/retreat-costs/).
 
 ## Frequently asked questions
 

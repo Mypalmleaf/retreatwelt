@@ -2,17 +2,18 @@
 layout: ../../../layouts/en/Guide.astro
 de: "yogareise-mallorca"
 title: "Yoga retreat on Mallorca: best time to go, regions, costs and what to look out for"
-seoTitel: "Yoga retreat Mallorca: best time, regions, costs"
-description: "Yoga retreat on Mallorca: climate data for every month, the right regions, real prices for a yoga week and what to check before you book."
+seoTitel: "Yoga retreat Mallorca 2027: best time, costs, dates"
+description: "Yoga retreat on Mallorca: climate for every month, yoga in winter, the right regions, real prices and a retreat with fixed dates in 2027."
 datum: "2026-12-10"
 thema: "Yoga"
-geaendert: "2026-12-10"
+geaendert: "2026-12-21"
 lesezeit: 7
 bild: "frei/mallorca-kueste"
 bildAlt: "Rocky coastline in the north of Mallorca in the morning light"
 bildNachweis: "Photo: Tim Diercks / Pexels"
 reihenfolge: 6
 reisenArt: "Yoga-Retreat"
+reisenSlugs: ["jivamukti-yoga-retreat-mallorca", "yoga-waves-bowls-la-palma", "yogitrip-tarifa-yoga-wandern"]
 quellen:
   - "AEMET (spanischer Wetterdienst): Klimanormalwerte Palma de Mallorca Flughafen, 1981–2010 – https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=B278&k=bal"
   - "UNESCO: Kulturlandschaft Serra de Tramuntana, Welterbe-Beschluss 2011 – https://whc.unesco.org/en/decisions/4305"
@@ -29,6 +30,8 @@ kurz:
   - "Before booking, check which meals are included and whether transfer and the overnight tax (ecotasa) are included in the price."
   - "With a passport or ID card from Germany, Austria or Switzerland you <strong>don't need a visa</strong>."
 faq:
+  - frage: "Can you do yoga on Mallorca in winter?"
+    antwort: "Yes. From December to February, average highs at Palma airport are 15 to 16 °C according to AEMET, with 4 to 5 °C at night. Practice then usually happens indoors; ask beforehand whether the yoga room and bedrooms are heated. It gets more pleasant from March."
   - frage: "How many yoga sessions does a yoga week on Mallorca have?"
     antwort: "For several of the offers in this article there are two sessions a day, one in the morning and one in the afternoon or early evening. At one of the fincas, each lasts about an hour and a half."
   - frage: "What is the ecotasa on Mallorca?"
@@ -139,6 +142,23 @@ If the yoga week is a package holiday, for example because accommodation and yog
 <li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></span><strong>Is the yoga room heated or air-conditioned?</strong><span>This matters in July and in winter.</span></li>
 <li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><strong>How do I get there from the airport?</strong><span>Is there a transfer, a shared ride or do I need a taxi?</span></li>
 </ul>
+
+## Yoga in winter: November to March on Mallorca
+
+Mallorca also works for a yoga week outside the main season, as long as you know what to expect. According to AEMET, average highs at Palma airport from December to February are 15 to 16 °C, with 4 to 5 °C at night, and around 150 to 165 hours of sunshine a month. In March it is already 17.5 °C with just over 200 hours of sun, in November 19 °C.
+
+In practice that means you will mostly practise indoors in the morning and evening, while midday is fine for sitting outside or hiking. Ask beforehand whether the yoga room and the bedrooms are heated; many fincas are built for summer. In return, flights and rooms are cheaper and the island is quiet. If you want reliable warmth in January, the Canary Islands are a better bet, for example the [yoga retreat on La Palma](/en/trips/yoga-waves-bowls-la-palma/) from 9 to 16 January 2027.
+
+## Yoga retreat on Mallorca with fixed dates in 2027
+
+The [Jivamukti yoga retreat on Mallorca](/en/trips/jivamukti-yoga-retreat-mallorca/) with Anne-Sophie Fenner takes place at the Holistic Resort Cal Reiet, a quiet house in Mediterranean gardens about 15 minutes from the sea. The day starts with meditation and a Jivamukti class, silence is kept until lunch, the afternoon brings restorative yoga and breath awareness, and the evening Yoga Nidra. It is led in German and English.
+
+| Dates | Length | Double room | Single room |
+|---|---|---|---|
+| 9–13 Mar 2027 | 5 days | from €1,560 | from €2,100 |
+| 30 Oct–4 Nov 2027 | 6 days | from €2,180 | from €2,750 |
+
+Prices as listed, as of December 2026. What is included and how to book is on the trip page.
 
 ## Who a yoga retreat on Mallorca suits
 
