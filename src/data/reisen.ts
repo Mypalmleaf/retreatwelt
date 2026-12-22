@@ -3111,6 +3111,95 @@ alleReisen.push({
   "unterkunft": "Cortijo las Piñas, Apart-Hotelanlage im Landhausstil im Naturpark del Estrecho mit Palmengarten und Pool, 800 m vom Strand von Valdevaqueros. Doppel- oder Einzelzimmer."
 });
 
+// Live 22.12.2026 (Stephan: „trotzdem freischalten“): Yoga Academy Winterthur, Freigabe Jasmin Clamor uid 222, nur Anfrage. CHF 1.750 zum EZB-Kurs 21.12.2026 (1 € = 0,9277 CHF), auf 10 € gerundet.
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yoga-academy-winterthur-sri-lanka",
+  "titel": "Tibetan Yoga, Meditation und Ayurveda-Küche im Soul House, Sri Lanka",
+  "kurz": "Eine Woche an der Südküste Sri Lankas mit täglicher Yoga- und Meditationspraxis aus der tibetischen Tradition, ayurvedischer Küche und Kum-Nye-Massagen – das Haus gehört der Gruppe allein.",
+  "arten": [
+    "Yoga-Retreat",
+    "Meditation & Stille",
+    "Ayurveda"
+  ],
+  "ziel": "Sri Lanka",
+  "region": "Südküste",
+  "dauerTage": 8,
+  "gruppeMax": 14,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "bilder": [
+    "partner/yoga-academy-winterthur-sri-lanka-1-484873d9ba49",
+    "partner/yoga-academy-winterthur-sri-lanka-2-2db5a4c2e322",
+    "partner/yoga-academy-winterthur-sri-lanka-3-62003bae81f5",
+    "partner/yoga-academy-winterthur-sri-lanka-4-6b07c2e7166f",
+    "partner/yoga-academy-winterthur-sri-lanka-5-a4c35c290f4f"
+  ],
+  "beschreibung": [
+    "Im Februar zieht die Yoga Academy Winterthur für eine Woche ins Soul House in Sri Lanka, das in dieser Zeit exklusiv der Gruppe gehört. Morgens übst du Tibetan Yoga oder Hatha Yoga, am späten Nachmittag folgen ruhige, regenerierende Sequenzen, und jeder Abend endet mit einer Meditation – von der 5-Stufen-Atem-Meditation bis zur stillen Meditation.",
+    "Dazwischen bleibt Zeit für Kum-Nye-Massagen mit warmem Kräuteröl, das Meer und ayurvedisch gekochte Mahlzeiten. Ausflüge führen in den Udawalawe-Nationalpark, zu Teeplantagen oder nach Galle Fort, zu einem Kochkurs und einem Batik-Workshop. Geleitet wird die Woche von Jasmin Clamor, Gründerin der Yoga Academy und Lehrerin für Lu Jong und Shiné-Meditation.",
+    "Und falls du danach noch nicht abreisen möchtest: Eine individuelle Verlängerung ist jederzeit möglich. Die Yoga Academy bietet danach eine Rundreise an und berät dich gern."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Ankommen",
+      "text": "Anreise ins Soul House, Restorative Yoga und Atem-Meditation am Abend."
+    },
+    {
+      "tag": "Tag 2–3",
+      "titel": "Yoga und Safari",
+      "text": "Tibetan Yoga, Kum-Nye-Massage oder Strand; Safari im Udawalawe-Nationalpark."
+    },
+    {
+      "tag": "Tag 4–6",
+      "titel": "Üben und entdecken",
+      "text": "Hatha-, Tibetan- und Faszien-Yoga, Ausflug zur Teeplantage oder nach Galle Fort, Kochkurs, Batik-Workshop und Soundbath."
+    },
+    {
+      "tag": "Tag 7–8",
+      "titel": "Ausklang",
+      "text": "Yoga, freie Zeit und Ecstatic Dance am letzten Abend; Abreise oder individuelle Verlängerung."
+    }
+  ],
+  "inklusive": [
+    "7 Nächte im Soul House (Doppelzimmer mit zwei Einzelbetten)",
+    "2 Mahlzeiten pro Tag, ayurvedisch zubereitet",
+    "Tägliche Yoga- und Meditationseinheiten, Atemübungen",
+    "Öl-Massage",
+    "Ecstatic-Dance-Ausflug inkl. Transport und Abendessen im Restaurant"
+  ],
+  "exklusive": [
+    "Flug nach Colombo (gemeinsamer Flug ab Zürich auf Wunsch buchbar)",
+    "Transfer (etwa 40 € pro Strecke, Organisation auf Wunsch möglich)",
+    "Ausflüge"
+  ],
+  "termine": [
+    {
+      "von": "2027-02-06",
+      "bis": "2027-02-13",
+      "preisDZ": 1890
+    }
+  ],
+  "bedingungen": [
+    "Nach der Anmeldung erhältst du eine Rechnung über die volle Pauschale (CHF 1.750) – gezahlt wird direkt an die Yoga Academy Winterthur",
+    "Nach Zahlung der Rechnung ist eine Stornierung nicht mehr möglich; eine eigene Reiserücktrittsversicherung ist sinnvoll",
+    "Die Yoga Academy Winterthur versteht sich nicht als Reiseveranstalter; eine Absicherung der Kundengelder besteht nach ihren Angaben nicht"
+  ],
+  "anbieter": {
+    "name": "Yoga Academy Winterthur",
+    "ueber": "Die Yoga Academy Winterthur ist eine Schule für Yoga und Meditation im Lokwerk-Areal mit einem Schwerpunkt auf der tibetischen Tradition, etwa Lu Jong, Tsa Lung und den Fünf-Elemente-Praktiken. Gegründet von Jasmin Clamor, bietet sie neben Kursen auch eine 300-Stunden-Ausbildung für Yoga und Meditation an.",
+    "eigenesAngebot": false,
+    "web": "yoga-academy-winterthur.ch"
+  },
+  "hinweis": "Der Preis gilt pro Person im Doppelzimmer und wird in Schweizer Franken berechnet: CHF 1.750. Der Euro-Betrag ist gerundet und kann mit dem Wechselkurs schwanken. Stand 22.12.2026 sind noch 2 Plätze frei.",
+  "essen": "2 Mahlzeiten pro Tag, ayurvedisch zubereitet",
+  "unterkunft": "Soul House an der Südküste, exklusiv für die Gruppe. Doppelzimmer mit zwei Einzelbetten, keine Einzelzimmer; je nach Anmeldungen können sich auch drei Personen ein Dreierzimmer teilen."
+});
+
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
 alleReisen.push({
   slug: 'testreise-stille-allgaeu',
