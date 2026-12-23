@@ -3279,6 +3279,80 @@ alleReisen.push({
   "unterkunft": "Fallerhüsle im Jostal: einfacher Hof mit Kachelofen, Übernachtung im Matratzenlager (65 €) oder in einem Gasthof nach Preis; nicht im Preis enthalten."
 });
 
+// Live 23.12.2026 (Stephan: „Yes, do all“): Annette's Yoga, Freigabe Annette uid 240, nur Anfrage, 12 % nach Buchung per Rechnung.
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "annettes-yoga-makarska",
+  "titel": "Yogawoche am Meer in Makarska, Kroatien",
+  "kurz": "Sieben Tage Yoga, Meditation und Meer in kleiner Gruppe – du wohnst in einer familiären Pension an der Makarska Riviera und wirst auf Deutsch begleitet.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Kroatien",
+  "region": "Makarska Riviera, Dalmatien",
+  "dauerTage": 8,
+  "gruppeMax": 8,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "bilder": [
+    "partner/annettes-yoga-makarska-1-136df3a88464",
+    "partner/annettes-yoga-makarska-2-a5472316b0bd",
+    "partner/annettes-yoga-makarska-3-d0edc0bfb220",
+    "partner/annettes-yoga-makarska-4-73c6d4bacb05",
+    "partner/annettes-yoga-makarska-5-7fa51d0b9bbf"
+  ],
+  "beschreibung": [
+    "Annette lebt seit 2010 in Makarska und lädt dich in eine Yogawoche ein, in der es nicht um Perfektion geht. Du übst täglich Yoga mit Meditation in einer kleinen Gruppe, die Übungen werden an verschiedene Körper und Levels angepasst. Dazu kommen Atem, Achtsamkeit und ein Blick in die Yoga-Philosophie.",
+    "Du wohnst in der familiären Pension Batošić, frühstückst auf der überdachten Terrasse und gehst zu Fuß ans Meer oder in die Altstadt. Zwischen den Einheiten bleibt viel freie Zeit; eine gemeinsame Wanderung und ein kreativer Malkurs runden die Woche ab."
+  ],
+  "verlauf": [
+    {
+      "tag": "Während der Woche",
+      "titel": "Yoga, Meer und freie Zeit",
+      "text": "Täglich Yogaeinheiten mit Meditation, dazwischen viel freie Zeit für Meer und Altstadt. Dazu kommen ein Faszien-Workshop, eine gemeinsame Wanderung und ein kreativer Malkurs."
+    }
+  ],
+  "inklusive": [
+    "7 Übernachtungen in der Pension Batošić",
+    "7 x Frühstücksbuffet",
+    "Mediterranes Welcome Dinner",
+    "Tägliche Yogaeinheiten mit Meditation",
+    "Yoga-Philosophie, Atmung und Achtsamkeit",
+    "Faszien-Workshop, Pilates, leichtes Krafttraining",
+    "Gemeinsame Wanderung und kreativer Malkurs"
+  ],
+  "exklusive": [
+    "Anreise",
+    "Mittag- und Abendessen (außer Welcome Dinner)"
+  ],
+  "termine": [
+    {
+      "von": "2027-05-15",
+      "bis": "2027-05-22",
+      "preisDZ": 779,
+      "preisEZ": 899
+    }
+  ],
+  "bedingungen": [
+    "Buchung und Bezahlung direkt bei Annette",
+    "Anzahlung 50 % auf das Konto der Anbieterin; der Rest bei Ankunft in bar oder per Überweisung",
+    "Die Anzahlung wird bis 90 Tage vor Retreatbeginn erstattet",
+    "Keine Mindestteilnehmerzahl, höchstens 8 Gäste"
+  ],
+  "anbieter": {
+    "name": "Annette's Yoga",
+    "ueber": "Annette stammt aus Deutschland, unterrichtet seit 2006 Yoga und lebt seit 2010 in Makarska. Sie ist in Tripada Yoga (530 h) und Yoga Tune Up ausgebildet und führt mit ihrer Familie die Pension Batošić, in der die Yogawochen stattfinden.",
+    "eigenesAngebot": false,
+    "web": "annettesyoga.com"
+  },
+  "hinweis": "Nur noch 2 Plätze frei (Stand Dezember 2026).",
+  "essen": "Frühstücksbuffet und ein mediterranes Welcome Dinner; Mittag- und Abendessen auf eigene Rechnung",
+  "unterkunft": "Familiäre Pension Batošić in Makarska, zu Fuß ans Meer und in die Altstadt; Doppel- oder Einzelzimmer."
+});
+
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
 alleReisen.push({
   slug: 'testreise-stille-allgaeu',
