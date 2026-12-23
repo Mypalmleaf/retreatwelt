@@ -3200,6 +3200,85 @@ alleReisen.push({
   "unterkunft": "Soul House an der Südküste, exklusiv für die Gruppe. Doppelzimmer mit zwei Einzelbetten, keine Einzelzimmer; je nach Anmeldungen können sich auch drei Personen ein Dreierzimmer teilen."
 });
 
+// Live 23.12.2026 (Stephan: „Publish and send“): Linden Institut, Freigabe Sarah Daum uid 227, nur Anfrage, 12 % nach Buchung per Rechnung.
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "linden-institut-retreat-schwarzwald",
+  "titel": "Innehalten im Wandel – Natur-Retreat im Hochschwarzwald",
+  "kurz": "Ein Winterwochenende auf einem abgelegenen Hof im Jostal: Solozeiten und Schwellengänge in der Natur, Council im Kreis und Arbeit mit den Qualitäten der Jahreszeiten.",
+  "arten": [
+    "Natur & Schamanismus"
+  ],
+  "ziel": "Deutschland",
+  "region": "Hochschwarzwald, Jostal",
+  "dauerTage": 3,
+  "gruppeMax": 7,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "ohneUnterkunft": true,
+  "bilder": [
+    "partner/linden-institut-retreat-schwarzwald-1-de53c57b9e31",
+    "partner/linden-institut-retreat-schwarzwald-2-d2bf0f4d0be1",
+    "partner/linden-institut-retreat-schwarzwald-3-019a6b89d0fe",
+    "partner/linden-institut-retreat-schwarzwald-4-1cd2ea4aaf1d"
+  ],
+  "beschreibung": [
+    "Dieses Wochenende ist für Menschen gedacht, die Verantwortung tragen – in Organisationen, in Bildung und Kultur oder einfach für das, was ihnen wichtig ist. Während der Winter zu Ende geht, haltet ihr gemeinsam inne und lauscht darauf, was als Nächstes kommen will.",
+    "Du verbringst Solozeiten in der Natur des Hochschwarzwalds, gehst rituelle Spaziergänge mit inneren Fragen, sitzt im Council – ehrliches Sprechen und Zuhören im Kreis – und arbeitest mit der Qualität des Frühlings als Zeit des Neubeginns. Die Gruppe ist klein und geschützt.",
+    "Ihr wohnt im Fallerhüsle im Jostal, einem einfachen Hof mit Quellwasser, Wald, Wiesen und Kachelofen in der Stube. Es leiten Sarah Daum, Ökologin und naturverbundene Prozessbegleiterin, und Adrian Wagner, der Wandelprozesse zwischen Politik, Wirtschaft und Zivilgesellschaft begleitet."
+  ],
+  "verlauf": [
+    {
+      "tag": "Freitag",
+      "titel": "Ankommen",
+      "text": "Beginn um 17 Uhr: Ankommen auf dem Hof, erster Kreis."
+    },
+    {
+      "tag": "Samstag",
+      "titel": "Solozeit und Council",
+      "text": "Solozeiten und Schwellengänge in der Natur, Council und Social Witnessing."
+    },
+    {
+      "tag": "Sonntag",
+      "titel": "Abschluss",
+      "text": "Abschluss und Ausblick, Ende um 14 Uhr."
+    }
+  ],
+  "inklusive": [
+    "Begleitung durch Sarah Daum und Adrian Wagner",
+    "Naturrituale, Solozeiten und Council"
+  ],
+  "exklusive": [
+    "Übernachtung (65 € im Matratzenlager oder im Gasthof nach Preis)",
+    "Bioregionale Vollverpflegung (ca. 100 €)",
+    "Anreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-02-19",
+      "bis": "2027-02-21",
+      "preisDZ": 350
+    }
+  ],
+  "bedingungen": [
+    "Buchung und Bezahlung direkt beim Linden Institut",
+    "Rücktritt bis 15 Tage vor Beginn: Erstattung abzüglich 100 € Anmeldegebühr; danach voller Preis",
+    "Rücktritt schriftlich"
+  ],
+  "anbieter": {
+    "name": "Linden Institut für Naturverbindung",
+    "ueber": "Das Linden Institut von Sarah Daum in Freiburg verbindet Naturverbindung in der Tradition der School of Lost Borders mit Permakultur und Earth Care Leadership. Es bietet Retreats, Jahresgruppen, Prozessbegleitung sowie Permakultur-Kurse im Schwarzwald und in der Schweiz an.",
+    "eigenesAngebot": false,
+    "web": "linden-institut.org"
+  },
+  "hinweis": "Der Preis ist die Teilnahmegebühr. Dazu kommen 65 € für die Übernachtung im Matratzenlager (oder ein Gasthof nach Preis) und ca. 100 € für die bioregionale Vollverpflegung.",
+  "essen": "Bioregionale Vollverpflegung (ca. 100 €, nicht im Preis)",
+  "unterkunft": "Fallerhüsle im Jostal: einfacher Hof mit Kachelofen, Übernachtung im Matratzenlager (65 €) oder in einem Gasthof nach Preis; nicht im Preis enthalten."
+});
+
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
 alleReisen.push({
   slug: 'testreise-stille-allgaeu',
