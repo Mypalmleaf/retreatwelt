@@ -3353,6 +3353,85 @@ alleReisen.push({
   "unterkunft": "Familiäre Pension Batošić in Makarska, zu Fuß ans Meer und in die Altstadt; Doppel- oder Einzelzimmer."
 });
 
+// Live 23.12.2026 (Stephan: „Do all three“): Linden Institut Herbst, Freigabe Sarah Daum 23.12. 12:49, nur Anfrage, 12 % nach Buchung per Rechnung.
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "linden-institut-herbst-dahner-felsenland",
+  "titel": "Herbstzeit der Wandlung – Natur-Retreat mit Solonacht im Dahner Felsenland",
+  "kurz": "Fünf Herbsttage auf dem abgelegenen Reinighof: Naturübungen, Council im Kreis und eine 24-stündige Solozeit, allein und fastend in der Landschaft.",
+  "arten": [
+    "Natur & Schamanismus"
+  ],
+  "ziel": "Deutschland",
+  "region": "Dahner Felsenland, Rheinland-Pfalz",
+  "dauerTage": 5,
+  "gruppeMax": 8,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "ohneUnterkunft": true,
+  "bilder": [
+    "partner/linden-institut-herbst-dahner-felsenland-1-695b50d85251",
+    "partner/linden-institut-herbst-dahner-felsenland-2-c39ec896b96c"
+  ],
+  "beschreibung": [
+    "Dieses Retreat ist für Menschen, die mitten in einem Wandel stehen – persönlich, beruflich oder gesellschaftlich. Der Herbst gibt die Richtung vor: loslassen, was nicht mehr trägt, und Raum schaffen für das, was kommen will.",
+    "Kern der Tage ist ein Übergangsritual: 24 Stunden allein und fastend in der Natur, mit einer Nacht draußen. Darauf wirst du sorgfältig vorbereitet, und danach geht es darum, das Erlebte in deinen Alltag mitzunehmen. Dazu kommen Übungen aus Visionssuche und Wildnispädagogik, Rituale und Council, das ehrliche Sprechen und Zuhören im Kreis.",
+    "Der Reinighof ist ein gemeinschaftlich bewirtschafteter, energieautarker Hof mit Permakultur- und Kräutergärten, Sauna, Quellteich und Lagerfeuer. Du schläfst auf dem Naturzeltplatz, im eigenen Bus oder in einem Gästewagen. Es leiten Sarah Daum, Ökologin und naturverbundene Prozessbegleiterin, und Dominik Heise, Musiker, Wildnispädagoge und Hypnosecoach."
+  ],
+  "verlauf": [
+    {
+      "tag": "Mittwoch",
+      "titel": "Ankommen",
+      "text": "Beginn um 16 Uhr."
+    },
+    {
+      "tag": "Dazwischen",
+      "titel": "Solozeit und Council",
+      "text": "Naturübungen, Council und Rituale; 24-stündige Solozeit mit Vorbereitung und Nachbereitung."
+    },
+    {
+      "tag": "Sonntag",
+      "titel": "Abschluss",
+      "text": "Ende um 15 Uhr."
+    }
+  ],
+  "inklusive": [
+    "Begleitung durch Sarah Daum und Dominik Heise",
+    "Vorbereitung und Begleitung der 24-stündigen Solozeit",
+    "Naturübungen, Rituale und Council"
+  ],
+  "exklusive": [
+    "Übernachtung (3 Nächte im Zelt 24 € oder im eigenen Bus 27 €, Bauwagen nach Preis des Hofs)",
+    "Biologische Vollverpflegung (ca. 90 €)",
+    "Anreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-10-06",
+      "bis": "2027-10-10",
+      "preisDZ": 550
+    }
+  ],
+  "bedingungen": [
+    "Buchung und Bezahlung direkt beim Linden Institut",
+    "Rücktritt bis 30 Tage vor Beginn: Erstattung abzüglich 100 € Anmeldegebühr; danach voller Kurspreis",
+    "Rücktritt schriftlich",
+    "Bei Absage durch das Institut wird die volle Kursgebühr erstattet"
+  ],
+  "anbieter": {
+    "name": "Linden Institut für Naturverbindung",
+    "ueber": "Das Linden Institut von Sarah Daum in Freiburg verbindet Naturverbindung in der Tradition der School of Lost Borders mit Permakultur und Earth Care Leadership. Es bietet Retreats, Jahresgruppen, Prozessbegleitung sowie Permakultur-Kurse im Schwarzwald und in der Schweiz an.",
+    "eigenesAngebot": false,
+    "web": "linden-institut.org"
+  },
+  "hinweis": "Der Preis ist die Teilnahmegebühr. Dazu kommen die Übernachtung (3 Nächte im Zelt 24 € oder im eigenen Bus 27 €, Bauwagen nach Preis des Hofs) und ca. 90 € für die biologische Vollverpflegung.",
+  "essen": "Biologische Vollverpflegung (ca. 90 €, nicht im Preis)",
+  "unterkunft": "Reinighof im Dahner Felsenland: Naturzeltplatz (24 €), eigener Bus (27 €) oder Bauwagen nach Preis des Hofs, jeweils für 3 Nächte; nicht im Preis enthalten."
+});
+
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
 alleReisen.push({
   slug: 'testreise-stille-allgaeu',
