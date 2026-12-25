@@ -8,7 +8,7 @@ import { durationText } from '../lib/duration';
 const liste = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} und ${xs[xs.length - 1]}`);
 
 export function reiseFaq(r: Reise): Frage[] {
-  const f: Frage[] = [];
+  const f: Frage[] = [...(r.faq ?? [])];
   const t0 = r.termine[0];
   const frueh = r.termine.some((t) => t.frueh);
   const ezGleich = r.termine.every((t) => !t.preisEZ || t.preisEZ === t.preisDZ);

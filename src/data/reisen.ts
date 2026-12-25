@@ -49,6 +49,7 @@ export type Reise = {
   passt?: string[];
   nichtFuer?: string[];
   leitung?: Leitung[];
+  faq?: { frage: string; antwort: string }[]; // eigene Fragen zum Haus/zur Reise, stehen vor den automatischen (nur belegte Fakten des Anbieters)
 };
 
 // Buchungsmodus je Reise (Expertenrat 10.12.2026, 02-ux-booking.md):
@@ -1921,9 +1922,27 @@ alleReisen.push({
   "eigenesZimmer": true,
   "essen": "Vegetarische Vollpension, mittags vegan, möglichst regional und biologisch. Unverträglichkeiten bitte bei der Anmeldung angeben.",
   "exklusive": [
-    "Anreise (nächster Bahnhof Kronach, dann Bus nach Steinberg oder Taxi)"
+    "Anreise (nächster Bahnhof Kronach, dann Rufbus bis Haus Gries, Bus nach Steinberg oder Taxi)"
   ],
-  "hinweis": "Preis pro Person für Übernachtung, Vollpension und Kursgebühr. Du wohnst im Einzelzimmer, auf Wunsch gibt es zum selben Preis auch ein Doppelzimmer. Der Kurs im Februar ist für Geübte, der Kurs im März ist der Osterkurs mit den Liturgien der Karwoche. Im Schnitt nehmen rund 26 Personen teil.",
+  "faq": [
+    {
+      "frage": "Brauche ich Erfahrung für die Exerzitien in Haus Gries?",
+      "antwort": "Nein, Vorerfahrung in Meditation oder kontemplativem Gebet ist laut Haus Gries nicht nötig. Ausgenommen sind die Kurse im Februar, vom 20. bis 31. Juli und im August, die sich an Geübte richten. Zur Vorbereitung empfiehlt das Haus das Buch „Kontemplative Exerzitien“ von Franz Jalics, Voraussetzung ist es nicht."
+    },
+    {
+      "frage": "Was ist der Grieser Weg?",
+      "antwort": "So heißt der kontemplative Gebetsweg, den P. Franz Jalics SJ in Haus Gries entwickelt hat, das er 1984 gründete. Er führt in kleinen Schritten in die Stille: Wahrnehmen in der Natur, Spüren des Atems, Aufmerksamkeit in den Händen, ein inneres Wort und schließlich das Jesusgebet. Im deutschsprachigen Raum üben mehr als 120 Meditationsgruppen diesen Weg."
+    },
+    {
+      "frage": "Wie komme ich zu Haus Gries?",
+      "antwort": "Der nächste Bahnhof ist Kronach. Von dort fährt ein Rufbus, der direkt am Haus Gries hält; du meldest ihn mindestens eine Stunde vorher telefonisch an. Oder du nimmst den Linienbus nach Steinberg und gehst etwa zwei Kilometer steil bergauf. Mit dem Auto fährst du über die B173 bis Kronach und weiter über Steinberg."
+    },
+    {
+      "frage": "Bin ich während der Schweigetage erreichbar?",
+      "antwort": "Für dringende Fälle hat Haus Gries ein Telefon mit Anrufbeantworter, auf dem Angehörige eine Nachricht für dich hinterlassen können. Die Nummer bekommst du vom Haus."
+    }
+  ],
+  "hinweis": "Preis pro Person für Übernachtung, Vollpension und Kursgebühr. Du wohnst im Einzelzimmer, auf Wunsch gibt es zum selben Preis auch ein Doppelzimmer. Die Kurse im Februar und August sind für Geübte, der Kurs im Juli (20.–31.07.) ist für Menschen, die seit vielen Jahren täglich meditieren. Der Kurs im März ist der Osterkurs mit den Liturgien der Karwoche. Im Schnitt nehmen rund 26 Personen teil.",
   "inklusive": [
     "Übernachtung im Einzelzimmer mit Waschbecken (Dusche und WC auf dem Flur), im Neubau oder in einer Blockhütte nach Verfügbarkeit",
     "Vegetarische Vollpension, mittags vegan",
@@ -1931,7 +1950,7 @@ alleReisen.push({
     "Tägliches Begleitgespräch",
     "Meditationshocker, Sitzkissen und Decken, Bettwäsche und Handtücher"
   ],
-  "kurz": "Zehn Tage Schweigen im Haus, in dem der Grieser Weg entstanden ist: Meditation in der Gruppe, Hinführung zum Jesusgebet und ein tägliches Begleitgespräch im Frankenwald.",
+  "kurz": "Zehn Tage Schweigen in Haus Gries, wo der Grieser Weg entstanden ist: Meditation in der Gruppe, Hinführung zum Jesusgebet und ein tägliches Begleitgespräch im Frankenwald.",
   "leitung": [
     {
       "name": "P. Lutz Müller SJ",
@@ -2056,7 +2075,7 @@ alleReisen.push({
       "preisDZ": 900
     }
   ],
-  "titel": "Kontemplative Exerzitien in Haus Gries – Schweigen und Jesusgebet nach Franz Jalics",
+  "titel": "Haus Gries: Kontemplative Exerzitien – Schweigen und Jesusgebet nach Franz Jalics",
   "unterkunft": "Einfache Einzelzimmer mit Waschbecken im Haupthaus, im Neubau oder in einer Blockhütte. Rauchen ist im Haus und auf dem Gelände nicht erlaubt, Haustiere sind nicht möglich.",
   "verlauf": [
     {

@@ -1,11 +1,11 @@
 ---
 layout: ../../layouts/Ratgeber.astro
 title: "Kloster auf Zeit: Wie es abläuft, was es kostet und wie du das passende Kloster findest"
-seoTitel: "Ins Kloster auf Zeit: Kosten, Ablauf, Klöster"
-description: "Ins Kloster auf Zeit: von 80 € fürs Wochenende bis 1.480 € für zwei Wochen, auch auf Spende oder kostenlos. Tagesablauf, wer mitmachen darf, Klöster nach Region."
+seoTitel: "Kloster auf Zeit & Auszeit im Kloster: Kosten, Orte"
+description: "Ins Kloster auf Zeit: Kosten ab 80 €, auf Spende oder kostenlos. Dazu Auszeit im Kloster in Bayern, Baden-Württemberg und NRW und Klöster zum Schweigen."
 datum: "2026-12-10"
-geaendert: "2026-12-13"
-lesezeit: 13
+geaendert: "2026-12-25"
+lesezeit: 17
 reihenfolge: 5
 reisenArt: "Meditation & Stille"
 reisenSlugs: ["haus-gries-kontemplative-exerzitien", "ikebuny-schweigeretreat-jahresbeginn", "ikebuny-schweigeretreat-fruehsommer", "ikebuny-schweigeretreat-herbst"]
@@ -50,9 +50,23 @@ quellen:
   - "Stift Heiligenkreuz, Kloster auf Zeit (abgerufen 13.12.2026) – https://www.stift-heiligenkreuz.org/gaeste-willkommen/kloster-auf-zeit/"
   - "Ordensgemeinschaften Österreich, Freiwilliges Ordensjahr (abgerufen 13.12.2026) – https://ordensgemeinschaften.at/ordensjahrueberblick"
   - "Kapuzinerkloster Rapperswil, Kurzzeitgast (abgerufen 13.12.2026) – https://www.klosterrapperswil.ch/mitleben/kurzzeitgast"
+  - "Abtei Münsterschwarzach, Kursprogramm 2027: Einzelgastaufenthalt und Tagessatz, PDF (abgerufen 25.12.2026) – https://www.gaestehaus.abtei-muensterschwarzach.de/images/Dokumente-Downloads/2027_Abtei-Gaesthaus-Kursprogramm_web.pdf"
+  - "Erzabtei St. Ottilien, Gäste und Kurse (abgerufen 25.12.2026) – https://erzabtei.de/gaesteundkurse.html"
+  - "Kloster Plankstetten, Übernachtungen (abgerufen 25.12.2026) – https://www.kloster-plankstetten.de/uebernachtungen-tagungen/uebernachtungen-zimmer-info-buchung.html"
+  - "Erzabtei Beuron, Übernachten im Gästeflügel (abgerufen 25.12.2026) – https://erzabtei-beuron.de/uebernachten/"
+  - "Abtei Neresheim, Gastaufenthalte (abgerufen 25.12.2026) – https://www.abtei-neresheim.de/gastaufenthalte/"
+  - "Kloster Kirchberg, Einzelgast (abgerufen 25.12.2026) – https://klosterkirchberg.de/aufatmen-entspannen/einzelgast"
+  - "Kloster Untermarchtal, Auszeit und geistliche Begleitung (abgerufen 25.12.2026) – https://untermarchtal.de/auszeit-und-geistliche-begleitung/"
+  - "Kloster Untermarchtal, Exerzitien 2027, PDF (abgerufen 25.12.2026) – http://untermarchtal.de/wp-content/uploads/2026/11/Exerzitien-2027.pdf"
+  - "Abtei Varensell, Programm 2027, PDF (abgerufen 25.12.2026) – https://www.abtei-varensell.de/files/content/downloads/2027_Info_Kurse/Abtei_Varensell_Programm_2027_neu.pdf"
+  - "Abtei Varensell, Kursangebot (abgerufen 25.12.2026) – https://www.abtei-varensell.de/bei-uns-zu-gast/kursangebot.html"
+  - "Abtei Gerleve, Einzelgäste (abgerufen 25.12.2026) – https://www.abtei-gerleve.de/ludgerirast/einzelgaste/"
+  - "Abtei Königsmünster, Zu Gast in der Klausur (abgerufen 25.12.2026) – https://koenigsmuenster.de/zu-gast-im-kloster/"
+  - "Wikipedia, Kartause Marienau (abgerufen 25.12.2026) – https://de.wikipedia.org/wiki/Kartause_Marienau"
 kurz:
   - "Kloster auf Zeit heißt: Du lebst für eine begrenzte Zeit im Rhythmus einer Ordensgemeinschaft mit, betest, isst und arbeitest mit."
   - "Die Beispiele in unserer Preistabelle reichen von <strong>80 Euro</strong> für ein Wochenende bis 1.480 Euro für zwei Wochen (Stand Dezember 2026). Manche Häuser arbeiten auf Spendenbasis, einzelne verlangen sehr wenig (St. Trudpert: 15 € pro Tag) oder nichts (Stift Heiligenkreuz)."
+  - "Eine <strong>Auszeit im Kloster</strong> als Einzelgast kostet in unseren Beispielen aus Bayern, Baden-Württemberg und NRW meist 85 bis 100 Euro pro Tag im Einzelzimmer mit Vollpension."
   - "Die Dauer reicht vom Wochenende über zwei Wochen bis zum Freiwilligen Ordensjahr mit drei bis zwölf Monaten, beim Projekt Mitleben in Trier auch länger."
   - "In den meisten christlichen Klöstern dieses Artikels ist Mitleben nach Geschlecht getrennt, einige Gemeinschaften nehmen Frauen und Männer auf. Fürs Freiwillige Ordensjahr kannst du dich mit 18 bis 75 Jahren bewerben, auch ohne katholisch zu sein."
   - "Mehrere Klöster raten Menschen in akuter psychischer Krise oder Behandlung ab. Ein Klosteraufenthalt ersetzt keine Therapie."
@@ -62,7 +76,11 @@ faq:
   - frage: "Kann man auch ohne Glauben ins Kloster auf Zeit?"
     antwort: "Oft ja. Das Freiwillige Ordensjahr ist zum Beispiel nicht an die katholische Konfession gebunden. Die Veranstalter sagen aber auch, dass es ohne Freude am gemeinsamen Gebet keine sinnvolle Zeit wird."
   - frage: "Gibt es Kloster auf Zeit kostenlos?"
-    antwort: "In Deutschland haben wir kein ausdrücklich kostenloses Angebot gefunden. Im österreichischen Stift Heiligenkreuz ist Kloster auf Zeit für Männer von 18 bis 40 laut Website kostenlos, Mithilfe wird erbeten. Mehrere Häuser schreiben aber, dass niemand aus finanziellen Gründen ausgeschlossen sein soll, und bieten Ermäßigungen oder Mitarbeit statt voller Zahlung an. Frag direkt nach."
+    antwort: "Ja, einzelne. In der Abtei Neresheim in Baden-Württemberg entfällt für Männer die erbetene Spende, wenn sie etwa vier Stunden am Tag im Klostergarten mitarbeiten. Im österreichischen Stift Heiligenkreuz ist Kloster auf Zeit für Männer von 18 bis 40 laut Website kostenlos, Mithilfe wird erbeten. Mehrere Häuser schreiben aber, dass niemand aus finanziellen Gründen ausgeschlossen sein soll, und bieten Ermäßigungen oder Mitarbeit statt voller Zahlung an. Frag direkt nach."
+  - frage: "Was ist ein Schweigekloster?"
+    antwort: "Ein fester Begriff ist das nicht. Gemeint ist meist ein Kloster, in dem du als Gast für einige Tage schweigen kannst. Das geht zum Beispiel in der Schweigewoche der Abtei Varensell in NRW oder in den Schweigekursen der Abtei Münsterschwarzach in Bayern."
+  - frage: "Was kostet eine Auszeit im Kloster?"
+    antwort: "Als Einzelgast zahlst du in unseren Beispielen meist 85 bis 100 Euro pro Tag im Einzelzimmer mit Vollpension, etwa 92 Euro in Beuron, 94 Euro in Münsterschwarzach oder 90 Euro in Varensell (Stand Dezember 2026)."
   - frage: "Wie lange geht Kloster auf Zeit?"
     antwort: "Meist vom Wochenende bis zu einem Jahr, beim Projekt Mitleben in Trier auch bis zu drei Jahre. In Niederaltaich dauert der Erstkurs zwei Wochen, in Königsmünster lebst du etwa zwei Monate mit, das Freiwillige Ordensjahr dauert drei bis zwölf Monate."
   - frage: "Gibt es Kloster auf Zeit für Frauen?"
@@ -89,6 +107,49 @@ Kloster auf Zeit heißt: Du lebst für eine begrenzte Zeit im Rhythmus einer Ord
 </ul>
 
 Und der Unterschied zum Schweigeretreat? Dort steht meist eine Meditationspraxis mit festem Kursprogramm im Mittelpunkt, und Schweigen ist die Regel. Im Kloster auf Zeit gibt das gemeinsame Gebet den Takt vor. Stille gehört dazu, Gespräche aber auch: In Niederaltaich etwa gibt es Gesprächsrunden und die Möglichkeit zum Einzelgespräch. Wenn dich eher das Schweigen reizt, lies unseren Ratgeber zum [Schweigeretreat in Deutschland](/ratgeber/schweigeretreat-deutschland/).
+
+## Auszeit im Kloster: ein paar Tage als Einzelgast
+
+Du möchtest nicht gleich mitleben, sondern einfach ein paar Tage zur Ruhe kommen? Dann such nach einer Auszeit als Einzelgast. Du wohnst im Gästehaus, bekommst meist Vollpension und entscheidest selbst, ob du zu den Gebetszeiten gehst. In vielen Häusern sind Frauen und Männer willkommen, und ein Kurs ist nicht nötig. Die Beispiele unten sind nach Bundesland sortiert, die Preise gelten pro Person im Einzelzimmer.
+
+### Auszeit im Kloster in Bayern
+
+- **Abtei Münsterschwarzach (Unterfranken):** Als „Einzelgast ohne Kursanbindung“ kannst du bis zu sieben Tage bleiben. 2027 kostet der Tag mit Vollpension 94 €, bei halbtägiger Mitarbeit 12 € weniger. Studierende, Auszubildende und Arbeitslose zahlen 64 €.
+- **Abtei Niederaltaich (Niederbayern):** 2027 kostet die Nacht mit drei Mahlzeiten 97,50 €, wenn du mindestens zwei Nächte bleibst. Mit Frühstück allein sind es 73 €. Studierende, Auszubildende und Erwerbslose bekommen 25 Prozent Rabatt.
+- **Erzabtei St. Ottilien (Oberbayern):** Einzelgäste sind für stille Tage willkommen, unabhängig von der Religion. Der Tag kostet 86,90 € mit eigener Dusche oder 69,40 € mit Etagendusche (Preisliste 2026).
+- **Kloster Plankstetten (Oberpfalz):** Über 80 Zimmer, bewusst schlicht und ohne Medien eingerichtet, WLAN gibt es nur in einzelnen Bereichen. Den Preis erfragst du beim Gästehaus.
+
+### Auszeit im Kloster in Baden-Württemberg
+
+- **Erzabtei Beuron (Donautal):** 92 € pro Nacht mit vier Mahlzeiten, bei nur einer Nacht 10 € mehr. An den Gebetszeiten der Mönche kannst du teilnehmen. An Sonn- und Feiertagen ist keine Anreise möglich.
+- **Kloster Kirchberg (Sulz am Neckar):** Ein evangelisches Haus mit Tagzeitengebeten. Für Kurzentschlossene gibt es vier Nächte zwischen Montag und Freitag mit drei Mahlzeiten am Tag für 301,50 € oder 349,50 €, buchbar frühestens eine Woche vorher.
+- **Abtei Neresheim (Ostalb):** Männer ab 18 Jahren leben bis zu drei Wochen im Kloster mit, für den Anfang empfehlen die Mönche eine Woche. Statt eines Preises erbitten sie eine Spende. Messe, Mittagsgebet, Vesper und die gemeinsamen Mahlzeiten sind Pflicht.
+- **Kloster Untermarchtal (an der Donau):** Die Vinzentinerinnen bieten Frauen und Männern eine begleitete Auszeit an, mit Gesprächen, Stille und der Möglichkeit, an den Gebetszeiten teilzunehmen.
+
+### Auszeit im Kloster in NRW
+
+- **Abtei Varensell (Rietberg):** Einzelgäste kommen das ganze Jahr über, auch ohne Kurs und ausdrücklich nicht nur „Fromme“. 2027 kostet der Tag 90 € mit vier Mahlzeiten. Wer das nicht zahlen kann, darf nach einer Ermäßigung fragen.
+- **Abtei Gerleve (Billerbeck im Münsterland):** 91 € pro Tag mit drei Mahlzeiten, 99 € mit Kaffee und Kuchen. Einzelgäste sind besonders in den Weihnachts-, Oster- und Sommerferien willkommen.
+- **Abtei Königsmünster (Meschede im Sauerland):** Männer, die sich für das klösterliche Leben interessieren, wohnen zwei Tage bis eine Woche in der Klausur bei den Mönchen. Als Orientierung nennt die Abtei 55 € pro Tag.
+
+Häuser in anderen Bundesländern stehen weiter unten unter „Kloster auf Zeit in deiner Region“.
+
+## Schweigekloster: Wo kannst du im Kloster schweigen?
+
+„Schweigekloster“ ist kein fester Begriff. Am nächsten kommt ihm die Kartause Marienau bei Bad Wurzach in Oberschwaben, die letzte von Mönchen bewohnte Kartause in Deutschland. Die Kartäuser leben dort sehr zurückgezogen, ein Kursangebot für Gäste haben wir nicht gefunden.
+
+Schweigen kannst du trotzdem in vielen Klöstern, meist in einem begleiteten Kurs. Diese Beispiele haben feste Termine oder klare Regeln:
+
+| Haus | Was dich erwartet | Termine und Preis |
+|---|---|---|
+| Abtei Varensell, NRW | Schweigewoche für Einzelgäste: durchgehendes Schweigen, auch beim Essen, mit Impulsen, Körperübungen und Meditation | 15.–19. Februar 2027, 490 € · 19.–25. Juli 2027, 740 € |
+| Abtei Münsterschwarzach, Bayern | „Einführung in die Kontemplation“: ein Wochenende im Schweigen, etwa vier Stunden Sitzen am Tag, auch für den Einstieg | 22.–24. Januar 2027 und weitere Termine, 130 € Kursgebühr plus 179 € Unterkunft und Verpflegung |
+| Kloster Untermarchtal, Baden-Württemberg | Einzelexerzitien mit durchgängigem Schweigen und persönlichem Begleitgespräch | mehrere Termine 2027, Kursgebühr ab 90 €, Zimmer und Verpflegung extra |
+| Metta Vihara, Allgäu (buddhistisch) | Leben in Stille ohne Handy, nur mit Vorerfahrung | ganzjährig, Spenden-Richtwert 280–720 € pro Woche |
+
+Kein Kloster, aber für viele das Haus für christliches Schweigen: **Haus Gries** im Frankenwald, getragen von den Jesuiten. Die [kontemplativen Exerzitien in Haus Gries](/reisen/haus-gries-kontemplative-exerzitien/) dauern neun bis zwölf Tage, mit durchgehendem Schweigen und täglichem Begleitgespräch, ab 720 € im Einzelzimmer mit Vollpension. Du kannst sie direkt über Retreatwelt buchen.
+
+Wenn du noch nie länger geschwiegen hast, fang klein an: mit einem Wochenende oder ein paar stillen Tagen als Einzelgast. Wie sich Schweigen anfühlt und worauf du achten solltest, steht im Ratgeber [Schweigeretreat in Deutschland](/ratgeber/schweigeretreat-deutschland/).
 
 ## Wie sieht ein Tag im Kloster auf Zeit aus?
 
@@ -140,7 +201,7 @@ Ermäßigungen sind verbreitet. Münsterschwarzach nennt eigene Preise für Nich
 
 ## Gibt es Kloster auf Zeit kostenlos?
 
-In Deutschland haben wir kein ausdrücklich kostenloses Angebot gefunden, aber am Geld soll es meist nicht scheitern. Buddhistische Klöster und Meditationszentren auf Spendenbasis stellt der Ratgeber [Retreat auf Spende](/ratgeber/retreat-auf-spende/) vor. In Österreich ist Kloster auf Zeit im Stift Heiligenkreuz für Männer von 18 bis 40 laut Website kostenlos, Mithilfe wird erbeten. Niederaltaich schreibt, niemand solle sich aus finanziellen Gründen ausgeschlossen fühlen. Die Metta Vihara bittet, sich zu melden, wenn der niedrigste Richtwert eine Hürde ist. Beim Freiwilligen Ordensjahr gilt „plus-minus-null für beide Seiten“: Wer Einkommen hat, zahlt einen vereinbarten Beitrag. Studierende können zum Beispiel durch Mithilfe im Haushalt mitfinanzieren.
+Ja, einzelne Angebote gibt es. In der **Abtei Neresheim** in Baden-Württemberg entfällt für Männer die erbetene Spende, wenn sie etwa vier Stunden am Tag im Klostergarten mitarbeiten. Auch sonst soll es am Geld meist nicht scheitern. Buddhistische Klöster und Meditationszentren auf Spendenbasis stellt der Ratgeber [Retreat auf Spende](/ratgeber/retreat-auf-spende/) vor. In Österreich ist Kloster auf Zeit im Stift Heiligenkreuz für Männer von 18 bis 40 laut Website kostenlos, Mithilfe wird erbeten. Niederaltaich schreibt, niemand solle sich aus finanziellen Gründen ausgeschlossen fühlen. Die Metta Vihara bittet, sich zu melden, wenn der niedrigste Richtwert eine Hürde ist. Beim Freiwilligen Ordensjahr gilt „plus-minus-null für beide Seiten“: Wer Einkommen hat, zahlt einen vereinbarten Beitrag. Studierende können zum Beispiel durch Mithilfe im Haushalt mitfinanzieren.
 
 Bedenke dabei: Gästehäuser müssen sich meist selbst tragen. Niederaltaich etwa bekommt nach eigenen Angaben keine Zuschüsse für sein Gästehaus und freut sich, wenn Besserverdienende freiwillig etwas mehr geben.
 
@@ -173,7 +234,7 @@ Frag vor der Anmeldung nach: Wird erwartet, dass ich alle Gebetszeiten mitfeiere
 
 ## Kloster auf Zeit in deiner Region
 
-Hier findest du nach Regionen sortiert Häuser, die auf ihrer Website ausdrücklich Kloster auf Zeit, Mitleben oder Aufenthalte für Einzelgäste mit Gebetszeiten anbieten. Alle Angaben stammen von den Websites der Häuser, Stand Dezember 2026. Steht kein Preis dabei, nennt das Haus online keinen. Die Klöster aus den Abschnitten oben tauchen hier nicht noch einmal auf.
+Hier findest du nach Regionen sortiert Häuser, die auf ihrer Website ausdrücklich Kloster auf Zeit, Mitleben oder Aufenthalte für Einzelgäste mit Gebetszeiten anbieten. Alle Angaben stammen von den Websites der Häuser, Stand Dezember 2026. Steht kein Preis dabei, nennt das Haus online keinen. Die Klöster aus den Abschnitten oben, auch die aus der Auszeit-Liste für Bayern, Baden-Württemberg und NRW, tauchen hier nicht noch einmal auf.
 
 ### Norddeutschland
 
@@ -203,7 +264,7 @@ Im Saarland haben wir kein ausdrückliches Angebot gefunden.
 - **Communität Christusbruderschaft, Selbitz (Oberfranken):** Kloster auf Zeit von März bis Oktober 2027 für Frauen von 18 bis 40 Jahren, sieben Tage bis drei Wochen, mit fünf Stunden Mitarbeit im Garten und freien Nachmittagen. Kosten nennt das Jahresprogramm nicht.
 - **Kloster St. Trudpert, Münstertal (Baden-Württemberg):** Kloster auf Zeit für junge Frauen von 18 bis 40 Jahren, mindestens fünf Tage. Der Tag beginnt um 7 Uhr mit Laudes und Eucharistiefeier mit den Schwestern, danach folgt Arbeit im Haushalt. Kosten: 15 € pro Tag ab 1. Juli 2026.
 
-Für Männer findest du im Süden Niederaltaich und Münsterschwarzach weiter oben.
+Für Männer findest du im Süden Niederaltaich, Münsterschwarzach und Neresheim weiter oben.
 
 ### Österreich und Schweiz
 
@@ -249,4 +310,4 @@ Ein Klosteraufenthalt ist eine geistliche Übungszeit und ersetzt keine ärztlic
 
 Weniger passend ist Kloster auf Zeit auch, wenn du dir Wellnessurlaub wünschst, wenn dich gemeinsames Gebet stört oder wenn du als Paar zusammen mitleben möchtest. Für Paare ist ein gemeinsamer Aufenthalt im Gästehaus die bessere Wahl.
 
-Retreatwelt hat derzeit kein eigenes Klosterangebot. Wenn du weiterlesen möchtest, schau in den [Ratgeber](/ratgeber/).
+Ein Kloster zum Mitleben vermittelt Retreatwelt derzeit nicht. Am nächsten kommen die Exerzitien der Jesuiten in [Haus Gries](/reisen/haus-gries-kontemplative-exerzitien/). Weitere stille Tage mit festen Terminen findest du unter [Schweigeretreats](/schweigeretreat/).

@@ -11,6 +11,7 @@ export type ReiseEn = {
   passt?: string[]; nichtFuer?: string[];
   leitung?: { rolle: string; bio: string; fotoAlt?: string }[];
   bildAlt?: string[];
+  faq?: { frage: string; antwort: string }[];
 };
 
 const dateien = import.meta.glob<ReiseEn>('./reisen/*.json', { eager: true, import: 'default' });
@@ -37,6 +38,7 @@ const uebersetzen = (r: Reise, e: ReiseEn): Reise => ({
   anforderung: e.anforderung ?? undefined,
   passt: e.passt,
   nichtFuer: e.nichtFuer,
+  faq: e.faq,
   anbieter: { ...r.anbieter, ueber: e.anbieterUeber },
   leitung: r.leitung?.map((l: Leitung, i) => ({
     ...l,

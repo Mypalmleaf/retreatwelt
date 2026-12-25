@@ -2,22 +2,26 @@
 layout: ../../layouts/Ratgeber.astro
 title: "Tiruvannamalai und Arunachala: Ramana-Ashram, Girivalam und Anreise"
 seoTitel: "Tiruvannamalai: Ramana-Ashram, Girivalam, Anreise"
-description: "Tiruvannamalai und Arunachala: der Ramana-Ashram mit seinen Regeln, die 14 km lange Umrundung (Girivalam), der Feuer-Tempel und die Anreise von Chennai."
+description: "Tiruvannamalai und Arunachala: Ramana-Ashram mit Tagesplan und Zimmeranfrage, Girivalam mit Vollmond-Terminen 2027, Feuer-Tempel und Anreise von Chennai."
 datum: "2026-12-10"
 thema: "Indien & Pilgern"
-geaendert: "2026-12-13"
-lesezeit: 8
+geaendert: "2026-12-25"
+lesezeit: 10
 bild: "frei/arunachala-see"
 bildAlt: "Der Berg Arunachala über einem See bei Tiruvannamalai"
 bildNachweis: "Foto: Arunachala Photos / Unsplash"
 reihenfolge: 4
 reisenZiel: "Indien"
+reisenSlugs: ["suedindien-5-elemente-tempel", "suedindien-5-elemente-und-navagraha", "weihnachten-suedindien-puttaparthi-arunachala"]
+kaufSeite: { url: "/pilgerreise-suedindien/", text: "Alle Pilgerreisen nach Südindien mit Terminen" }
 quellen:
   - "Sri Ramanasramam, Startseite – https://www.gururamana.org/"
   - "Sri Ramanasramam, Visiting Us – https://www.gururamana.org/Ashram/visiting-us"
   - "Sri Ramanasramam, Accommodation – https://www.gururamana.org/Ashram/accommodation"
   - "Sri Ramanasramam, Etiquette around Arunachala – https://www.gururamana.org/Resources/etiquette-around-arunachala"
   - "Sri Ramanasramam, Walking around the Hill – https://www.gururamana.org/Arunachala/walking-around-the-hill"
+  - "Sri Ramanasramam, Activities: Tagesplan und Feste (abgerufen 25.12.2026) – https://www.gururamana.org/Ashram/activities"
+  - "Drik Panchang, Karthigai Deepam 2027, berechnet für Tamil Nadu (abgerufen 25.12.2026) – https://www.drikpanchang.com/festivals/karthigai-deepam/karthigai-deepam-date-time.html?geoname-id=1254331&year=2027"
   - "Wikipedia, Annamalaiyar Temple – https://en.wikipedia.org/wiki/Annamalaiyar_Temple"
   - "Wikipedia, Ramana Maharshi – https://en.wikipedia.org/wiki/Ramana_Maharshi"
   - "The News Minute, Tiruvannamalai landslide: Arunachala hills closed to devotees for Karthigai Deepam – https://www.thenewsminute.com/tamil-nadu/tiruvannamalai-landslide-arunachala-hills-closed-to-devotees-for-karthigai-deepam"
@@ -29,7 +33,7 @@ quellen:
 kurz:
   - "Der Girivalam um den Arunachala ist etwa <strong>14 Kilometer</strong> lang. Du gehst im Uhrzeigersinn und planst grob drei bis vier Stunden ein."
   - "Der Ramana-Ashram ist offen für alle. Es gilt Stille, und auf dem Gelände ist Fotografieren verboten."
-  - "Übernachten im Ashram ist kostenlos, aber nur für Menschen, die wegen Ramana Maharshi kommen, und nur nach Online-Anfrage. Ausländische Gäste bleiben höchstens 14 Tage."
+  - "Übernachten im Ashram ist kostenlos, aber nur für Menschen, die wegen Ramana Maharshi kommen, und nur nach Online-Anfrage. Laut Ashram kann nur etwa <strong>jede vierte Anfrage</strong> angenommen werden."
   - "Vom Flughafen Chennai sind es etwa <strong>172 km</strong>. Fahr nach Möglichkeit bei Tageslicht."
   - "Dezember und Januar sind meist am angenehmsten. Oktober und November sind Regenzeit, April und Mai die heißesten Monate."
 faq:
@@ -38,9 +42,11 @@ faq:
   - frage: "Muss ich den Girivalam barfuß gehen?"
     antwort: "Nein. Traditionell gehen viele Pilgernde barfuß, eine Pflicht ist das nicht. Nimm Sandalen in einer Tasche mit. Wer nicht so weit gehen kann, fährt die Strecke mit Auto oder Rikscha."
   - frage: "Was ist Karthigai Deepam?"
-    antwort: "Das größte Fest von Tiruvannamalai, am Vollmondtag des tamilischen Monats Karthigai (November/Dezember). Auf dem Gipfel des Arunachala wird ein großes Feuer entzündet. 2026 fiel das Fest auf den 24. November."
+    antwort: "Das größte Fest von Tiruvannamalai, rund um den Vollmond des tamilischen Monats Karthigai (November/Dezember). Auf dem Gipfel des Arunachala wird ein großes Feuer entzündet. 2026 fiel das Fest auf den 24. November, 2027 ist es voraussichtlich am 11. Dezember."
   - frage: "Was ziehe ich im Ramana-Ashram an?"
     antwort: "Schultern und Knie bedeckt. Frauen tragen Saree, Salwar Kameez oder lockere, nicht durchsichtige westliche Kleidung mit Ärmeln. Shorts gelten als respektlos."
+  - frage: "Wann hat der Ramana-Ashram geöffnet?"
+    antwort: "Laut Ashram täglich von 5.30 bis 11 Uhr und von 14 bis 20.30 Uhr. In der Mittagszeit sind der Schrein und die Meditationshalle geschlossen. Für einen Besuch am Tag brauchst du keine Anmeldung, nur für die Übernachtung."
   - frage: "Wer war Ramana Maharshi?"
     antwort: "Ein Weiser, geboren am 30. Dezember 1879 in Tiruchuzhi. Er kam 1896 nach Tiruvannamalai und blieb dort bis zu seinem Tod am 14. April 1950. Im Mittelpunkt seiner Lehre steht die Selbstergründung, die Frage „Wer bin ich?“."
 ---
@@ -79,6 +85,25 @@ Der Ashram liegt am Fuß des Arunachala, etwa zwei Kilometer südlich des große
 
 <figure class="fig"><img src="/img/frei/arunachala-reisfeld.jpg" alt="Der Berg Arunachala hinter einem grünen Reisfeld, gerahmt von Bäumen und Palmen" loading="lazy" width="2400" height="1412" /><figcaption>Im Ashram selbst wird nicht fotografiert – der Berg ist immer im Blick. · Foto: Arunachala Photos / Unsplash</figcaption></figure>
 
+### Ein Tag im Ramana-Ashram
+
+Schrein und Meditationshalle sind laut Ashram von 5.30 bis 11 Uhr und von 14 bis 20.30 Uhr offen. Plane deinen Besuch also nicht über Mittag. Der Tag hat feste Zeiten, zu denen du dich einfach dazusetzen kannst:
+
+| Uhrzeit | Was stattfindet |
+|---|---|
+| 5.30 | Das Haupttor öffnet |
+| 6.45 | Rezitation und Milchgabe am Schrein von Ramana Maharshi |
+| 8.00 | Rezitation der Veden, danach Puja bis etwa 9.45 Uhr |
+| 11.00–14.00 | Schrein und Meditationshalle geschlossen |
+| 16.30 | Lesung auf Englisch |
+| 17.00 | Rezitation der Veden, danach Puja bis etwa 17.45 Uhr |
+| 18.00 | Tamilische Gesänge (montags bis samstags) |
+| 20.30 | Das Haupttor schließt |
+
+Die Mahlzeiten im Speisesaal sind für angemeldete Gäste und Bewohner gedacht. Als Tagesgast isst du in der Stadt oder rund um den Ashram.
+
+### Regeln für deinen Besuch
+
 Der Ashram bittet seine Gäste um einige Dinge, die du kennen solltest:
 
 <ul class="fact-row">
@@ -90,15 +115,27 @@ Der Ashram bittet seine Gäste um einige Dinge, die du kennen solltest:
 <li><span class="fact-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v5M6 20c1-3 3-5 6-5s5 2 6 5M5 13h14"/></svg></span><strong>Sitzen</strong><span>Zeig mit den Fußsohlen nicht auf andere Menschen.</span></li>
 </ul>
 
-**Übernachten im Ashram:** Der Ashram hat einfache Gästezimmer, die Unterkunft ist kostenlos, Spenden sind willkommen. Die Zimmer sind aber ausdrücklich Menschen vorbehalten, die wegen Ramana Maharshi kommen. Wer vor allem Tempel besuchen oder den Berg umrunden möchte, soll sich eine andere Unterkunft suchen. Anfragen gehen nur online über das Anmeldeportal des Ashrams, nicht telefonisch und nicht bei Ankunft. Ausländische Gäste können höchstens 14 Tage bleiben, empfohlen sind mindestens drei. Vollmond- und Festtage solltest du meiden. Die Regeln können sich ändern, lies vor der Anfrage die aktuelle Seite des Ashrams.
+### Übernachten im Ashram: so stellst du die Anfrage
+
+Der Ashram hat einfache Gästezimmer, die Unterkunft ist kostenlos, Spenden sind willkommen. Die Zimmer sind aber ausdrücklich Menschen vorbehalten, die wegen Ramana Maharshi kommen. Wer vor allem Tempel besuchen oder den Berg umrunden möchte, soll sich eine andere Unterkunft suchen. Anfragen gehen nur online über das Anmeldeportal des Ashrams, nicht telefonisch und nicht bei Ankunft. Ausländische Gäste können höchstens 14 Tage bleiben, empfohlen sind mindestens drei. Vollmond- und Festtage solltest du meiden.
+
+Das hilft dir bei der Anfrage:
+
+- **Rechne mit einer Absage:** Laut Ashram können nur etwa 25 Prozent der Anfragen angenommen werden. Eine Antwort dauert zwei bis drei Tage. Such dir parallel ein Gästehaus, das du kostenlos stornieren kannst.
+- **Halte die Unterlagen bereit:** Als ausländischer Gast lädst du einen Scan deines Reisepasses, deine Visumdaten und ein aktuelles Passfoto hoch, jeweils als JPG unter 1 MB.
+- **Schreib etwas zu dir:** Der Ashram möchte wissen, warum du kommst und ob du die Lehre von Ramana Maharshi schon kennst.
+- **Sag rechtzeitig ab:** Änderungen oder Absagen brauchen mindestens 15 Tage Vorlauf. Wer ohne Nachricht nicht erscheint, kann zwölf Monate lang keine neue Anfrage stellen.
+- **Komm tagsüber an:** Einchecken kannst du zwischen 7.30 und 18 Uhr, abgereist wird bis 12 Uhr.
+
+Die Regeln können sich ändern, lies vor der Anfrage die aktuelle Seite des Ashrams.
 
 In der Stadt und rund um den Ashram gibt es außerdem viele Gästehäuser und Hotels in allen Preisklassen. Wie es in anderen Ashrams Indiens läuft, von Sivananda bis Amritapuri, steht im Ratgeber [Ashram in Indien](/ratgeber/ashram-indien/).
 
 ## Skandashram und Virupaksha-Höhle: ein kurzer Weg den Hang hinauf
 
-Vom Ashram aus führt ein Fußweg den Hang des Arunachala hinauf zu Skandashram und zur Virupaksha-Höhle. Beide Orte werden vom Ashram erhalten und sind für Besucherinnen und Besucher zugänglich. Sie sind kleiner und stiller als die Hallen unten. Du kannst hier eine Weile in Stille sitzen.
+Vom Ashram aus führt ein etwa 1,5 Kilometer langer Fußweg den Hang des Arunachala hinauf zu Skandashram und zur Virupaksha-Höhle. Beide Orte werden vom Ashram erhalten und sind laut Ashram von 8.30 bis 16.30 Uhr zugänglich. Sie sind kleiner und stiller als die Hallen unten. Du kannst hier eine Weile in Stille sitzen.
 
-Wichtig: Laut Ashram ist das Steigen über Skandashram hinaus nicht erlaubt, und Übernachtungen am Berg oder in den Höhlen sind streng verboten. Der Weg ist steinig und in der Mittagshitze anstrengend. Geh am besten früh am Morgen, mit Wasser und festen Sandalen oder Schuhen für den Weg.
+Wichtig: Laut Ashram ist das Steigen über Skandashram hinaus verboten und nach indischem Recht strafbar, und Übernachtungen am Berg oder in den Höhlen sind streng verboten. Der Weg ist steinig und in der Mittagshitze anstrengend. Geh am besten gleich nach der Öffnung am Morgen, mit Wasser und festen Sandalen oder Schuhen für den Weg.
 
 ## Girivalam: die 14 Kilometer lange Umrundung des Berges
 
@@ -116,10 +153,24 @@ Ramana Maharshi selbst hat die Umrundung empfohlen und niemanden davon abgehalte
 - **Barfuß oder nicht:** Wenn du es ausprobieren möchtest, nimm Sandalen in einer Tasche mit. Es ist keine Schande, sie anzuziehen.
 - **Im Auto:** Wer nicht so weit gehen kann, fährt die Strecke mit Auto oder Rikscha. Auch so ist es eine Umrundung.
 
+### Girivalam bei Vollmond: die Termine 2027
+
+In den Vollmondnächten (auf Tamil: Pournami) sind die meisten Menschen auf dem Weg. Ob du genau das erleben oder lieber meiden möchtest: Diese Tage solltest du für 2027 kennen.
+
+| 1. Halbjahr 2027 | 2. Halbjahr 2027 |
+|---|---|
+| Fr 22. Januar | So 18. Juli |
+| So 21. Februar* | Di 17. August |
+| Mo 22. März | Do 16. September* |
+| Mi 21. April* | Fr 15. Oktober |
+| Do 20. Mai | So 14. November* |
+| Sa 19. Juni* | Mo 13. Dezember |
+
+*Hier liegt der Vollmond in den Morgenstunden, die Vollmondnacht beginnt also schon am Abend davor. Die Tage sind nach indischer Zeit astronomisch berechnet. Die empfohlene Uhrzeit für den Girivalam gibt der Tempel jeweils kurz vorher bekannt. Zimmer in der Stadt solltest du für diese Nächte früh buchen.
 
 ## Karthigai Deepam: das große Feuer auf dem Gipfel
 
-Einmal im Jahr, am Vollmondtag des tamilischen Monats Karthigai (November/Dezember), feiert Tiruvannamalai sein größtes Fest. Auf dem Gipfel des Arunachala wird ein großes Feuer entzündet, das weithin zu sehen ist. 2026 fiel das Fest auf den 24. November.
+Einmal im Jahr, rund um den Vollmond des tamilischen Monats Karthigai (November/Dezember), feiert Tiruvannamalai sein größtes Fest. Auf dem Gipfel des Arunachala wird ein großes Feuer entzündet, das weithin zu sehen ist. 2026 fiel das Fest auf den 24. November. 2027 ist es nach dem hinduistischen Kalender voraussichtlich am Samstag, 11. Dezember. Laut Ashram dauert das Fest zehn Tage, und das Feuer brennt danach noch mindestens eine Woche.
 
 Zum Fest kommen nach Presseberichten mehrere Millionen Menschen in die Stadt. Unterkünfte werden knapp, Straßen und der Girivalam-Weg sind sehr voll. Nach einem Erdrutsch mit Todesopfern im Dezember 2024 durften Pilgernde den Berg zum Fest 2024 und 2025 nicht besteigen, auch für 2026 wurde über Einschränkungen berichtet. Wenn du zum Fest reisen möchtest, informiere dich kurz vorher über die aktuellen Regeln. Wenn du vor allem Ruhe suchst, wähle einen anderen Zeitpunkt.
 
@@ -140,6 +191,16 @@ Tiruvannamalai hat auch einen Bahnhof, etwa drei Kilometer vom Ashram entfernt, 
 ## Die beste Reisezeit für Tiruvannamalai
 
 Laut Ashram ist der Winter kurz und tagsüber angenehm; im Dezember und Januar ist es tagsüber mild, morgens und abends so frisch, dass du eine leichte Wolljacke brauchst. Oktober und November sind die Regenzeit. April und Mai sind die heißesten Monate, Temperaturen um die Mitte der 40 Grad sind dann nicht ungewöhnlich.
+
+## Wie viele Tage brauchst du in Tiruvannamalai?
+
+Zwei volle Tage reichen für das Wichtigste, drei sind entspannter. So kannst du sie aufteilen:
+
+<ol class="fact-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
+<li><p class="fact-num">Tag 1</p><strong>Ankommen und Stille</strong><span>Nachmittags in den Ashram, um 17 Uhr die Rezitation der Veden, danach Zeit in der Meditationshalle.</span></li>
+<li><p class="fact-num">Tag 2</p><strong>Der Berg</strong><span>Vor Sonnenaufgang zum Girivalam aufbrechen, mittags ausruhen, abends der große Tempel.</span></li>
+<li><p class="fact-num">Tag 3</p><strong>Die Höhlen</strong><span>Ab 8.30 Uhr hinauf zu Skandashram und zur Virupaksha-Höhle, danach noch einmal in Stille sitzen.</span></li>
+</ol>
 
 ## Häufige Fragen
 
@@ -169,4 +230,10 @@ Dezember und Januar sind meist am angenehmsten. Wenn du Ruhe suchst, meide Vollm
 
 ## Tiruvannamalai auf einer begleiteten Reise erleben
 
-Auf der Reise zu den fünf Elemente-Tempeln im Januar 2027 verbringt die Gruppe zwei Tage in Tiruvannamalai: einen am Feuer-Tempel mit gemeinsamer Archana, einen mit Stille im Ashram von Ramana Maharshi und dem Girivalam, zu Fuß oder mit dem Auto. Die Reise ist deutsch begleitet, die Gruppe hat höchstens zwölf Teilnehmende, Veranstalter ist die Conscious Innovation Lab OÜ aus Tallinn unter der Marke MyPalmLeaf. Details findest du unten bei den passenden Reisen oder unter [Reisen](/reisen/).
+Wenn du nicht allein planen möchtest, führen drei Reisen mit festen Terminen hierher:
+
+- **[Fünf Elemente-Tempel](/reisen/suedindien-5-elemente-tempel/), 18. bis 25. Januar 2027:** Am 21. Januar feiert die Gruppe im Feuer-Tempel eine gemeinsame Archana. Am 22. Januar sitzt ihr morgens in der Stille des Ramana-Ashrams und geht dann den Girivalam, zu Fuß oder mit dem Auto. An diesem Tag ist Vollmond: Du erlebst die Umrundung also zusammen mit sehr vielen Pilgernden.
+- **[Fünf Elemente- und neun Planetentempel](/reisen/suedindien-5-elemente-und-navagraha/), 18. bis 30. Januar 2027:** dieselben Tage in Tiruvannamalai, danach die neun Navagraha-Tempel.
+- **[Weihnachten und Jahreswechsel in Südindien](/reisen/weihnachten-suedindien-puttaparthi-arunachala/), 17. Dezember 2027 bis 3. Januar 2028:** Silvester am Arunachala mit Tempel und Ramana-Ashram, davor Ashram-Tage in Puttaparthi.
+
+Die beiden Januar-Reisen sind deutsch begleitet, mit höchstens zwölf Teilnehmenden. Veranstalter ist die Conscious Innovation Lab OÜ aus Tallinn unter der Marke MyPalmLeaf, hinter der auch Stephan steht. Die Weihnachtsreise veranstaltet SPIRITUP.

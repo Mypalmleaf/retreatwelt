@@ -16,7 +16,7 @@ const saetze = (s: string) => s.match(/[^.!?]+[.!?]+(\s+|$)/g) ?? [s];
 export function reiseFaq(r: Reise): Frage[] {
   const de = deVon(r);
   const modus = site.buchungAktiv ? r.buchung?.modus ?? 'anfrage' : 'anfrage';
-  const f: Frage[] = [];
+  const f: Frage[] = [...(r.faq ?? [])];
   const t0 = r.termine[0];
   const frueh = r.termine.some((t) => t.frueh);
   const ezGleich = r.termine.every((t) => !t.preisEZ || t.preisEZ === t.preisDZ);
