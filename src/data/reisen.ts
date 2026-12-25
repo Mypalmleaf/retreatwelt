@@ -1989,12 +1989,6 @@ alleReisen.push({
       "preisDZ": 900
     },
     {
-      "von": "2027-01-31",
-      "bis": "2027-02-09",
-      "preisDZ": 810,
-      "dauerTage": 10
-    },
-    {
       "von": "2027-02-16",
       "bis": "2027-02-27",
       "preisDZ": 990,
@@ -2051,17 +2045,6 @@ alleReisen.push({
       "bis": "2027-10-10",
       "preisDZ": 810,
       "dauerTage": 10
-    },
-    {
-      "von": "2027-10-14",
-      "bis": "2027-10-23",
-      "preisDZ": 810,
-      "dauerTage": 10
-    },
-    {
-      "von": "2027-11-10",
-      "bis": "2027-11-20",
-      "preisDZ": 900
     },
     {
       "von": "2027-11-25",

@@ -120,7 +120,7 @@ Diese Schweigeretreats kannst du bei uns direkt ansehen. Bei jeder Reise stehen 
 
 | Retreat | Ort | Dauer | Termine 2027 | ab |
 |---|---|---|---|---|
-| [Kontemplative Exerzitien im Haus Gries](/reisen/haus-gries-kontemplative-exerzitien/) | Frankenwald, Oberfranken | 9–12 Tage | 15 Termine, das ganze Jahr | 720&nbsp;€ |
+| [Kontemplative Exerzitien im Haus Gries](/reisen/haus-gries-kontemplative-exerzitien/) | Frankenwald, Oberfranken | 9–12 Tage | 12 Termine, das ganze Jahr | 720&nbsp;€ |
 | [Schweige-Retreat in den Zenklausen](/reisen/zenklausen-schweige-retreat/) | Eifel, Rheinland-Pfalz | 7 Tage | 25.–31.10. | 769&nbsp;€ |
 | [Ostern in Stille in den Zenklausen](/reisen/zenklausen-ostern-in-stille/) | Eifel, Rheinland-Pfalz | 4 Tage | 26.–29.03. | 658&nbsp;€ |
 | [Schweigeretreat am Waldrand: Intention setzen](/reisen/ikebuny-schweigeretreat-jahresbeginn/) | Brandenburg, südlich von Berlin | 4 Tage | 05.–08.03. | 245&nbsp;€ |
