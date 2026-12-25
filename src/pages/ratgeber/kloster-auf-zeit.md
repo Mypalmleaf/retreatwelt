@@ -142,10 +142,10 @@ Schweigen kannst du trotzdem in vielen Klöstern, meist in einem begleiteten Kur
 
 | Haus | Was dich erwartet | Termine und Preis |
 |---|---|---|
-| Abtei Varensell, NRW | Schweigewoche für Einzelgäste: durchgehendes Schweigen, auch beim Essen, mit Impulsen, Körperübungen und Meditation | 15.–19. Februar 2027, 490 € · 19.–25. Juli 2027, 740 € |
-| Abtei Münsterschwarzach, Bayern | „Einführung in die Kontemplation“: ein Wochenende im Schweigen, etwa vier Stunden Sitzen am Tag, auch für den Einstieg | 22.–24. Januar 2027 und weitere Termine, 130 € Kursgebühr plus 179 € Unterkunft und Verpflegung |
-| Kloster Untermarchtal, Baden-Württemberg | Einzelexerzitien mit durchgängigem Schweigen und persönlichem Begleitgespräch | mehrere Termine 2027, Kursgebühr ab 90 €, Zimmer und Verpflegung extra |
-| Metta Vihara, Allgäu (buddhistisch) | Leben in Stille ohne Handy, nur mit Vorerfahrung | ganzjährig, Spenden-Richtwert 280–720 € pro Woche |
+| Abtei Varensell, NRW | Schweigewoche für Einzelgäste: durchgehendes Schweigen, auch beim Essen, mit Impulsen, Körperübungen und Meditation | 15.–19. Februar 2027, 490&nbsp;€<br>19.–25. Juli 2027, 740&nbsp;€ |
+| Abtei Münsterschwarzach, Bayern | „Einführung in die Kontemplation“: ein Wochenende im Schweigen, etwa vier Stunden Sitzen am Tag, auch für den Einstieg | 22.–24. Januar 2027 und weitere Termine, 130&nbsp;€ Kursgebühr plus 179&nbsp;€ Unterkunft und Verpflegung |
+| Kloster Untermarchtal, Baden-Württemberg | Einzelexerzitien mit durchgängigem Schweigen und persönlichem Begleitgespräch | mehrere Termine 2027, Kursgebühr ab 90&nbsp;€, Zimmer und Verpflegung extra |
+| Metta Vihara, Allgäu (buddhistisch) | Leben in Stille ohne Handy, nur mit Vorerfahrung | ganzjährig, Spenden-Richtwert 280–720&nbsp;€ pro Woche |
 
 Kein Kloster, aber für viele das Haus für christliches Schweigen: **Haus Gries** im Frankenwald, getragen von den Jesuiten. Die [kontemplativen Exerzitien in Haus Gries](/reisen/haus-gries-kontemplative-exerzitien/) dauern neun bis zwölf Tage, mit durchgehendem Schweigen und täglichem Begleitgespräch, ab 720 € im Einzelzimmer mit Vollpension. Du kannst sie direkt über Retreatwelt buchen.
 

@@ -14,9 +14,27 @@
   ],
   "essen": "Vegetarian full board, vegan at lunch, regional and organic where possible. Please mention intolerances when you register.",
   "exklusive": [
-    "Travel (nearest station Kronach, then bus to Steinberg or taxi)"
+    "Travel (nearest station Kronach, then on-demand bus to Haus Gries, bus to Steinberg or taxi)"
   ],
-  "hinweis": "Price per person for accommodation, full board and course fee. You stay in a single room; a double room is available at the same price on request. The February course is for experienced participants, and the March course is the Easter course with the Holy Week liturgies. On average around 26 people take part. The retreats are in German.",
+  "faq": [
+    {
+      "frage": "Do I need experience for the retreats at Haus Gries?",
+      "antwort": "No, according to Haus Gries you need no previous experience of meditation or contemplative prayer. The exceptions are the courses in February, from 20 to 31 July and in August, which are for experienced participants. To prepare, the house recommends the book “Kontemplative Exerzitien” (contemplative retreats) by Franz Jalics, but it is not a requirement."
+    },
+    {
+      "frage": "What is the Gries Way?",
+      "antwort": "It is the name of the contemplative way of prayer developed by Fr Franz Jalics SJ at Haus Gries, which he founded in 1984. It leads into silence in small steps: perceiving in nature, feeling the breath, attention in the hands, an inner word and finally the Jesus Prayer. In the German-speaking countries, more than 120 meditation groups practise this way."
+    },
+    {
+      "frage": "How do I get to Haus Gries?",
+      "antwort": "The nearest station is Kronach. From there an on-demand bus stops right at Haus Gries; you book it by phone at least one hour in advance. Or you take the regular bus to Steinberg and walk about two kilometres steeply uphill. By car, take the B173 to Kronach and continue via Steinberg."
+    },
+    {
+      "frage": "Can I be reached during the days of silence?",
+      "antwort": "For urgent cases, Haus Gries has a telephone with an answering machine where your family can leave a message for you. The house will give you the number."
+    }
+  ],
+  "hinweis": "Price per person for accommodation, full board and course fee. You stay in a single room; a double room is available at the same price on request. The February and August courses are for experienced participants, and the July course (20–31 July) is for people who have meditated daily for many years. The March course is the Easter course with the Holy Week liturgies. On average around 26 people take part. The retreats are in German.",
   "inklusive": [
     "Single room with washbasin (shower and WC along the corridor), in the new building or a log cabin depending on availability",
     "Vegetarian full board, vegan at lunch",
@@ -24,7 +42,7 @@
     "A daily one-to-one conversation",
     "Meditation stools, cushions and blankets, bed linen and towels"
   ],
-  "kurz": "Ten days of silence in the house where the Gries Way began: group meditation, an introduction to the Jesus Prayer and a daily one-to-one conversation in the Franconian Forest.",
+  "kurz": "Ten days of silence at Haus Gries, where the Gries Way began: group meditation, an introduction to the Jesus Prayer and a daily one-to-one conversation in the Franconian Forest.",
   "leitung": [
     {
       "rolle": "Head of Haus Gries, accompanies several courses himself",
@@ -44,7 +62,7 @@
     "You are looking for ten days of real silence with personal accompaniment."
   ],
   "region": "Franconian Forest, Upper Franconia",
-  "titel": "Contemplative retreats at Haus Gries – silence and the Jesus Prayer after Franz Jalics",
+  "titel": "Haus Gries: Contemplative retreats – silence and the Jesus Prayer after Franz Jalics",
   "unterkunft": "Simple single rooms with washbasin in the main house, the new building or a log cabin. No smoking in the house or grounds, and no pets.",
   "verlauf": [
     {
