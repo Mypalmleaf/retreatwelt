@@ -183,7 +183,7 @@ export const themen: Thema[] = [
       {
         h2: 'Welches Schweigeretreat passt zu dir?',
         html: `<ul class="fact-row">
-<li><strong>Christliche Kontemplation</strong><span>Haus Gries im Frankenwald: 9 bis 12 Tage nach dem Grieser Weg, mit täglichem Begleitgespräch, 15 Termine 2027.</span></li>
+<li><strong>Christliche Kontemplation</strong><span>Haus Gries im Frankenwald: 9 bis 12 Tage nach dem Grieser Weg, mit täglichem Begleitgespräch, 12 Termine 2027.</span></li>
 <li><strong>Zen</strong><span>Zenklausen in der Eifel: sieben Tage Schweigen im Oktober oder Ostern in Stille.</span></li>
 <li><strong>Zum Einstieg</strong><span>Rosenwaldhof südlich von Berlin: vier bis fünf Tage mit Meditation, sanftem Yoga und Impulsen, ab 245 €.</span></li>
 </ul>

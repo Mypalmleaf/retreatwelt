@@ -118,7 +118,7 @@ You can look at these silent retreats directly on Retreatwelt. Each listing stat
 
 | Retreat | Location | Length | Dates 2027 | from |
 |---|---|---|---|---|
-| [Contemplative retreat at Haus Gries](/en/trips/haus-gries-kontemplative-exerzitien/) | Franconian Forest, Upper Franconia | 9–12 days | 15 dates, all year | €720 |
+| [Contemplative retreat at Haus Gries](/en/trips/haus-gries-kontemplative-exerzitien/) | Franconian Forest, Upper Franconia | 9–12 days | 12 dates, all year | €720 |
 | [Silent retreat at the Zenklausen](/en/trips/zenklausen-schweige-retreat/) | Eifel, Rhineland-Palatinate | 7 days | 25–31 Oct | €769 |
 | [Easter in silence at the Zenklausen](/en/trips/zenklausen-ostern-in-stille/) | Eifel, Rhineland-Palatinate | 4 days | 26–29 Mar | €658 |
 | [Silent retreat at the forest edge: setting an intention](/en/trips/ikebuny-schweigeretreat-jahresbeginn/) | Brandenburg, south of Berlin | 4 days | 5–8 Mar | €245 |
