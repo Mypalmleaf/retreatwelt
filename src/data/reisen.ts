@@ -3434,6 +3434,195 @@ alleReisen.push({
   "unterkunft": "Reinighof im Dahner Felsenland: Naturzeltplatz (24 €), eigener Bus (27 €) oder Bauwagen nach Preis des Hofs, jeweils für 3 Nächte; nicht im Preis enthalten."
 });
 
+// Live 27.12.2026 (Stephan im Fragefeld bestätigt): Seraina Steinemann, Freigabe 26.12., nur Anfrage, 12 % nach Buchung per Rechnung.
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "seraina-steinemann-bali-ubud",
+  "titel": "Return to You: sechs Nächte Yoga, Atem und Stille in Ubud",
+  "kurz": "Kleines Retreat auf Schweizerdeutsch in einer Villa bei Ubud – mit stiller Morgenmeditation, Yoga, Pilates, Atemarbeit und Journaling.",
+  "arten": [
+    "Yoga-Retreat",
+    "Meditation & Stille"
+  ],
+  "ziel": "Indonesien",
+  "region": "Ubud, Bali",
+  "dauerTage": 7,
+  "gruppeMax": 7,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "bilder": [
+    "partner/seraina-steinemann-bali-ubud-1-91439b4b8442",
+    "partner/seraina-steinemann-bali-ubud-2-b470413c39ed",
+    "partner/seraina-steinemann-bali-ubud-3-5a4f7b609396",
+    "partner/seraina-steinemann-bali-ubud-4-66bbaf759d4f",
+    "partner/seraina-steinemann-bali-ubud-5-256ad74ec50b"
+  ],
+  "beschreibung": [
+    "Seraina Steinemann nimmt dich mit in ihre „zweite Heimat“: Sechs Nächte wohnt die kleine Gruppe in einer ruhigen Villa mit Pool im Grünen, nicht weit vom Zentrum Ubuds. Jeder Morgen beginnt mit stiller Meditation, danach folgen Yoga, Pilates oder Atemarbeit und Journaling.",
+    "Die Nachmittage sind frei für Pool, Lesen oder eigene Entdeckungen. Gemeinsam geht es auf einen Tagesausflug zu Wasserfällen und Reisterrassen und zu einer Klangreise in den Pyramiden von Chi. Alle Einheiten sind freiwillig – du findest deinen eigenen Rhythmus."
+  ],
+  "verlauf": [
+    {
+      "tag": "Sonntag",
+      "titel": "Ankommen",
+      "text": "Check-in ab 16 Uhr, Eröffnungszeremonie, Abendessen, Meditation und Reflexion."
+    },
+    {
+      "tag": "Montag–Freitag",
+      "titel": "Üben und entdecken",
+      "text": "Täglich um 7:40 Uhr stille Meditation, danach Yoga, Pilates, Breathwork und Journaling; Tagesausflug zu Wasserfällen und Reisterrassen, Yin Yoga, Klangreise in den Pyramiden von Chi, am Freitag Abschlusszeremonie."
+    },
+    {
+      "tag": "Samstag",
+      "titel": "Abreise",
+      "text": "Frühstück und Check-out."
+    }
+  ],
+  "inklusive": [
+    "6 Nächte in einer privaten Villa mit Pool im Grünen bei Ubud",
+    "Vegetarische Halbpension: täglich Frühstück und Abendessen",
+    "Tägliche stille Meditation, Yoga, Pilates, Breathwork und Journaling",
+    "Tagesausflug zu Wasserfällen und Reisterrassen",
+    "Klangreise in den Pyramiden von Chi",
+    "Eröffnungs- und Abschlusszeremonie"
+  ],
+  "exklusive": [
+    "Anreise und Flug",
+    "Flughafentransfer (ca. CHF 30)"
+  ],
+  "termine": [
+    {
+      "von": "2027-05-02",
+      "bis": "2027-05-08",
+      "preisDZ": 1946,
+      "preisEZ": 2162
+    }
+  ],
+  "bedingungen": [
+    "Buchung und Bezahlung direkt bei Seraina Steinemann",
+    "Mindestens 3, höchstens 7 Teilnehmende",
+    "Der gesamte Betrag ist bei der Buchung fällig; Ratenzahlung auf Anfrage",
+    "Storno: Mit der Bezahlung ist die Buchung definitiv, erstattet werden nur noch 10 %",
+    "Eine Kundengeld-Absicherung ist nach Angaben der Anbieterin vorhanden"
+  ],
+  "anbieter": {
+    "name": "Seraina Steinemann",
+    "ueber": "Seraina Steinemann ist Yoga- und Mindfulness-Coach und leitet 2027 zahlreiche Retreats im Engadin sowie auf Kreta, in Apulien und auf Menorca. Bali nennt sie ihre zweite Heimat; das Retreat in Ubud bietet sie in dieser Form nur einmal an.",
+    "eigenesAngebot": false,
+    "web": "serainasteinemann.com"
+  },
+  "hinweis": "Preise pro Person, im Doppelzimmer 1.946 € und im Einzelzimmer 2.162 €. Berechnet wird in Schweizer Franken; die Euro-Beträge sind zum EZB-Referenzkurs vom 24.12.2026 umgerechnet und können mit dem Wechselkurs schwanken. Das Retreat wird auf Schweizerdeutsch geleitet.",
+  "essen": "Vegetarische Halbpension (Frühstück und Abendessen)",
+  "unterkunft": "Private Villa mit Pool im Grünen bei Ubud; Doppel- oder Einzelzimmer."
+});
+
+// Live 27.12.2026 (Stephan im Fragefeld bestätigt): Raphael Mousa, Freigabe 27.12., nur Anfrage, Sicherungsschein offen.
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "raphael-mousa-tiefe-regeneration",
+  "titel": "Tiefe Regeneration: Ayurveda, Yoga & Yoga Nidra in Andalusien",
+  "kurz": "Sechs Tage Ruhe in den Bergen von El Chorro: Mantra, sanftes Yoga, tägliches Yoga Nidra und ayurvedische Vorträge, dazu viel freie Zeit am Pool und in der Natur.",
+  "arten": [
+    "Yoga-Retreat",
+    "Ayurveda",
+    "Meditation & Stille"
+  ],
+  "ziel": "Spanien",
+  "region": "El Chorro, Andalusien",
+  "dauerTage": 6,
+  "gruppeMax": 17,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "bilder": [
+    "partner/raphael-mousa-tiefe-regeneration-1-66bde02f1724",
+    "partner/raphael-mousa-tiefe-regeneration-2-6c346491bb16",
+    "partner/raphael-mousa-tiefe-regeneration-3-99f0465d28ad",
+    "partner/raphael-mousa-tiefe-regeneration-4-3348b2adc2ed",
+    "partner/raphael-mousa-tiefe-regeneration-5-ea5d60ae8391"
+  ],
+  "beschreibung": [
+    "Dieses Retreat lädt dich ein, dein ganzes System für ein paar Tage zur Ruhe kommen zu lassen. Raphael Mousa verbindet Yoga, Ayurveda und Yoga Nidra zu einem klaren Tagesrhythmus mit viel Raum zum Nachspüren.",
+    "Der Tag beginnt mit Om, alten Sanskrit-Mantras und Stille, danach folgen aktivierende Körper- und Atemübungen aus dem Hatha Yoga mit langer Entspannung und rund 20 Minuten Meditation. Nach dem ayurvedischen Brunch gibt es Austausch und Vorträge, in denen du die Doshas kennenlernst und erfährst, wie Ernährung und Lebensstil zu deinem Typ passen.",
+    "Am Nachmittag bleiben mindestens vier Stunden frei, für Pool, Massage, Konsultation oder Ausflüge zum Klettern, Reiten und Wandern. Ab 16:30 Uhr folgen sanftes Yoga und Yoga Nidra, abends gibt es warme vegane ayurvedische Küche und einen Abschluss mit Austausch, Kirtan und wechselnden Inhalten.",
+    "Das Retreat findet auf dem weitläufigen Anwesen The Olive Branch in den Bergen von El Chorro statt, etwa 45 Minuten von Málaga entfernt und per Zug erreichbar."
+  ],
+  "verlauf": [
+    {
+      "tag": "7:30–10:00",
+      "titel": "Mantra und Yoga",
+      "text": "Mantra und Meditation, danach Körper-, Atem- und Entspannungsübungen und eine kurze Meditation."
+    },
+    {
+      "tag": "10:00–12:30",
+      "titel": "Brunch und Vortrag",
+      "text": "Ayurvedischer Brunch, anschließend Austausch und Vortrag."
+    },
+    {
+      "tag": "12:30–16:30",
+      "titel": "Freie Zeit",
+      "text": "Freizeit mit Früchten und optionalen Aktivitäten."
+    },
+    {
+      "tag": "16:30–18:30",
+      "titel": "Yoga Nidra",
+      "text": "Mantra, sanftes Yoga und Yoga Nidra."
+    },
+    {
+      "tag": "18:30–20:30",
+      "titel": "Abend",
+      "text": "Ayurvedisches Abendessen, danach Austausch, Kirtan und wechselnde Inhalte."
+    }
+  ],
+  "inklusive": [
+    "5 Übernachtungen im gewählten Zimmer",
+    "Verpflegung: ayurvedischer Brunch und veganes Abendessen",
+    "Tägliches Yoga-, Mantra- und Meditationsprogramm mit Yoga Nidra",
+    "Vorträge zu Ayurveda",
+    "Nutzung von Pool, Yoga-Shala und Gelände"
+  ],
+  "exklusive": [
+    "Anreise und Transfer ab Málaga bzw. El Chorro",
+    "Ayurvedische Konsultation (ca. 90 Min., 108 €)",
+    "Ayurvedische Massage (54 €, 72 € oder 108 €)",
+    "Optionale Ausflüge wie Klettern, Reiten, Wandern"
+  ],
+  "termine": [
+    {
+      "von": "2027-05-13",
+      "bis": "2027-05-18",
+      "preisDZ": 765,
+      "preisEZ": 810,
+      "frueh": {
+        "bis": "2027-01-31",
+        "preisDZ": 720,
+        "preisEZ": 765
+      }
+    }
+  ],
+  "bedingungen": [
+    "Buchung und Bezahlung direkt bei Raphael Mousa",
+    "Mindestens 5, höchstens 17 Teilnehmende",
+    "Anzahlung 25 % bei Anmeldung, Restbetrag spätestens 60 Tage vor Beginn",
+    "Erstattung bei Stornierung: bis 60 Tage vorher 85 %, bis 30 Tage vorher 70 %, danach 10 %; Übertragung auf eine Ersatzperson jederzeit möglich",
+    "Eine Insolvenzabsicherung (Sicherungsschein) für vorab gezahlte Beträge ist noch nicht bestätigt"
+  ],
+  "anbieter": {
+    "name": "Raphael Mousa",
+    "ueber": "Raphael ist Ayurveda- und Yogatherapeut sowie Medizinanthropologe (M.A.). Er hat rund vier Jahre in Indien verbracht, wo er Yogalehrer- und Yogatherapieausbildungen, mehrere Meditationsretreats und ein Praktikum in der Yogaklinik Arogyadham absolvierte. Heute gibt er Einzelsitzungen, Ausbildungen, Seminare und Retreats.",
+    "eigenesAngebot": false,
+    "web": "raphaelmousa.com"
+  },
+  "hinweis": "Preise pro Person. Im Mehrbettzimmer (3–5 Personen) 675 €, als Early Bird 630 €; Einzelzimmer Deluxe 900 €, als Early Bird 840 €. Der Early Bird gilt für die ersten 10 Plätze oder bis 31.01.2027, je nachdem, was zuerst eintritt.",
+  "essen": "Ayurvedischer Brunch und veganes Abendessen",
+  "unterkunft": "The Olive Branch in El Chorro: Mehrbett-, Doppel- oder Einzelzimmer, Pool und Yoga-Shala mit Bergblick."
+});
+
 // Testreise für den Buchungsablauf mit Buchungsgebühr – erscheint nur in Test-Builds.
 alleReisen.push({
   slug: 'testreise-stille-allgaeu',
