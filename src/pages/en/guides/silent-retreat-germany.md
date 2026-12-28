@@ -108,7 +108,7 @@ For silent retreats in Germany, the price is usually made up of two parts: the c
 
 On the Vipassana course, the centres only accept donations from people who have already completed a course. As a newcomer, you therefore donate at the end or later, as much as you want and can. You will find more donation-based centres and how registration works in the guide [Donation-based retreats](/en/guides/donation-based-retreats/).
 
-If you don't need a guided programme but simply some quiet days, a monastery guest house is an option. At Niederaltaich Abbey, for example, according to the price list one night with breakfast, lunch and dinner costs about €81 per person in a double room and €91 in a single room. Check the current list before booking; the house states separate prices for 2027.
+If you don't need a guided programme but simply some quiet days, a monastery guest house is an option. At Niederaltaich Abbey, for example, according to the price list one night with breakfast, lunch and dinner costs about €81 per person in a double room and €91 in a single room. Check the current list before booking; the house states separate prices for 2027. More houses by region are in our guide [How to stay in a monastery in Germany](/en/guides/monastery-stay/).
 
 Travel comes on top in each case. So a reasonably priced retreat nearby can end up costing less than a cheaper one further away.
 
