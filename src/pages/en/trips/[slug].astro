@@ -241,6 +241,7 @@ const bedingungenBuchen = r.bedingungen.filter((_, i) => !de.bedingungen[i]?.sta
             <label>Your name<input name="name" required autocomplete="name" /></label>
             <label>Email<input type="email" name="email" required autocomplete="email" /></label>
             <label>Your questions or wishes <span class="hint">(optional)</span><textarea name="nachricht" placeholder="What would you like to know?"></textarea></label>
+            <label>How did you find us? <span class="hint">(optional)</span><select name="gefunden"><option value="">Please choose</option><option value="Google oder andere Suche">Google or another search</option><option value="ChatGPT oder anderer KI-Assistent">ChatGPT or another AI assistant</option><option value="Instagram oder Facebook">Instagram or Facebook</option><option value="Über den Anbieter">From the organiser</option><option value="Freunde oder Bekannte">Friends</option><option value="Anders">Other</option></select></label>
             <details class="mehr"><summary>More details (optional)</summary>
               {!r.eigenesZimmer && !r.ohneUnterkunft && <label>Room<select name="zimmer"><option value="Noch offen">Not decided yet</option><option value="Doppelzimmer">Double room</option><option value="Einzelzimmer">Single room</option>{r.mehrbettAnfrage && <option value="Mehrbettzimmer">Shared room</option>}</select></label>}
               <label>Phone<input type="tel" name="telefon" autocomplete="tel" /></label>

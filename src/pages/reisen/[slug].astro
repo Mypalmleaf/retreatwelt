@@ -228,6 +228,7 @@ const passt = passtZuDir(r);
             <label>Dein Name<input name="name" required autocomplete="name" /></label>
             <label>E-Mail<input type="email" name="email" required autocomplete="email" /></label>
             <label>Deine Fragen oder Wünsche <span class="hint">(optional)</span><textarea name="nachricht" placeholder="Was möchtest du wissen?"></textarea></label>
+            <label>Wie hast du uns gefunden? <span class="hint">(optional)</span><select name="gefunden"><option value="">Bitte wählen</option><option>Google oder andere Suche</option><option>ChatGPT oder anderer KI-Assistent</option><option>Instagram oder Facebook</option><option>Über den Anbieter</option><option>Freunde oder Bekannte</option><option>Anders</option></select></label>
             <details class="mehr"><summary>Weitere Angaben (optional)</summary>
               {!r.eigenesZimmer && !r.ohneUnterkunft && <label>Zimmer<select name="zimmer"><option value="Noch offen">Noch offen</option><option value="Doppelzimmer">Doppelzimmer</option><option value="Einzelzimmer">Einzelzimmer</option>{r.mehrbettAnfrage && <option value="Mehrbettzimmer">Mehrbettzimmer</option>}</select></label>}
               <label>Telefon<input type="tel" name="telefon" autocomplete="tel" /></label>

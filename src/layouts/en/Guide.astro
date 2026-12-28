@@ -13,6 +13,7 @@
 //  - internal links in the body → English URLs (see the URL map in the brief / link() in src/i18n).
 import Base from '../Base.astro';
 import Card from '../../components/Card.astro';
+import TripBox from '../../components/TripBox.astro';
 import { reisen } from '../../data/en/reisen';
 import { site } from '../../data/site';
 import { artikel } from '../../data/en/guides';
@@ -99,6 +100,7 @@ const ki = typeof f.bild === 'string' && f.bild.startsWith('atmo/');
           <ul>{kurz.map((k) => <li set:html={k} />)}</ul>
         </aside>
       )}
+      <TripBox lang="en" trips={treffer} kaufSeite={f.kaufSeite} />
       <slot />
       {faq.length > 0 && (
         <section class="faq"><h2>{faqTitel}</h2>
