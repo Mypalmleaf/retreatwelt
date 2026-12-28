@@ -5,6 +5,10 @@ seoTitel: "Was kostet ein Retreat? Echte Preise im Vergleich"
 description: "Was kostet ein Retreat? Echte Preisbeispiele für Deutschland, Mallorca, Alpen und Indien, Kosten pro Nacht im Vergleich und die Posten, die oft fehlen."
 datum: "2026-12-10"
 thema: "Gut planen"
+reisenSlugs:
+  - "zenklausen-ostern-in-stille"
+  - "jivamukti-yoga-retreat-mallorca"
+  - "suedindien-5-elemente-tempel"
 geaendert: "2026-12-13"
 lesezeit: 7
 bild: "atmo/kosten-seminarraum"

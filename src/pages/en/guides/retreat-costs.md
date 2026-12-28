@@ -6,6 +6,10 @@ seoTitel: "How much does a retreat cost? Real prices compared"
 description: "How much does a retreat cost? Real price examples for Germany, Mallorca, the Alps and India, costs per night compared, and the items that are often missing."
 datum: "2026-12-10"
 thema: "Planning well"
+reisenSlugs:
+  - "cave-of-the-heart-karuna-5-days-silence"
+  - "jivamukti-yoga-retreat-mallorca"
+  - "suedindien-5-elemente-tempel"
 geaendert: "2026-12-13"
 lesezeit: 7
 bild: "atmo/kosten-seminarraum"
