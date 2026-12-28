@@ -9,6 +9,8 @@ export function getStaticPaths() {
 }
 const { r } = Astro.props as { r: Reise };
 const modus = modusAktiv(r);
+// Passport and visa matter only outside these countries; elsewhere an ID card is enough.
+const mitAusweis = ['Deutschland', 'Österreich', 'Schweiz', 'Italien', 'Kroatien', 'Griechenland', 'Spanien', 'Portugal', 'Irland', 'Frankreich'].includes(r.ziel);
 const veranstalter = r.anbieter.eigenesAngebot
   ? r.termine.map((t) => { const v = veranstalterFuer(t.von); return (r.termine.length > 1 ? `Termin ab ${t.von.split('-').reverse().join('.')}: ` : '') + `${v.firma}, Marke ${r.anbieter.name}, ${v.strasse}, ${v.ort}, ${v.land}`; }).join(' · ')
   : r.anbieter.name;
@@ -37,7 +39,7 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
           <label>Vorname<input name="vorname" autocomplete="given-name" required /></label>
           <label>Nachname<input name="nachname" autocomplete="family-name" required /></label>
         </div>
-        <p class="hint">Bitte genau wie im Reisepass – das brauchen wir für Hotels und Visum.</p>
+        <p class="hint">{mitAusweis ? 'Bitte genau wie im Ausweis.' : 'Bitte genau wie im Reisepass – das brauchen wir für Hotels und Visum.'}</p>
         <label>E-Mail-Adresse<input type="email" name="email" autocomplete="email" required /><span class="hint">Hierhin schicken wir deine Buchungsbestätigung.</span></label>
         <label>Telefon (am besten Handy)<input type="tel" name="telefon" autocomplete="tel" required /><span class="hint">Nur für Rückfragen und Notfälle während der Reise.</span></label>
         <label>Straße und Hausnummer<input name="strasse" autocomplete="address-line1" required /></label>
@@ -48,7 +50,7 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
         <label>Land<select name="land" autocomplete="country-name">{laender.map((l) => <option>{l}</option>)}</select></label>
       </fieldset>
 
-      <div class="mitreisende"></div>
+      <div class="mitreisende" data-hinweis={mitAusweis ? 'Bitte genau wie im Ausweis.' : 'Bitte genau wie im Reisepass.'}></div>
 
       <details class="block">
         <summary>Möchtest du uns noch etwas sagen? (optional)</summary>
@@ -144,7 +146,7 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
     // Mitreisende: nur Vor- und Nachname
     const mr = s1.querySelector('.mitreisende')!;
     for (let i = 2; i <= p; i++) {
-      mr.insertAdjacentHTML('beforeend', `<fieldset class="block"><legend>Person ${i}</legend><div class="row"><label>Vorname<input name="vorname${i}" required /></label><label>Nachname<input name="nachname${i}" required /></label></div><p class="hint">Bitte genau wie im Reisepass.</p></fieldset>`);
+      mr.insertAdjacentHTML('beforeend', `<fieldset class="block"><legend>Person ${i}</legend><div class="row"><label>Vorname<input name="vorname${i}" required /></label><label>Nachname<input name="nachname${i}" required /></label></div><p class="hint">${(mr as HTMLElement).dataset.hinweis}</p></fieldset>`);
     }
     // Eingaben merken, damit "Zurück" nichts verliert
     try { const alt = JSON.parse(sessionStorage.getItem(key) || '{}'); for (const [k, v] of Object.entries(alt)) { const el = s1.elements.namedItem(k); if (el && 'value' in el) el.value = String(v); } } catch {}
