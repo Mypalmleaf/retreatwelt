@@ -3645,6 +3645,251 @@ alleReisen.push({
   buchung: { modus: 'buchen_mit_gebuehr', restzahlungTageVorher: 30 },
   nurVorschau: true,
 });
+
+// Live 28.12.2026 (Stephan im Fragefeld bestätigt): yoga-anandareisen (Astrid Siegert), Freigabe 27.12., nur Anfrage.
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "ananda-reisen-ligurien-yoga-natur",
+  "titel": "Yoga & Naturerlebnis an der ligurischen Riviera dei Fiori",
+  "kurz": "Eine Woche im Agriturismo bei Andora: morgens zweieinhalb Stunden Hatha Yoga, Meditation und Yoga Nidra, danach Zeit für Wanderungen, das Meer und die Orte an der Küste.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Italien",
+  "region": "Ligurien (Riviera dei Fiori)",
+  "dauerTage": 7,
+  "gruppeMax": 11,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Astrid Siegert und Klaus Wendel leben die meiste Zeit des Jahres im Hinterland von Ligurien und laden dich im Herbst in den Agriturismo Il Nido delle Rondini bei Andora ein. Du wohnst in geräumigen Appartements mit Küche und Balkon oder Garten, geübt wird in einem Yogaraum mit Blick in die grüne Landschaft der Riviera dei Fiori.",
+    "Jeder Morgen beginnt mit einer zweieinhalbstündigen Einheit aus Hatha Yoga, Atemübungen und Meditation, dazu kommt Yoga Nidra. Danach geht es hinaus: Wanderungen mit Blick aufs Meer, Baden oder ein Bummel durch die alten Orte an der Küste. Das Ausflugsprogramm legen Astrid und Klaus bewusst nicht im Voraus fest. Abends esst ihr gemeinsam in Lokalen, die die beiden ausgesucht haben."
+  ],
+  "verlauf": [
+    {
+      "tag": "Morgens",
+      "titel": "Yoga und Meditation",
+      "text": "Zweieinhalb Stunden Hatha Yoga, Atemübungen und Meditation, dazu Yoga Nidra."
+    },
+    {
+      "tag": "Tagsüber",
+      "titel": "Natur und Küste",
+      "text": "Gemeinsame Wanderungen und Ausflüge, Baden oder freie Zeit. Das genaue Programm steht nicht im Voraus fest."
+    },
+    {
+      "tag": "Abends",
+      "titel": "Gemeinsam essen",
+      "text": "Abendessen in Lokalen, die Astrid und Klaus ausgesucht haben (nicht im Preis enthalten)."
+    }
+  ],
+  "inklusive": [
+    "Tägliche Yogaeinheit am Morgen mit Astrid und Klaus",
+    "Meditation, Atemübungen und Yoga Nidra",
+    "6 Nächte im Appartement mit Frühstück",
+    "Gemeinsame Wanderungen und Ausflüge in der Umgebung",
+    "Betreuung vor Ort"
+  ],
+  "exklusive": [
+    "Abendessen in Restaurants",
+    "Anreise; Abholung vom Bahnhof Alassio 45 €",
+    "Weitere Ausflüge und Radverleih auf Wunsch"
+  ],
+  "termine": [
+    {
+      "von": "2027-09-26",
+      "bis": "2027-10-02",
+      "preisDZ": 825,
+      "preisEZ": 915
+    }
+  ],
+  "bedingungen": [
+    "Buchung und Bezahlung direkt beim Anbieter",
+    "Mindestens 4, höchstens 11 Teilnehmende",
+    "Für die Unterkunft zahlst du 200 € an",
+    "Die Yogagebühr (495 €) ist 6 Monate vor Beginn fällig",
+    "Storno: bis 6 Monate vor Beginn kostenlos, danach wird die Yogagebühr (495 €) samt Anzahlung nicht mehr erstattet",
+    "Das Appartement wird getrennt beim Anbieter vor Ort gebucht; Kontonummer und Infos bekommst du von Astrid",
+    "Yogamatte bitte selbst mitbringen; Decken und Hilfsmittel sind vorhanden"
+  ],
+  "anbieter": {
+    "name": "yoga-anandareisen",
+    "ueber": "Astrid Siegert ist Yogalehrerin in der Sivananda-Tradition und Ayurvedaköchin, Klaus Wendel ist Heilpraktiker und Yogalehrer mit Schwerpunkt Meditation und Yoga Nidra. Das Paar lebt die meiste Zeit des Jahres in Ligurien.",
+    "eigenesAngebot": false,
+    "web": "yoga-anandareisen.de"
+  },
+  "hinweis": "Preise pro Person: 825 € zu zweit im Appartement, 915 € allein im Appartement. Darin stecken 495 € Yogagebühr mit Betreuung und 6 Nächte mit Frühstück.",
+  "essen": "Frühstück inklusive; Abendessen gemeinsam in Restaurants, nicht im Preis enthalten",
+  "unterkunft": "Appartement mit Küche und Balkon oder Garten im Agriturismo Il Nido delle Rondini bei Andora",
+  "bilder": [
+    "partner/ananda-reisen-ligurien-yoga-natur-1-3043fd035c22",
+    "partner/ananda-reisen-ligurien-yoga-natur-2-f7a7d9447d1c",
+    "partner/ananda-reisen-ligurien-yoga-natur-3-e5e7379cf117",
+    "partner/ananda-reisen-ligurien-yoga-natur-4-36efa60d62a7",
+    "partner/ananda-reisen-ligurien-yoga-natur-5-d2e0971c9085"
+  ]
+});
+
+// Live 28.12.2026 (Stephan im Fragefeld bestätigt): ImproHotel Wilde Frauen, Freigabe 27.12., nur Anfrage, kein Sicherungsschein.
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "improhotel-wilde-frauen",
+  "titel": "Wilde Frauen: ein Wochenende mit weiblichen Archetypen",
+  "kurz": "Zwei Tage nur für Frauen in Bruck bei Ebersberg: Mit kreativen Übungen, Körperarbeit und der Resonanz der Gruppe probierst du Seiten an dir aus, die im Alltag oft zu kurz kommen.",
+  "arten": [
+    "Natur & Schamanismus"
+  ],
+  "ziel": "Deutschland",
+  "region": "Oberbayern, Landkreis Ebersberg",
+  "dauerTage": 2,
+  "gruppeMax": 16,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "ohneUnterkunft": true,
+  "beschreibung": [
+    "Die Vernünftige, die Kümmerin, die Perfektionistin: Oft zeigen wir im Alltag immer dieselbe Seite. An diesem Wochenende erkundest du gemeinsam mit Gaston Florin und Vaya Wieser-Weber weibliche Archetypen wie die Königin, die Rebellin oder die Schöpferin und erlebst, wie sich dabei Haltung, Ausdruck und Wirkung verändern.",
+    "Gearbeitet wird mit kreativen Übungen, kleinen Experimenten, Körperarbeit und Rückmeldungen aus der Gruppe. Anders als bei den üblichen ImproHotel-Reisen stehen keine Spielszenen im Mittelpunkt, und Vorkenntnisse brauchst du nicht."
+  ],
+  "verlauf": [
+    {
+      "tag": "Samstag",
+      "titel": "Workshop, erster Teil",
+      "text": "10:00 bis 20:00 Uhr."
+    },
+    {
+      "tag": "Sonntag",
+      "titel": "Workshop, zweiter Teil",
+      "text": "9:30 bis 14:30 Uhr."
+    }
+  ],
+  "inklusive": [
+    "Workshop an beiden Tagen mit Gaston Florin und Vaya Wieser-Weber",
+    "Vegetarische und vegane Verpflegung"
+  ],
+  "exklusive": [
+    "Übernachtung (ein Hotel in Gehweite buchst du selbst)",
+    "Anreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-07-03",
+      "bis": "2027-07-04",
+      "preisDZ": 599
+    }
+  ],
+  "bedingungen": [
+    "Buchung und Bezahlung direkt beim ImproHotel",
+    "Höchstens 16 Teilnehmerinnen",
+    "Storno laut AGB: bis 42 Tage vor Beginn 20 %, bis 31 Tage vorher 50 %, ab 30 Tage vorher 100 % des Preises",
+    "Umbuchung auf eine andere Reise bis 31 Tage vorher für 100 €, danach für 200 €; ab 14 Tagen vorher nicht mehr möglich",
+    "Ersatzperson bis 48 Stunden vor Beginn möglich, Bearbeitungsgebühr 250 €",
+    "Der Anbieter stellt keinen Sicherungsschein aus; An- und Abreise organisierst du selbst"
+  ],
+  "anbieter": {
+    "name": "ImproHotel (Impulspiloten GmbH)",
+    "ueber": "Das ImproHotel gibt es seit 2003: Ralf Schmitt hat die Reisen rund ums Improtheater gegründet und leitet sie seit 2022 gemeinsam mit Vaya Wieser-Weber. Die kreativen Retreats arbeiten mit Methoden des Improtheaters; im Mittelpunkt stehen persönliche Entwicklung, Gemeinschaft, Leichtigkeit und Entspannung. Träger ist die Impulspiloten GmbH in Hamburg.",
+    "eigenesAngebot": false,
+    "web": "improhotel.de"
+  },
+  "hinweis": "599 € sind der Endpreis pro Person, inklusive vegetarischer und veganer Verpflegung, ohne Übernachtung. Das Wochenende ist nur für Frauen. Die Fotos zeigen andere Workshops des ImproHotels.",
+  "essen": "Vegetarisch und vegan, im Preis enthalten",
+  "unterkunft": "Nicht enthalten; ein Hotel in Gehweite buchst du selbst",
+  "bilder": [
+    "partner/improhotel-wilde-frauen-1-c2dc91621d3a",
+    "partner/improhotel-wilde-frauen-2-3a52009f4331",
+    "partner/improhotel-wilde-frauen-3-07e7919b6fe6"
+  ]
+});
+
+// Live 28.12.2026 (Stephan im Fragefeld bestätigt): ImproHotel Wellness November, Freigabe 27.12., nur Anfrage, kein Sicherungsschein.
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "improhotel-wellness-hoevelhof",
+  "titel": "Impro, Yoga & Sauna: langes Wochenende im Teutoburger Wald",
+  "kurz": "Vier Tage Improtheater, Morgenyoga und Wellness im Hotel Victoria in Hövelhof. Vorerfahrung brauchst du keine.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Deutschland",
+  "region": "Hövelhof, Teutoburger Wald",
+  "dauerTage": 4,
+  "gruppeMax": 50,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Vier Tage lang wechseln sich Improtheater und Erholung ab. Du spielst in Workshops, die nach Erfahrungsstufen eingeteilt sind, gehst zwischendurch in die Sauna, wandern oder machst Siesta und lässt die Abende am Lagerfeuer, beim Karaoke oder bei der Show der Trainer:innen ausklingen. Bühnenerfahrung brauchst du nicht, und wie viel du mitmachst, entscheidest du selbst.",
+    "Insgesamt gibt es 15 verschiedene Workshops mit jeweils höchstens 16 Personen. Aus den ersten neun wählst du drei aus, am letzten Tag kommen im Barcamp zwei weitere dazu.",
+    "Das Hotel Victoria liegt in Hövelhof direkt am Bahnhof, mit Sauna und Garten. Viele reisen allein an, die meisten Gäste sind zwischen Mitte 20 und Mitte 60."
+  ],
+  "verlauf": [
+    {
+      "tag": "Donnerstag",
+      "titel": "Ankommen",
+      "text": "Anreise ab 16 Uhr, um 18 Uhr Sektempfang und Abendessen, danach erster Workshop und Lagerfeuer."
+    },
+    {
+      "tag": "Freitag und Samstag",
+      "titel": "Impro und Wellness",
+      "text": "Morgenyoga, Frühstück, Impro-Workshops, Mittagessen, Zeit für Sauna, Wanderung oder Siesta und ein Abendprogramm."
+    },
+    {
+      "tag": "Sonntag",
+      "titel": "Barcamp und Abreise",
+      "text": "Yoga, Frühstück und ein Impro-Barcamp zum Mitgestalten, danach Abreise."
+    }
+  ],
+  "inklusive": [
+    "3 Übernachtungen im Hotel Victoria (bei Buchung mit Zimmer)",
+    "Sektempfang, 3 Frühstücke, 2 Mittagessen, 3 Abendessen (vegetarisch, vegan oder mit Fleisch)",
+    "Drei Impro-Workshops nach Wahl und zwei weitere im Barcamp",
+    "Tägliches Morgenyoga",
+    "Sauna, Wanderung und Eisbade-Workshop",
+    "Abendprogramm mit Trainer:innen-Show, Karaoke, Lagerfeuer und Schaumparty im Pool"
+  ],
+  "exklusive": [
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-11-18",
+      "bis": "2027-11-21",
+      "preisDZ": 619,
+      "preisEZ": 699
+    }
+  ],
+  "bedingungen": [
+    "Buchung und Bezahlung direkt beim ImproHotel; der gesamte Preis ist bei der Buchung fällig",
+    "Höchstens 50 Teilnehmende, pro Workshop höchstens 16",
+    "Storno laut AGB: bis 42 Tage vor Beginn 20 %, bis 31 Tage vorher 50 %, ab 30 Tage vorher 100 % des Gesamtpreises",
+    "Umbuchung auf eine andere Reise: bis 31 Tage vorher 100 €, 30 bis 15 Tage vorher 200 €, danach nicht mehr. Ersatzperson bis 48 Stunden vorher für 250 €",
+    "Laut AGB kann der Veranstalter bis 4 Wochen vor Beginn absagen, wenn weniger als 20 Personen angemeldet sind; der Preis wird dann erstattet",
+    "Der Anbieter stellt keinen Sicherungsschein aus; An- und Abreise organisierst du selbst"
+  ],
+  "anbieter": {
+    "name": "ImproHotel (Impulspiloten GmbH)",
+    "ueber": "Das ImproHotel gibt es seit 2003: Ralf Schmitt hat die Reisen rund ums Improtheater gegründet und leitet sie seit 2022 gemeinsam mit Vaya Wieser-Weber. Die kreativen Retreats arbeiten mit Methoden des Improtheaters; im Mittelpunkt stehen persönliche Entwicklung, Gemeinschaft, Leichtigkeit und Entspannung. Träger ist die Impulspiloten GmbH in Hamburg.",
+    "eigenesAngebot": false,
+    "web": "improhotel.de"
+  },
+  "hinweis": "Endpreise pro Person mit 3 Übernachtungen: 619 € im Doppelzimmer Premium, Einzelzimmer ab 699 €. Ohne Übernachtung kostet das Wochenende 519 €. Verpflegung und Workshops sind enthalten.",
+  "essen": "Vollverpflegung: vegetarisch, vegan oder mit Fleisch",
+  "unterkunft": "Hotel Victoria in Hövelhof, direkt am Bahnhof, mit Sauna und Garten; Doppel- oder Einzelzimmer",
+  "bilder": [
+    "partner/improhotel-wellness-hoevelhof-1-cdc3d436fe93",
+    "partner/improhotel-wellness-hoevelhof-2-677892170b21",
+    "partner/improhotel-wellness-hoevelhof-3-c2dc91621d3a",
+    "partner/improhotel-wellness-hoevelhof-4-3a52009f4331",
+    "partner/improhotel-wellness-hoevelhof-5-07e7919b6fe6"
+  ]
+});
 // Online-Buchungsgebühr für ALLE Partnerreisen (Stephan 12.12.2026: „Online-Zahlung für alle“).
 // Gast zahlt 12 % online an die Svaha (auf den Reisepreis angerechnet), den Rest direkt an den Anbieter.
 // Neue Partnerreisen bekommen das automatisch, aber erst mit live: true wird es auf der Seite sichtbar.
