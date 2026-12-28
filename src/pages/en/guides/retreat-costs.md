@@ -115,7 +115,7 @@ If you break the examples down to one night, excluding flights, the picture look
 | Type | Example | Per night approx. |
 |---|---|---|
 | Ashram in India | Sivananda Neyyar Dam | 12–23 US dollars |
-| Monastery without a course | Niederaltaich | €81–91 |
+| [Stay in a monastery](/en/guides/monastery-stay/) without a course | Niederaltaich | €81–91 |
 | Zen sesshin in Germany | Benediktushof, 5 nights | €130–165 |
 | Ayurveda cure in Kerala | 13 nights, double room | €135–165 |
 | Mindfulness retreat in Germany | Odenwald, 5 nights | €195–215 |

@@ -1,12 +1,13 @@
 ---
 layout: ../../../layouts/en/Guide.astro
 de: "kloster-auf-zeit"
-title: "Monastery stay: how it works, what it costs and how to find the right monastery"
-seoTitel: "Monastery stay & time out: costs and places"
-description: "Monastery stays: from €80, by donation or free. Plus time out in a monastery in Bavaria, Baden-Württemberg and NRW, and monasteries for silence."
+title: "How to stay in a monastery in Germany: places, prices and what to expect"
+kurztitel: "Monastery stays in Germany"
+seoTitel: "Stay in a monastery in Germany: 26 places, prices"
+description: "26 monasteries and guest houses in Germany, for a weekend, a month or a year: published prices, who can go and where you get by in English."
 datum: "2026-12-10"
-geaendert: "2026-12-25"
-lesezeit: 17
+geaendert: "2026-12-28"
+lesezeit: 19
 reihenfolge: 5
 reisenArt: "Meditation & Stille"
 thema: "Silence & nature"
@@ -62,15 +63,27 @@ quellen:
   - "Abtei Gerleve, Einzelgäste (abgerufen 25.12.2026) – https://www.abtei-gerleve.de/ludgerirast/einzelgaste/"
   - "Abtei Königsmünster, Zu Gast in der Klausur (abgerufen 25.12.2026) – https://koenigsmuenster.de/zu-gast-im-kloster/"
   - "Wikipedia, Kartause Marienau (abgerufen 25.12.2026) – https://de.wikipedia.org/wiki/Kartause_Marienau"
+  - "Erzabtei St. Ottilien, Gäste und Kurse: Retreat in English, 05.–07.03.2027 (abgerufen 28.12.2026) – https://erzabtei.de/gaesteundkurse.html"
+  - "Abtei St. Hildegard, Gästehaus: Zimmer und Preise (abgerufen 28.12.2026) – https://abtei-st-hildegard.de/gaestehaus/"
+  - "Abtei St. Hildegard, The Abbey’s Guest Quarters (abgerufen 28.12.2026) – https://abtei-st-hildegard.de/the-abbeys-guest-quarters/"
+  - "Abtei Niederaltaich, Individual Guest Stays (abgerufen 28.12.2026) – https://www.abtei-niederaltaich.de/en/accommodation/individual-guest-stays"
+  - "Evangelisches Augustinerkloster zu Erfurt, Overnight Stays (abgerufen 28.12.2026) – https://www.augustinerkloster.de/en/overnight-stay-monastery/"
+  - "Evangelisches Augustinerkloster zu Erfurt, Preise Übernachtungen 2026 (abgerufen 28.12.2026) – https://www.augustinerkloster.de/preise-uebernachtungen/"
+  - "Kloster Dhammapala, Events: introduction weekends 2027 (abgerufen 28.12.2026) – https://dhammapala.ch/events"
+  - "Kloster Dhammapala, Guests (abgerufen 28.12.2026) – https://dhammapala.ch/guest"
+  - "Deutsche Ordensobernkonferenz, Freiwilliges Ordensjahr: Bewerbung aus Nicht-EU-Staaten (abgerufen 28.12.2026) – https://www.ordensjahr.de/fragen-und-antworten/"
 kurz:
-  - "A monastery stay means: for a limited time you live along with the rhythm of a religious community, praying, eating and working with them."
+  - "Yes, you can stay in a monastery in Germany, and often you need not be Catholic or religious. You either book a room in the guest house or live along with the community for a while, praying, eating and working with them."
+  - "<strong>In English:</strong> most programmes are in German. St. Ottilien Archabbey near Munich holds a retreat in English from 5 to 7 March 2027, and several houses have guest information in English."
   - "The examples in our price table range from <strong>€80</strong> for a weekend to €1,480 for two weeks (as of December 2026). Some houses work on a donation basis, a few ask for very little (St. Trudpert: €15 a day) or nothing at all (Heiligenkreuz Abbey)."
   - "A <strong>time out at a monastery</strong> (“Auszeit im Kloster”) as an individual guest mostly costs €85 to €100 a day in a single room with full board in our examples from Bavaria, Baden-Württemberg and North Rhine-Westphalia (NRW)."
   - "The length ranges from a weekend through two weeks to the Voluntary Year in a Religious Order, which lasts three to twelve months, and even longer with the Projekt Mitleben in Trier."
   - "In most of the Christian monasteries in this article, living along with the community is separated by gender; some communities take in both women and men. You can apply for the Voluntary Year in a Religious Order from 18 to 75, even if you are not Catholic."
   - "Several monasteries advise people in an acute mental health crisis or in treatment against coming. A monastery stay does not replace therapy."
 faq:
-  - frage: "What does a monastery stay cost?"
+  - frage: "Can I stay in a monastery in Germany if I only speak English?"
+    antwort: "As a guest in the guest house, often yes, but write to the house first. St. Hildegard Abbey, Niederaltaich Abbey and the Augustinian monastery in Erfurt have guest pages in English, and St. Ottilien Archabbey holds a retreat in English from 5 to 7 March 2027. For the Voluntary Year in a Religious Order you need very good German."
+  - frage: "How much does it cost to stay in a monastery in Germany?"
     antwort: "The examples in our price table range from €80 for a weekend at Münsterschwarzach to €1,480 for two weeks in a single room at Niederaltaich (as of December 2026). The Buddhist Metta Vihara works with suggested donations, the EIAB in Waldbröl with fixed prices."
   - frage: "Can you do a monastery stay without being religious?"
     antwort: "Often, yes. The Voluntary Year in a Religious Order, for example, is not tied to being Catholic. But the organisers also say that without joy in praying together it will not be a meaningful time."
@@ -80,8 +93,8 @@ faq:
     antwort: "It is not a fixed term. It usually means a monastery where you can keep silence for a few days as a guest. You can do that, for example, in the silent week at Varensell Abbey in NRW or on the silent courses at Münsterschwarzach Abbey in Bavaria."
   - frage: "What does a time out at a monastery cost?"
     antwort: "As an individual guest you mostly pay €85 to €100 a day in our examples, in a single room with full board: about €92 in Beuron, €94 in Münsterschwarzach or €90 in Varensell (as of December 2026)."
-  - frage: "How long does a monastery stay last?"
-    antwort: "Usually from a weekend to a year, and with the Projekt Mitleben in Trier up to three years. At Niederaltaich the first-time course lasts two weeks, at Königsmünster you live with the community for about two months, and the Voluntary Year in a Religious Order lasts three to twelve months."
+  - frage: "Can you live in a monastery for a month or a year?"
+    antwort: "Yes. Most stays last from a weekend to a year, and with the Projekt Mitleben in Trier up to three years. At Niederaltaich the first-time course lasts two weeks, at Königsmünster you live with the community for about two months, and the Voluntary Year in a Religious Order lasts three to twelve months."
   - frage: "Are there monastery stays for women?"
     antwort: "Yes, for example at the Protestant Schwanberg monastery in Lower Franconia. There, women aged roughly 18 to 65 can live along with the community in the south wing for shorter or longer periods."
   - frage: "Are there Buddhist monasteries for a temporary stay?"
@@ -91,9 +104,29 @@ faq:
   - frage: "Are there monastery stays for both women and men?"
     antwort: "Yes, although in our examples they are rarer than offers separated by gender. The Imshausen community in Hesse takes in women and men for at least three weeks, and the Projekt Mitleben at St. Matthias Abbey in Trier is open to people of every gender. The Capuchin friary in Rapperswil in Switzerland also names no restriction for short-term guests."
 ---
-Living behind monastery walls for a few days or weeks, praying, eating and working with monks or sisters: in German this is called “Kloster auf Zeit”, a monastery stay. The idea is older than many people think. The Benedictine abbey of Niederaltaich in Lower Bavaria has offered it since March 1962. It was suggested by a businessman who had come across temporary monasticism in Buddhism on business trips.
+Yes, you can stay in a monastery in Germany, even if you are not Catholic. Many abbeys rent simple rooms in their guest house, usually with meals, mostly for about €85 to €100 a day in our examples. If you want more than a quiet room, some communities let you live along with them for a few days, a month or even a year. In German this is called “Kloster auf Zeit”.
 
-Here you will find out how such a stay works, who can join, what it costs and how to find a monastery that suits you. All prices come from the houses’ own websites, as of December 2026.
+This guide lists 26 houses across Germany, plus three in Austria and Switzerland, with prices where the houses publish them. You will also find out who can go, what a day looks like and where you get by in English. Prices come from the houses’ own websites, as of December 2026.
+
+The idea is older than many people think: the Benedictine abbey of Niederaltaich in Lower Bavaria has offered it since March 1962. It was suggested by a businessman who had come across temporary monasticism in Buddhism on business trips.
+
+## Can you stay in a monastery in Germany if you only speak English?
+
+As a guest who wants quiet, a room and meals: often yes. For a course or for living along with the community you usually need German, because talks, prayers and work are mostly in German. These houses make it easier:
+
+| House | What there is in English | Price |
+|---|---|---|
+| St. Ottilien Archabbey, west of Munich | **Retreat in English**, 5–7 March 2027, led by one of the monks. The topic is Christian: “The Forgiveness of Sins”. You do not have to be a native speaker. Register by 1 February 2027 | €179.70 for a single room (shared shower) and meals, plus €100 course fee |
+| St. Hildegard Abbey, Rüdesheim-Eibingen on the Rhine | Guest page in English. The Benedictine nuns welcome guests of any belief, usually for up to a week | €90 a day from 2027 in a single room with full board, plus €2.50 visitor’s tax |
+| Niederaltaich Abbey, on the Danube | Guest page in English. Women and men are welcome all year round | €97.50 a night with three meals from two nights (2027) |
+| Augustinian monastery, Erfurt | Website and room enquiry in English. A Protestant house where you book a room rather than a programme | Single rooms from €80 a night, breakfast €16 extra (2026), plus city tax |
+| EIAB, Waldbröl (Buddhist) | Registration details in English, and several courses have an English title too. Ask which language is spoken on your course | from €100 a night for a bed in a room for 3–4 people, including meals and course (2026) |
+
+Just over the border in Switzerland, the Buddhist **Dhammapala monastery in Kandersteg** has its whole guest section in English. You join the daily routine with meditation and morning work, and nothing is eaten after midday. New guests first attend an introduction weekend; in 2027 the ones in English are on 4–6 June and 1–3 October. There is no fixed price: the monastery puts its own costs at no less than CHF 20 per guest and day and lives on donations.
+
+**A tip on prices:** check the German page as well. At St. Hildegard, the English page still gave €65 a day in December 2026, while the German page gave €85, and €90 from 2027.
+
+**What to write:** a short email in English is fine to start with. Say when you would like to come and for how long, whether you want to join the prayers, and ask whether someone in the house speaks English. A few words of German at the top are a friendly touch: “Guten Tag, ich möchte gern ein paar Tage Gast in Ihrem Kloster sein.” (Hello, I would like to be a guest in your monastery for a few days.)
 
 ## What exactly does “monastery stay” mean?
 
@@ -176,7 +209,7 @@ Each monastery decides that for itself. Three questions matter: gender, age and 
 
 **Without faith:** Often possible, but with openness. The Voluntary Year in a Religious Order is not tied to being Catholic. But the organisers say clearly: without joy in praying together, it will not be a meaningful time. Everyone is invited to the Liturgy of the Hours at the Schwanberg, whether they belong to a church or not. If prayer means nothing at all to you, a quiet stay in the guest house might suit you better.
 
-## What does a monastery stay cost?
+## How much does it cost to stay in a monastery?
 
 The range is wide. The directory stillefinden.org gives €20 to €40 a day or a donation basis as a rough guide for living along with a community and helping out. Here are real examples, each including accommodation. Which meals are included varies, so ask the house:
 
@@ -204,9 +237,9 @@ Yes, there are a few offers. At **Neresheim Abbey** in Baden-Württemberg, the r
 
 Bear in mind: guest houses usually have to pay for themselves. Niederaltaich, for example, says it receives no subsidies for its guest house and is glad when those who earn more voluntarily give a little extra.
 
-## How long does a monastery stay last?
+## Can you live in a monastery for a month or a year?
 
-Usually from a weekend to a year:
+Yes. Stays usually range from a weekend to a year:
 
 <ul class="fact-row" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">
 <li><p class="fact-num">2–6</p><strong>Nights</strong><p>A weekend to a week: Münsterschwarzach offers courses of two to six nights.</p></li>
@@ -214,6 +247,14 @@ Usually from a weekend to a year:
 <li><p class="fact-num">≈ 2</p><strong>Months</strong><p>About two months at Königsmünster. You can start there almost all year round.</p></li>
 <li><p class="fact-num">3–12</p><strong>Months</strong><p>The Voluntary Year in a Religious Order. It can start at any time.</p></li>
 </ul>
+
+**For about one to two months:** The Imshausen community in Hesse takes women and men for at least three weeks. At Königsmünster, men aged 18 to 45 live with the monks for about two months. At Huysburg, men aged about 20 to 35 can start with around four weeks.
+
+**For several months or a year:** Mariendonk Abbey takes women aged 18 to 70 for several months. The Projekt Mitleben in Trier runs for at least half a year. The Voluntary Year in a Religious Order lasts three to twelve months; you can apply from 18 to 75.
+
+**If you live outside the EU:** You can only apply for the Voluntary Year if you already hold a valid residence permit for Germany. The programme cannot be used to get a visa. You also need very good German and a visit of several days beforehand.
+
+**What a long stay costs:** Few houses publish a price for this, so ask. For living along and helping out, the directory stillefinden.org gives €20 to €40 a day or a donation as a rough guide. On the Voluntary Year you agree a contribution that fits your income.
 
 After the first-time course at Niederaltaich, a “Woche der Wiederkehr” (week of return) is open to you several times a year. If you are going to a monastery on your own for the first time, stillefinden.org recommends three to five days.
 
@@ -248,12 +289,15 @@ In Hamburg, Bremen and Mecklenburg-Western Pomerania we did not find any monasti
 - **Volkenroda monastery (Thuringia):** A monastery stay for at most ten guests in simple single rooms. You do not have to be a Christian, but you should be open to the Christian faith. Prayers are at 7.30 am, 12 noon and 6 pm. How much you help out depends on the option you choose; pure silence is also possible. The prices are on the registration form.
 - **Huysburg Benedictine monastery near Halberstadt (Saxony-Anhalt):** The “Via vitae” programme is aimed at men aged about 20 to 35, for about four weeks up to a year. You have a fixed place in the choir stalls, help in the kitchen and with everyday tasks, and have time for your own projects. The website gives no costs.
 
+- **Augustinian monastery, Erfurt (Thuringia):** A Protestant conference and guest house in the historic monastery. You book a room in one of the guest houses. We did not find an offer to live along with a community there. Single rooms cost from €80 a night in 2026, breakfast €16 extra, plus city tax.
+
 In Berlin and Brandenburg we did not find any explicit offer.
 
 ### Western Germany
 
 - **Mariendonk Abbey, Grefrath (North Rhine-Westphalia):** Women aged 18 to 70 can pray, work and live along with the Benedictine nuns for several months. For a shorter stay you can come as a guest with prayer and, if you wish, help out for half a day. Single room with shower on the corridor: €65 a day with meals (prices since May 2025).
 - **Imshausen community, Bebra (Hesse):** A monastery stay for younger and older women and men, for at least three weeks. You live along with the rhythm of prayer and worship and work at least four hours a day in the house, garden or forest. Beforehand there is a visit to get to know each other. The website gives no costs.
+- **St. Hildegard Abbey, Rüdesheim-Eibingen (Hesse):** The Benedictine nuns have 16 single rooms with shower and toilet above the Rhine valley. Guests of any belief can join the daily rhythm for up to a week. €85 a day with full board, €90 from 2027, plus €2.50 visitor’s tax.
 - **St. Matthias Abbey, Trier (Rhineland-Palatinate):** The “Projekt Mitleben” is open to people of every gender and age, for half a year up to an initial three years. For a few days you are welcome as a guest, whether you are a Christian or not, and eat with the monks. According to the 2026 course programme, a week of individual retreat costs €390 with accommodation and meals.
 
 In Saarland we did not find any explicit offer.
