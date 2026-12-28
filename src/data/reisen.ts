@@ -3890,6 +3890,119 @@ alleReisen.push({
     "partner/improhotel-wellness-hoevelhof-5-07e7919b6fe6"
   ]
 });
+
+// Live 28.12.2026 (Stephan 27.12. „Send, then publish“, 28.12. „Do all of it“): Meka Retreats, Freigabe 27.12., Fotos von der Website 28.12. erlaubt, nur Anfrage.
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "meka-retreats-algarve-yogawoche",
+  "titel": "Yogawoche an der Costa Vicentina, Algarve",
+  "kurz": "Sieben Tage in einer Retreat-Villa bei Vila do Bispo: zweimal täglich Yoga, Bewegung, Meditation oder Atemübungen, vegetarisches Essen und viel Zeit an der Atlantikküste. Auf Englisch.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Portugal",
+  "region": "Algarve, Naturpark Costa Vicentina",
+  "dauerTage": 7,
+  "gruppeMax": 12,
+  "mehrbettAnfrage": true,
+  "sprachen": [
+    "Englisch"
+  ],
+  "beschreibung": [
+    "Meka Retreats ist eine Retreat-Villa am Rand von Vila do Bispo, mitten im Naturpark Costa Vicentina an der Westalgarve. Die Woche geht von Samstag bis Freitag. Zweimal am Tag gibt es Yoga, Bewegung, Meditation oder Atemübungen, mit einer Mischung aus Hatha, Vinyasa, Yin und Restorative Yoga. Du nimmst nur an den Einheiten teil, auf die du Lust hast.",
+    "Dazwischen bleibt viel freie Zeit für Pool und Garten, die Strände in der Nähe und die Wege über die Klippen. Die Küche ist vegetarisch und wird im Haus frisch zubereitet. Surfstunden, SUP-Touren und Massagen kannst du dazubuchen. Die Idee der Woche ist einfach: kein Ziel, kein Druck, Zeit zum Langsamwerden."
+  ],
+  "verlauf": [
+    {
+      "tag": "Samstag",
+      "titel": "Ankommen",
+      "text": "Anreise ab 16 Uhr in der Villa bei Vila do Bispo."
+    },
+    {
+      "tag": "Sonntag bis Donnerstag",
+      "titel": "Yoga und freie Zeit",
+      "text": "Zweimal täglich Yoga, Bewegung, Meditation oder Atemübungen, alles freiwillig. Dazwischen Zeit für Pool, Strand, Surfen oder die geführte Wanderung an den Klippen."
+    },
+    {
+      "tag": "Freitag",
+      "titel": "Abreise",
+      "text": "Abreise bis etwa 10 Uhr."
+    }
+  ],
+  "inklusive": [
+    "6 Übernachtungen im gewählten Zimmer, mit Bettwäsche und Handtüchern",
+    "Yoga, Bewegung, Meditation und Atemübungen, zweimal täglich",
+    "Vegetarisches Frühstück, Mittag- und Abendessen (an einem Abend isst du auswärts auf eigene Kosten)",
+    "Snacks, Säfte, Tee und Obst",
+    "Geführte Wanderungen an den Klippen"
+  ],
+  "exklusive": [
+    "Flug und Transfer",
+    "Ein Abendessen im Restaurant",
+    "Surfstunden, SUP-Touren und Massagen (auf Wunsch vor Ort)",
+    "Strandtücher"
+  ],
+  "termine": [
+    {
+      "von": "2027-04-03",
+      "bis": "2027-04-09",
+      "preisDZ": 1199,
+      "preisEZ": 1499
+    },
+    {
+      "von": "2027-04-10",
+      "bis": "2027-04-16",
+      "preisDZ": 1199,
+      "preisEZ": 1499
+    },
+    {
+      "von": "2027-04-17",
+      "bis": "2027-04-23",
+      "preisDZ": 1199,
+      "preisEZ": 1499
+    },
+    {
+      "von": "2027-05-08",
+      "bis": "2027-05-14",
+      "preisDZ": 1199,
+      "preisEZ": 1499
+    },
+    {
+      "von": "2027-05-15",
+      "bis": "2027-05-21",
+      "preisDZ": 1199,
+      "preisEZ": 1499
+    }
+  ],
+  "bedingungen": [
+    "Buchung und Bezahlung direkt bei Meka Retreats",
+    "500 € Anzahlung, der Rest ist 30 Tage vor Beginn fällig",
+    "Storno mehr als 60 Tage vorher: Anzahlung zurück, abzüglich 40 € Bearbeitungsgebühr. Weniger als 60 Tage vorher wird die Anzahlung nicht erstattet, weniger als 30 Tage vorher der gesamte Preis nicht",
+    "Die Woche findet ab 5 Teilnehmenden statt, höchstens 12",
+    "Du kannst deinen Platz kostenlos an eine andere Person weitergeben; bitte schriftlich mitteilen",
+    "Geteilte Zimmer sind für Frauen, außer es buchen genug Männer zusammen",
+    "Mindestalter 18 Jahre"
+  ],
+  "anbieter": {
+    "name": "Meka Retreats",
+    "ueber": "Harmke Bijker hat das Retreat-Zentrum 2017 gegründet, nachdem sie ein Jahr lang im Campervan unterwegs war und sich in diesen Teil der Algarve verliebt hatte. Ein internationales Team aus Yoga- und Bewegungslehrenden und eigenen Köchinnen und Köchen gestaltet die Wochen.",
+    "eigenesAngebot": false,
+    "web": "mekayoga.com"
+  },
+  "hinweis": "Preise pro Person für die Woche: 1.199 € im geteilten Zweibettzimmer mit eigenem Bad, 1.499 € im Einzelzimmer mit geteiltem Bad. Ein Bett im Dreibettzimmer kostet 1.149 €, ein einfaches Einzelzimmer mit Vorhang statt Tür 1.349 €. Das große Doppelzimmer mit eigenem Bad kostet 1.949 €; frag bei einer Buchung zu zweit bitte nach dem Gesamtpreis. Die Woche vom 3. bis 9. April ist nur für Frauen.",
+  "essen": "Vegetarisch: Frühstück, Mittag- und Abendessen, Snacks und Säfte; ein Abendessen auswärts auf eigene Kosten",
+  "unterkunft": "Villa mit Pool, Garten und Yogadeck am Rand von Vila do Bispo. Dreibett-, Zweibett-, Einzel- und Doppelzimmer.",
+  "anforderung": "Für alle Stufen, auch ohne Yogaerfahrung. Die Woche ist auf Englisch.",
+  "bilder": [
+    "partner/meka-retreats-algarve-yogawoche-1-d100c807584c",
+    "partner/meka-retreats-algarve-yogawoche-2-aac4a71b5773",
+    "partner/meka-retreats-algarve-yogawoche-3-baa9158dcdaf",
+    "partner/meka-retreats-algarve-yogawoche-4-e035198ac4fe",
+    "partner/meka-retreats-algarve-yogawoche-5-9ba906a9181b"
+  ]
+});
 // Online-Buchungsgebühr für ALLE Partnerreisen (Stephan 12.12.2026: „Online-Zahlung für alle“).
 // Gast zahlt 12 % online an die Svaha (auf den Reisepreis angerechnet), den Rest direkt an den Anbieter.
 // Neue Partnerreisen bekommen das automatisch, aber erst mit live: true wird es auf der Seite sichtbar.
