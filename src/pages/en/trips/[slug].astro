@@ -3,6 +3,8 @@ import Base from '../../../layouts/Base.astro';
 import FormScriptEn from '../../../components/en/FormScriptEn.astro';
 import Card from '../../../components/Card.astro';
 import Flaggen from '../../../components/Flaggen.astro';
+import Storno from '../../../components/Storno.astro';
+import { stornoRegel } from '../../../lib/storno.mjs';
 import { type Reise, preisAb } from '../../../data/reisen';
 import { reisen, vergangen } from '../../../data/en/reisen';
 import { euro, datum, imZimmer, zeitraum, wochentag, uebersetzungText } from '../../../data/en/helfer';
@@ -65,7 +67,10 @@ const passt = passtZuDir(r);
 // German conditions that start with "Du fragst" are dropped when booking is possible – same position in English.
 import { reisen as reisenDe } from '../../../data/reisen';
 const de = reisenDe.find((x) => x.slug === r.slug) ?? r;
-const bedingungenBuchen = r.bedingungen.filter((_, i) => !de.bedingungen[i]?.startsWith('Du fragst'));
+// Cancellation terms get their own section; both languages list the terms in the same order.
+const storno = stornoRegel(de.bedingungen);
+const bedingungen = r.bedingungen.filter((_, i) => !storno?.saetze.includes(i));
+const bedingungenBuchen = r.bedingungen.filter((_, i) => !de.bedingungen[i]?.startsWith('Du fragst') && !storno?.saetze.includes(i));
 ---
 <Base title={r.titel} description={reiseBeschreibung(r)} bild={r.bilder[0]} jsonld={ld}>
   <div class="top-block">
@@ -145,10 +150,12 @@ const bedingungenBuchen = r.bedingungen.filter((_, i) => !de.bedingungen[i]?.sta
         ))}
       </div>}
 
-      <h2>Booking and cancellation</h2>
+      {storno && <Storno r={r} regel={storno} lang="en" />}
+
+      <h2>{storno ? 'Booking and payment' : 'Booking and cancellation'}</h2>
       {buchbar
         ? <ul><li>You book online in two short steps and immediately receive a confirmation by email.</li>{modus === 'buchen_ohne_vorkasse' && <li>No deposit: you receive an invoice after the trip.</li>}{modus === 'buchen_mit_gebuehr' && <li>Online you now pay a deposit of {site.provision} % of the trip price. {site.name} accepts it on behalf of {r.anbieter.name}; it is part of the trip price, so the trip does not cost more. You pay the rest directly to {r.anbieter.name}{r.buchung?.restzahlungTageVorher ? `, no later than ${r.buchung.restzahlungTageVorher} days before departure` : ''}. If the provider does not confirm your booking within 48 hours, you get the deposit back in full.</li>}<li>There is no 14-day right of withdrawal for {r.ohneUnterkunft ? 'bookings for a fixed date' : 'package holidays'}. However, you can cancel at any time before departure – the organiser's cancellation terms apply.</li>{bedingungenBuchen.map((b) => <li>{b}</li>)}{modus === 'buchen_mit_gebuehr' && <li>The {site.provision} % deposit you pay online is credited against these payments to {r.anbieter.name}.</li>}</ul>
-        : <ul>{r.bedingungen.map((b) => <li>{b}</li>)}</ul>}
+        : bedingungen.length > 0 && <ul>{bedingungen.map((b) => <li>{b}</li>)}</ul>}
       {r.anbieter.eigenesAngebot
         ? <p class="muted small">Organiser of this trip (brand {r.anbieter.name}): {veranstLang}. The organiser's travel terms apply.</p>
         : buchbar
@@ -253,6 +260,7 @@ const bedingungenBuchen = r.bedingungen.filter((_, i) => !de.bedingungen[i]?.sta
             <p class="form-status" hidden></p>
           </form>
         </div>
+        {storno && <p class="kontakt small muted">Plans change? <a href="#storno">What does cancelling cost?</a></p>}
         <p class="kontakt small muted">Questions? <a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a>{site.telefon && <> · <a href={`tel:${site.telefon.replace(/\s/g, '')}`}>{site.telefon}</a></>}</p>
       </div>
     </aside>
@@ -303,6 +311,7 @@ const bedingungenBuchen = r.bedingungen.filter((_, i) => !de.bedingungen[i]?.sta
     box.querySelector<HTMLElement>('.sheet-zu')?.focus();
   }));
   box?.querySelector('.sheet-zu')?.addEventListener('click', zu);
+  document.querySelector('a[href="#storno"]')?.addEventListener('click', zu);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zu(); });
   handy.addEventListener('change', () => { if (!handy.matches) zu(); });
 

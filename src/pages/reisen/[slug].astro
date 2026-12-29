@@ -4,6 +4,8 @@ import FormScript from '../../components/FormScript.astro';
 import Card from '../../components/Card.astro';
 import { reisen, vergangen, type Reise, euro, datum, preisAb, imZimmer, zeitraum, wochentag, uebersetzungText, modusAktiv } from '../../data/reisen';
 import Flaggen from '../../components/Flaggen.astro';
+import Storno from '../../components/Storno.astro';
+import { stornoRegel } from '../../lib/storno.mjs';
 import { site } from '../../data/site';
 import { TAG } from '../../i18n';
 import { reiseFaq } from '../../data/faq';
@@ -18,6 +20,9 @@ const { r } = Astro.props as { r: Reise };
 if (!r.termine.length) return Astro.redirect('/reisen/');
 const modus = modusAktiv(r);
 const buchbar = modus !== 'anfrage';
+// Stornosätze stehen in einem eigenen Abschnitt, der Rest bleibt unter „Buchung“.
+const storno = stornoRegel(r.bedingungen);
+const bedingungen = r.bedingungen.filter((_, i) => !storno?.saetze.includes(i));
 const t0 = r.termine[0];
 const special = r.termine.some((t) => t.frueh);
 const priceLine = (rate: Pick<typeof t0, 'preisDZ' | 'preisEZ'>) =>
@@ -134,10 +139,12 @@ const passt = passtZuDir(r);
         ))}
       </div>}
 
-      <h2>Buchung und Storno</h2>
+      {storno && <Storno r={r} regel={storno} />}
+
+      <h2>{storno ? 'Buchung und Bezahlung' : 'Buchung und Storno'}</h2>
       {buchbar
-        ? <ul><li>Du buchst online in zwei kurzen Schritten und bekommst sofort eine Bestätigung per E-Mail.</li>{modus === 'buchen_ohne_vorkasse' && <li>Keine Anzahlung: Du bekommst nach der Reise eine Rechnung.</li>}{modus === 'buchen_mit_gebuehr' && <li>Online zahlst du jetzt eine Anzahlung von {site.provision} % des Reisepreises. {site.name} nimmt sie im Namen von {r.anbieter.name} an; sie ist Teil des Reisepreises, die Reise wird dadurch nicht teurer. Den Rest zahlst du direkt an {r.anbieter.name}{r.buchung?.restzahlungTageVorher ? `, spätestens ${r.buchung.restzahlungTageVorher} Tage vor Reisebeginn` : ''}. Bestätigt der Anbieter deine Buchung nicht innerhalb von 48 Stunden, bekommst du die Anzahlung komplett zurück.</li>}<li>Ein 14-tägiges Widerrufsrecht gibt es {r.ohneUnterkunft ? 'bei Buchungen für einen festen Termin' : 'bei Pauschalreisen'} nicht. Du kannst aber jederzeit vor Reisebeginn zurücktreten – es gelten die Stornobedingungen des Veranstalters.</li>{r.bedingungen.filter((b) => !b.startsWith('Du fragst')).map((b) => <li>{b}</li>)}{modus === 'buchen_mit_gebuehr' && <li>Die Anzahlung von {site.provision} %, die du online zahlst, wird auf diese Zahlungen an {r.anbieter.name} angerechnet.</li>}</ul>
-        : <ul>{r.bedingungen.map((b) => <li>{b}</li>)}</ul>}
+        ? <ul><li>Du buchst online in zwei kurzen Schritten und bekommst sofort eine Bestätigung per E-Mail.</li>{modus === 'buchen_ohne_vorkasse' && <li>Keine Anzahlung: Du bekommst nach der Reise eine Rechnung.</li>}{modus === 'buchen_mit_gebuehr' && <li>Online zahlst du jetzt eine Anzahlung von {site.provision} % des Reisepreises. {site.name} nimmt sie im Namen von {r.anbieter.name} an; sie ist Teil des Reisepreises, die Reise wird dadurch nicht teurer. Den Rest zahlst du direkt an {r.anbieter.name}{r.buchung?.restzahlungTageVorher ? `, spätestens ${r.buchung.restzahlungTageVorher} Tage vor Reisebeginn` : ''}. Bestätigt der Anbieter deine Buchung nicht innerhalb von 48 Stunden, bekommst du die Anzahlung komplett zurück.</li>}<li>Ein 14-tägiges Widerrufsrecht gibt es {r.ohneUnterkunft ? 'bei Buchungen für einen festen Termin' : 'bei Pauschalreisen'} nicht. Du kannst aber jederzeit vor Reisebeginn zurücktreten – es gelten die Stornobedingungen des Veranstalters.</li>{bedingungen.filter((b) => !b.startsWith('Du fragst')).map((b) => <li>{b}</li>)}{modus === 'buchen_mit_gebuehr' && <li>Die Anzahlung von {site.provision} %, die du online zahlst, wird auf diese Zahlungen an {r.anbieter.name} angerechnet.</li>}</ul>
+        : bedingungen.length > 0 && <ul>{bedingungen.map((b) => <li>{b}</li>)}</ul>}
       {r.anbieter.eigenesAngebot
         ? <p class="muted small">Veranstalter dieser Reise (Marke {r.anbieter.name}): {veranstLang}. Es gelten die Reisebedingungen des Veranstalters.</p>
         : buchbar
@@ -241,6 +248,7 @@ const passt = passtZuDir(r);
           </form>
         </div>
         <p class="kontakt small muted">Fragen? <a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a>{site.telefon && <> · <a href={`tel:${site.telefon.replace(/\s/g, '')}`}>{site.telefon}</a></>}</p>
+        {storno && <p class="kontakt small muted">Pläne ändern sich? <a href="#storno">Was kostet eine Absage?</a></p>}
         <p class="kontakt small muted">Kein passender Termin? <a href={`/reisen/?thema=${encodeURIComponent(r.arten[0])}#reisewecker`}>Neue Termine per E-Mail</a></p>
       </div>
     </aside>
@@ -291,6 +299,7 @@ const passt = passtZuDir(r);
     box.querySelector<HTMLElement>('.sheet-zu')?.focus();
   }));
   box?.querySelector('.sheet-zu')?.addEventListener('click', zu);
+  document.querySelector('a[href="#storno"]')?.addEventListener('click', zu);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zu(); });
   handy.addEventListener('change', () => { if (!handy.matches) zu(); });
 

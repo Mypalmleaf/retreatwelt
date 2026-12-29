@@ -2,7 +2,7 @@
 // Partnerangebote kommen über das Anbieter-Formular und werden erst nach Freigabe hier eingetragen.
 import { TAG } from '../i18n';
 import { site } from './site';
-import { upcoming } from '../lib/booking.mjs';
+import { berlinDate, upcoming } from '../lib/booking.mjs';
 
 // ohneVorkasse: bei diesem Termin zahlst du erst nach der Reise (z. B. Chidambaram 20.02.2027, Stephan 10.12.: Veranstalter Svaha ohne Sicherungsschein).
 type Tarif = { preisDZ: number; preisEZ?: number };
@@ -6431,6 +6431,8 @@ for (const r of alleReisen)
 // Abgereiste Termine verschwinden überall: Karten, Filter, Reiseseiten, Preisliste (29.12.2026). Stand = Tag des Builds;
 // deploy.yml baut dafür jede Nacht neu. RW_HEUTE (JJJJ-MM-TT) stellt den Tag nur für Tests.
 const buildTag = process.env.RW_HEUTE ? new Date(process.env.RW_HEUTE + 'T12:00:00Z') : new Date();
+/** Tag des Builds in Berlin (JJJJ-MM-TT). */
+export const heute = berlinDate(buildTag);
 for (const r of alleReisen) r.termine = r.termine.filter((t) => upcoming(t, buildTag));
 const sichtbar = (r: Reise) => !r.nurVorschau || import.meta.env.PUBLIC_BUCHUNG === '1';
 /** Reisen ohne kommenden Termin: Ihre alten Adressen leiten auf die Übersicht weiter, bis es neue Termine gibt. */
