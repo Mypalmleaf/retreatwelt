@@ -76,7 +76,7 @@ if (faq.length > 0) ld.push(faqSeite(faq));
   </div></section>
 
   <section class="section sand th-reisen"><div class="wrap">
-    <h2 class="th-h2">{passend.length === 1 ? 'The trip with fixed dates' : `${passend.length} trips with fixed dates`}</h2>
+    <h2 class="th-h2">{passend.length === 0 ? 'No fixed dates at the moment' : passend.length === 1 ? 'The trip with fixed dates' : `${passend.length} trips with fixed dates`}</h2>
     <div class={`grid th-grid n${Math.min(passend.length, 4)}`}>{passend.map((r) => <Card r={r} lang="en" />)}</div>
     <p class="muted" style="margin-top:20px">New trips are added all the time. <a href="/en/trips/">See all trips</a></p>
   </div></section>

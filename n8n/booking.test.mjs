@@ -70,6 +70,13 @@ for (const file of ['rw-buchung.json', 'rw-buchung-live.json']) {
     assert.equal(run({ bis: first.bis, preisAnzeige: 1559 }, { ...legacy, termine: [first] }, after).ok, false);
     if (file.includes('live')) assert.equal(run({}, { test: true }).ok, false);
   });
+  test(file + ' — abgereister Termin wird nicht mehr angenommen', () => {
+    const offer = { bis: first.bis, preisAnzeige: 1559 };
+    // Letzte Sekunde des Anreisetags in Berlin (Sommerzeit), dann der Tag danach.
+    assert.equal(run(offer, {}, '2027-06-29T21:59:59Z').ok, true);
+    assert.deepEqual(run(offer, {}, '2027-06-29T22:00:00Z'), { ok: false, grund: 'auswahl' });
+    assert.equal(run({ ...offer, von: undefined, termin: first.von, bis: undefined }, { termineV2: undefined, termine: [first] }, '2027-06-30T10:00:00Z').ok, false);
+  });
   test(file + ' — Kurs oder eigenes Zimmer ohne erfundene Zimmerwahl', () => {
     for (const [flag, zimmer] of [['ohneUnterkunft', 'kurs'], ['eigenesZimmer', 'eigen']]) {
       const prices = { [flag]: true, nurPaare: false, termineV2: [{ von: first.von, bis: long.bis, preisDZ: 600 }] };

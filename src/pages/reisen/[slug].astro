@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import FormScript from '../../components/FormScript.astro';
 import Card from '../../components/Card.astro';
-import { reisen, type Reise, euro, datum, preisAb, imZimmer, zeitraum, wochentag, uebersetzungText, modusAktiv } from '../../data/reisen';
+import { reisen, vergangen, type Reise, euro, datum, preisAb, imZimmer, zeitraum, wochentag, uebersetzungText, modusAktiv } from '../../data/reisen';
 import Flaggen from '../../components/Flaggen.astro';
 import { site } from '../../data/site';
 import { TAG } from '../../i18n';
@@ -12,9 +12,10 @@ import { reiseLd, brotkrumen, faqSeite, reiseBeschreibung } from '../../lib/seo'
 import { durationText } from '../../lib/duration';
 import { bookingData, inquiryDate } from '../../data/reisen';
 export function getStaticPaths() {
-  return reisen.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+  return [...reisen, ...vergangen].map((r) => ({ params: { slug: r.slug }, props: { r } }));
 }
 const { r } = Astro.props as { r: Reise };
+if (!r.termine.length) return Astro.redirect('/reisen/');
 const modus = modusAktiv(r);
 const buchbar = modus !== 'anfrage';
 const t0 = r.termine[0];

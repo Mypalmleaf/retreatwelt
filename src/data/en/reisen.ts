@@ -1,7 +1,7 @@
 // Englische Reisedaten (Stephan 12.12.2026). Je Reise eine Datei src/data/en/reisen/<slug>.json mit den
 // übersetzten Textfeldern; alles andere (Termine, Preise, Bilder, Buchung) kommt aus src/data/reisen.ts.
 // Neue deutsche Reise ohne englische Datei → erscheint nicht auf /en/ und der Build meldet es (Warnung).
-import { reisen as reisenDe, type Reise, type Tag, type Leitung } from '../reisen';
+import { reisen as reisenDe, vergangen as vergangenDe, type Reise, type Tag, type Leitung } from '../reisen';
 import { wortEn } from '../../i18n';
 
 export type ReiseEn = {
@@ -55,5 +55,7 @@ if (fehlend.length) console.warn(`[en] Reisen ohne englische Fassung (nicht auf 
 
 /** Reisen mit englischer Fassung, gleiche Reihenfolge wie Deutsch. */
 export const reisen: Reise[] = reisenDe.filter((r) => text[r.slug]).map((r) => uebersetzen(r, text[r.slug]));
+/** Ohne kommenden Termin: die englische Adresse leitet auf die Übersicht weiter. */
+export const vergangen: Reise[] = vergangenDe.filter((r) => text[r.slug]);
 /** Hat diese (deutsche) Reise eine englische Seite? */
 export const hatEn = (slug: string) => Boolean(text[slug]);

@@ -20,6 +20,21 @@ test('Anfrageangebote bleiben außerhalb der Online-Zahlung', () => {
   }
 });
 
+// npm test baut mit RW_HEUTE=2026-12-29: Nepal (26.12.) und Haus Gries (27.12.) sind da schon abgereist.
+test('Abgereiste Termine stehen weder auf der Seite noch in der Preisliste', () => {
+  const heute = '2026-12-29';
+  for (const r of feed.reisen) for (const t of [...r.termine, ...r.termineV2]) assert.ok(t.von >= heute, r.slug + ' ' + t.von);
+  for (const [slug, weg, tag] of [['yogareise-nepal-kathmandu-pokhara', '2026-12-26', '26.12.2026'], ['haus-gries-kontemplative-exerzitien', '2026-12-27', '27.12.2026']]) {
+    for (const path of ['reisen/' + slug, 'en/trips/' + slug]) {
+      const page = readFileSync(new URL('../dist/' + path + '/index.html', import.meta.url), 'utf8');
+      assert.ok(!page.includes(weg), path);
+      assert.ok(!page.includes('value="' + tag), path);
+    }
+  }
+  const home = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
+  assert.ok(!home.includes('2026-12'), 'Startseite zeigt keinen Monat mehr, in dem nichts mehr beginnt');
+});
+
 test('Programme, Pauschalpreise und beide Frühbucherfristen', () => {
   const fixtures = [
     // slug, departure end, early and regular prices per double room (or programme), single prices

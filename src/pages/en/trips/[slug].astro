@@ -4,7 +4,7 @@ import FormScriptEn from '../../../components/en/FormScriptEn.astro';
 import Card from '../../../components/Card.astro';
 import Flaggen from '../../../components/Flaggen.astro';
 import { type Reise, preisAb } from '../../../data/reisen';
-import { reisen } from '../../../data/en/reisen';
+import { reisen, vergangen } from '../../../data/en/reisen';
 import { euro, datum, imZimmer, zeitraum, wochentag, uebersetzungText } from '../../../data/en/helfer';
 import { site, veranstalterDerReise, veranstalterFuer } from '../../../data/site';
 import { TAG_EN, RATGEBER_SLUGS } from '../../../i18n';
@@ -15,9 +15,10 @@ import { aufEinenBlick, passtZuDir } from '../../../lib/en/steckbrief';
 import { durationText } from '../../../lib/duration';
 import { bookingData, inquiryDate } from '../../../data/reisen';
 export function getStaticPaths() {
-  return reisen.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+  return [...reisen, ...vergangen].map((r) => ({ params: { slug: r.slug }, props: { r } }));
 }
 const { r } = Astro.props as { r: Reise };
+if (!r.termine.length) return Astro.redirect('/en/trips/');
 // No English booking page yet: booking (only when site.buchungAktiv) goes to the German booking page.
 const modus = site.buchungAktiv ? (r.buchung?.modus ?? 'anfrage') : 'anfrage';
 const buchbar = modus !== 'anfrage';

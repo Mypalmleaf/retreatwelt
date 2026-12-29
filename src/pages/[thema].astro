@@ -71,7 +71,7 @@ if (faq.length > 0) ld.push(faqSeite(faq));
   </div></section>
 
   <section class="section sand th-reisen"><div class="wrap">
-    <h2 class="th-h2">{passend.length === 1 ? 'Die Reise mit festen Terminen' : `${passend.length} Reisen mit festen Terminen`}</h2>
+    <h2 class="th-h2">{passend.length === 0 ? 'Zurzeit keine festen Termine' : passend.length === 1 ? 'Die Reise mit festen Terminen' : `${passend.length} Reisen mit festen Terminen`}</h2>
     <div class={`grid th-grid n${Math.min(passend.length, 4)}`}>{passend.map((r) => <Card r={r} />)}</div>
     <p class="muted" style="margin-top:20px">Neue Angebote kommen laufend dazu. <a href="/reisen/">Alle Reisen ansehen</a></p>
   </div></section>
