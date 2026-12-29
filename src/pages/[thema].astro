@@ -3,7 +3,7 @@ import { TAG } from '../i18n';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import { durationText } from '../lib/duration';
-import { reisen, preisAb, euro, datum } from '../data/reisen';
+import { alleReisen, reisen, preisAb, euro, datum } from '../data/reisen';
 import { themen, type Thema } from '../data/themen';
 import { brotkrumen, faqSeite, ORG_ID, SITE_ID } from '../lib/seo';
 export function getStaticPaths() {
@@ -24,6 +24,14 @@ const artikel = t.ratgeber
   .map((s) => alle.find((a) => a.url?.endsWith(`/ratgeber/${s}`) || a.url?.endsWith(`/ratgeber/${s}/`)))
   .filter(Boolean);
 
+// {ab:slug,slug} → niedrigster aktueller Preis dieser Reisen. Unbekannter Slug bricht den Build ab; ohne kommenden Termin steht das da.
+const mitPreisen = (html: string) => html.replace(/\{ab:([\w,-]+)\}/g, (_, slugs: string) => {
+  const fehlt = slugs.split(',').find((s) => !alleReisen.some((r) => r.slug === s));
+  if (fehlt) throw new Error(`Themenseite ${t.slug}: unbekannte Reise ${fehlt}`);
+  const gesucht = slugs.split(',').filter((s) => passend.some((r) => r.slug === s));
+  return gesucht.length ? `ab ${euro(Math.min(...passend.filter((r) => gesucht.includes(r.slug)).map(preisAb)))}`.replace(/ /g, '\u00a0') : 'zurzeit ohne Termin';
+});
+
 // Preis-, Termin- und Sprachfrage kommen aus den Reisedaten, damit sie nie veralten.
 const faq = [...(t.faq ?? [])];
 if ((t.stichwort || t.preisFrage) && passend.length > 0) {
@@ -32,9 +40,9 @@ if ((t.stichwort || t.preisFrage) && passend.length > 0) {
   const termine = passend.map((r) => `${r.titel}${/Tage/.test(r.titel) ? '' : ` (${durationText(r)})`}: ${r.termine.filter(imFenster).map((x) => `${datum(x.von)}–${datum(x.bis)}`).join(', ')}`).join('; ');
   faq.unshift({
     frage: t.preisFrage ?? `Was kostet eine begleitete ${t.stichwort}, und wann sind die Termine?`,
-    antwort: `Die ${passend.length === 1 ? 'Reise' : 'Reisen'} auf dieser Seite ${passend.length === 1 ? 'kostet' : 'kosten'} ${regular ? 'regulär ' : ''}ab ${euro(min)} pro Person${passend.every((r) => r.eigenesZimmer) ? ' im eigenen Zimmer' : passend.some((r) => r.eigenesZimmer || r.ohneUnterkunft) ? '' : ' im Doppelzimmer'}. Termine: ${termine}.`,
+    antwort: `Die ${passend.length === 1 ? 'Reise' : 'Reisen'} auf dieser Seite ${passend.length === 1 ? 'kostet' : 'kosten'} ${regular ? 'regulär ' : ''}ab ${euro(min)} pro Person${passend.every((r) => r.eigenesZimmer) ? ' im eigenen Zimmer' : passend.some((r) => r.eigenesZimmer || r.ohneUnterkunft) ? '' : ' im Doppelzimmer'}. ${t.ohneTerminliste ? 'Termine und Preise aller Angebote stehen oben bei jeder Reise.' : `Termine: ${termine}.`}`,
   });
-  faq.push({
+  if (!t.ohneTerminliste) faq.push({
     frage: passend.length === 1 ? 'In welcher Sprache wird die Reise begleitet?' : 'In welcher Sprache werden die Reisen begleitet?',
     antwort: passend.map((r) => `${r.titel}: ${r.sprachen.join(' und ')}`).join('. ') + (passend.length === 1 ? '.' : '. Die Sprache steht bei jeder Reise dabei.'),
   });
@@ -72,7 +80,7 @@ if (faq.length > 0) ld.push(faqSeite(faq));
 
   <section class="section sand th-reisen"><div class="wrap">
     <h2 class="th-h2">{passend.length === 0 ? 'Zurzeit keine festen Termine' : passend.length === 1 ? 'Die Reise mit festen Terminen' : `${passend.length} Reisen mit festen Terminen`}</h2>
-    <div class={`grid th-grid n${Math.min(passend.length, 4)}`}>{passend.map((r) => <Card r={r} />)}</div>
+    <div class={passend.length > 12 ? 'grid' : `grid th-grid n${Math.min(passend.length, 4)}`}>{passend.map((r) => <Card r={r} />)}</div>
     <p class="muted" style="margin-top:20px">Neue Angebote kommen laufend dazu. <a href="/reisen/">Alle Reisen ansehen</a></p>
   </div></section>
 
@@ -95,7 +103,7 @@ if (faq.length > 0) ld.push(faqSeite(faq));
 
   {t.abschnitte && (
     <section class="section"><div class="wrap th-text prose">
-      {t.abschnitte.map((a) => <><h2>{a.h2}</h2><Fragment set:html={a.html} /></>)}
+      {t.abschnitte.map((a) => <><h2>{a.h2}</h2><Fragment set:html={mitPreisen(a.html)} /></>)}
     </div></section>
   )}
 
