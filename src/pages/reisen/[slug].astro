@@ -141,7 +141,7 @@ const passt = passtZuDir(r);
         ? <p class="muted small">Veranstalter dieser Reise (Marke {r.anbieter.name}): {veranstLang}. Es gelten die Reisebedingungen des Veranstalters.</p>
         : buchbar
         ? <p class="muted small">Veranstalter und dein Vertragspartner ist {r.anbieter.name}; es gelten die Reisebedingungen des Veranstalters. {site.name} ({site.betreiber.firma}) vermittelt die Buchung als Reisevermittler{modus === 'buchen_mit_gebuehr' ? ` und nimmt die Anzahlung im Namen von ${r.anbieter.name} an` : ''}.</p>
-        : <p class="muted small">Es gelten die Reisebedingungen des Veranstalters. {site.name} vermittelt nur den Kontakt und ist nicht Vertragspartner der Reise.</p>}
+        : <p class="muted small">{r.rechtshinweis ?? `Es gelten die Reisebedingungen des Veranstalters. ${site.name} vermittelt nur den Kontakt und ist nicht Vertragspartner der Reise.`}</p>}
 
       {r.leitung && r.leitung.length > 0 && <>
         <h2>Deine Begleitung</h2>
