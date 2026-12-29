@@ -49,6 +49,7 @@ export type Reise = {
   essen?: string;
   unterkunft?: string;
   anforderung?: string;
+  begleitungText?: string; // ersetzt „Diese Reise wird auf Deutsch begleitet.“, wenn die Leitungssprache vom Termin abhängt
   passt?: string[];
   nichtFuer?: string[];
   leitung?: Leitung[];
@@ -2175,6 +2176,7 @@ alleReisen.push({
     }
   ],
   "region": "Lhasa, Shigatse, Westtibet und Kailash",
+  "begleitungText": "Die Termine ab 16. Juli, 27. August und 17. September werden auf Deutsch geleitet, die übrigen auf Englisch mit guten Deutschkenntnissen.",
   "slug": "moskito-tibet-kailash",
   "sprachen": [
     "Deutsch",
