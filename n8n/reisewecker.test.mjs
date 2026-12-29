@@ -16,6 +16,12 @@ const entscheiden = (items, e = pruefen(gut)) => lauf(ENTSCHEIDEN, { items, knot
 
 test('Workflow-Datei ist aktuell', () => assert.deepEqual(JSON.parse(lies('rw-reisewecker.json')), JSON.parse(JSON.stringify(workflow))));
 
+test('Tabellennamen: keiner steckt in einem anderen (n8n sucht nach Namensteilen)', () => {
+  const namen = [...new Set(workflow.nodes.filter((n) => n.type.endsWith('.dataTable')).map((n) => n.parameters.tableName ?? n.parameters.dataTableId.value)), 'nv_frist_anmeldungen', 'nv_widerrufe'];
+  assert.equal(namen.length, 4);
+  for (const a of namen) for (const b of namen) assert.ok(a === b || !b.includes(a), `${a} steckt in ${b}`);
+});
+
 test('Auswahl im Formular und im Workflow stimmen überein', () => {
   const liste = (name) => new Function(`return ${PRUEFEN.match(new RegExp(`const ${name} = (\\[.*?\\]);`))[1]}`)();
   const arten = new Function(`return ${lies('../src/data/site.ts').match(/export const arten = (\[[\s\S]*?\]) as const/)[1]}`)();
@@ -47,9 +53,11 @@ test('Neue Adresse: Zeile und Mail mit Bestätigungslink, kein Abmelde-Token in 
 });
 
 test('Bremsen: Doppelklick, Dauerfeuer, Massenanmeldung, Bot', () => {
-  const offen = (min, email = 'gast@example.org') => ({ id: 1, email, angemeldet_am: vor(min), bestaetigt_am: '' });
+  const offen = (min, email = 'gast@example.org') => ({ id: 1, email, angemeldet_am: vor(min), verschickt_am: vor(min), bestaetigt_am: '' });
   assert.equal(entscheiden([offen(5)]).aktion, 'still');
   assert.equal(entscheiden([offen(20)]).aktion, 'mail');
+  // Mail ging nicht raus: ein zweiter Versuch muss sofort eine bekommen
+  assert.equal(entscheiden([{ ...offen(1), verschickt_am: '' }]).aktion, 'mail');
   assert.equal(entscheiden([offen(100), offen(200), offen(300)]).aktion, 'still');
   assert.equal(entscheiden(Array.from({ length: 30 }, (_, i) => offen(10, `n${i}@example.org`))).aktion, 'stop');
   assert.equal(entscheiden([{}], pruefen({ ...gut, website: 'x' })).aktion, 'still');

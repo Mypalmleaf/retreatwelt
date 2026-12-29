@@ -95,7 +95,7 @@ const mName = (m: string) => new Date(m + '-15').toLocaleDateString(TAG, { month
     count.textContent = n === 1 ? '1 Reise' : `${n} Reisen`;
     leer.hidden = n > 0;
     const q = new URLSearchParams(Object.entries(f).filter(([, v]) => v));
-    history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
+    history.replaceState(null, '', (q.toString() ? `?${q}` : location.pathname) + location.hash); // Sprungziel (#reisewecker) behalten
   }
   form.addEventListener('change', apply);
   document.addEventListener('rw:rates', apply);

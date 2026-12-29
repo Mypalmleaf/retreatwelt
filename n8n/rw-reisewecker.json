@@ -142,6 +142,10 @@
               "type": "string"
             },
             {
+              "name": "verschickt_am",
+              "type": "string"
+            },
+            {
               "name": "bestaetigt_am",
               "type": "string"
             },
@@ -222,7 +226,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// mail = neue Zeile + Bestätigungsmail · still = nichts tun, trotzdem „ok“ antworten · stop = Bremse\nconst EINWILLIGUNG = '2026-12-29'; // Stand des Einwilligungstextes in src/components/Reisewecker.astro\nconst PRO_STUNDE = 30, ABSTAND_MS = 15 * 60e3, MAX_OFFEN = 3;\nconst e = $('Prüfen').first().json;\nconst jetzt = Date.now();\nconst zeilen = $input.all().map((i) => i.json).filter((r) => r.id);\nconst alter = (r) => jetzt - Date.parse(r.angemeldet_am || 0);\nconst offen = zeilen.filter((r) => r.email === e.email && !r.bestaetigt_am);\nlet aktion = 'mail';\nif (e.spam) aktion = 'still';\nelse if (offen.some((r) => alter(r) < ABSTAND_MS) || offen.filter((r) => alter(r) < 7 * 864e5).length >= MAX_OFFEN) aktion = 'still';\nelse if (zeilen.filter((r) => alter(r) < 36e5).length >= PRO_STUNDE) aktion = 'stop';\nif (aktion !== 'mail') return [{ json: { aktion } }];\n\nconst token = $('Token').first().json.token, ab_token = $('Abmelde-Token').first().json.ab_token;\nconst link = 'https://retreatwelt.de/neue-reisen/bestaetigen/?t=' + token;\nconst esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\nconst auswahl = [['Themen', e.themen === 'alle' ? 'alle Themen' : e.themen], ['Ziel', e.region], ['Begleitsprache', e.sprache]];\nconst vor = ['Hallo' + (e.vorname ? ' ' + e.vorname : '') + ',', 'du hast dich auf retreatwelt.de für E-Mails zu neuen Reisen eingetragen. Deine Auswahl:'];\nconst bitte = 'Bitte bestätige deine Adresse mit einem Klick:';\nconst knopf = 'Ja, ich möchte die E-Mails bekommen';\nconst nach = ['Wir schreiben dir höchstens einmal im Monat und nur, wenn etwas Passendes dazukommt. Abmelden kannst du dich jederzeit.',\n  'Warst du das nicht? Dann ignorier diese E-Mail einfach. Ohne Bestätigung tragen wir dich nicht ein und löschen die Eintragung nach 30 Tagen.'];\nconst fuss = 'Retreatwelt · Svaha UG (haftungsbeschränkt) · Im Bissinger Pfad 11 · 71706 Markgröningen\\nImpressum: https://retreatwelt.de/impressum/ · Datenschutz: https://retreatwelt.de/datenschutz/';\nconst text = [...vor, auswahl.map(([l, v]) => l + ': ' + v).join('\\n'), bitte + '\\n' + link, ...nach, 'Herzliche Grüße\\nStephan von Retreatwelt', '-- \\n' + fuss].join('\\n\\n');\nconst p = (t) => '<p style=\"margin:0 0 14px\">' + t + '</p>';\nconst html = '<!DOCTYPE html><html lang=\"de\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"></head><body style=\"margin:0;padding:20px 14px;background:#ffffff\">'\n  + '<div style=\"font-family:Georgia,serif;font-size:16px;line-height:1.55;color:#1d2626;max-width:560px\">'\n  + vor.map((t) => p(esc(t))).join('')\n  + '<table cellpadding=\"4\" style=\"font-size:15px;border-collapse:collapse;margin:0 0 14px\">' + auswahl.map(([l, v]) => '<tr><td style=\"color:#5b6564;vertical-align:top;padding-right:12px\">' + l + '</td><td>' + esc(v) + '</td></tr>').join('') + '</table>'\n  + p(bitte)\n  + '<p style=\"margin:0 0 14px\"><a href=\"' + link + '\" style=\"display:inline-block;background:#24595A;color:#ffffff;text-decoration:none;padding:13px 22px;border-radius:8px;font-family:Arial,sans-serif;font-weight:bold\">' + knopf + '</a></p>'\n  + p('<small style=\"color:#5b6564\">Falls der Knopf nicht geht, öffne diese Adresse:<br><a href=\"' + link + '\" style=\"color:#5b6564;word-break:break-all\">' + link + '</a></small>')\n  + nach.map((t) => p(esc(t))).join('') + p('Herzliche Grüße<br>Stephan von Retreatwelt')\n  + '<p style=\"font-family:Arial,sans-serif;font-size:12px;color:#5b6564;border-top:1px solid #dccfb7;padding-top:10px;margin-top:24px\">' + esc(fuss).replace(/\\n/g, '<br>') + '</p></div></body></html>';\nreturn [{ json: { aktion, betreff: 'Bitte bestätige: neue Reisen per E-Mail', text, html,\n  zeile: { email: e.email, vorname: e.vorname, themen: e.themen, region: e.region, sprache: e.sprache, seite: e.seite, einwilligung: EINWILLIGUNG,\n    token, ab_token, angemeldet_am: new Date(jetzt).toISOString(), bestaetigt_am: '', letzte_mail_am: '' } } }];"
+        "jsCode": "// mail = neue Zeile + Bestätigungsmail · still = nichts tun, trotzdem „ok“ antworten · stop = Bremse\nconst EINWILLIGUNG = '2026-12-29'; // Stand des Einwilligungstextes in src/components/Reisewecker.astro\nconst PRO_STUNDE = 30, ABSTAND_MS = 15 * 60e3, MAX_OFFEN = 3;\nconst e = $('Prüfen').first().json;\nconst jetzt = Date.now();\nconst zeilen = $input.all().map((i) => i.json).filter((r) => r.id);\nconst alter = (r) => jetzt - Date.parse(r.angemeldet_am || 0);\n// Nur Eintragungen, deren Mail wirklich raus ist. Sonst bekäme ein zweiter Versuch nach einer Störung nie eine Mail.\nconst offen = zeilen.filter((r) => r.email === e.email && r.verschickt_am && !r.bestaetigt_am);\nlet aktion = 'mail';\nif (e.spam) aktion = 'still';\nelse if (offen.some((r) => alter(r) < ABSTAND_MS) || offen.filter((r) => alter(r) < 7 * 864e5).length >= MAX_OFFEN) aktion = 'still';\nelse if (zeilen.filter((r) => alter(r) < 36e5).length >= PRO_STUNDE) aktion = 'stop';\nif (aktion !== 'mail') return [{ json: { aktion } }];\n\nconst token = $('Token').first().json.token, ab_token = $('Abmelde-Token').first().json.ab_token;\nconst link = 'https://retreatwelt.de/neue-reisen/bestaetigen/?t=' + token;\nconst esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\nconst auswahl = [['Themen', e.themen === 'alle' ? 'alle Themen' : e.themen], ['Ziel', e.region], ['Begleitsprache', e.sprache]];\nconst vor = ['Hallo' + (e.vorname ? ' ' + e.vorname : '') + ',', 'du hast dich auf retreatwelt.de für E-Mails zu neuen Reisen eingetragen. Deine Auswahl:'];\nconst bitte = 'Bitte bestätige deine Adresse mit einem Klick:';\nconst knopf = 'Ja, ich möchte die E-Mails bekommen';\nconst nach = ['Wir schreiben dir höchstens einmal im Monat und nur, wenn etwas Passendes dazukommt. Abmelden kannst du dich jederzeit.',\n  'Warst du das nicht? Dann ignorier diese E-Mail einfach. Ohne Bestätigung tragen wir dich nicht ein und löschen die Eintragung nach 30 Tagen.'];\nconst fuss = 'Retreatwelt · Svaha UG (haftungsbeschränkt) · Im Bissinger Pfad 11 · 71706 Markgröningen\\nImpressum: https://retreatwelt.de/impressum/ · Datenschutz: https://retreatwelt.de/datenschutz/';\nconst text = [...vor, auswahl.map(([l, v]) => l + ': ' + v).join('\\n'), bitte + '\\n' + link, ...nach, 'Herzliche Grüße\\nStephan von Retreatwelt', '-- \\n' + fuss].join('\\n\\n');\nconst p = (t) => '<p style=\"margin:0 0 14px\">' + t + '</p>';\nconst html = '<!DOCTYPE html><html lang=\"de\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"></head><body style=\"margin:0;padding:20px 14px;background:#ffffff\">'\n  + '<div style=\"font-family:Georgia,serif;font-size:16px;line-height:1.55;color:#1d2626;max-width:560px\">'\n  + vor.map((t) => p(esc(t))).join('')\n  + '<table cellpadding=\"4\" style=\"font-size:15px;border-collapse:collapse;margin:0 0 14px\">' + auswahl.map(([l, v]) => '<tr><td style=\"color:#5b6564;vertical-align:top;padding-right:12px\">' + l + '</td><td>' + esc(v) + '</td></tr>').join('') + '</table>'\n  + p(bitte)\n  + '<p style=\"margin:0 0 14px\"><a href=\"' + link + '\" style=\"display:inline-block;background:#24595A;color:#ffffff;text-decoration:none;padding:13px 22px;border-radius:8px;font-family:Arial,sans-serif;font-weight:bold\">' + knopf + '</a></p>'\n  + p('<small style=\"color:#5b6564\">Falls der Knopf nicht geht, öffne diese Adresse:<br><a href=\"' + link + '\" style=\"color:#5b6564;word-break:break-all\">' + link + '</a></small>')\n  + nach.map((t) => p(esc(t))).join('') + p('Herzliche Grüße<br>Stephan von Retreatwelt')\n  + '<p style=\"font-family:Arial,sans-serif;font-size:12px;color:#5b6564;border-top:1px solid #dccfb7;padding-top:10px;margin-top:24px\">' + esc(fuss).replace(/\\n/g, '<br>') + '</p></div></body></html>';\nreturn [{ json: { aktion, betreff: 'Bitte bestätige: neue Reisen per E-Mail', text, html,\n  zeile: { email: e.email, vorname: e.vorname, themen: e.themen, region: e.region, sprache: e.sprache, seite: e.seite, einwilligung: EINWILLIGUNG,\n    token, ab_token, angemeldet_am: new Date(jetzt).toISOString(), verschickt_am: '', bestaetigt_am: '', letzte_mail_am: '' } } }];"
       },
       "id": "rwwecker-09",
       "name": "Entscheiden",
@@ -289,6 +293,7 @@
             "token": "={{ $json.zeile.token }}",
             "ab_token": "={{ $json.zeile.ab_token }}",
             "angemeldet_am": "={{ $json.zeile.angemeldet_am }}",
+            "verschickt_am": "={{ $json.zeile.verschickt_am }}",
             "bestaetigt_am": "={{ $json.zeile.bestaetigt_am }}",
             "letzte_mail_am": "={{ $json.zeile.letzte_mail_am }}"
           },
@@ -385,6 +390,15 @@
               "canBeUsedToMatch": true
             },
             {
+              "id": "verschickt_am",
+              "displayName": "verschickt_am",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
               "id": "bestaetigt_am",
               "displayName": "bestaetigt_am",
               "required": false,
@@ -446,33 +460,8 @@
     },
     {
       "parameters": {
-        "respondWith": "json",
-        "responseBody": "={\"ok\": true}",
-        "options": {
-          "responseCode": 200,
-          "responseHeaders": {
-            "entries": [
-              {
-                "name": "Cache-Control",
-                "value": "no-store"
-              }
-            ]
-          }
-        }
-      },
-      "id": "rwwecker-13",
-      "name": "Antwort ok",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.1,
-      "position": [
-        2420,
-        0
-      ]
-    },
-    {
-      "parameters": {
         "resource": "row",
-        "operation": "deleteRows",
+        "operation": "update",
         "dataTableId": {
           "__rl": true,
           "mode": "name",
@@ -488,17 +477,59 @@
             }
           ]
         },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "verschickt_am": "={{ new Date().toISOString() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "verschickt_am",
+              "displayName": "verschickt_am",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
         "options": {}
       },
-      "id": "rwwecker-14",
-      "name": "Zeile zurücknehmen",
+      "id": "rwwecker-13",
+      "name": "Versand merken",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
         2420,
-        180
-      ],
-      "alwaysOutputData": true
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"ok\": true}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              }
+            ]
+          }
+        }
+      },
+      "id": "rwwecker-14",
+      "name": "Antwort ok",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        0
+      ]
     },
     {
       "parameters": {
@@ -636,6 +667,10 @@
             },
             {
               "name": "angemeldet_am",
+              "type": "string"
+            },
+            {
+              "name": "verschickt_am",
               "type": "string"
             },
             {
@@ -941,6 +976,10 @@
               "type": "string"
             },
             {
+              "name": "verschickt_am",
+              "type": "string"
+            },
+            {
               "name": "bestaetigt_am",
               "type": "string"
             },
@@ -1055,7 +1094,7 @@
       "parameters": {
         "resource": "table",
         "operation": "create",
-        "tableName": "rw_reisewecker_abmeldungen",
+        "tableName": "rw_abmeldungen",
         "columns": {
           "column": [
             {
@@ -1102,7 +1141,7 @@
         "dataTableId": {
           "__rl": true,
           "mode": "name",
-          "value": "rw_reisewecker_abmeldungen"
+          "value": "rw_abmeldungen"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -1299,6 +1338,10 @@
               "type": "string"
             },
             {
+              "name": "verschickt_am",
+              "type": "string"
+            },
+            {
               "name": "bestaetigt_am",
               "type": "string"
             },
@@ -1393,7 +1436,7 @@
       "parameters": {
         "resource": "table",
         "operation": "create",
-        "tableName": "rw_reisewecker_abmeldungen",
+        "tableName": "rw_abmeldungen",
         "columns": {
           "column": [
             {
@@ -1440,7 +1483,7 @@
         "dataTableId": {
           "__rl": true,
           "mode": "name",
-          "value": "rw_reisewecker_abmeldungen"
+          "value": "rw_abmeldungen"
         },
         "returnAll": true
       },
@@ -1475,7 +1518,7 @@
         "dataTableId": {
           "__rl": true,
           "mode": "name",
-          "value": "rw_reisewecker_abmeldungen"
+          "value": "rw_abmeldungen"
         },
         "matchType": "allConditions",
         "filters": {
@@ -1629,14 +1672,25 @@
       "main": [
         [
           {
-            "node": "Antwort ok",
+            "node": "Versand merken",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Zeile zurücknehmen",
+            "node": "Antwort Störung",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Versand merken": {
+      "main": [
+        [
+          {
+            "node": "Antwort ok",
             "type": "main",
             "index": 0
           }
@@ -1655,17 +1709,6 @@
         [
           {
             "node": "Antwort ok",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Zeile zurücknehmen": {
-      "main": [
-        [
-          {
-            "node": "Antwort Störung",
             "type": "main",
             "index": 0
           }

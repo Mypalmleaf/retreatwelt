@@ -2,13 +2,14 @@
 //   node n8n/build-rw-reisewecker.mjs
 // Zwei n8n-Tabellen (liegen in der n8n-Datenbank und damit in der täglichen Sicherung):
 //   rw_reisewecker              eine Zeile je Eintragung; bestaetigt_am leer = noch nicht bestätigt
-//   rw_reisewecker_abmeldungen  nur Prüfwert der Adresse + Zeitpunkte (Nachweis der Einwilligung, 3 Jahre)
+//   rw_abmeldungen              nur Prüfwert der Adresse + Zeitpunkte (Nachweis der Einwilligung, 3 Jahre)
+// Achtung: n8n sucht Tabellen nach Namensteilen (LIKE %name%). Kein Tabellenname darf in einem anderen stecken.
 // Benachrichtigungen zu neuen Reisen verschickt dieser Ablauf NICHT.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const TABELLE = 'rw_reisewecker', ABMELDUNGEN = 'rw_reisewecker_abmeldungen';
-const SPALTEN = ['email', 'vorname', 'themen', 'region', 'sprache', 'seite', 'einwilligung', 'token', 'ab_token', 'angemeldet_am', 'bestaetigt_am', 'letzte_mail_am'];
+const TABELLE = 'rw_reisewecker', ABMELDUNGEN = 'rw_abmeldungen';
+const SPALTEN = ['email', 'vorname', 'themen', 'region', 'sprache', 'seite', 'einwilligung', 'token', 'ab_token', 'angemeldet_am', 'verschickt_am', 'bestaetigt_am', 'letzte_mail_am'];
 const SPALTEN_AB = ['email_hash', 'einwilligung', 'angemeldet_am', 'bestaetigt_am', 'abgemeldet_am'];
 const HERKUNFT = 'https://retreatwelt.de,https://www.retreatwelt.de';
 
@@ -38,7 +39,8 @@ const e = $('Prüfen').first().json;
 const jetzt = Date.now();
 const zeilen = $input.all().map((i) => i.json).filter((r) => r.id);
 const alter = (r) => jetzt - Date.parse(r.angemeldet_am || 0);
-const offen = zeilen.filter((r) => r.email === e.email && !r.bestaetigt_am);
+// Nur Eintragungen, deren Mail wirklich raus ist. Sonst bekäme ein zweiter Versuch nach einer Störung nie eine Mail.
+const offen = zeilen.filter((r) => r.email === e.email && r.verschickt_am && !r.bestaetigt_am);
 let aktion = 'mail';
 if (e.spam) aktion = 'still';
 else if (offen.some((r) => alter(r) < ABSTAND_MS) || offen.filter((r) => alter(r) < 7 * 864e5).length >= MAX_OFFEN) aktion = 'still';
@@ -68,7 +70,7 @@ const html = '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta n
   + '<p style="font-family:Arial,sans-serif;font-size:12px;color:#5b6564;border-top:1px solid #dccfb7;padding-top:10px;margin-top:24px">' + esc(fuss).replace(/\n/g, '<br>') + '</p></div></body></html>';
 return [{ json: { aktion, betreff: 'Bitte bestätige: neue Reisen per E-Mail', text, html,
   zeile: { email: e.email, vorname: e.vorname, themen: e.themen, region: e.region, sprache: e.sprache, seite: e.seite, einwilligung: EINWILLIGUNG,
-    token, ab_token, angemeldet_am: new Date(jetzt).toISOString(), bestaetigt_am: '', letzte_mail_am: '' } } }];`;
+    token, ab_token, angemeldet_am: new Date(jetzt).toISOString(), verschickt_am: '', bestaetigt_am: '', letzte_mail_am: '' } } }];`;
 
 export const TOKEN_LESEN = String.raw`// Aus der Seite (JSON) oder per Ein-Klick-Abmeldung des Mailprogramms (?t=…, RFC 8058)
 const b = ($json.body && typeof $json.body === 'object') ? $json.body : {};
@@ -134,17 +136,16 @@ add('Bestätigungsmail', 'emailSend', 2.1, {
   emailFormat: 'both', text: "={{ $('Entscheiden').first().json.text }}", html: "={{ $('Entscheiden').first().json.html }}",
   options: { appendAttribution: false, replyTo: 'hallo@retreatwelt.de' },
 }, 10, 0, { credentials: { smtp: { id: 'rwSmtpHallo', name: 'rw-smtp-hallo' } }, onError: 'continueErrorOutput' });
-antwort('Antwort ok', '={"ok": true}', 200, 11, 0);
-loeschen('Zeile zurücknehmen', TABELLE, bed(['token', 'eq', "={{ $('Token').first().json.token }}"]), 11, 1);
+add('Versand merken', 'dataTable', 1.1, { resource: 'row', operation: 'update', dataTableId: tab(TABELLE), matchType: 'allConditions', filters: bed(['token', 'eq', "={{ $('Token').first().json.token }}"]), columns: felder({ verschickt_am: '={{ new Date().toISOString() }}' }), options: {} }, 11, 0);
+antwort('Antwort ok', '={"ok": true}', 200, 12, 0);
 wenn('Bremse?', "={{ $json.aktion === 'stop' }}", 9, 1);
 antwort('Antwort Störung', '={"ok": false}', 503, 12, 1);
-kette('Eintragen', 'Prüfen', 'Eingabe ok?', 'Tabelle sicherstellen', 'Token', 'Abmelde-Token', 'Alle Eintragungen', 'Entscheiden', 'Mail?', 'Zeile anlegen', 'Bestätigungsmail', 'Antwort ok');
+kette('Eintragen', 'Prüfen', 'Eingabe ok?', 'Tabelle sicherstellen', 'Token', 'Abmelde-Token', 'Alle Eintragungen', 'Entscheiden', 'Mail?', 'Zeile anlegen', 'Bestätigungsmail', 'Versand merken', 'Antwort ok');
 von('Eingabe ok?', 'Antwort Eingabefehler', 1);
 von('Mail?', 'Bremse?', 1);
 von('Bremse?', 'Antwort Störung', 0);
 von('Bremse?', 'Antwort ok', 1);
-von('Bestätigungsmail', 'Zeile zurücknehmen', 1);
-von('Zeile zurücknehmen', 'Antwort Störung');
+von('Bestätigungsmail', 'Antwort Störung', 1);
 
 // 2. Bestätigen
 webhook('Bestätigungslink', 'rw-wecker-ok', 3);
