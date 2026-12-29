@@ -36,7 +36,7 @@ export function passtZuDir(r: Reise) {
   if (de.ziel === 'Indien' && /Flughafentransfer/.test(inkl))
     ja.push(`First time in India? You are picked up at the airport and taken back again${/Begleitung|Reisebegleitung/.test(inkl) ? ', and a guide is with you the whole time' : ''}.`);
   // Only promise this when German is the main language (e.g. Mallorca: classes in English, explanations in German).
-  ja.push(de.sprachen[0] === 'Deutsch'
+  ja.push(r.begleitungText ? `Is German-speaking guidance important to you? ${r.begleitungText}` : de.sprachen[0] === 'Deutsch'
     ? 'Is German-speaking guidance important to you? This trip is led in German.'
     : `The trip is led in ${r.sprachen.join(' and ')}${de.sprachen.includes('Deutsch') ? ' – feel free to ask what exactly happens in German' : r.uebersetzung ? ` – ${uebersetzungText(r)}` : ''}.`);
   if (r.gruppeMax && r.gruppeMax <= 12) ja.push(`Do you like small groups? No more than ${r.gruppeMax} people travel together.`);
