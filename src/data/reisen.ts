@@ -37,6 +37,7 @@ export type Reise = {
   bedingungen: string[];
   anbieter: Anbieter;
   hinweis?: string;
+  rechtshinweis?: string; // ersetzt bei Anfrage-Reisen den Satz „Es gelten die Reisebedingungen …“ (Wortlaut des Anbieters)
   buchung?: Buchung; // fehlt = Anfrage
   nurVorschau?: boolean; // nur in Test-Builds (PUBLIC_BUCHUNG=1) sichtbar
   eigenesZimmer?: boolean; // jede Person hat ein eigenes Zimmer – Preis gilt nicht „im Doppelzimmer“ (Ferragudo, Sandra 11.12.)
@@ -4001,6 +4002,226 @@ alleReisen.push({
     "partner/meka-retreats-algarve-yogawoche-3-baa9158dcdaf",
     "partner/meka-retreats-algarve-yogawoche-4-e035198ac4fe",
     "partner/meka-retreats-algarve-yogawoche-5-9ba906a9181b"
+  ]
+});
+
+// Live 29.12.2026 (Stephan „Send three, publish“): Surya Sardinia, Freigabe Verena 29.12. mit drei Textänderungen, eigene Fotos, nur Anfrage.
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "surya-sardinia-summer-retreat",
+  "titel": "Sommer-Yoga-Retreat in einer Villa im Süden Sardiniens (nahe Cagliari)",
+  "kurz": "Sechs Tage Yoga, Meditation und Pranayama in einem kleinen Retreathaus mit Meerblick im Süden Sardiniens – mit viel Zeit für Strand und Entspannung, für höchstens zehn Teilnehmende.",
+  "arten": [
+    "Yoga-Retreat",
+    "Meditation & Stille"
+  ],
+  "ziel": "Italien",
+  "region": "Sardinien, Südküste",
+  "dauerTage": 7,
+  "gruppeMax": 10,
+  "sprachen": [
+    "Deutsch",
+    "Englisch"
+  ],
+  "beschreibung": [
+    "Die Villa Bella Salmagi liegt in der Hügellandschaft zwischen Cagliari und Villasimius, keine halbe Stunde von Cagliari entfernt. Verena und Harald führen das kleine Haus mit fünf Gästezimmern, mediterranem Garten und Dachterrasse mit Meerblick als familiären Retreatort.",
+    "Der Tag beginnt mit Asana und Pranayama, einer Meditation oder gemeinsamem Morgenschwimmen im Meer, danach gibt es Brunch. Am Nachmittag bleibt genug Zeit für Strand, Massage oder zum Entspannen. An drei Nachmittagen gibt es Workshops zu Yogaprinzipien, Philosophie, Self Care und Yin Yoga, abends optional Meditation, Journaling oder Yoga Nidra. Am letzten Abend findet ein Abschlussritual mit einer Kakaozeremonie statt, gefolgt von einem gemeinsamen Abendessen in einem Restaurant im Ort.",
+    "Das Retreat ist für alle Levels geeignet; etwas Yoga-Vorerfahrung ist von Vorteil.",
+    "Wir empfehlen einen Mietwagen oder Scooter: So bist du unabhängig und kommst leicht zu den Stränden und Ausflugszielen der Umgebung. Verena und Harald bringen Teilnehmende gern zusammen, die sich ein Mietauto teilen möchten, oder helfen dir, einen Transfer ab Cagliari zu buchen (Flughafen oder Zentrum, ab 40 € pro Fahrt, direkt beim Fahrer zu bezahlen)."
+  ],
+  "verlauf": [
+    {
+      "tag": "Anreisetag",
+      "titel": "Ankommen",
+      "text": "Check-in ab 15 Uhr, gemeinsames Abendessen, Kennenlernen und eine Meditation zum Erden und Ankommen."
+    },
+    {
+      "tag": "Retreattage",
+      "titel": "Yoga, Meditation und freie Zeit",
+      "text": "8 Uhr Morgenpraxis mit Meditation, Asana und Pranayama; 11 Uhr Brunch; danach Zeit für Strand, Massage oder Entspannung; an drei Nachmittagen Workshop 17:30–18:45; 19 Uhr Abendessen, danach optional Meditation, Journaling oder Yoga Nidra. Ein Nachmittag und Abend ganz frei. Der Ablauf wird an die Gruppe angepasst."
+    },
+    {
+      "tag": "Letzter Abend",
+      "titel": "Abschlussritual",
+      "text": "Kakao-Zeremonie und Abschlussritual, Abendessen in einem Restaurant im Ort (auf eigene Rechnung)."
+    },
+    {
+      "tag": "Abreisetag",
+      "titel": "Abschied",
+      "text": "Morgenpraxis, Frühstück und Abschied, Check-out bis 12 Uhr."
+    }
+  ],
+  "inklusive": [
+    "6 Nächte in der Villa Bella Salmagi",
+    "6 Brunches, 4 Abendessen, Wasser und Nachmittagstee (vegetarisch)",
+    "Asana, Pranayama, Meditation, Nachmittags-Workshops und Kakao-Zeremonie",
+    "Leih-Yogamatte, Blöcke, Gurt, Meditationskissen und Decke"
+  ],
+  "exklusive": [
+    "Anreise, Mietwagen und Transfers (ab 40 € pro Fahrt)",
+    "Abendessen am Ausflugstag und am letzten Abend",
+    "Massagen (Thai Nuad)"
+  ],
+  "termine": [
+    {
+      "von": "2027-07-25",
+      "bis": "2027-07-31",
+      "preisDZ": 1260,
+      "preisEZ": 1560,
+      "frueh": {
+        "bis": "2027-02-25",
+        "preisDZ": 1080,
+        "preisEZ": 1380
+      }
+    }
+  ],
+  "bedingungen": [
+    "Unterkunft wird bei Surya Sardinia gebucht: 500 € Anzahlung bei Reservierung, Rest spätestens 40 Tage vor Beginn",
+    "Yogaprogramm wird separat direkt bei Verena gebucht und bezahlt",
+    "Da es sich um ein internationales Yoga-Angebot mit einer sehr begrenzten Teilnehmerzahl von maximal 10 Personen handelt, bitten wir um Verständnis, dass bei einer Stornierung keine Rückerstattung der bereits geleisteten Zahlungen möglich ist.",
+    "Bei Ersatzperson Erstattung abzüglich 50 € Bearbeitungsgebühr",
+    "Empfehlung für alle Teilnehmenden: eine Reise- und Reiserücktrittsversicherung abschließen",
+    "Mindestalter 16 Jahre, 4–10 Teilnehmende"
+  ],
+  "rechtshinweis": "Es gelten die individuellen Buchungs- und Teilnahmebedingungen von Surya Sardinia (Unterkunft) und der Yogalehrerin (Yogaprogramm). Retreatwelt vermittelt nur den Kontakt und ist nicht Vertragspartner.",
+  "anbieter": {
+    "name": "Surya Sardinia – Villa Bella Salmagi",
+    "ueber": "Verena praktiziert seit über 25 Jahren Yoga und verbindet in ihrer Arbeit ganzheitliches Body & Soulwork mit Yoga, Thai Nuad Bodywork sowie Mental- und Kommunikationstraining. Ihr Ansatz vereint Körperbewusstsein, mentale Stärke und ganzheitliches Wohlbefinden. Harald, als erfahrener Gastronom und leidenschaftlicher Küchenchef, verwöhnt die Gäste mit ausgewogenem, frisch zubereitetem Brunch und Abendessen – inspiriert von der mediterranen Blue-Zone-Küche und ihrer Philosophie eines gesunden, genussvollen Lebensstils. Neben ihren eigenen Retreats laden die beiden Gastlehrende ein und bieten Yoga-Wandertage und Yoga mit Italienischkurs an.",
+    "eigenesAngebot": false,
+    "web": "surya-sardinia.com"
+  },
+  "hinweis": "Yogaprogramm und Unterkunft mit Verpflegung werden getrennt gebucht. Preise pro Person: 600 € Yoga + 660 € Unterkunft im Doppelzimmer / 960 € im Einzelzimmer. Early Bird bis 25.02.2027: −180 € auf den Gesamtpreis.",
+  "essen": "Vegetarisch: täglich Brunch, 4 Abendessen, Wasser und Nachmittagstee",
+  "unterkunft": "Villa Bella Salmagi mit fünf Gästezimmern, mediterranem Garten und Dachterrasse mit Meerblick. Doppel- oder Einzelzimmer.",
+  "anforderung": "Für alle Levels; etwas Yoga-Vorerfahrung ist von Vorteil. Mindestalter 16 Jahre.",
+  "bilder": [
+    "partner/surya-sardinia-1-e66583231c0f",
+    "partner/surya-sardinia-2-af7febb19989",
+    "partner/surya-sardinia-3-ea8cfed30940",
+    "partner/surya-sardinia-4-9410c435ff80",
+    "partner/surya-sardinia-5-019becf713e4"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "surya-sardinia-mini-retreat",
+  "titel": "Vier Tage Yoga-Mini-Retreat in einer Villa im Süden Sardiniens (nahe Cagliari)",
+  "kurz": "Vier Tage Yoga, Meditation und Pranayama in einem kleinen Retreathaus mit Meerblick im Süden Sardiniens – drei Termine 2027, höchstens zehn Teilnehmende.",
+  "arten": [
+    "Yoga-Retreat",
+    "Meditation & Stille"
+  ],
+  "ziel": "Italien",
+  "region": "Sardinien, Südküste",
+  "dauerTage": 5,
+  "gruppeMax": 10,
+  "sprachen": [
+    "Deutsch",
+    "Englisch"
+  ],
+  "beschreibung": [
+    "Die Villa Bella Salmagi liegt in der Hügellandschaft zwischen Cagliari und Villasimius, keine halbe Stunde von Cagliari entfernt. Verena und Harald führen das kleine Haus mit fünf Gästezimmern, mediterranem Garten und Dachterrasse mit Meerblick als familiären Retreatort.",
+    "Der Tag beginnt mit Asana und Pranayama, einer Meditation oder gemeinsamem Morgenschwimmen im Meer, danach gibt es Brunch. Am Nachmittag bleibt genug Zeit für Strand, Massage oder zum Entspannen. An zwei Nachmittagen gibt es Workshops zu Yogaprinzipien, Philosophie, Self Care und Yin Yoga, abends optional Meditation, Journaling oder Yoga Nidra. Am letzten Abend findet ein Abschlussritual mit einer Kakaozeremonie statt, gefolgt von einem gemeinsamen Abendessen in einem Restaurant im Ort.",
+    "Das Retreat ist für alle Levels geeignet; etwas Yoga-Vorerfahrung ist von Vorteil.",
+    "Wir empfehlen einen Mietwagen oder Scooter: So bist du unabhängig und kommst leicht zu den Stränden und Ausflugszielen der Umgebung. Verena und Harald bringen Teilnehmende gern zusammen, die sich ein Mietauto teilen möchten, oder helfen dir, einen Transfer ab Cagliari zu buchen (Flughafen oder Zentrum, ab 40 € pro Fahrt, direkt beim Fahrer zu bezahlen)."
+  ],
+  "verlauf": [
+    {
+      "tag": "Anreisetag",
+      "titel": "Ankommen",
+      "text": "Check-in ab 15 Uhr, gemeinsames Abendessen, Kennenlernen und eine Meditation zum Erden und Ankommen."
+    },
+    {
+      "tag": "Retreattage",
+      "titel": "Yoga, Meditation und freie Zeit",
+      "text": "8 Uhr Morgenpraxis mit Meditation, Asana und Pranayama; 11 Uhr Brunch; danach Zeit für Strand, Massage oder Entspannung; an zwei Nachmittagen Workshop 17:30–18:45; 19 Uhr Abendessen, danach optional Meditation, Journaling oder Yoga Nidra. Der Ablauf wird an die Gruppe angepasst."
+    },
+    {
+      "tag": "Letzter Abend",
+      "titel": "Abschlussritual",
+      "text": "Kakao-Zeremonie und Abschlussritual, Abendessen in einem Restaurant im Ort (auf eigene Rechnung)."
+    },
+    {
+      "tag": "Abreisetag",
+      "titel": "Abschied",
+      "text": "Morgenpraxis, Frühstück und Abschied, Check-out bis 12 Uhr."
+    }
+  ],
+  "inklusive": [
+    "4 Nächte in der Villa Bella Salmagi",
+    "4 Brunches, 3 Abendessen, Wasser und Nachmittagstee (vegetarisch)",
+    "Asana, Pranayama, Meditation, Nachmittags-Workshops und Kakao-Zeremonie",
+    "Leih-Yogamatte, Blöcke, Gurt, Meditationskissen und Decke"
+  ],
+  "exklusive": [
+    "Anreise, Mietwagen und Transfers (ab 40 € pro Fahrt)",
+    "Abendessen am letzten Abend",
+    "Massagen (Thai Nuad)"
+  ],
+  "termine": [
+    {
+      "von": "2027-06-15",
+      "bis": "2027-06-19",
+      "preisDZ": 840,
+      "preisEZ": 1040,
+      "frueh": {
+        "bis": "2027-02-15",
+        "preisDZ": 720,
+        "preisEZ": 920
+      }
+    },
+    {
+      "von": "2027-08-25",
+      "bis": "2027-08-29",
+      "preisDZ": 840,
+      "preisEZ": 1040,
+      "frueh": {
+        "bis": "2027-04-25",
+        "preisDZ": 720,
+        "preisEZ": 920
+      }
+    },
+    {
+      "von": "2027-09-15",
+      "bis": "2027-09-19",
+      "preisDZ": 840,
+      "preisEZ": 1040,
+      "frueh": {
+        "bis": "2027-05-15",
+        "preisDZ": 720,
+        "preisEZ": 920
+      }
+    }
+  ],
+  "bedingungen": [
+    "Unterkunft wird bei Surya Sardinia gebucht: 400 € Anzahlung bei Reservierung, Rest spätestens 40 Tage vor Beginn",
+    "Yogaprogramm wird separat direkt bei Verena gebucht und bezahlt",
+    "Da es sich um ein internationales Yoga-Angebot mit einer sehr begrenzten Teilnehmerzahl von maximal 10 Personen handelt, bitten wir um Verständnis, dass bei einer Stornierung keine Rückerstattung der bereits geleisteten Zahlungen möglich ist.",
+    "Bei Ersatzperson Erstattung abzüglich 50 € Bearbeitungsgebühr",
+    "Empfehlung für alle Teilnehmenden: eine Reise- und Reiserücktrittsversicherung abschließen",
+    "Mindestalter 16 Jahre, 4–10 Teilnehmende"
+  ],
+  "rechtshinweis": "Es gelten die individuellen Buchungs- und Teilnahmebedingungen von Surya Sardinia (Unterkunft) und der Yogalehrerin (Yogaprogramm). Retreatwelt vermittelt nur den Kontakt und ist nicht Vertragspartner.",
+  "anbieter": {
+    "name": "Surya Sardinia – Villa Bella Salmagi",
+    "ueber": "Verena praktiziert seit über 25 Jahren Yoga und verbindet in ihrer Arbeit ganzheitliches Body & Soulwork mit Yoga, Thai Nuad Bodywork sowie Mental- und Kommunikationstraining. Ihr Ansatz vereint Körperbewusstsein, mentale Stärke und ganzheitliches Wohlbefinden. Harald, als erfahrener Gastronom und leidenschaftlicher Küchenchef, verwöhnt die Gäste mit ausgewogenem, frisch zubereitetem Brunch und Abendessen – inspiriert von der mediterranen Blue-Zone-Küche und ihrer Philosophie eines gesunden, genussvollen Lebensstils. Neben ihren eigenen Retreats laden die beiden Gastlehrende ein und bieten Yoga-Wandertage und Yoga mit Italienischkurs an.",
+    "eigenesAngebot": false,
+    "web": "surya-sardinia.com"
+  },
+  "hinweis": "Yogaprogramm und Unterkunft mit Verpflegung werden getrennt gebucht. Preise pro Person: 400 € Yoga + 440 € Unterkunft im Doppelzimmer / 640 € im Einzelzimmer. Early Bird: −120 € auf den Gesamtpreis, für Juni bis 15.02.2027, für August bis 25.04.2027, für September bis 15.05.2027.",
+  "essen": "Vegetarisch: 4 Brunches, 3 Abendessen, Wasser und Nachmittagstee",
+  "unterkunft": "Villa Bella Salmagi mit fünf Gästezimmern, mediterranem Garten und Dachterrasse mit Meerblick. Doppel- oder Einzelzimmer.",
+  "anforderung": "Für alle Levels; etwas Yoga-Vorerfahrung ist von Vorteil. Mindestalter 16 Jahre.",
+  "bilder": [
+    "partner/surya-sardinia-2-af7febb19989",
+    "partner/surya-sardinia-1-e66583231c0f",
+    "partner/surya-sardinia-3-ea8cfed30940",
+    "partner/surya-sardinia-5-019becf713e4",
+    "partner/surya-sardinia-4-9410c435ff80"
   ]
 });
 // Online-Buchungsgebühr für ALLE Partnerreisen (Stephan 12.12.2026: „Online-Zahlung für alle“).

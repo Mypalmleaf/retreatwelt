@@ -152,7 +152,7 @@ const bedingungenBuchen = r.bedingungen.filter((_, i) => !de.bedingungen[i]?.sta
         ? <p class="muted small">Organiser of this trip (brand {r.anbieter.name}): {veranstLang}. The organiser's travel terms apply.</p>
         : buchbar
         ? <p class="muted small">The organiser and your contracting party is {r.anbieter.name}; its travel terms apply. {site.name} ({site.betreiber.firma}) arranges the booking as a travel intermediary{modus === 'buchen_mit_gebuehr' ? ` and accepts the deposit on behalf of ${r.anbieter.name}` : ''}.</p>
-        : <p class="muted small">The organiser's travel terms apply. {site.name} only puts you in touch and is not a party to the travel contract.</p>}
+        : <p class="muted small">{r.rechtshinweis ?? `The organiser's travel terms apply. ${site.name} only puts you in touch and is not a party to the travel contract.`}</p>}
 
       {r.leitung && r.leitung.length > 0 && <>
         <h2>Your guides</h2>

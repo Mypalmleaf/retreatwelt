@@ -7,7 +7,7 @@ import { wortEn } from '../../i18n';
 export type ReiseEn = {
   titel: string; kurz: string; region?: string; beschreibung: string[];
   verlauf: Tag[]; inklusive: string[]; exklusive: string[]; bedingungen: string[];
-  anbieterUeber: string; hinweis?: string; essen?: string; unterkunft?: string; anforderung?: string;
+  anbieterUeber: string; hinweis?: string; rechtshinweis?: string; essen?: string; unterkunft?: string; anforderung?: string;
   passt?: string[]; nichtFuer?: string[];
   leitung?: { rolle: string; bio: string; fotoAlt?: string }[];
   bildAlt?: string[];
@@ -33,6 +33,7 @@ const uebersetzen = (r: Reise, e: ReiseEn): Reise => ({
   exklusive: e.exklusive,
   bedingungen: e.bedingungen,
   hinweis: e.hinweis,
+  rechtshinweis: e.rechtshinweis,
   essen: e.essen ?? undefined,
   unterkunft: e.unterkunft ?? undefined,
   anforderung: e.anforderung ?? undefined,
