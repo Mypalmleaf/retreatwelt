@@ -12,6 +12,20 @@ export const reiseRatgeber: Record<string, string[]> = {
   'qigong-wochenende-lindwedel-hannover': ['schweigeretreat-wochenende', 'erstes-retreat', 'digital-detox-retreat', 'retreat-kosten'],
   'haus-gries-kontemplative-exerzitien': ['schweigeretreat-deutschland', 'kloster-auf-zeit', 'erstes-retreat', 'retreat-kosten'],
   'yogareise-nepal-kathmandu-pokhara': ['allein-ins-retreat', 'serioeses-retreat-erkennen', 'retreat-kosten'],
+  // Michaela Mayr GmbH: Retreats mit zertifiziertem Präventionskurs (Krankenkassen-Ratgeber zuerst)
+  ...Object.fromEntries(['yoga-kloster-arco-gardasee',
+    'yoga-wandern-koepfle-alpe-allgaeu',
+    'yoga-wellness-gut-steinbach-chiemgau',
+    'yin-yoga-jahresausklang-gut-steinbach',
+    'yoga-auszeit-labenbachhof-ruhpolding',
+    'yin-yoga-kloster-sant-salvador-mallorca',
+    'yoga-ayurveda-gut-steinbach',
+    'yoga-schneeschuhwandern-koepfle-alpe',
+    'yoga-skifahren-koepfle-alpe',
+    'yoga-wandern-ayurveda-firstalm',
+    'yoga-wandern-saalerwirt-suedtirol',
+    'yoga-wandern-firstalm-spitzingsee',
+    'yoga-winter-saalerwirt-suedtirol'].map((s) => [s, ['retreat-krankenkasse', 'erstes-retreat', 'retreat-kosten']])),
 };
 // Immer passend, falls oben nichts eingetragen ist
 export const standardRatgeber = ['erstes-retreat', 'serioeses-retreat-erkennen', 'retreat-kosten'];
