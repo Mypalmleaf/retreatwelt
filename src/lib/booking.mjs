@@ -18,6 +18,11 @@ export function departure(reise, von, bis) {
   return matches.length === 1 ? matches[0] : null;
 }
 
+// A departure counts until the end of its first day in Berlin. After that it is neither shown nor booked.
+export function upcoming(t, now = new Date()) {
+  return t.von >= berlinDate(now);
+}
+
 export function rates(t, now = new Date()) {
   return t.frueh && berlinDate(now) <= t.frueh.bis ? t.frueh : t;
 }
@@ -33,7 +38,7 @@ export function roomKeys(reise, t, personen) {
 
 export function quote(reise, von, bis, personen, zimmer, now = new Date()) {
   const t = departure(reise, von, bis);
-  if (!t || !roomKeys(reise, t, personen).includes(zimmer)) return null;
+  if (!t || !upcoming(t, now) || !roomKeys(reise, t, personen).includes(zimmer)) return null;
   const price = rates(t, now);
   const einzel = zimmer === 'ez' ? price.preisEZ : price.preisDZ;
   const cents = Math.round(einzel * 100);

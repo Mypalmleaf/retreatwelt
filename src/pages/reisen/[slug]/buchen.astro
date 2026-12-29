@@ -2,12 +2,13 @@
 import { TAG } from '../../../i18n';
 // Zwei Schritte für aktivierte Buchungen.
 import Base from '../../../layouts/Base.astro';
-import { reisen, type Reise, bookingData, modusAktiv } from '../../../data/reisen';
+import { reisen, vergangen, type Reise, bookingData, modusAktiv } from '../../../data/reisen';
 import { site, veranstalterFuer } from '../../../data/site';
 export function getStaticPaths() {
-  return reisen.filter((r) => modusAktiv(r) !== 'anfrage').map((r) => ({ params: { slug: r.slug }, props: { r } }));
+  return [...reisen, ...vergangen].filter((r) => modusAktiv(r) !== 'anfrage').map((r) => ({ params: { slug: r.slug }, props: { r } }));
 }
 const { r } = Astro.props as { r: Reise };
+if (!r.termine.length) return Astro.redirect('/reisen/');
 const modus = modusAktiv(r);
 // Passport and visa matter only outside these countries; elsewhere an ID card is enough.
 const mitAusweis = ['Deutschland', 'Österreich', 'Schweiz', 'Italien', 'Kroatien', 'Griechenland', 'Spanien', 'Portugal', 'Irland', 'Frankreich'].includes(r.ziel);

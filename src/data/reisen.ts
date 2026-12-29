@@ -2,6 +2,7 @@
 // Partnerangebote kommen über das Anbieter-Formular und werden erst nach Freigabe hier eingetragen.
 import { TAG } from '../i18n';
 import { site } from './site';
+import { upcoming } from '../lib/booking.mjs';
 
 // ohneVorkasse: bei diesem Termin zahlst du erst nach der Reise (z. B. Chidambaram 20.02.2027, Stephan 10.12.: Veranstalter Svaha ohne Sicherungsschein).
 type Tarif = { preisDZ: number; preisEZ?: number };
@@ -4243,10 +4244,18 @@ for (const r of alleReisen)
   // live: true für alle Partnerreisen (Stephan 14.12.2026: Anbieter werden informiert, keine Zustimmung abgewartet).
   if (!r.anbieter.eigenesAngebot && !r.buchung) r.buchung = { modus: 'buchen_mit_gebuehr', live: true, ...(gebuehrPartner[r.slug] ?? {}) };
 
+// Abgereiste Termine verschwinden überall: Karten, Filter, Reiseseiten, Preisliste (29.12.2026). Stand = Tag des Builds;
+// deploy.yml baut dafür jede Nacht neu. RW_HEUTE (JJJJ-MM-TT) stellt den Tag nur für Tests.
+const buildTag = process.env.RW_HEUTE ? new Date(process.env.RW_HEUTE + 'T12:00:00Z') : new Date();
+for (const r of alleReisen) r.termine = r.termine.filter((t) => upcoming(t, buildTag));
+const sichtbar = (r: Reise) => !r.nurVorschau || import.meta.env.PUBLIC_BUCHUNG === '1';
+/** Reisen ohne kommenden Termin: Ihre alten Adressen leiten auf die Übersicht weiter, bis es neue Termine gibt. */
+export const vergangen: Reise[] = alleReisen.filter((r) => sichtbar(r) && r.termine.length === 0);
+
 // Reihenfolge überall = nächster Reisebeginn zuerst (so steht es in den Partnerbedingungen und auf „So arbeiten wir“).
 const ersterTermin = (r: Reise) => r.termine.map((t) => t.von).sort()[0];
 export const reisen: Reise[] = alleReisen
-  .filter((r) => !r.nurVorschau || import.meta.env.PUBLIC_BUCHUNG === '1')
+  .filter((r) => sichtbar(r) && r.termine.length > 0)
   .sort((a, b) => ersterTermin(a).localeCompare(ersterTermin(b)));
 
 // Zimmerangabe zum Preis: „im Doppelzimmer“ bzw. „im eigenen Zimmer“.

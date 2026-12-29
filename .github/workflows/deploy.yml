@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Jede Nacht kurz nach Mitternacht (Berlin): abgereiste Termine verschwinden mit dem neuen Build von der Seite.
+  schedule:
+    - cron: '20 23 * * *'
 permissions:
   contents: read
   pages: write
@@ -36,6 +39,7 @@ jobs:
   # Nach dem Deploy: neue und geänderte Seiten an IndexNow melden (Bing & Co.). Fehler hier stoppen den Deploy nicht.
   indexnow:
     needs: deploy
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
