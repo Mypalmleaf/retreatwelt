@@ -30,7 +30,7 @@ export function passtZuDir(r: Reise) {
   if (r.ziel === 'Indien' && /Flughafentransfer/.test(inkl))
     ja.push(`Zum ersten Mal in Indien? Du wirst am Flughafen abgeholt und wieder hingebracht${/Begleitung|Reisebegleitung/.test(inkl) ? ', und eine Begleitung ist die ganze Zeit dabei' : ''}.`);
   // Nur zusagen, wenn Deutsch die Hauptsprache ist (z. B. Mallorca: Klassen auf Englisch, Erklärungen auf Deutsch).
-  ja.push(r.sprachen[0] === 'Deutsch' ? 'Dir ist Begleitung auf Deutsch wichtig? Diese Reise wird auf Deutsch begleitet.' : `Die Begleitung ist auf ${r.sprachen.join(' und ')}${r.sprachen.includes('Deutsch') ? ' – frag gern nach, was genau auf Deutsch läuft' : r.uebersetzung ? ` – ${uebersetzungText(r)}` : ''}.`);
+  ja.push(r.begleitungText ? `Dir ist Begleitung auf Deutsch wichtig? ${r.begleitungText}` : r.sprachen[0] === 'Deutsch' ? 'Dir ist Begleitung auf Deutsch wichtig? Diese Reise wird auf Deutsch begleitet.' : `Die Begleitung ist auf ${r.sprachen.join(' und ')}${r.sprachen.includes('Deutsch') ? ' – frag gern nach, was genau auf Deutsch läuft' : r.uebersetzung ? ` – ${uebersetzungText(r)}` : ''}.`);
   if (r.gruppeMax && r.gruppeMax <= 12) ja.push(`Du magst kleine Gruppen? Höchstens ${r.gruppeMax} Personen reisen mit.`);
   return { ja: [...ja, ...(r.passt ?? [])], nein: r.nichtFuer ?? [] };
 }
