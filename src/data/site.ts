@@ -2,6 +2,8 @@
 // Erst pushen, wenn der Workflow eingespielt und aktiv ist und das Stripe-Live-Credential steht.
 const LIVE_BUCHUNG = 'https://n8n.svaha-digital.de/webhook/retreatwelt-buchung-live';
 
+const ALARM = import.meta.env.PUBLIC_ALARM_BASIS || 'https://n8n.svaha-digital.de/webhook';
+
 // Zentrale Einstellungen. Name und Domain sind Platzhalter, bis Stephan entscheidet.
 export const site = {
   name: 'Retreatwelt',
@@ -54,6 +56,10 @@ export const site = {
 
     anfrage: 'https://n8n.svaha-digital.de/webhook/retreatwelt-formular',
     anbieter: 'https://n8n.svaha-digital.de/webhook/retreatwelt-formular',
+    // „Neue Reisen per E-Mail“ (Workflow rwReisewecker): eintragen, bestätigen, abmelden. PUBLIC_ALARM_BASIS nur für lokale Tests.
+    alarm: `${ALARM}/rw-wecker-anmelden`,
+    alarmOk: `${ALARM}/rw-wecker-ok`,
+    alarmAb: `${ALARM}/rw-wecker-ab`,
   },
 };
 

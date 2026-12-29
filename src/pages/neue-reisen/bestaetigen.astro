@@ -1,0 +1,23 @@
+---
+// Ziel des Links in der Bestätigungsmail (Double-Opt-in).
+import Base from '../../layouts/Base.astro';
+import WeckerLink from '../../components/WeckerLink.astro';
+import { site } from '../../data/site';
+---
+<Base title="Eintragung bestätigen" noindex>
+  <section class="section"><div class="wrap narrow prose">
+    <p class="eyebrow">Neue Reisen per E-Mail</p>
+    <WeckerLink endpoint={site.endpoints.alarmOk} laden="Einen Moment, wir tragen dich ein …">
+      <Fragment slot="ok">
+        <h1>Danke, du bist eingetragen.</h1>
+        <p>Wir schreiben dir, sobald eine neue Reise oder ein neuer Termin zu deiner Auswahl passt, höchstens einmal im Monat. Abmelden kannst du dich jederzeit über den Link in jeder dieser E-Mails.</p>
+        <p><a class="btn" href="/reisen/">Aktuelle Reisen ansehen</a></p>
+      </Fragment>
+      <Fragment slot="unbekannt">
+        <h1>Dieser Link gilt nicht mehr.</h1>
+        <p>Links gelten 30 Tage. Wenn du dich inzwischen noch einmal eingetragen hast, zählt der Link aus der neuesten E-Mail. Sonst trag dich einfach neu ein.</p>
+        <p><a class="btn" href="/reisen/#reisewecker">Neu eintragen</a></p>
+      </Fragment>
+    </WeckerLink>
+  </div></section>
+</Base>

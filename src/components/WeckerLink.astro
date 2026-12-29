@@ -1,0 +1,40 @@
+---
+// Ziel der Links aus den Reisewecker-Mails: /neue-reisen/bestaetigen/?t=… und /neue-reisen/abmelden/?t=…
+// Das Token wird sofort aus der Adresszeile genommen (vor Besucherzählung und Google/Meta), dann an n8n geschickt.
+import { site } from '../data/site';
+interface Props { endpoint: string; laden: string }
+const { endpoint, laden } = Astro.props;
+---
+<div class="wecker-link" data-wecker-endpoint={endpoint}>
+  <script is:inline>window.rwToken=new URLSearchParams(location.search).get('t')||'';history.replaceState(null,'',location.pathname);</script>
+  <div data-zustand="laden" role="status"><h1>{laden}</h1><noscript><p>Dafür braucht dein Browser JavaScript. Oder schreib uns kurz an <a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a>, dann erledigen wir das für dich.</p></noscript></div>
+  <div data-zustand="ok" hidden><slot name="ok" /></div>
+  <div data-zustand="unbekannt" hidden><slot name="unbekannt" /></div>
+  <div data-zustand="fehler" hidden>
+    <h1>Das hat gerade nicht geklappt.</h1>
+    <p>Bitte versuch es noch einmal. Wenn es weiter nicht geht, schreib uns an <a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a>.</p>
+    <p><button class="btn" type="button" data-nochmal>Noch einmal versuchen</button></p>
+  </div>
+</div>
+<script>
+  const box = document.querySelector<HTMLElement>('.wecker-link')!;
+  const token = String((window as any).rwToken || '');
+  const zeige = (name: string) => box.querySelectorAll<HTMLElement>('[data-zustand]').forEach((el) => {
+    el.hidden = el.dataset.zustand !== name;
+    if (!el.hidden && name !== 'laden') { const h = el.querySelector<HTMLElement>('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  });
+  async function los() {
+    if (!/^[a-f0-9]{48}$/.test(token)) return zeige('unbekannt');
+    zeige('laden');
+    try {
+      const res = await fetch(box.dataset.weckerEndpoint!, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: token }) });
+      if (!res.ok) throw new Error(String(res.status));
+      zeige((await res.json()).ok === true ? 'ok' : 'unbekannt');
+    } catch { zeige('fehler'); }
+  }
+  box.querySelector('[data-nochmal]')?.addEventListener('click', los);
+  los();
+</script>
+<style>
+  .wecker-link :global(h1:focus) { outline: none; }
+</style>

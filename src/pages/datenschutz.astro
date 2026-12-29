@@ -5,7 +5,7 @@ const b = site.betreiber;
 ---
 <Base title="Datenschutz" description="Datenschutzerklärung von Retreatwelt: welche Daten wir verarbeiten und warum.">
   <section class="section"><div class="wrap narrow prose">
-    <p class="note">Stand: 14.12.2026 · Testphase. Diese Fassung wird noch rechtlich geprüft.</p>
+    <p class="note">Stand: 29.12.2026 · Testphase. Diese Fassung wird noch rechtlich geprüft.</p>
     <h1>Datenschutzerklärung</h1>
     <h2>1. Verantwortlicher</h2>
     <p>{b.firma}, {b.strasse}, {b.ort}. E-Mail: <a href={`mailto:${b.email}`}>{b.email}</a></p>
@@ -22,6 +22,10 @@ const b = site.betreiber;
     <p>Wir löschen Anfragedaten, sobald sie für die Abrechnung nicht mehr nötig sind, spätestens nach Ablauf der gesetzlichen Aufbewahrungsfristen.</p>
     <h2>4. Angebote von Anbietern</h2>
     <p>Wenn du als Anbieter ein Angebot einreichst, verarbeiten wir deine Kontakt- und Firmendaten zur Prüfung, Veröffentlichung und Abrechnung (Art. 6 Abs. 1 lit. b DSGVO).</p>
+    <h2 id="reisewecker">4a. Neue Reisen per E-Mail</h2>
+    <p>Wenn du dich für „Neue Reisen per E-Mail“ einträgst, verarbeiten wir deine E-Mail-Adresse, deinen Vornamen (freiwillig), deine gewählten Themen, dein Ziel und deine Begleitsprache, die Seite, auf der du dich eingetragen hast, und die Zeitpunkte deiner Anmeldung und Bestätigung. Du bekommst zuerst eine E-Mail mit einem Bestätigungslink; erst nach dem Klick darauf bist du eingetragen. Bestätigst du nicht, löschen wir die Eintragung nach 30 Tagen.</p>
+    <p>Wir schreiben dir höchstens einmal im Monat und nur, wenn eine neue Reise oder ein neuer Termin zu deiner Auswahl passt. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 7 Abs. 2 UWG). Du kannst sie jederzeit für die Zukunft widerrufen: über den Abmeldelink in jeder dieser E-Mails oder mit einer Nachricht an <a href={`mailto:${b.email}`}>{b.email}</a>. Nach der Abmeldung löschen wir deine Eintragung. Um nachweisen zu können, dass du eingewilligt hattest, behalten wir bis zu drei Jahre lang nur einen Prüfwert (Hash) deiner Adresse und die Zeitpunkte von Anmeldung, Bestätigung und Abmeldung (Art. 6 Abs. 1 lit. f DSGVO).</p>
+    <p>Gespeichert wird die Eintragung auf unserem eigenen Automatisierungsserver (siehe „Dienstleister“). Die E-Mails verschicken wir über unser Postfach bei Google Workspace (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland; Auftragsverarbeitung). Dabei können Daten in die USA übertragen werden; Google ist nach dem EU-US Data Privacy Framework zertifiziert. Eine Kopie der verschickten E-Mails liegt in diesem Postfach; wir löschen sie spätestens nach zwölf Monaten.</p>
     <h2>5. Dienstleister</h2>
     <p>Wenn du ein Formular abschickst (Anfrage zu einer Reise oder Angebot als Anbieter), werden deine Angaben an unseren eigenen Automatisierungsserver (n8n) übertragen. Er läuft bei Amazon Web Services in Frankfurt (Amazon Web Services EMEA SARL, Luxemburg; Auftragsverarbeitung). Dort werden die Angaben gespeichert und per E-Mail über den Versanddienst Brevo (Sendinblue SAS, Frankreich) an unser Postfach geschickt. Wir nutzen sie nur, um deine Anfrage zu beantworten und an den jeweiligen Anbieter weiterzugeben (Art. 6 Abs. 1 lit. b DSGVO), und löschen sie spätestens 12 Monate nach dem letzten Kontakt, sofern keine Aufbewahrungspflicht besteht.</p>
     <h2>6. Deine Rechte</h2>
