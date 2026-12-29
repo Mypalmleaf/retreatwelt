@@ -6,8 +6,9 @@ export type Thema = {
   intro: string[]; filter: { art?: string; ziel?: string; region?: string; slugs?: string[]; zeitraeume?: { von: string; bis: string }[] }; ratgeber: string[];
   // slugs: genau diese Reisen. zeitraeume: nur Reisen mit einem Termin, der ein Zeitfenster berührt (Anlass-Seiten wie Silvester, Ostern).
   preisFrage?: string; // ersetzt „Was kostet eine begleitete {stichwort} …“, wenn der Artikel nicht passt
+  ohneTerminliste?: boolean; // Seiten mit vielen Reisen: Preisantwort nur mit „ab“-Preis, ohne alle Termine und Sprachen aufzuzählen
   // Optional: Abschnitte (HTML erlaubt, nur eigene Texte), „Ist das was für dich?“ und FAQ (→ FAQPage).
-  abschnitte?: { h2: string; html: string }[];
+  abschnitte?: { h2: string; html: string }[]; // {ab:slug,slug} im HTML wird zum aktuellen „ab“-Preis dieser Reisen, so veraltet kein Preis im Text
   passt?: { ja: string[]; nein: string[] };
   faq?: { frage: string; antwort: string }[];
   // Bild oben (echtes Foto bevorzugt) und optional ein Bildband zwischen den Abschnitten.
@@ -237,5 +238,166 @@ export const themen: Thema[] = [
     filter: { slugs: ['qigong-retreat-kreta-sougia', 'qigong-retreat-korfu-arillas', 'qigong-und-tanz-zagori', 'qigong-wochenende-lindwedel-hannover'] },
     preisFrage: 'Was kostet ein Qigong-Retreat, und wann sind die Termine?',
     ratgeber: ['erstes-retreat', 'retreat-kosten', 'allein-ins-retreat', 'serioeses-retreat-erkennen'],
+  },
+  {
+    slug: 'yoga-retreat-bayern',
+    titel: 'Yoga-Retreat Bayern 2027: Allgäu, Chiemgau, Spitzingsee',
+    h1: 'Yoga-Retreats in Bayern',
+    description: 'Yoga-Retreat in Bayern: im Allgäu, am Spitzingsee, im Chiemgau oder am Tegernsee. Vom Wochenende bis zu vier Tagen, mit Terminen, Preisen und Leistungen.',
+    intro: [
+      'Hier findest du Yoga-Retreats in Bayern mit festen Terminen: auf der Alpe im Allgäu, auf der Alm am Spitzingsee, im Chiemgau und am Tegernsee. Manche dauern nur ein Wochenende, andere bis zu vier Tage. Alle werden auf Deutsch geleitet.',
+      'Du buchst diese Retreats derzeit nicht online, sondern fragst sie unverbindlich an. Alle stammen zurzeit von einem Veranstalter, bei dem auch Buchung und Zahlung laufen.',
+    ],
+    abschnitte: [
+      {
+        h2: 'Allgäu, Spitzingsee, Chiemgau oder Tegernsee?',
+        html: `<ul class="fact-row">
+<li><strong>Köpfle Alpe im Allgäu</strong><span>Boutique-Alpe bei Balderschwang auf knapp 1.300 Metern mit Sauna und Außenwhirlpool. Höchstens 9 Personen, erweiterte Halbpension, {ab:yoga-schneeschuhwandern-koepfle-alpe,yoga-skifahren-koepfle-alpe,yoga-wandern-koepfle-alpe-allgaeu,alpen-auszeit-yoga-koepfle-alpe}.</span></li>
+<li><strong>Obere Firstalm am Spitzingsee</strong><span>Zimmer mit Hüttencharme auf 1.300 Metern, hinauf geht es zu Fuß. Höchstens 10 Personen, Frühstücksbuffet. Zwei Tage {ab:yoga-schneeschuhwandern-firstalm-spitzingsee,pilates-yoga-wandern-firstalm}, drei Tage {ab:yoga-wandern-firstalm-spitzingsee,yoga-wandern-ayurveda-firstalm}.</span></li>
+<li><strong>Chiemgau</strong><span>Gut Steinbach in Reit im Winkl, ein Relais &amp; Châteaux Hotel mit Spa und Innenpool: höchstens 12 Personen, Halbpension, {ab:somatic-yin-yoga-gut-steinbach,yoga-wellness-gut-steinbach-chiemgau,yoga-ayurveda-gut-steinbach,yin-yoga-jahresausklang-gut-steinbach}. Labenbachhof bei Ruhpolding, ein Bauernhaus mit renovierten Zimmern: höchstens 18 Personen, Vollpension, {ab:yoga-zumba-labenbachhof-ruhpolding,yoga-auszeit-labenbachhof-ruhpolding}.</span></li>
+<li><strong>Tegernsee</strong><span>Hotel Terrassenhof in Bad Wiessee, direkt am See, Yoga am Ufer und auf dem SUP-Board. Höchstens 12 Personen, Frühstücksbuffet, {ab:yoga-sup-tegernsee} ohne Board-Miete.</span></li>
+</ul>`,
+      },
+      {
+        h2: 'Zahlt die Krankenkasse etwas dazu?',
+        html: `<p>Bei mehreren Retreats auf dieser Seite ist der Yogakurs laut Veranstalter als Präventionskurs zertifiziert. Ob das so ist, steht bei der jeweiligen Reise. Laut Veranstalter bekommst du je nach Kasse bis zu 200 € zurück, wenn du an mindestens 80 % des Kurses teilnimmst.</p>
+<p>Ein Anspruch auf einen bestimmten Betrag ist das nicht. Bezuschusst wird höchstens der Kursanteil. Unterkunft, Verpflegung und Anreise bezahlst du selbst. Die TK zahlt zum Beispiel 80 % der Kursgebühr, höchstens 150 €, die Barmer bis 75 € je Präsenzkurs (Stand Dezember 2026). Frag vor der Buchung bei deiner Kasse nach. Mehr dazu im Ratgeber <a href="/ratgeber/retreat-krankenkasse/">Retreat und Krankenkasse</a>.</p>`,
+      },
+    ],
+    passt: {
+      ja: [
+        'Du möchtest für ein paar Tage in die Berge oder an den See, ohne ins Ausland zu reisen.',
+        'Du übst gern in einer überschaubaren Gruppe mit einer Leitung, die das Retreat begleitet.',
+        'Du hast Lust, Yoga mit etwas anderem zu verbinden, etwa Wandern, Wellness, Ayurveda-Vorträgen oder Stand-up-Paddling.',
+      ],
+      nein: [
+        'Du möchtest sofort online buchen. Diese Retreats fragst du derzeit erst an.',
+        'Du erwartest, dass jede Mahlzeit im Preis steckt. Das ist von Haus zu Haus verschieden.',
+        'Längere Fußwege fallen dir schwer und du hast eine Alm im Blick. Zur Köpfle Alpe und zur Firstalm kommst du zu Fuß oder beim Skitermin auf Skiern.',
+      ],
+    },
+    faq: [
+      { frage: 'Was ist im Preis enthalten, und was nicht?', antwort: 'Übernachtung, Yogaprogramm und Begleitung sind dabei. Beim Essen unterscheiden sich die Häuser: Vollpension auf dem Labenbachhof, Halbpension im Gut Steinbach, erweiterte Halbpension auf der Köpfle Alpe, nur Frühstück auf der Firstalm und am Tegernsee. An- und Abreise und die Kurtaxe zahlst du überall selbst.' },
+      { frage: 'Sind die Yoga-Retreats für Anfänger geeignet?', antwort: 'Das Yoga richtet sich an Einsteiger wie an Geübte. Achte auf die übrigen Voraussetzungen: Für Wanderungen brauchst du Kondition, beim Retreat mit Skifahren musst du selbstständig Ski fahren können, und auf dem SUP musst du schwimmen können. Dort nennt der Veranstalter außerdem Kondition und Vorkenntnisse auf dem Board.' },
+      { frage: 'Gibt es ein Yoga-Wochenende in Bayern?', antwort: 'Ja. Auf der Oberen Firstalm und am Tegernsee gibt es Retreats über zwei Tage mit einer Übernachtung.' },
+      { frage: 'Gibt es einen Zuschuss der Krankenkasse?', antwort: 'Möglich ist er nur bei Retreats mit zertifiziertem Präventionskurs und nur für den Kursanteil. Ob und wie viel gezahlt wird, entscheidet deine Kasse. Frag vor der Buchung dort nach.' },
+      { frage: 'Wann ist die passende Zeit für ein Retreat in den bayerischen Bergen?', antwort: 'Das hängt davon ab, was du vorhast. Die Termine mit Schneeschuhen und Ski liegen im Winter und Vorfrühling, die Wanderretreats von Frühling bis Herbst, die SUP-Wochenenden im Sommer. Ruhige Yogatage gibt es auch im November und Dezember.' },
+    ],
+    bild: 'partner/mayr-14-39b32709255c', bildAlt: 'See mit Blumenwiese vor den Häusern von Gut Steinbach in den Chiemgauer Alpen', bildCap: 'Gut Steinbach im Chiemgau · echtes Foto des Veranstalters',
+    ohneTerminliste: true,
+    filter: { slugs: ['yoga-schneeschuhwandern-koepfle-alpe', 'yoga-skifahren-koepfle-alpe', 'yoga-wandern-koepfle-alpe-allgaeu', 'alpen-auszeit-yoga-koepfle-alpe', 'yoga-schneeschuhwandern-firstalm-spitzingsee', 'yoga-wandern-firstalm-spitzingsee', 'pilates-yoga-wandern-firstalm', 'yoga-wandern-ayurveda-firstalm', 'yin-yoga-waldbaden-firstalm', 'somatic-yin-yoga-gut-steinbach', 'yoga-wellness-gut-steinbach-chiemgau', 'yoga-ayurveda-gut-steinbach', 'yin-yoga-jahresausklang-gut-steinbach', 'yoga-zumba-labenbachhof-ruhpolding', 'yoga-auszeit-labenbachhof-ruhpolding', 'yoga-sup-tegernsee'] },
+    preisFrage: 'Was kostet ein Yoga-Retreat in Bayern?',
+    ratgeber: ['retreat-krankenkasse', 'erstes-retreat', 'retreat-kosten', 'allein-ins-retreat'],
+  },
+  {
+    slug: 'yoga-und-wandern',
+    titel: 'Yoga und Wandern: Retreats in den Bergen und am Meer',
+    h1: 'Yoga und Wandern',
+    description: 'Yoga und Wandern als Retreat: im Allgäu, in Südtirol, am Meer oder in Nepal. Mit festen Terminen, Angaben zur Kondition und klar genannten Leistungen.',
+    intro: [
+      'Auf dieser Seite stehen Reisen, die Yoga mit Wanderungen verbinden: in den Bayerischen Alpen, in Südtirol, an Mittelmeer und Atlantik und in Nepal. Du siehst bei jeder, wie viel gewandert wird, was der Preis enthält und wann es losgeht.',
+      'Ob du direkt online buchst oder unverbindlich anfragst, steht bei jeder Reise. Vom Wochenende auf der Alm bis zu zwei Wochen im Himalaya ist die Spanne groß.',
+    ],
+    abschnitte: [
+      {
+        h2: 'Berge, Meer oder Himalaya?',
+        html: `<ul class="fact-row">
+<li><strong>Bayerische Alpen</strong><span>Köpfle Alpe und Obere Firstalm auf rund 1.300 Metern. Je nach Retreat 2 bis 4 Wanderungen, Auf- und Abstieg oft mitgezählt, im Winter mit Schneeschuhen, {ab:yoga-schneeschuhwandern-koepfle-alpe,yoga-wandern-koepfle-alpe-allgaeu,alpen-auszeit-yoga-koepfle-alpe,yoga-schneeschuhwandern-firstalm-spitzingsee,yoga-wandern-firstalm-spitzingsee,pilates-yoga-wandern-firstalm,yoga-wandern-ayurveda-firstalm,yin-yoga-waldbaden-firstalm}.</span></li>
+<li><strong>Südtirol</strong><span>Fünf Tage im Saalerwirt, einem historischen Gasthof mit Naturspa. Eine lange Bergwanderung mit 2–3 Stunden Gehzeit, {ab:yoga-wandern-saalerwirt-suedtirol}.</span></li>
+<li><strong>Am Meer</strong><span>In Tarifa vier mehrstündige Wanderungen, in Ligurien gemeinsame Touren ohne festes Programm, auf Iraklia eine geführte Inselwanderung, auf Hvar Küstenwege je nach Wetter. Mit Unterkunft {ab:ananda-reisen-ligurien-yoga-natur,yogitrip-tarifa-yoga-wandern,yoga-retreat-hvar-kroatien}.</span></li>
+<li><strong>Nepal</strong><span>15 Tage mit Kathmandutal, Pokhara und leichten Wanderungen im Annapurna-Vorland, {ab:yogareise-nepal-kathmandu-pokhara} ohne internationalen Flug.</span></li>
+</ul>`,
+      },
+      {
+        h2: 'Wie fit musst du sein?',
+        html: `<p>Die Veranstalter beschreiben die Anforderungen unterschiedlich genau. Von leicht nach fordernd lässt sich das so lesen:</p>
+<ul>
+<li><strong>Leichte Wanderungen</strong> auf Pilger- und Panoramawegen nennt die Nepalreise.</li>
+<li><strong>Mittlere Kondition</strong> brauchst du für die meisten Sommerretreats auf der Firstalm.</li>
+<li><strong>Kondition für Auf- und Abstieg und rund drei Stunden Wandern</strong> verlangt die Köpfle Alpe im Allgäu. Beim Herbstretreat dort dauert der Aufstieg ein bis eineinhalb Stunden.</li>
+<li><strong>Gute Grundkondition</strong> wird beim Retreat mit Ayurveda auf der Firstalm genannt.</li>
+<li><strong>Mit Schneeschuhen</strong> brauchst du keine Erfahrung, aber genug Kondition.</li>
+</ul>
+<p>Zu den Reisen am Meer gibt es keine feste Konditionsstufe. Wenn du unsicher bist, frag vorher nach Länge und Höhenmetern.</p>`,
+      },
+    ],
+    passt: {
+      ja: [
+        'Du willst dich draußen bewegen und zwischendurch auf der Matte zur Ruhe kommen.',
+        'Du gehst lieber in einer Gruppe los, als Wege und Unterkunft selbst zu planen.',
+        'Ein paar Stunden zu Fuß am Stück machen dir Freude.',
+      ],
+      nein: [
+        'Du suchst eine reine Wanderreise mit langen Etappen jeden Tag. Hier teilt sich die Zeit zwischen Yoga, Wandern und Pausen.',
+        'Längeres Gehen fällt dir schwer. Dann ist ein Retreat ohne Wanderprogramm die bessere Wahl.',
+      ],
+    },
+    faq: [
+      { frage: 'Brauche ich Yoga-Vorkenntnisse?', antwort: 'In der Regel nicht. Die Häuser in den Alpen und in Südtirol sprechen Anfänger und Fortgeschrittene an, auch Iraklia und Hvar sind für verschiedene Erfahrungsstufen offen. Zu Tarifa, Ligurien und Nepal fragst du im Zweifel vorher nach.' },
+      { frage: 'Muss ich Schneeschuhe mitbringen?', antwort: 'Nein. Bei den Schneeschuhretreats auf der Köpfle Alpe und der Oberen Firstalm sind Schneeschuhe und Stöcke im Preis enthalten.' },
+      { frage: 'Kann ich allein mitfahren?', antwort: 'Ja. Die Preise gelten pro Person, und ein Einzelzimmer gibt es in der Regel gegen Aufpreis. Manche Retreats brauchen eine Mindestzahl an Anmeldungen, damit sie stattfinden.' },
+      { frage: 'Geht Yoga und Wandern auch am Meer?', antwort: 'Ja, zum Beispiel in Tarifa, in Ligurien, auf Iraklia oder auf Hvar. Wie viel dort gewandert wird, ist sehr verschieden, von einer Inselwanderung bis zu vier mehrstündigen Touren.' },
+      { frage: 'Gibt es Yoga und Wandern als Wochenende?', antwort: 'Ja. Auf der Oberen Firstalm am Spitzingsee gibt es Retreats über zwei Tage mit einer Nacht auf der Alm.' },
+    ],
+    bild: 'partner/mayr-20-45f8cfadca53', bildAlt: 'Wandergruppe auf einer grünen Almwiese vor bewaldeten Bergen', bildCap: 'Unterwegs auf der Alm · echtes Foto des Veranstalters',
+    ohneTerminliste: true,
+    filter: { slugs: ['yoga-schneeschuhwandern-koepfle-alpe', 'yoga-wandern-koepfle-alpe-allgaeu', 'alpen-auszeit-yoga-koepfle-alpe', 'yoga-schneeschuhwandern-firstalm-spitzingsee', 'yoga-wandern-firstalm-spitzingsee', 'pilates-yoga-wandern-firstalm', 'yoga-wandern-ayurveda-firstalm', 'yin-yoga-waldbaden-firstalm', 'yoga-wandern-saalerwirt-suedtirol', 'yogitrip-tarifa-yoga-wandern', 'ananda-reisen-ligurien-yoga-natur', 'yoga-retreat-iraklia-kykladen', 'yoga-waves-bowls-la-palma', 'yogareise-nepal-kathmandu-pokhara', 'yoga-retreat-hvar-kroatien'] },
+    preisFrage: 'Was kostet eine Reise mit Yoga und Wandern?',
+    ratgeber: ['erstes-retreat', 'allein-ins-retreat', 'retreat-kosten', 'retreat-krankenkasse'],
+  },
+  {
+    slug: 'yoga-retreat-portugal',
+    titel: 'Yoga-Retreat Portugal 2027: Algarve, auch auf Deutsch',
+    h1: 'Yoga-Retreats in Portugal',
+    description: 'Yoga-Retreat in Portugal: an der Algarve und in Zentralportugal, auf Deutsch oder Englisch. Yogawoche, Frauenwoche oder Schweigen, mit Terminen 2027.',
+    intro: [
+      'Hier findest du Retreats in Portugal mit Terminen und Preisen: eine Yogawoche an der Westalgarve, eine Frauenwoche in Ferragudo, Yoga und Embodiment im Naturpark und Schweige-Retreats mit täglicher Yogastunde.',
+      'Die Angebote unterscheiden sich stark darin, wie viel Yoga sie enthalten und in welcher Sprache sie geleitet werden. Beides liest du unten, bevor du dich für eine Reise entscheidest.',
+    ],
+    abschnitte: [
+      {
+        h2: 'Welches Retreat in Portugal passt zu dir?',
+        html: `<ul class="fact-row">
+<li><strong>Yogawoche an der Atlantikküste</strong><span>Meka Retreats bei Vila do Bispo: zweimal täglich Yoga, Bewegung, Meditation oder Atemübungen, alles freiwillig. Vegetarisches Essen, höchstens 12 Personen, {ab:meka-retreats-algarve-yogawoche}.</span></li>
+<li><strong>Frauenwoche in Ferragudo</strong><span>Vormittags von 9 bis 13 Uhr Meditation, Vijnana Yoga, Atmen, etwas Portugiesisch und Austausch, nachmittags frei. Höchstens 6 Frauen, eigenes Schlafzimmer, {ab:frauenwoche-ferragudo-algarve} mit Frühstück.</span></li>
+<li><strong>Yoga und Embodiment im Naturpark</strong><span>Monte Velho an der Costa Vicentina: 1–2 Yogaeinheiten täglich und vier kreative Workshops. Alle Mahlzeiten inklusive, höchstens 16 Personen, {ab:johanna-hector-algarve-embodiment}.</span></li>
+<li><strong>Schweigen mit Meditation</strong><span>Karuna Retreat Center in der Serra de Monchique und Retiro do Bosque bei Minde: drei bis zehn volle Tage in Stille. Vier Meditationen und eine Hatha-Yoga-Stunde pro vollem Tag, veganes Essen, Gruppen bis 33 Personen, {ab:cave-of-the-heart-karuna-3-days-silence,cave-of-the-heart-karuna-5-days-silence,cave-of-the-heart-karuna-10-days-silence,cave-of-the-heart-retiro-do-bosque-june}.</span></li>
+</ul>
+<p>Die Schweige-Retreats sind keine Yogawoche. Im Mittelpunkt steht die Hridaya-Meditation. Niemand spricht, die Handys bleiben aus, und du planst am besten, bis zum Abschluss zu bleiben.</p>`,
+      },
+      {
+        h2: 'Auf Deutsch oder auf Englisch?',
+        html: `<p><strong>Auf Deutsch</strong> laufen die Frauenwoche in Ferragudo und das Retreat mit Yoga und Embodiment im Monte Velho.</p>
+<p><strong>Auf Englisch</strong> laufen die Yogawoche von Meka Retreats und die Schweige-Retreats in der Serra de Monchique und bei Minde. Die Sprache steht bei jeder Reise.</p>`,
+      },
+      {
+        h2: 'Anreise nach Portugal',
+        html: `<p>Die Anreise organisierst und bezahlst du selbst. Flug und Transfer sind in den Preisen nicht enthalten.</p>
+<p>Zum Karuna Retreat Center ist der Flughafen Faro gut eine Stunde Autofahrt entfernt. Zum Retiro do Bosque bei Minde ist es vom Flughafen Lissabon gut eine Stunde. Für die anderen Häuser klärst du den Weg vor der Buchung mit dem Veranstalter.</p>`,
+      },
+    ],
+    passt: {
+      ja: [
+        'Du möchtest Yoga an der Algarve mit freier Zeit verbinden.',
+        'Du übst gern in einer Gruppe und gestaltest einen Teil des Tages selbst.',
+        'Du suchst Stille und Meditation und freust dich über eine Yogastunde am Tag dazu.',
+      ],
+      nein: [
+        'Du suchst ein Yoga-Programm auf Deutsch und möchtest aus vielen Häusern wählen. Auf Deutsch ist die Auswahl hier klein.',
+        'Du möchtest ein Rundum-Paket mit Flug und Transfer.',
+      ],
+    },
+    faq: [
+      { frage: 'Gibt es ein Yoga-Retreat in Portugal auf Deutsch?', antwort: 'Ja. Die Frauenwoche in Ferragudo und das Embodiment-Retreat im Monte Velho werden auf Deutsch geleitet. Die Yogawoche von Meka Retreats und die Schweige-Retreats sind auf Englisch.' },
+      { frage: 'Was ist im Preis enthalten, und was nicht?', antwort: 'Unterkunft und Programm sind dabei, Flug und Transfer nicht. Beim Essen gibt es Unterschiede: In Ferragudo ist das Frühstück enthalten, im Monte Velho und bei den Schweige-Retreats sind es die Mahlzeiten, bei Meka Retreats ebenfalls, bis auf ein Abendessen auswärts.' },
+      { frage: 'Sind die Retreats für Anfänger geeignet?', antwort: 'Die Yogawoche von Meka Retreats ist auch ohne Yogaerfahrung offen. Für die Schweige-Retreats brauchst du keine Vorerfahrung, das Schweigen über mehrere Tage solltest du aber wirklich wollen. Bei der Frauenwoche und beim Embodiment-Retreat fragst du im Zweifel vorher nach.' },
+      { frage: 'Kann ich ein Einzelzimmer bekommen?', antwort: 'In Ferragudo hast du ein eigenes Schlafzimmer ohne Aufpreis, Bäder und Küche teilst du. Bei Meka Retreats und im Monte Velho gibt es Einzelzimmer oder Einzelbelegung gegen Aufpreis. Bei den Schweige-Retreats schläfst du in Zimmern für zwei oder mehr Personen.' },
+      { frage: 'Wie komme ich zu den Retreats?', antwort: 'Du reist selbst an. Faro liegt gut eine Autostunde vom Karuna Retreat Center entfernt, Lissabon gut eine Autostunde vom Retiro do Bosque. Transfers sind in den Preisen nicht enthalten.' },
+    ],
+    bild: 'partner/johanna-hector-algarve-embodiment-3-648956ec1e53', bildAlt: 'Menschen sitzen und stehen im Abendlicht unter einem großen Baum', bildCap: 'Im Naturpark an der Algarve · echtes Foto des Veranstalters',
+    ohneTerminliste: true,
+    filter: { art: 'Yoga-Retreat', ziel: 'Portugal' },
+    preisFrage: 'Was kostet ein Yoga-Retreat in Portugal?',
+    ratgeber: ['erstes-retreat', 'schweigeretreat-wochenende', 'allein-ins-retreat', 'retreat-kosten'],
   },
 ];
