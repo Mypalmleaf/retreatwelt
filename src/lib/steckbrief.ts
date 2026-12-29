@@ -6,7 +6,7 @@ export function aufEinenBlick(r: Reise) {
   const ez = r.termine.filter((t) => t.preisEZ).map((t) => t.preisEZ!);
   const zeilen: [string, string][] = [
     ['Dauer', durationText(r)],
-    ['Preis', `${r.termine.some((t) => t.frueh) ? 'Regulär ' : ''}ab ${euro(preisAb(r))} p. P. ${imZimmer(r)}${r.nurPaare ? ' bei Buchung zu zweit' : ''}${ez.length ? `, Einzelzimmer ab ${euro(Math.min(...ez))}` : ''} – inkl. aller Steuern${r.flugInklusive ? ', Flug inklusive' : ''}`],
+    ['Preis', `${r.termine.some((t) => t.frueh) ? 'Regulär ' : ''}ab ${euro(preisAb(r))} p. P. ${imZimmer(r)}${r.nurPaare ? ' bei Buchung zu zweit' : ''}${ez.length ? `, Einzelzimmer ab ${euro(Math.min(...ez))}` : ''} – ${r.zzglKurtaxe ? 'zzgl. Kurtaxe' : 'inkl. aller Steuern'}${r.flugInklusive ? ', Flug inklusive' : ''}`],
     ['Begleitung', r.sprachen.join(' und ') + (r.uebersetzung ? ` (${uebersetzungText(r)})` : '')],
   ];
   if (r.gruppeMax) zeilen.push(['Gruppe', `höchstens ${r.gruppeMax} Personen`]);

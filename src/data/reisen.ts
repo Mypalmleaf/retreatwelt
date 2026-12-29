@@ -26,6 +26,7 @@ export type Reise = {
   dauerTage: number;
   gruppeMax?: number;
   nurPaare?: boolean; // Doppelzimmer nur für zusammen reisende Paare
+  zzglKurtaxe?: boolean; // Kurtaxe kommt vor Ort dazu – dann nicht „inkl. aller Steuern“ schreiben
   flugInklusive?: boolean; // internationaler Flug im Paket enthalten
   mehrbettAnfrage?: boolean;
   sprachen: string[];
@@ -4225,6 +4226,2189 @@ alleReisen.push({
     "partner/surya-sardinia-4-9410c435ff80"
   ]
 });
+// >>> Michaela Mayr GmbH 29.12.2026 (Stephan „Senden + online stellen“): 24 Retreats, Freigabe Klaus Schmidt 29.12., nur Anfrage, 10 % + USt. auf Rechnung.
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yoga-schneeschuhwandern-firstalm-spitzingsee",
+  "titel": "Yoga und Schneeschuhwandern auf der Oberen Firstalm am Spitzingsee",
+  "kurz": "Ein Winterwochenende auf 1.300 Metern: zwei Yogaeinheiten, vier geführte Schneeschuhwanderungen und eine Hüttennacht.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Deutschland",
+  "region": "Bayerische Alpen (Spitzingsee)",
+  "dauerTage": 2,
+  "gruppeMax": 10,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Am Samstagmorgen trefft ihr euch am Spitzingsattel, bekommt Schneeschuhe und Stöcke und steigt gemeinsam zur Oberen Firstalm auf; das Gepäck wird hinaufgebracht. Nach der Brotzeit geht es hinaus in den Schnee, am späten Nachmittag folgt eine Stunde Yoga und danach ein Hüttenabend.",
+    "Der Sonntag beginnt mit Yoga vor dem Frühstück. Danach wandert ihr mit Schneeschuhen zum Bodenschneidhaus und zurück, bevor es am Nachmittag zu Fuß oder mit dem Rodel zurück zum Spitzingsattel geht.",
+    "Termine und Leitung 2027: 27.–28.2. Rosalie Oktay; 13.–14.3. Matthias Nolz."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Aufstieg, Schnee und Yoga",
+      "text": "9:30 Uhr Treffpunkt Parkplatz Spitzingsattel, Aufstieg, Brotzeit, Schneeschuhwanderung (13–15 Uhr), Zimmerbezug, Yoga (17–18 Uhr), Abendessen und Hüttenabend. Auf Wunsch Nachtrodeln und Glühwein."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Morgen-Yoga und Winterwanderung",
+      "text": "Yoga (7:30–8:30 Uhr), Frühstück, Schneeschuhwanderung zum Bodenschneidhaus mit Einkehr, Rückweg, Mittagessen. Ab 14 Uhr Abstieg oder Rodeln zum Spitzingsattel."
+    }
+  ],
+  "inklusive": [
+    "1 Übernachtung in der gebuchten Zimmerkategorie",
+    "Frühstücksbuffet (vegetarisch und vegan möglich)",
+    "2 Yogaeinheiten",
+    "4 geführte Schneeschuhwanderungen",
+    "Schneeschuhe und Stöcke",
+    "Gepäcktransport zur Alm und WLAN",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Brotzeit, Mittagessen, Abendessen und Getränke",
+    "Rodeln und Glühwein",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-02-27",
+      "bis": "2027-02-28",
+      "preisDZ": 349,
+      "preisEZ": 399
+    },
+    {
+      "von": "2027-03-13",
+      "bis": "2027-03-14",
+      "preisDZ": 349,
+      "preisEZ": 399
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Stand 29.12.2026: nur noch 1 Platz am 27.–28.2.",
+  "essen": "Frühstücksbuffet inklusive, vegetarisch und vegan möglich; Mittag- und Abendessen zahlst du selbst",
+  "unterkunft": "Renovierte Zimmer mit Hüttencharme auf der Oberen Firstalm auf 1.300 Metern",
+  "anforderung": "Für Anfänger und Fortgeschrittene; keine Schneeschuh-Erfahrung nötig, aber genug Kondition für die Wanderungen",
+  "bilder": [
+    "partner/mayr-28-86969a0b372a",
+    "partner/mayr-26-971929f9cd81",
+    "partner/mayr-27-4e2301e1754a"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yoga-kloster-arco-gardasee",
+  "titel": "Yoga im historischen Klosterhotel in Arco am Gardasee",
+  "kurz": "Vier Tage in einem historischen Klosterhotel: Yoga und Meditation, zwei gemeinsame Ausflüge und Zeit für Pool und Spa.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Italien",
+  "region": "Gardasee (Arco)",
+  "dauerTage": 4,
+  "gruppeMax": 13,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Das Monastero Arx Vivendi in Arco ist ein ehemaliges Kloster und heute ein Hotel mit beheiztem Außenpool, Sauna, Hammam und Spa. Morgens übst du Yoga, am späten Nachmittag Yoga und Meditation. Dazwischen unternimmt die Gruppe zwei größere Ausflüge.",
+    "Abends geht ihr gemeinsam in Arco essen. Dazwischen bleibt viel Zeit für Wellness und Ruhe.",
+    "Termine und Leitung 2027: 29.4.–2.5. Bettina Bantleon; 17.–20.6. Sabine Hlous; 16.–19.9. Michaela Mayr."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Ankommen im Klosterhotel",
+      "text": "Ankunft 14:30 Uhr und Zimmerbezug, Yoga und Meditation (16–17 Uhr), Wellness, gemeinsames Abendessen in Arco."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Yoga, Ausflug und Spa",
+      "text": "Morgen-Yoga, Frühstück, gemeinsamer Ausflug (10:30–14:30 Uhr), Ruhezeit, Yoga und Meditation (17–18:30 Uhr), Abendessen in Arco."
+    },
+    {
+      "tag": "Tag 3",
+      "titel": "Mediterrane Auszeit",
+      "text": "Morgen-Yoga, Frühstück, zweiter Ausflug (10:30–14 Uhr), Wellness, Yoga und Meditation (17–18:30 Uhr), gemeinsames Abendessen."
+    },
+    {
+      "tag": "Tag 4",
+      "titel": "Abschluss",
+      "text": "Yoga und Abschlussrunde (8–9 Uhr), Frühstück, Abreise ab 10:45 Uhr."
+    }
+  ],
+  "inklusive": [
+    "3 Nächte in der gebuchten Zimmerkategorie",
+    "Tägliches Frühstück",
+    "8 Yogaeinheiten à 45 Minuten",
+    "3 Meditationseinheiten",
+    "2 größere gemeinsame Ausflüge",
+    "Außenpool, Sauna und Spa-Bereich",
+    "WLAN und Tiefgaragenplatz",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Mittagessen und Abendessen",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-04-29",
+      "bis": "2027-05-02",
+      "preisDZ": 899,
+      "preisEZ": 1119
+    },
+    {
+      "von": "2027-06-17",
+      "bis": "2027-06-20",
+      "preisDZ": 899,
+      "preisEZ": 1119
+    },
+    {
+      "von": "2027-09-16",
+      "bis": "2027-09-19",
+      "preisDZ": 899,
+      "preisEZ": 1119
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Der Yogakurs ist laut Veranstalter als Präventionskurs zertifiziert. Je nach Krankenkasse bekommst du bis zu 200 € zurück, wenn du an mindestens 80 % des Kurses teilnimmst. Kläre das bitte vor der Buchung mit deiner Kasse, auch weil der Kurs im Ausland stattfindet.",
+  "essen": "Frühstück inklusive; Abendessen in Arco und Mittagessen unterwegs zahlst du selbst",
+  "unterkunft": "Monastero Arx Vivendi: historisches Klosterhotel mit beheiztem Außenpool, Sauna, Hammam und Spa",
+  "anforderung": "Für Anfänger und Fortgeschrittene",
+  "bilder": [
+    "partner/mayr-31-16dc43b2b96b",
+    "partner/mayr-33-5dce3563535c",
+    "partner/mayr-32-8c792856f93d"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yoga-wandern-koepfle-alpe-allgaeu",
+  "titel": "Yoga und Wandern auf der Köpfle Alpe im Allgäu",
+  "kurz": "Drei Tage auf knapp 1.300 Metern: Yoga, Meditation, drei Wanderungen und Wellness auf einer kleinen Boutique-Alpe – mit fünf Terminen von April bis Oktober.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Deutschland",
+  "region": "Allgäu (Balderschwang)",
+  "dauerTage": 3,
+  "gruppeMax": 9,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Vom Tal bei Balderschwang steigt ihr gemeinsam zur Köpfle Alpe auf, das Gepäck fährt mit der Materialseilbahn. Oben warten Yogaraum, Sauna, Außenwhirlpool, ein Naturteich und eine Yogaplattform mit Bergblick.",
+    "An allen drei Tagen übt ihr Yoga und Meditation. Am zweiten Tag seid ihr rund drei Stunden wandern, danach ist Zeit für Wellness und eine kleine Jause.",
+    "Termine und Leitung 2027: 30.4.–2.5. Sina Münch; 26.–28.5. Michaela Mayr; 16.–18.7. Michaela Mayr; 10.–12.9. Sabine Hlous; 8.–10.10. Viktoria Wild."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Aufstieg und Ankommen",
+      "text": "12:30 Uhr Treffen im Tal, Aufstieg, Zimmerbezug und Wellness, Yoga und Meditation (17:15–18:45 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Wandern, Yoga und Genuss",
+      "text": "Morgen-Yoga, Frühstück, Wanderung (10–13 Uhr), Wellness mit kleiner Jause, Yoga und Meditation (17:15–18:45 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 3",
+      "titel": "Yoga und Abstieg",
+      "text": "Morgen-Yoga, Frühstück, Yoga mit Abschlussrunde (10:30–12 Uhr), gemeinsamer Abstieg um 14 Uhr."
+    }
+  ],
+  "inklusive": [
+    "2 Nächte in der gebuchten Zimmerkategorie",
+    "Erweiterte Halbpension mit Frühstück, Nachmittagsjause und Abendessen",
+    "8 Yogaeinheiten à 45 Minuten",
+    "3 Wanderungen einschließlich Auf- und Abstieg",
+    "Sauna, Außenwhirlpool und Ruheraum",
+    "WLAN und Parkplatz im Tal",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Mittagessen und Brotzeit bei der Ankunft",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-04-30",
+      "bis": "2027-05-02",
+      "preisDZ": 679,
+      "preisEZ": 779
+    },
+    {
+      "von": "2027-05-26",
+      "bis": "2027-05-28",
+      "preisDZ": 679,
+      "preisEZ": 779
+    },
+    {
+      "von": "2027-07-16",
+      "bis": "2027-07-18",
+      "preisDZ": 679,
+      "preisEZ": 779
+    },
+    {
+      "von": "2027-09-10",
+      "bis": "2027-09-12",
+      "preisDZ": 679,
+      "preisEZ": 779
+    },
+    {
+      "von": "2027-10-08",
+      "bis": "2027-10-10",
+      "preisDZ": 679,
+      "preisEZ": 779
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Der Yogakurs ist laut Veranstalter als Präventionskurs zertifiziert. Je nach Krankenkasse bekommst du bis zu 200 € zurück, wenn du an mindestens 80 % des Kurses teilnimmst. Kläre das bitte vor der Buchung mit deiner Kasse. Stand 29.12.2026: nur noch 2 Plätze am 16.–18.7.",
+  "essen": "Erweiterte Halbpension: Frühstück, kleine Nachmittagsjause und Abendessen; Mittagessen zahlst du selbst",
+  "unterkunft": "Boutique-Alpe auf knapp 1.300 Metern mit Wellnessstadl, Sauna, Außenwhirlpool und Ruheraum",
+  "anforderung": "Für Anfänger und Fortgeschrittene; Kondition für Auf- und Abstieg und eine dreistündige Wanderung",
+  "bilder": [
+    "partner/mayr-45-b5c8b43543e8",
+    "partner/mayr-06-b948f8808471",
+    "partner/mayr-07-2de070b297ec"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yoga-wellness-gut-steinbach-chiemgau",
+  "titel": "Yoga und Wellness im Gut Steinbach im Chiemgau",
+  "kurz": "Drei Tage im Relais & Châteaux Hotel: acht Yogaeinheiten, Meditation, Gehmeditation im Freien und viel Zeit im Spa.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Deutschland",
+  "region": "Chiemgau (Reit im Winkl)",
+  "dauerTage": 3,
+  "gruppeMax": 12,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Das Gut Steinbach liegt in Reit im Winkl im Chiemgau. Morgens gibt es Tee im Spa und eine erste Yogaeinheit, am Vormittag Yoga und Gehmeditation, am Abend Yoga und Meditation.",
+    "Die Nachmittage sind frei für Pool, Sauna, Massage oder Ruhe. Ein Massagegutschein über 20 € ist enthalten.",
+    "Termine und Leitung 2027: 23.–25.4. Bettina Hess; 18.–20.6. Michaela Mayr."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Ankommen und entspannen",
+      "text": "Ankunft 14 Uhr mit Begrüßungstee, Wellness, Yoga (17:30–19 Uhr), Drei-Gänge-Menü."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Yoga, Meditation und Spa",
+      "text": "Tee im Spa, Morgen-Yoga, Frühstück, Yoga und Gehmeditation (10–12:30 Uhr), freier Nachmittag, Yoga und Meditation (17:30–19 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 3",
+      "titel": "Morgenpraxis und Abschluss",
+      "text": "Yoga, Frühstück, Yoga mit Atemübungen und Abschlussrunde (10:30–12 Uhr), Heimreise."
+    }
+  ],
+  "inklusive": [
+    "2 Nächte in der gebuchten Zimmerkategorie",
+    "Halbpension mit Frühstück und Drei-Gänge-Menü",
+    "8 Yogaeinheiten à 45 Minuten",
+    "Meditation und Atemübungen",
+    "Spa-Nutzung, 20 € Massagegutschein, WLAN und Parkplatz",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Mittagessen",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-04-23",
+      "bis": "2027-04-25",
+      "preisDZ": 759,
+      "preisEZ": 879
+    },
+    {
+      "von": "2027-06-18",
+      "bis": "2027-06-20",
+      "preisDZ": 759,
+      "preisEZ": 879
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Der Yogakurs ist laut Veranstalter als Präventionskurs zertifiziert. Je nach Krankenkasse bekommst du bis zu 200 € zurück, wenn du an mindestens 80 % des Kurses teilnimmst. Kläre das bitte vor der Buchung mit deiner Kasse.",
+  "essen": "Halbpension: Frühstück und Drei-Gänge-Menü am Abend, auch vegetarisch; Mittagessen zahlst du selbst",
+  "unterkunft": "Gut Steinbach, ein Relais & Châteaux Hotel mit Spa, Innenpool und Sauna",
+  "anforderung": "Für Anfänger und Fortgeschrittene, keine Vorkenntnisse nötig",
+  "bilder": [
+    "partner/mayr-11-7dd4c94467ff",
+    "partner/mayr-08-2fdf1570e6fd",
+    "partner/mayr-14-39b32709255c"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "aerial-yoga-handpan-mallorca",
+  "titel": "Aerial Yoga und Handpan auf einer Finca auf Mallorca",
+  "kurz": "Fünf Tage Yoga im Tuch mit Meditation, Handpan-Klängen und Gesang, dazu Pool und Finca für eure Gruppe allein.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Spanien",
+  "region": "Mallorca (Cala Ratjada)",
+  "dauerTage": 5,
+  "gruppeMax": 10,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Zweimal am Tag übst du im Yogatuch, jeweils 90 Minuten und zum Teil begleitet von Handpan und Gesang. Die Morgeneinheit beginnt mit einer Meditation.",
+    "Dazwischen ist viel freie Zeit für Pool, Strand und Spaziergänge. Am letzten Abend gibt es ein Handpan-Konzert unter freiem Himmel.",
+    "Bianca Sánchez leitet das Retreat und begleitet die Gruppe den ganzen Tag."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Ankommen",
+      "text": "Individuelle Anreise, Begrüßung um 15 Uhr, Aerial Yoga (17–18:30 Uhr), gemeinsames Abendessen."
+    },
+    {
+      "tag": "Tag 2–4",
+      "titel": "Aerial Yoga und freie Zeit",
+      "text": "Meditation und Aerial Yoga (8–9:30 Uhr), Frühstück, freie Zeit, Mittagsjause, Pool oder Strand, Aerial Yoga (17–18:30 Uhr), Abendessen. Am vierten Abend Handpan-Konzert."
+    },
+    {
+      "tag": "Tag 5",
+      "titel": "Abschied",
+      "text": "Gemeinsames Frühstück, Check-out um 10 Uhr."
+    }
+  ],
+  "inklusive": [
+    "4 Nächte in der gebuchten Zimmerkategorie",
+    "7 Aerial-Yoga-Einheiten à 90 Minuten mit Meditation",
+    "Handpan-Konzert",
+    "Finca, Pool und WLAN",
+    "Frühstück, Mittagsjause und Abendessen (über die Essenspauschale, im angezeigten Preis berücksichtigt)",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Flug und Transfer"
+  ],
+  "termine": [
+    {
+      "von": "2027-06-09",
+      "bis": "2027-06-13",
+      "preisDZ": 1079,
+      "preisEZ": 1289
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Der angezeigte Preis enthält die verpflichtende Essenspauschale, die du vor Ort zahlst: 729 € Reisepreis im Standard-Doppelzimmer (939 € im Standard-Einzelzimmer) plus 300 bis 350 € je nach Gruppengröße, gerechnet mit dem Höchstbetrag. Reisepreis in anderen Kategorien, jeweils ohne Essen: Superior-Doppelzimmer 829 €, Superior-Einzelzimmer 1.039 €, Deluxe-Zimmer 979 € zu zweit oder 1.199 € allein. Stand 29.12.2026: nur noch 2 Plätze am 9.–13.6.",
+  "essen": "Frühstück, Mittagsjause und Abendessen, vegetarisch oder mit Fisch, frisch von einer privaten Köchin",
+  "unterkunft": "Finca mit Außenpool, die eure Gruppe für sich allein nutzt",
+  "anforderung": "Aerial Yoga für Anfänger und Geübte; bei gesundheitlichen Einschränkungen bitte vorher beim Veranstalter nachfragen",
+  "bilder": [
+    "partner/mayr-00-c4392c759029",
+    "partner/mayr-02-61d94b0b20cb",
+    "partner/mayr-04-fa074c4431e4"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "aerial-yoga-finca-mallorca",
+  "titel": "Aerial Yoga auf einer Finca auf Mallorca im Oktober",
+  "kurz": "Fünf Tage Yoga im Tuch und Meditation auf einer Finca mit Pool, die eure Gruppe für sich allein hat.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Spanien",
+  "region": "Mallorca (Cala Ratjada)",
+  "dauerTage": 5,
+  "gruppeMax": 10,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Morgens und am späten Nachmittag übst du eine Stunde im Yogatuch, der Tag beginnt mit einer Meditation. Das Tuch trägt dein Gewicht und hilft dir beim Loslassen.",
+    "Am Vormittag kannst du Kräuterbrot, aromatisiertes Wasser oder Räucherbündel selbst machen. Der Nachmittag gehört dir: Pool, Strand oder ein Spaziergang.",
+    "Sarah Schönrogg leitet das Retreat und begleitet die Gruppe den ganzen Tag."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Ankommen",
+      "text": "Individuelle Anreise, Begrüßung um 15 Uhr, Aerial Yoga (17–18 Uhr), gemeinsames Abendessen."
+    },
+    {
+      "tag": "Tag 2–4",
+      "titel": "Aerial Yoga und freie Zeit",
+      "text": "Meditation und Aerial Yoga (8–9 Uhr), Frühstück, Kräuterwerkstatt nach Lust und Laune, Mittagsjause, freie Zeit, Aerial Yoga (17–18 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 5",
+      "titel": "Abschied",
+      "text": "Aerial Yoga (8–9 Uhr), Frühstück, Check-out um 10 Uhr."
+    }
+  ],
+  "inklusive": [
+    "4 Nächte in der gebuchten Zimmerkategorie",
+    "8 Aerial-Yoga-Einheiten",
+    "3 Morgenmeditationen",
+    "Finca, Pool und WLAN",
+    "Frühstück, Mittagsjause und Abendessen (über die Essenspauschale, im angezeigten Preis berücksichtigt)",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Flug und Transfer"
+  ],
+  "termine": [
+    {
+      "von": "2027-10-02",
+      "bis": "2027-10-06",
+      "preisDZ": 959,
+      "preisEZ": 1169
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Der angezeigte Preis enthält die verpflichtende Essenspauschale von 230 €, die du vor Ort zahlst: 729 € Reisepreis im Standard-Doppelzimmer (939 € im Standard-Einzelzimmer) plus 230 €. Reisepreis in anderen Kategorien, jeweils ohne Essen: Superior-Doppelzimmer 829 €, Superior-Einzelzimmer 1.039 €, Deluxe-Zimmer 979 € zu zweit oder 1.199 € allein.",
+  "essen": "Frühstück, Mittagsjause und Abendessen mit Fisch und Gemüse, vom eigenen Koch",
+  "unterkunft": "Finca mit Außenpool, die eure Gruppe für sich allein nutzt",
+  "anforderung": "Aerial Yoga für Anfänger und Geübte; bei gesundheitlichen Einschränkungen bitte vorher beim Veranstalter nachfragen",
+  "bilder": [
+    "partner/mayr-03-b61506071fd8",
+    "partner/mayr-04-fa074c4431e4",
+    "partner/mayr-02-61d94b0b20cb"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "alpen-auszeit-yoga-koepfle-alpe",
+  "titel": "Sanftes Yoga und Wandern im Herbst auf der Köpfle Alpe im Allgäu",
+  "kurz": "Drei Oktobertage mit sanftem Yoga, Meditation, drei gemeinsamen Wanderungen und Wellness auf knapp 1.300 Metern.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Deutschland",
+  "region": "Allgäu (Balderschwang)",
+  "dauerTage": 3,
+  "gruppeMax": 9,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Ihr trefft euch an der Materialseilbahn, gebt das Gepäck ab und steigt in ein bis eineinhalb Stunden zur Köpfle Alpe auf. Am späten Nachmittag folgt die erste ruhige Yogaeinheit mit Meditation.",
+    "Am zweiten Tag wandert ihr rund drei Stunden durch Wald und Wiesen. Danach ist Zeit für Sauna, Außenwhirlpool und Ruheraum.",
+    "Rosalie Oktay leitet das Retreat und begleitet die Gruppe den ganzen Tag."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Aufstieg und Ankommen",
+      "text": "12:30 Uhr Treffen an der Materialseilbahn, Aufstieg, Zimmerbezug, Wellness, sanftes Yoga und Meditation (17:15–18:45 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Wandern und Wellness",
+      "text": "Morgenyoga, Frühstück, Wanderung (10–13 Uhr), Wellness mit kleinem Snack, Yoga und Meditation (17:15–18:45 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 3",
+      "titel": "Abschluss und Abstieg",
+      "text": "Morgenyoga, Frühstück, Yoga mit Abschlussrunde (10:30–12 Uhr), gemeinsamer Abstieg um 14 Uhr."
+    }
+  ],
+  "inklusive": [
+    "2 Nächte in der gebuchten Zimmerkategorie",
+    "Erweiterte Halbpension mit Frühstück, Nachmittagsjause und Abendessen",
+    "5 Yoga- und Meditationseinheiten",
+    "3 Wanderungen einschließlich Auf- und Abstieg",
+    "Sauna, Außenwhirlpool und Ruheraum",
+    "WLAN",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Mittagessen und Brotzeit bei der Ankunft",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-10-15",
+      "bis": "2027-10-17",
+      "preisDZ": 679,
+      "preisEZ": 779
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "essen": "Erweiterte Halbpension: Frühstück, kleine Nachmittagsjause und Abendessen; Mittagessen zahlst du selbst",
+  "unterkunft": "Boutique-Alpe auf knapp 1.300 Metern mit Wellnessstadl, Sauna, Außenwhirlpool und Ruheraum",
+  "anforderung": "Für Anfänger und Fortgeschrittene; Kondition für die Wanderungen nötig",
+  "bilder": [
+    "partner/mayr-05-6b6fb3864e67",
+    "partner/mayr-06-b948f8808471",
+    "partner/mayr-07-2de070b297ec"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yin-yoga-jahresausklang-gut-steinbach",
+  "titel": "Yin Yoga zum Jahresausklang im Gut Steinbach im Chiemgau",
+  "kurz": "Drei ruhige Tage im November oder Dezember: Yin Yoga, Yoga Nidra bei Kerzenlicht, Gehmeditation und Zeit im Spa.",
+  "arten": [
+    "Yoga-Retreat",
+    "Meditation & Stille"
+  ],
+  "ziel": "Deutschland",
+  "region": "Chiemgau (Reit im Winkl)",
+  "dauerTage": 3,
+  "gruppeMax": 12,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Zum Ende des Jahres wird es still: lange, ruhige Yogaeinheiten am Abend, Meditation bei Kerzenlicht und morgens ein Tee im Spa, bevor der Tag beginnt.",
+    "Am Nachmittag hast du frei für Pool, Sauna oder Massage. Im November verbindet das Programm Yin Yoga mit Pilates, im Dezember mit Meditation.",
+    "Termine und Leitung 2027: 12.–14.11. Sabine Hlous (Yin Yoga und Pilates); 10.–12.12. Sabine Hlous (Yin Yoga und Meditation)."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Ankommen",
+      "text": "Ankunft 14 Uhr mit Begrüßungstee, Wellness, lange Yogaeinheit (17:30–19 Uhr), Drei-Gänge-Menü."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Yoga, Gehmeditation und Ruhe",
+      "text": "Morgentee und Yoga, Frühstück, Yoga und Gehmeditation im Freien (10–12:30 Uhr), freier Nachmittag, Yin Yoga, Yoga Nidra und Meditation bei Kerzenlicht (17:30–19 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 3",
+      "titel": "Abschluss",
+      "text": "Morgentee und Yoga, Frühstück, Yoga mit Atemübungen und Abschlussrunde (10:30–12 Uhr), Heimreise."
+    }
+  ],
+  "inklusive": [
+    "2 Nächte in der gebuchten Zimmerkategorie",
+    "Halbpension mit Frühstück und Drei-Gänge-Menü",
+    "8 Yogaeinheiten à 45 Minuten",
+    "2 Atem- und Meditationseinheiten",
+    "Spa-Nutzung, 20 € Massagegutschein, WLAN und Parkplatz",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Mittagessen",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-11-12",
+      "bis": "2027-11-14",
+      "preisDZ": 759,
+      "preisEZ": 879
+    },
+    {
+      "von": "2027-12-10",
+      "bis": "2027-12-12",
+      "preisDZ": 759,
+      "preisEZ": 879
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Der Yogakurs ist laut Veranstalter als Präventionskurs zertifiziert. Je nach Krankenkasse bekommst du bis zu 200 € zurück, wenn du an mindestens 80 % des Kurses teilnimmst. Kläre das bitte vor der Buchung mit deiner Kasse.",
+  "essen": "Halbpension: Frühstück und Drei-Gänge-Menü am Abend, auch vegetarisch; Mittagessen zahlst du selbst",
+  "unterkunft": "Gut Steinbach, ein Relais & Châteaux Hotel mit Spa, Innenpool und Sauna",
+  "anforderung": "Für Anfänger und Fortgeschrittene",
+  "bilder": [
+    "partner/mayr-08-2fdf1570e6fd",
+    "partner/mayr-11-7dd4c94467ff",
+    "partner/mayr-14-39b32709255c"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "longevity-auszeit-gut-steinbach",
+  "titel": "Longevity-Auszeit im Gut Steinbach: Bewegung, Ruhe und Gesundheitswissen",
+  "kurz": "Vier Tage im Chiemgau mit Morgenritualen, Bewegung in der Natur, Atemübungen, Körperreise und drei Vorträgen für den Alltag.",
+  "arten": [
+    "Meditation & Stille"
+  ],
+  "ziel": "Deutschland",
+  "region": "Chiemgau (Reit im Winkl)",
+  "dauerTage": 4,
+  "gruppeMax": 12,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Jeder Tag beginnt mit einem achtsamen Morgenritual und Bewegung. Vormittags geht es in Vorträgen um Ernährung, Resilienz und einen gesunden Alltag, am späten Nachmittag um Übungen für Atem und Körper.",
+    "Die Zeit dazwischen gehört dir: Natur, Pool, Sauna oder Ruhe.",
+    "Frauke Bergemann-Gorski und Renate Nienaber leiten das Retreat und begleiten die Gruppe den ganzen Tag."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Ankommen",
+      "text": "Ankunft und Kennenlernen um 13 Uhr, Fragebogen und persönlicher Check laut Programm, freie Zeit, Abendmenü."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Gesundheit erleben",
+      "text": "Morgenritual, Bewegung für den Rücken, Vortrag zu Ernährung und Resilienz, freier Nachmittag, Atemübungen und Meridianmassage (17:15–18:30 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 3",
+      "titel": "Gesundheit erkennen",
+      "text": "Morgenritual, Walking in der Natur, zweiter Vortrag, freie Zeit, Bewegung und Körperreise (17:15–19:15 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 4",
+      "titel": "Abschluss",
+      "text": "Morgenritual, Walking, Frühstück, Abschlussvortrag mit Tipps für zu Hause (10:30–12 Uhr), Heimreise."
+    }
+  ],
+  "inklusive": [
+    "3 Nächte in der gebuchten Zimmerkategorie",
+    "Halbpension mit Frühstück und Drei-Gänge-Menü",
+    "Morgenrituale und 2 Bewegungseinheiten in der Natur",
+    "3 Vorträge und praktische Übungen",
+    "Persönlicher Check mit Fragebogen",
+    "Spa-Nutzung, 20 € Spa-Gutschein, WLAN und Parkplatz",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Mittagessen",
+    "Zusätzliche Anwendungen auf Wunsch",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-10-21",
+      "bis": "2027-10-24",
+      "preisDZ": 1129,
+      "preisEZ": 1349
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Vorträge, Check und Anwendungen sind Teil des Programms und ersetzen keine ärztliche Beratung oder Behandlung.",
+  "essen": "Halbpension: Frühstück und Drei-Gänge-Menü am Abend, auch vegetarisch; Mittagessen zahlst du selbst",
+  "unterkunft": "Gut Steinbach, ein Relais & Châteaux Hotel mit Spa, Innenpool und Sauna",
+  "anforderung": "Für Menschen, die sich für Gesundheit, Bewegung und Entspannung interessieren",
+  "bilder": [
+    "partner/mayr-14-39b32709255c",
+    "partner/mayr-11-7dd4c94467ff",
+    "partner/mayr-08-2fdf1570e6fd"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "frauen-auszeit-gut-steinbach-chiemgau",
+  "titel": "NEXT YOU EXPANSION: Auszeit für Frauen im Gut Steinbach im Chiemgau",
+  "kurz": "Vier Tage nur für Frauen: Vorträge und Workshops zu Stress, Hormonen und Selbstbestimmung, Meditation, Spaziergänge und Spa.",
+  "arten": [
+    "Meditation & Stille"
+  ],
+  "ziel": "Deutschland",
+  "region": "Chiemgau (Reit im Winkl)",
+  "dauerTage": 4,
+  "gruppeMax": 12,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Im Gut Steinbach nehmt ihr euch vier Tage Zeit für die Fragen, die im Alltag oft untergehen: Was macht Stress mit mir, was prägt mich aus meiner Familie, und wie möchte ich leben?",
+    "Dazu gibt es zwei Vorträge, zwei Workshops, gemeinsame Spaziergänge, Meditation und viel freie Zeit für Sauna und Ruhe.",
+    "Ann-Katrin Kossendey-Koch leitet das Retreat und begleitet die Gruppe den ganzen Tag."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Ankommen",
+      "text": "Begrüßung um 14 Uhr, Kennenlernen bei Kaffee und Kuchen, Vortrag zu Stress und Hormonen (17:15–18:15 Uhr), Meditation, Abendessen."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Selbstbestimmt leben",
+      "text": "Sanfte Bewegung, Frühstück, gemeinsamer Spaziergang, Workshop (13–14:30 Uhr), freie Zeit, Heilstrom-Einheit, Abendessen."
+    },
+    {
+      "tag": "Tag 3",
+      "titel": "Ahnenreise",
+      "text": "Sanfte Bewegung, Frühstück, gemeinsamer Spaziergang, Vortrag „Ahnenreise“ (13–14:30 Uhr), freie Zeit, meditative Ahnenreise, Abendessen."
+    },
+    {
+      "tag": "Tag 4",
+      "titel": "Abschluss",
+      "text": "Sanfte Bewegung, Frühstück, Workshop für den Alltag (9:30–10:45 Uhr), Verabschiedung gegen 12 Uhr."
+    }
+  ],
+  "inklusive": [
+    "3 Nächte in der gebuchten Zimmerkategorie",
+    "Halbpension mit Frühstück und Drei-Gänge-Menü, Kaffee und Kuchen zur Begrüßung",
+    "2 Vorträge und 2 Workshops",
+    "2 Meditationen und 1 Heilstrom-Einheit",
+    "2 gemeinsame Spaziergänge",
+    "Spa-Nutzung, 20 € Massagegutschein, WLAN und Parkplatz",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Mittagessen",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-10-06",
+      "bis": "2027-10-09",
+      "preisDZ": 1049,
+      "preisEZ": 1299
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Das Programm gibt Impulse für den Alltag. Es ist keine medizinische Behandlung und ersetzt keine ärztliche Beratung.",
+  "essen": "Halbpension: Frühstück und Drei-Gänge-Menü am Abend, auch vegetarisch; Mittagessen zahlst du selbst",
+  "unterkunft": "Gut Steinbach, ein Relais & Châteaux Hotel mit Spa, Innenpool und Sauna",
+  "anforderung": "Nur für Frauen, die sich für Gesundheit und persönliche Entwicklung interessieren",
+  "bilder": [
+    "partner/mayr-14-39b32709255c",
+    "partner/mayr-08-2fdf1570e6fd",
+    "partner/mayr-11-7dd4c94467ff"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "pilates-yoga-wandern-firstalm",
+  "titel": "Almtage mit Pilates, Yin Yoga und Wandern auf der Oberen Firstalm",
+  "kurz": "Ein Sommerwochenende auf der Alm: Pilates, Yin Yoga, drei Wanderungen und ein gemütlicher Hüttenabend.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Deutschland",
+  "region": "Bayerische Alpen (Spitzingsee)",
+  "dauerTage": 2,
+  "gruppeMax": 10,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Am Samstagmorgen steigt ihr vom Spitzingsattel zur Oberen Firstalm auf, das Gepäck wird gebracht. Nach dem Mittagessen folgt eine längere Wanderung mit Einkehr, am Abend Pilates.",
+    "Der Sonntag beginnt mit Pilates, bei gutem Wetter draußen. Eine ruhige Einheit aus Yin Yoga und Pilates schließt das Wochenende ab.",
+    "Grit Härtel leitet das Retreat und begleitet die Gruppe den ganzen Tag."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Aufstieg, Wandern und Pilates",
+      "text": "9:30 Uhr Treffpunkt Parkplatz Spitzingsattel, Aufstieg, Mittagessen, Wanderung mit Einkehr (13–16 Uhr), Pilates (17:30–18:30 Uhr), Hüttenabend."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Pilates und Yin Yoga",
+      "text": "Pilates (7:30–8:45 Uhr), Frühstück, Yin Yoga und Pilates mit Abschlussrunde (10:45–12:30 Uhr), Abstieg um 14 Uhr."
+    }
+  ],
+  "inklusive": [
+    "1 Nacht in der gebuchten Zimmerkategorie",
+    "Frühstücksbuffet (vegetarisch und vegan möglich)",
+    "2 Pilates-Einheiten",
+    "1 Einheit Yin Yoga und Pilates",
+    "3 Wanderungen einschließlich Auf- und Abstieg",
+    "Gepäcktransport zur Alm und WLAN",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Mittagessen und Abendessen",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-07-03",
+      "bis": "2027-07-04",
+      "preisDZ": 359,
+      "preisEZ": 399
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "essen": "Frühstücksbuffet inklusive, vegetarisch und vegan möglich; Mittag- und Abendessen zahlst du selbst",
+  "unterkunft": "Renovierte Zimmer mit Hüttencharme auf der Oberen Firstalm auf 1.300 Metern",
+  "anforderung": "Für Anfänger und Fortgeschrittene; mittlere Kondition für die Wanderungen",
+  "bilder": [
+    "partner/mayr-17-23bcaf719c64",
+    "partner/mayr-16-4dd7da917e72",
+    "partner/mayr-18-fdc044e37766"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yin-yoga-waldbaden-firstalm",
+  "titel": "ROOTS & WINGS: Yin Yoga und Waldbaden auf der Oberen Firstalm",
+  "kurz": "Vier Sommertage mit Tanja Seehofer: Yin Yoga, somatische Übungen, Waldbaden, Meditation und Wandern in den Bergen.",
+  "arten": [
+    "Yoga-Retreat",
+    "Meditation & Stille"
+  ],
+  "ziel": "Deutschland",
+  "region": "Bayerische Alpen (Spitzingsee)",
+  "dauerTage": 4,
+  "gruppeMax": 10,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Morgens beginnt der Tag mit sanftem Achtsamkeitsyoga, bei gutem Wetter draußen. Danach geht es in den Wald: drei Stunden Waldbaden mit somatischen Übungen und Meditation.",
+    "Die Nachmittage sind frei. Am frühen Abend folgt Yin Yoga, dann sitzt ihr gemeinsam in der Hütte.",
+    "Tanja Seehofer leitet das Retreat und begleitet die Gruppe den ganzen Tag."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Aufstieg und Ankommen",
+      "text": "9:30 Uhr Treffpunkt Parkplatz Spitzingsattel, Aufstieg, Mittagessen, kleine Wanderung oder freie Zeit, lange Yin-Yoga-Einheit mit Imaginationsreise (16:30–18:45 Uhr), Hüttenabend."
+    },
+    {
+      "tag": "Tag 2–3",
+      "titel": "Waldbaden und Yin Yoga",
+      "text": "Achtsamkeitsyoga, Frühstück, Waldbaden mit somatischen Übungen (10:30–13:30 Uhr), Mittagessen, freie Zeit, Yin Yoga (17–18:30 Uhr), Hüttenabend."
+    },
+    {
+      "tag": "Tag 4",
+      "titel": "Abschluss und Abstieg",
+      "text": "Yin-Yang-Yoga (7:30–9 Uhr), Frühstück, Wanderung mit Waldbaden, Mittagessen mit Abschlussrunde, Abstieg um 14 Uhr."
+    }
+  ],
+  "inklusive": [
+    "3 Nächte in der gebuchten Zimmerkategorie",
+    "Frühstücksbuffet (vegetarisch und vegan möglich)",
+    "6 Yogaeinheiten mit Imaginationsreise",
+    "3 Einheiten Waldbaden mit somatischen Übungen",
+    "4 Wanderungen einschließlich Auf- und Abstieg",
+    "Gepäcktransport zur Alm und WLAN",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Mittagessen und Abendessen",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-08-18",
+      "bis": "2027-08-21",
+      "preisDZ": 689,
+      "preisEZ": 799
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "essen": "Frühstücksbuffet inklusive, vegetarisch und vegan möglich; Mittag- und Abendessen zahlst du selbst",
+  "unterkunft": "Renovierte Zimmer mit Hüttencharme auf der Oberen Firstalm auf 1.300 Metern",
+  "anforderung": "Für Anfänger und Fortgeschrittene; mittlere Kondition für die Wanderungen",
+  "bilder": [
+    "partner/mayr-20-45f8cfadca53",
+    "partner/mayr-30-52ee7e04189a",
+    "partner/mayr-18-fdc044e37766"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yoga-auszeit-labenbachhof-ruhpolding",
+  "titel": "Still werden: Yoga und Meditation auf dem Labenbachhof bei Ruhpolding",
+  "kurz": "Drei ruhige Tage im Bauernhaus mit Yoga, Atemübungen, Meditation, einem Spaziergang und Vollpension – im Oktober oder Dezember.",
+  "arten": [
+    "Yoga-Retreat",
+    "Meditation & Stille"
+  ],
+  "ziel": "Deutschland",
+  "region": "Chiemgau (Ruhpolding)",
+  "dauerTage": 3,
+  "gruppeMax": 18,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Der Labenbachhof ist ein Bauernhaus im Chiemgau mit renovierten Zimmern. Morgens beginnt der Tag mit Meditation oder Gehmeditation im Freien und Atemübungen, danach frühstückt ihr zusammen.",
+    "Am zweiten Tag spaziert ihr nach dem Mittagessen gemeinsam zur Kesselalm. Am späten Nachmittag wartet die kleine Sauna. Im Oktober liegt der Schwerpunkt auf Hatha Yoga mit Pilates-Elementen, im Dezember auf Yin Yoga und Faszienyoga.",
+    "Termine und Leitung 2027: 1.–3.10. Bettina Hess (Hatha Yoga mit Pilates-Elementen); 3.–5.12. Sabine Hlous (Yin Yoga und Faszienyoga)."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Ankommen",
+      "text": "Zimmerbezug ab 15 Uhr, Kennenlernen, Yin Yoga und geführte Meditation (17–18:30 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Yoga, Spaziergang und Sauna",
+      "text": "Meditation und Atemübungen, Frühstück, Yoga und Meditation (11–12:30 Uhr), Mittagessen, Spaziergang zur Kesselalm, Sauna oder Ruhe, Abendessen."
+    },
+    {
+      "tag": "Tag 3",
+      "titel": "Abschluss",
+      "text": "Meditation und Atemübungen, Frühstück, Yoga und Meditation mit Abschlussgespräch (11–13 Uhr), Mittagessen, Heimreise."
+    }
+  ],
+  "inklusive": [
+    "2 Nächte in der gebuchten Zimmerkategorie",
+    "Vollpension als Buffet, Wasser inklusive",
+    "8 Yogaeinheiten à 45 Minuten",
+    "Meditation und Atemübungen",
+    "Gemeinsamer Spaziergang",
+    "Kleine Sauna",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Weitere Getränke",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-10-01",
+      "bis": "2027-10-03",
+      "preisDZ": 449,
+      "preisEZ": 569
+    },
+    {
+      "von": "2027-12-03",
+      "bis": "2027-12-05",
+      "preisDZ": 449,
+      "preisEZ": 569
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Der Yogakurs ist laut Veranstalter als Präventionskurs zertifiziert. Je nach Krankenkasse bekommst du bis zu 200 € zurück, wenn du an mindestens 80 % des Kurses teilnimmst. Kläre das bitte vor der Buchung mit deiner Kasse.",
+  "essen": "Vollpension als Buffet mit vegetarischen und veganen Optionen, Wasser inklusive; andere Getränke kosten extra",
+  "unterkunft": "Renovierte Zimmer mit Bad und WC in einem Bauernhaus, dazu Gruppenräume und eine kleine Sauna",
+  "anforderung": "Für Anfänger und Fortgeschrittene",
+  "bilder": [
+    "partner/mayr-21-3efd9c04afba",
+    "partner/mayr-53-415c9c84d008",
+    "partner/mayr-22-d4b02a1f57df"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yin-yoga-kloster-sant-salvador-mallorca",
+  "titel": "Stille Tage im Kloster Sant Salvador auf Mallorca mit Yin Yoga",
+  "kurz": "Fünf Tage auf dem Klosterberg über Felanitx: sanftes Yin Yoga, Meditation, vegetarische Küche und ein weiter Blick über die Insel.",
+  "arten": [
+    "Yoga-Retreat",
+    "Meditation & Stille"
+  ],
+  "ziel": "Spanien",
+  "region": "Mallorca (Felanitx)",
+  "dauerTage": 5,
+  "gruppeMax": 10,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Ihr wohnt in einfach eingerichteten Klosterzimmern auf dem Berg Sant Salvador. Der Tag beginnt mit einer Morgen- oder Gehmeditation, danach frühstückt ihr gemeinsam.",
+    "Mittags und am frühen Abend gibt es sanfte Yogaeinheiten. Dazwischen ist Zeit für Stille, einen Spaziergang, die Klosterkirche oder an einem Nachmittag einen Badeausflug.",
+    "Termine und Leitung 2027: 2.–6.5. Sabine Hlous; 10.–14.10. Sabine Hlous."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Ankommen",
+      "text": "Individuelle Anreise, Treffen und Vorstellungsrunde um 18 Uhr, Abendessen."
+    },
+    {
+      "tag": "Tag 2–3",
+      "titel": "Stille, Yoga und Meditation",
+      "text": "Morgen- oder Gehmeditation, Frühstück, sanftes Yoga (11:45–12:30 Uhr), Mittagessen, freie Zeit, sanftes Yoga (17:30–19 Uhr), Abendessen. Am dritten Tag Spaziergang und Besuch der Klosterkirche."
+    },
+    {
+      "tag": "Tag 4",
+      "titel": "Yoga und freier Nachmittag",
+      "text": "Meditation, Frühstück, sanftes Yoga (11:30–13 Uhr), Mittagessen, freier Nachmittag oder Badeausflug, Abendessen."
+    },
+    {
+      "tag": "Tag 5",
+      "titel": "Abschied",
+      "text": "Morgenmeditation mit Abschlussrunde, gemeinsames Frühstück, Heimreise."
+    }
+  ],
+  "inklusive": [
+    "4 Nächte in der gebuchten Zimmerkategorie",
+    "Vegetarische Vollpension",
+    "8 Yogaeinheiten à 45 Minuten",
+    "Morgen- und Gehmeditation",
+    "WLAN und Parkplatz",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Flug und Transfer"
+  ],
+  "termine": [
+    {
+      "von": "2027-05-02",
+      "bis": "2027-05-06",
+      "preisDZ": 889,
+      "preisEZ": 989
+    },
+    {
+      "von": "2027-10-10",
+      "bis": "2027-10-14",
+      "preisDZ": 889,
+      "preisEZ": 989
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Für die Anmeldung im Kloster braucht der Veranstalter spätestens zwei Wochen vor der Anreise deine Passdaten. Schick sie bitte nur direkt an ihn, nicht über Retreatwelt. Der Yogakurs ist laut Veranstalter als Präventionskurs zertifiziert. Je nach Krankenkasse bekommst du bis zu 200 € zurück, wenn du an mindestens 80 % des Kurses teilnimmst. Kläre das bitte vor der Buchung mit deiner Kasse, auch weil der Kurs im Ausland stattfindet.",
+  "essen": "Vegetarische Vollpension mit Frühstück, Mittag- und Abendessen",
+  "unterkunft": "Einfach eingerichtete Klosterzimmer auf dem Berg Sant Salvador mit Panoramablick",
+  "anforderung": "Für Anfänger und Fortgeschrittene, die Ruhe und Meditation suchen",
+  "bilder": [
+    "partner/mayr-24-53f708bb94de",
+    "partner/mayr-23-05f91d8f34c1",
+    "partner/mayr-25-b8fdb1ba5748"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "somatic-yin-yoga-gut-steinbach",
+  "titel": "Somatic Yin Yoga mit Tanja Seehofer im Gut Steinbach im Chiemgau",
+  "kurz": "Drei Frühlingstage mit Somatic Yin Yoga, achtsamem Yin-Yang-Flow, Walking mit Atemübungen und Lichtmeditation.",
+  "arten": [
+    "Yoga-Retreat",
+    "Meditation & Stille"
+  ],
+  "ziel": "Deutschland",
+  "region": "Chiemgau (Reit im Winkl)",
+  "dauerTage": 3,
+  "gruppeMax": 12,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Tanja Seehofer führt dich in Somatic Yin Yoga ein. Morgens übt ihr einen achtsamen Yin-Yang-Flow, bei gutem Wetter draußen.",
+    "Am zweiten Tag geht ihr gemeinsam walken und verbindet das mit Atemübungen. Am Abend gibt es eine Lichtmeditation. Der Nachmittag ist frei für das Spa.",
+    "Tanja Seehofer leitet das Retreat und begleitet die Gruppe den ganzen Tag."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Ankommen",
+      "text": "Ankunft 14 Uhr mit Begrüßungstee, Wellness, Einführung in Somatic Yin Yoga (17:15–19:15 Uhr), Drei-Gänge-Menü."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Flow, Walking und Lichtmeditation",
+      "text": "Yin-Yang-Flow (7:15–8:45 Uhr), Frühstück, Walking mit Atemübungen, freier Nachmittag, Somatic Yin Yoga (17:15–18:45 Uhr), Abendessen, Lichtmeditation um 21 Uhr."
+    },
+    {
+      "tag": "Tag 3",
+      "titel": "Abschluss",
+      "text": "Yin-Yang-Flow, Frühstück, mentale Reise zum Abschluss (10:30–12 Uhr), Abreise ab 13 Uhr."
+    }
+  ],
+  "inklusive": [
+    "2 Nächte in der gebuchten Zimmerkategorie",
+    "Halbpension mit Frühstück und Drei-Gänge-Menü",
+    "4 Yogaeinheiten und 1 Lichtmeditation",
+    "Einführung in Somatic Yin Yoga",
+    "Walking mit Atemübungen",
+    "Spa-Nutzung, 20 € Massagegutschein, WLAN und Parkplatz",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Mittagessen",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-04-02",
+      "bis": "2027-04-04",
+      "preisDZ": 759,
+      "preisEZ": 939
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "essen": "Halbpension: Frühstück und Drei-Gänge-Menü am Abend, auch vegetarisch; Mittagessen zahlst du selbst",
+  "unterkunft": "Gut Steinbach, ein Relais & Châteaux Hotel mit Spa, Innenpool und Sauna",
+  "anforderung": "Für Anfänger und Fortgeschrittene",
+  "bilder": [
+    "partner/mayr-30-52ee7e04189a",
+    "partner/mayr-14-39b32709255c",
+    "partner/mayr-08-2fdf1570e6fd"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yoga-ayurveda-gut-steinbach",
+  "titel": "Yoga und Ayurveda zum Kennenlernen im Gut Steinbach im Chiemgau",
+  "kurz": "Drei Tage im Mai mit Yoga, zwei Ayurveda-Vorträgen, Tipps für Ernährung und Alltag, Fuß-Selbstmassage und Spa.",
+  "arten": [
+    "Yoga-Retreat",
+    "Ayurveda"
+  ],
+  "ziel": "Deutschland",
+  "region": "Chiemgau (Reit im Winkl)",
+  "dauerTage": 3,
+  "gruppeMax": 12,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Du lernst die Grundlagen des Ayurveda kennen, machst einen Konstitutionstest und erfährst, was das für dein Essen und deinen Alltag bedeuten kann. Vorkenntnisse brauchst du nicht.",
+    "Dazu kommen sanfte Yogaeinheiten morgens und abends, eine angeleitete Fuß-Selbstmassage und freie Nachmittage im Spa.",
+    "Nadine Rothfuss leitet das Retreat und begleitet die Gruppe den ganzen Tag."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Ankommen",
+      "text": "Ankunft 14 Uhr, Begrüßungstee und erste Einführung, freie Zeit, sanftes Yoga (17:15–18:45 Uhr), Abendessen, ayurvedische Fuß-Selbstmassage."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Ayurveda und Yoga",
+      "text": "Morgen-Yoga, Frühstück, Yoga und Vortrag mit Konstitutionstest (10–12:30 Uhr), Vortrag zur Ernährung (14 Uhr), Wellness, sanftes Yoga (17:15–18:45 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 3",
+      "titel": "Für zu Hause",
+      "text": "Morgen-Yoga, Frühstück, Yoga und einfache Ayurveda-Werkzeuge für zu Hause (10:30–12:15 Uhr), Heimreise."
+    }
+  ],
+  "inklusive": [
+    "2 Nächte in der gebuchten Zimmerkategorie",
+    "Halbpension mit Frühstück und Drei-Gänge-Menü",
+    "8 Yogaeinheiten à 45 Minuten",
+    "2 Ayurveda-Vorträge",
+    "Angeleitete ayurvedische Fuß-Selbstmassage",
+    "Spa-Nutzung, 20 € Massagegutschein, WLAN und Parkplatz",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Mittagessen",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-05-06",
+      "bis": "2027-05-08",
+      "preisDZ": 759,
+      "preisEZ": 879
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Ayurveda ist kein Ersatz für eine ärztliche Behandlung. Der Yogakurs ist laut Veranstalter als Präventionskurs zertifiziert. Je nach Krankenkasse bekommst du bis zu 200 € zurück, wenn du an mindestens 80 % des Kurses teilnimmst. Kläre das bitte vor der Buchung mit deiner Kasse.",
+  "essen": "Halbpension: Frühstück und Drei-Gänge-Menü am Abend, auch vegetarisch; Mittagessen zahlst du selbst",
+  "unterkunft": "Gut Steinbach, ein Relais & Châteaux Hotel mit Spa, Innenpool und Sauna",
+  "anforderung": "Für Anfänger und Fortgeschrittene, keine Ayurveda-Vorkenntnisse nötig",
+  "bilder": [
+    "partner/mayr-11-7dd4c94467ff",
+    "partner/mayr-14-39b32709255c",
+    "partner/mayr-08-2fdf1570e6fd"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yoga-sup-tegernsee",
+  "titel": "Yoga auf dem SUP-Board am Tegernsee",
+  "kurz": "Ein Sommerwochenende am See: Yoga am Ufer und auf dem Wasser, Balance-Training und eine gemeinsame SUP-Tour.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Deutschland",
+  "region": "Tegernsee (Bad Wiessee)",
+  "dauerTage": 2,
+  "gruppeMax": 12,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Zuerst übt ihr Balance am Ufer, dann geht es mit dem Board aufs Wasser. Am späten Nachmittag macht ihr zusammen eine Tour über den Tegernsee; bei schlechtem Wetter wird daraus eine Wanderung.",
+    "Du wohnst in einem Hotel direkt am See mit renovierten Zimmern und Wellnessbereich.",
+    "Termine und Leitung 2027: 10.–11.7. Rosalie Oktay; 31.7.–1.8. Sina Münch."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Balance, Yoga und Tour",
+      "text": "Ankunft 9 Uhr, Balance-Training und Yoga auf dem SUP (10–12 Uhr), Pause am See, Yoga auf dem SUP (15:30–16:30 Uhr), SUP-Tour bis 18 Uhr, Abendessen."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Morgenyoga am See",
+      "text": "Yoga am See (7:30–8:30 Uhr), Frühstück, Yoga auf dem SUP (11–13 Uhr), Abschied."
+    }
+  ],
+  "inklusive": [
+    "1 Nacht in der gebuchten Zimmerkategorie",
+    "Großes Frühstücksbuffet",
+    "2 Yogaeinheiten am See und 1 Balance-Training",
+    "3 Yogaeinheiten auf dem SUP",
+    "1 SUP-Tour (bei schlechtem Wetter Wanderung)",
+    "Wellnessbereich und WLAN",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "SUP-Miete für beide Tage 120 €, oder du bringst dein eigenes Board mit",
+    "Mittagessen und Abendessen",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-07-10",
+      "bis": "2027-07-11",
+      "preisDZ": 359,
+      "preisEZ": 449
+    },
+    {
+      "von": "2027-07-31",
+      "bis": "2027-08-01",
+      "preisDZ": 359,
+      "preisEZ": 449
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Ohne eigenes Board kommen 120 € SUP-Miete zum Preis dazu: 479 € im Doppelzimmer, 569 € im Einzelzimmer.",
+  "essen": "Frühstücksbuffet inklusive; Mittag- und Abendessen zahlst du selbst",
+  "unterkunft": "Hotel Terrassenhof direkt am Tegernsee mit renovierten Zimmern und Wellnessbereich",
+  "anforderung": "Yoga für Anfänger und Fortgeschrittene; du musst schwimmen können. Der Veranstalter nennt außerdem Kondition und Vorkenntnisse auf dem SUP als Voraussetzung. Neu auf dem Board? Frag bitte vorher nach",
+  "bilder": [
+    "partner/mayr-34-9976948f8d6c",
+    "partner/mayr-35-5d99380149ef",
+    "partner/mayr-36-a3a3d20c0346"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yoga-schneeschuhwandern-koepfle-alpe",
+  "titel": "Yoga und Schneeschuhwandern auf der Köpfle Alpe im Allgäu",
+  "kurz": "Drei Wintertage im Januar: mit Schneeschuhen zur Alpe, acht Yogaeinheiten, Sauna, Whirlpool und Abende am Kamin.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Deutschland",
+  "region": "Allgäu (Balderschwang)",
+  "dauerTage": 3,
+  "gruppeMax": 9,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Ihr trefft euch im Tal, gebt das Gepäck an der Materialseilbahn ab und steigt mit Schneeschuhen zur Köpfle Alpe auf. Nach der Ankunft ist Zeit für Sauna und Whirlpool, dann folgt Yin Yoga.",
+    "Der zweite Tag gehört dem Yoga und der Ruhe. Abends sitzt ihr am Kamin oder an der Feuerschale.",
+    "Sabine Hlous leitet das Retreat und begleitet die Gruppe den ganzen Tag."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Mit Schneeschuhen hinauf",
+      "text": "12:30 Uhr Treffen an der Materialseilbahn, Aufstieg mit Schneeschuhen, Zimmerbezug, Wellness, Yin Yoga (17:15–18:45 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Yoga und Winterruhe",
+      "text": "Frühstück, Yoga Flow (11–12:30 Uhr), freie Zeit für Spaziergang oder Sauna, Yin Yoga (18–18:45 Uhr), Abendessen, Ausklang am Kamin."
+    },
+    {
+      "tag": "Tag 3",
+      "titel": "Abschluss und Abstieg",
+      "text": "Morgenyoga, Frühstück, Yoga (11–12:30 Uhr), gemeinsamer Abstieg mit Schneeschuhen um 14 Uhr."
+    }
+  ],
+  "inklusive": [
+    "2 Nächte in der gebuchten Zimmerkategorie",
+    "Erweiterte Halbpension mit Frühstück, Nachmittagsjause und Abendessen",
+    "8 Yogaeinheiten à 45 Minuten",
+    "2 Schneeschuhwanderungen (Auf- und Abstieg)",
+    "Schneeschuhe und Stöcke",
+    "Sauna, Whirlpool und Ruheraum",
+    "WLAN und Parkplatz im Tal",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Mittagessen und Brotzeit bei der Ankunft",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-01-17",
+      "bis": "2027-01-19",
+      "preisDZ": 679,
+      "preisEZ": 779
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Der Yogakurs ist laut Veranstalter als Präventionskurs zertifiziert. Je nach Krankenkasse bekommst du bis zu 200 € zurück, wenn du an mindestens 80 % des Kurses teilnimmst. Kläre das bitte vor der Buchung mit deiner Kasse. Stand 29.12.2026: nur noch 2 Plätze am 17.–19.1.",
+  "essen": "Erweiterte Halbpension: Frühstück, kleine Nachmittagsjause und Abendessen; Mittagessen zahlst du selbst",
+  "unterkunft": "Boutique-Alpe auf knapp 1.300 Metern mit Wellnessstadl, Sauna, Außenwhirlpool und Ruheraum",
+  "anforderung": "Für Anfänger und Fortgeschrittene; keine Schneeschuh-Erfahrung nötig, aber genug Kondition",
+  "bilder": [
+    "partner/mayr-37-aefe796d9f1d",
+    "partner/mayr-38-20519cd3752b",
+    "partner/mayr-39-6ffc7cc14100"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yoga-skifahren-koepfle-alpe",
+  "titel": "Yoga und Skifahren auf der Köpfle Alpe im Allgäu",
+  "kurz": "Vier Tage im März: sanftes Yoga und Meditation, dazu freiwillige Skitage direkt ab der Alpe und Zeit für Sauna und Whirlpool.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Deutschland",
+  "region": "Allgäu (Balderschwang)",
+  "dauerTage": 4,
+  "gruppeMax": 9,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Morgens beginnt der Tag mit sanftem Yoga. Danach fahrt ihr von der Köpfle Alpe aus Ski und kehrt unterwegs in Hütten ein. Das Skifahren ist freiwillig.",
+    "Am Nachmittag wärmt dich die Sauna auf, am Abend gibt es Yin Yoga und geführte Meditation, danach ein gemeinsames Abendessen.",
+    "Sabine Hlous leitet das Retreat und begleitet die Gruppe den ganzen Tag."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Ankommen auf Skiern",
+      "text": "11:30 Uhr Treffen im Tal in Skikleidung, gemeinsames Skifahren, Ankunft auf der Alpe um 15:30 Uhr, Wellness, Yin Yoga (18:15–19 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 2–3",
+      "titel": "Yoga und Skifahren",
+      "text": "Sanftes Yoga (8–8:45 Uhr), Frühstück, Skifahren mit Einkehr (11–15 Uhr) oder freie Zeit, Sauna, Yin Yoga und Meditation (17:30–19 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 4",
+      "titel": "Abschluss",
+      "text": "Sanftes Yoga, Frühstück, noch einmal gemeinsam Skifahren, Abreise ab 15 Uhr vom Parkplatz."
+    }
+  ],
+  "inklusive": [
+    "3 Nächte in der gebuchten Zimmerkategorie",
+    "Erweiterte Halbpension mit Frühstück, Nachmittagsjause und Abendessen",
+    "8 Yogaeinheiten à 45 Minuten",
+    "Geführte Meditation",
+    "Sauna, Außenwhirlpool und Ruhebereich",
+    "WLAN und Parkplatz im Tal",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Skipass und Skiausrüstung",
+    "Mittagessen",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-03-04",
+      "bis": "2027-03-07",
+      "preisDZ": 829,
+      "preisEZ": 929
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Der Yogakurs ist laut Veranstalter als Präventionskurs zertifiziert. Je nach Krankenkasse bekommst du bis zu 200 € zurück, wenn du an mindestens 80 % des Kurses teilnimmst. Kläre das bitte vor der Buchung mit deiner Kasse. Stand 29.12.2026: nur noch 2 Plätze am 4.–7.3.",
+  "essen": "Erweiterte Halbpension: Frühstück, kleine Nachmittagsjause und Abendessen; Mittagessen zahlst du selbst",
+  "unterkunft": "Boutique-Alpe auf knapp 1.300 Metern mit Wellnessstadl, Sauna, Außenwhirlpool und Ruheraum",
+  "anforderung": "Yoga für Anfänger und Fortgeschrittene; wer mitfährt, muss selbstständig Ski fahren können",
+  "bilder": [
+    "partner/mayr-41-c842d0401a36",
+    "partner/mayr-40-2cee8fa160ba",
+    "partner/mayr-39-6ffc7cc14100"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yoga-wandern-ayurveda-firstalm",
+  "titel": "Yoga, Wandern und Ayurveda auf der Oberen Firstalm am Spitzingsee",
+  "kurz": "Drei Augusttage auf der Alm: acht Yoga- und Meditationseinheiten, drei Wanderungen und drei Vorträge über Ayurveda im Alltag.",
+  "arten": [
+    "Yoga-Retreat",
+    "Ayurveda"
+  ],
+  "ziel": "Deutschland",
+  "region": "Bayerische Alpen (Spitzingsee)",
+  "dauerTage": 3,
+  "gruppeMax": 10,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Nach dem Aufstieg vom Spitzingsattel beginnt ihr mit einer langen Yogapraxis. Am Abend folgen Yoga Nidra und eine angeleitete ayurvedische Fuß-Selbstmassage.",
+    "Am zweiten Tag wandert ihr am Vormittag. Danach lernst du die Grundlagen des Ayurveda kennen, machst einen Konstitutionstest und hörst, wie sich Ayurveda beim Essen umsetzen lässt.",
+    "Nadine Rothfuss leitet das Retreat und begleitet die Gruppe den ganzen Tag."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Aufstieg und Ankommen",
+      "text": "10 Uhr Treffpunkt Parkplatz Spitzingsattel, Aufstieg, Mittagessen, Yoga (14–15:30 Uhr), Yoga Nidra (17:45–18:30 Uhr), Abendessen, Fuß-Selbstmassage."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Wandern und Ayurveda",
+      "text": "Yoga Flow, Frühstück, Wanderung (10–11:30 Uhr), Vortrag mit Konstitutionstest, freie Zeit, Vortrag zur Ernährung (16 Uhr), Yoga (17–18:30 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 3",
+      "titel": "Abschluss und Abstieg",
+      "text": "Yoga Flow, Frühstück, Yoga und Ayurveda für zu Hause (10:30–12 Uhr), Mittagessen, Abstieg um 13:30 Uhr."
+    }
+  ],
+  "inklusive": [
+    "2 Nächte in der gebuchten Zimmerkategorie",
+    "Frühstücksbuffet (vegetarisch und vegan möglich)",
+    "8 Yoga- und Meditationseinheiten à 45 Minuten",
+    "3 Wanderungen einschließlich Auf- und Abstieg",
+    "3 Ayurveda-Vorträge",
+    "Angeleitete ayurvedische Selbstmassage",
+    "Gepäcktransport zur Alm und WLAN",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Mittagessen und Abendessen",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-08-05",
+      "bis": "2027-08-07",
+      "preisDZ": 539,
+      "preisEZ": 679
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Ayurveda ist kein Ersatz für eine ärztliche Behandlung. Der Yogakurs ist laut Veranstalter als Präventionskurs zertifiziert. Je nach Krankenkasse bekommst du bis zu 200 € zurück, wenn du an mindestens 80 % des Kurses teilnimmst. Kläre das bitte vor der Buchung mit deiner Kasse.",
+  "essen": "Frühstücksbuffet inklusive, vegetarisch und vegan möglich; Mittag- und Abendessen zahlst du selbst",
+  "unterkunft": "Renovierte Zimmer mit Hüttencharme auf der Oberen Firstalm auf 1.300 Metern",
+  "anforderung": "Für Anfänger und Fortgeschrittene; gute Grundkondition für die Wanderungen",
+  "bilder": [
+    "partner/mayr-43-6e0077a02513",
+    "partner/mayr-20-45f8cfadca53",
+    "partner/mayr-18-fdc044e37766"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yoga-wandern-saalerwirt-suedtirol",
+  "titel": "Yoga, Wandern und Naturspa im Saalerwirt in Südtirol",
+  "kurz": "Fünf Tage in einem historischen Gasthof: Hatha und Yin Yoga, Meditation, eine lange Bergwanderung und viel Zeit im Naturspa.",
+  "arten": [
+    "Yoga-Retreat",
+    "Meditation & Stille"
+  ],
+  "ziel": "Italien",
+  "region": "Südtirol (Saalen bei St. Lorenzen)",
+  "dauerTage": 5,
+  "gruppeMax": 13,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Der Tag beginnt mit Kräutertee im Yogaraum, Atemübungen und Meditation. Mittags übt ihr sanftes Hatha Yoga, am frühen Abend Yin Yoga. Dazwischen hast du viel freie Zeit für Wellness, Lesen oder Spaziergänge.",
+    "Am dritten Tag wandert ihr gemeinsam in den Südtiroler Bergen, mit zwei bis drei Stunden Gehzeit und einer Pause in der Hütte oder mit Proviant.",
+    "Termine und Leitung 2027: 7.–11.7. Bettina Hess; 29.9.–3.10. Sabine Hlous."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Ankommen",
+      "text": "Anreise ab 14 Uhr, Kennenlernen, erstes Yoga (16:15–17 Uhr), Wellness, Abendessen."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Yoga und freie Zeit",
+      "text": "Atemübungen und Meditation (8 Uhr), Frühstück, Hatha Yoga (12–12:45 Uhr), freie Zeit, Yin Yoga (17:30–19 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 3",
+      "titel": "Wandern in den Bergen",
+      "text": "Frühstück, lange Wanderung (9:30–15 Uhr), freie Zeit, Yin Yoga (18:15–19 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 4",
+      "titel": "Yoga und Meditation",
+      "text": "Atemübungen und Meditation, Frühstück, Hatha Yoga (12–12:45 Uhr), freie Zeit, Yin Yoga und geführte Meditation (17:30–19 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 5",
+      "titel": "Abschied",
+      "text": "Abschlussrunde bei Tee (7:30–8:30 Uhr), Frühstück, Abreise ab 10:30 Uhr."
+    }
+  ],
+  "inklusive": [
+    "4 Nächte in der gebuchten Zimmerkategorie",
+    "Halbpension mit Frühstücksbuffet und Abendmenü",
+    "8 Yogaeinheiten à 45 Minuten",
+    "4 Meditationseinheiten",
+    "1 lange Wanderung (2–3 Stunden Gehzeit)",
+    "Wellnessbereich, WLAN und Parkplatz",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Mittagessen, Hütteneinkehr und Proviant",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-07-07",
+      "bis": "2027-07-11",
+      "preisDZ": 1089,
+      "preisEZ": 1199
+    },
+    {
+      "von": "2027-09-29",
+      "bis": "2027-10-03",
+      "preisDZ": 1089,
+      "preisEZ": 1199
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Der Yogakurs ist laut Veranstalter als Präventionskurs zertifiziert. Je nach Krankenkasse bekommst du bis zu 200 € zurück, wenn du an mindestens 80 % des Kurses teilnimmst. Kläre das bitte vor der Buchung mit deiner Kasse, auch weil der Kurs im Ausland stattfindet.",
+  "essen": "Halbpension mit regionalem Frühstücksbuffet und Abendmenü, vegetarisch und vegan möglich",
+  "unterkunft": "Der Saalerwirt, ein historischer Südtiroler Gasthof mit Naturspa, Sauna und Pool",
+  "anforderung": "Für Anfänger und Fortgeschrittene; Kondition für die Wanderung",
+  "bilder": [
+    "partner/mayr-46-f1739679084d",
+    "partner/mayr-47-6874f9f51448",
+    "partner/mayr-48-ec58216e6644"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yoga-wandern-firstalm-spitzingsee",
+  "titel": "Yoga und Wandern auf der Oberen Firstalm am Spitzingsee",
+  "kurz": "Drei Tage auf der Alm mit acht Yogaeinheiten und vier Wanderungen – sieben Termine von Mai bis Oktober mit verschiedenen Yogastilen.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Deutschland",
+  "region": "Bayerische Alpen (Spitzingsee)",
+  "dauerTage": 3,
+  "gruppeMax": 10,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Vom Spitzingsattel steigt ihr gemeinsam zur Oberen Firstalm auf, das Gepäck wird gebracht. Nach dem Mittagessen könnt ihr wandern oder ausruhen, dann folgt die erste lange Yogaeinheit.",
+    "Am zweiten Tag wandert ihr rund drei Stunden. Je nach Termin liegt der Schwerpunkt auf Hatha, Yin, Vinyasa oder Faszienyoga, an zwei Terminen kommt Waldbaden dazu. Beim Termin mit Sina Münch weicht der Ablauf etwas ab (Yoga in Blöcken von zweimal 45 Minuten).",
+    "Termine und Leitung 2027: 27.–29.5. Matthias Nolz (Hatha Yoga mit Waldbaden); 10.–12.6. Viktoria Wild (Hatha und Yin Yoga); 9.–11.7. Matthias Nolz (Hatha Yoga mit Waldbaden); 15.–17.7. Sabine Hlous (Vinyasa und Yin Yoga); 22.–24.7. Viktoria Wild (Hatha und Yin Yoga); 13.–15.8. Bettina Hess (Hatha und Faszienyoga); 7.–9.10. Sina Münch (Vinyasa und Yin Yoga)."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Aufstieg und Yoga",
+      "text": "9:30 Uhr Treffpunkt Parkplatz Spitzingsattel, Aufstieg, Mittagessen, Wanderung oder freie Zeit, lange Yogaeinheit (16:30–18:45 Uhr), Hüttenabend."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Wandern und Yoga",
+      "text": "Morgenyoga, Frühstück, Wanderung (10:30–13:30 Uhr), Mittagessen, freie Zeit, Yoga (17–18:30 Uhr), Hüttenabend."
+    },
+    {
+      "tag": "Tag 3",
+      "titel": "Abschluss und Abstieg",
+      "text": "Morgenyoga (7:30–9 Uhr), Frühstück, freiwillige Wanderung, Mittagessen mit Abschlussrunde, Abstieg um 14 Uhr."
+    }
+  ],
+  "inklusive": [
+    "2 Nächte in der gebuchten Zimmerkategorie",
+    "Frühstücksbuffet (vegetarisch und vegan möglich)",
+    "8 Yogaeinheiten à 45 Minuten",
+    "4 Wanderungen einschließlich Auf- und Abstieg",
+    "Gepäcktransport zur Alm und WLAN",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Mittagessen und Abendessen",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-05-27",
+      "bis": "2027-05-29",
+      "preisDZ": 539,
+      "preisEZ": 679
+    },
+    {
+      "von": "2027-06-10",
+      "bis": "2027-06-12",
+      "preisDZ": 539,
+      "preisEZ": 679
+    },
+    {
+      "von": "2027-07-09",
+      "bis": "2027-07-11",
+      "preisDZ": 539,
+      "preisEZ": 679
+    },
+    {
+      "von": "2027-07-15",
+      "bis": "2027-07-17",
+      "preisDZ": 539,
+      "preisEZ": 679
+    },
+    {
+      "von": "2027-07-22",
+      "bis": "2027-07-24",
+      "preisDZ": 539,
+      "preisEZ": 679
+    },
+    {
+      "von": "2027-08-13",
+      "bis": "2027-08-15",
+      "preisDZ": 539,
+      "preisEZ": 679
+    },
+    {
+      "von": "2027-10-07",
+      "bis": "2027-10-09",
+      "preisDZ": 539,
+      "preisEZ": 679
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Der Yogakurs ist laut Veranstalter als Präventionskurs zertifiziert. Je nach Krankenkasse bekommst du bis zu 200 € zurück, wenn du an mindestens 80 % des Kurses teilnimmst. Kläre das bitte vor der Buchung mit deiner Kasse.",
+  "essen": "Frühstücksbuffet inklusive, vegetarisch und vegan möglich; Mittag- und Abendessen zahlst du selbst",
+  "unterkunft": "Renovierte Zimmer mit Hüttencharme auf der Oberen Firstalm auf 1.300 Metern",
+  "anforderung": "Für Anfänger und Fortgeschrittene; mittlere Kondition für die Wanderungen",
+  "bilder": [
+    "partner/mayr-15-9ca698409352",
+    "partner/mayr-43-6e0077a02513",
+    "partner/mayr-20-45f8cfadca53"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yoga-winter-saalerwirt-suedtirol",
+  "titel": "Yoga und Winter im Saalerwirt in Südtirol, mit freiwilligen Skitagen",
+  "kurz": "Fünf Wintertage mit Yoga, Meditation und Naturspa. An zwei Tagen kannst du am Kronplatz mit Ski fahren, rodeln oder einfach ausruhen.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Italien",
+  "region": "Südtirol (Saalen bei St. Lorenzen)",
+  "dauerTage": 5,
+  "gruppeMax": 13,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Ihr startet mit einer langen Yogaeinheit und viel Zeit für Sauna und Pool. An zwei Tagen fährt die Gruppe zum Kronplatz; wer nicht Ski fährt, geht spazieren, rodeln oder ins Spa.",
+    "Am Tag dazwischen gibt es Yoga am Morgen, am Mittag und am Abend. Dazu kommen freiwillige Vorträge über Longevity und Regeneration.",
+    "Sabine Hlous leitet den zertifizierten Yogakurs, Michaela Mayr begleitet die Gruppe den ganzen Tag."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Ankommen",
+      "text": "Anreise ab 14 Uhr, Yoga (15–16:45 Uhr), Wellness, Abendessen."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Schnee oder Spa",
+      "text": "Frühstück, freiwilliges Skifahren am Kronplatz oder freie Zeit, Vortrag zu Longevity, sanftes Yoga (18:30–19:15 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 3",
+      "titel": "Yogatag",
+      "text": "Morgenyoga, Frühstück, Hatha und Vinyasa (11:30–13 Uhr), Wellness, Yin Yoga (18:30–19:15 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 4",
+      "titel": "Schnee und Regeneration",
+      "text": "Frühstück, freiwilliges Skifahren oder freie Zeit, Vortrag zur Regeneration, sanftes Yin Yoga (18:30–19:15 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 5",
+      "titel": "Abschied",
+      "text": "Abschlussrunde mit Tee und sanftem Yoga (7:30–8:30 Uhr), Frühstück, Abreise ab 10:30 Uhr."
+    }
+  ],
+  "inklusive": [
+    "4 Nächte in der gebuchten Zimmerkategorie",
+    "Halbpension mit Frühstücksbuffet und Abendmenü",
+    "8 Yogaeinheiten à 45 Minuten",
+    "Vorträge zu Longevity und Regeneration",
+    "Wellnessbereich, WLAN und Parkplatz",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Mittagessen, Kaffee und Kuchen",
+    "Skipass und Skiausrüstung",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-02-24",
+      "bis": "2027-02-28",
+      "preisDZ": 1089,
+      "preisEZ": 1199
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "hinweis": "Die Preise gelten für Zimmer der Kategorie Klassik. In der Kategorie Landhaus kostet das Doppelzimmer 1.149 € pro Person, zur Einzelnutzung 1.259 €. Der Yogakurs ist laut Veranstalter als Präventionskurs zertifiziert. Je nach Krankenkasse bekommst du bis zu 200 € zurück, wenn du an mindestens 80 % des Kurses teilnimmst. Kläre das bitte vor der Buchung mit deiner Kasse, auch weil der Kurs im Ausland stattfindet. Stand 29.12.2026: nur noch 2 Plätze am 24.–28.2.",
+  "essen": "Halbpension mit regionalem Frühstücksbuffet und Abendmenü, vegetarisch und vegan möglich",
+  "unterkunft": "Der Saalerwirt, ein historischer Südtiroler Gasthof mit Naturspa, Sauna und Pool",
+  "anforderung": "Yoga für Anfänger und Fortgeschrittene; wer mitfährt, muss selbstständig Ski fahren können",
+  "bilder": [
+    "partner/mayr-49-6eeb04504342",
+    "partner/mayr-50-941c2dbb5766",
+    "partner/mayr-51-48916d03c246"
+  ]
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yoga-zumba-labenbachhof-ruhpolding",
+  "titel": "Yoga und Zumba auf dem Labenbachhof bei Ruhpolding",
+  "kurz": "Drei Tage voller Bewegung im Chiemgau: Yoga am Morgen, Zumba am Nachmittag, eine leichte Wanderung und Vollpension.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Deutschland",
+  "region": "Chiemgau (Ruhpolding)",
+  "dauerTage": 3,
+  "gruppeMax": 18,
+  "zzglKurtaxe": true,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Der Tag beginnt mit Yoga, am Nachmittag wird getanzt: Zumba mit Musik und danach Stretching. Dazwischen geht ihr gemeinsam eine leichte Wanderung und habt Zeit für euch.",
+    "Ihr wohnt in einem Bauernhaus mit renovierten Zimmern und kleiner Sauna. Alle Mahlzeiten sind inklusive.",
+    "Termine und Leitung 2027: 16.–18.4. Rosalie Oktay; 12.–14.11. Rosalie Oktay."
+  ],
+  "verlauf": [
+    {
+      "tag": "Tag 1",
+      "titel": "Ankommen und Zumba",
+      "text": "Anreise ab 15:30 Uhr, Zumba (16:30–18 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 2",
+      "titel": "Yoga, Wandern und Tanzen",
+      "text": "Morgenyoga, Frühstück, leichte Wanderung (10–12 Uhr), Mittagessen, freie Zeit, Zumba und Stretching (16–18 Uhr), Abendessen."
+    },
+    {
+      "tag": "Tag 3",
+      "titel": "Abschluss",
+      "text": "Morgenyoga, Frühstück, Yoga und Stretching mit Abschlussrunde (10:30–12:30 Uhr), Mittagessen, Heimreise."
+    }
+  ],
+  "inklusive": [
+    "2 Nächte in der gebuchten Zimmerkategorie",
+    "Vollpension als Buffet, Wasser inklusive",
+    "5 Yoga- und Zumba-Einheiten",
+    "1 leichte Wanderung",
+    "Sauna",
+    "Ganztägige Begleitung durch die Leitung"
+  ],
+  "exklusive": [
+    "Kurtaxe pro Person und Tag (den Betrag nennt dir der Veranstalter)",
+    "Weitere Getränke",
+    "An- und Abreise"
+  ],
+  "termine": [
+    {
+      "von": "2027-04-16",
+      "bis": "2027-04-18",
+      "preisDZ": 449,
+      "preisEZ": 569
+    },
+    {
+      "von": "2027-11-12",
+      "bis": "2027-11-14",
+      "preisDZ": 449,
+      "preisEZ": 569
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt beim Veranstalter",
+    "Anzahlung 20 % nach Reisebestätigung und Sicherungsschein, Rest 30 Tage vor Reiseantritt",
+    "Stornokosten: bis 30. Tag vorher 45 % des Reisepreises, 29–7 Tage 80 %, 6–2 Tage 90 %, danach 100 %",
+    "Mindestens 5 Teilnehmende; bei zu wenigen Anmeldungen kann der Veranstalter bis 21 Tage vorher absagen",
+    "Programmänderungen wegen des Wetters und ein Wechsel der Lehrkraft bei Krankheit sind möglich"
+  ],
+  "anbieter": {
+    "name": "YOGA I ART I TRAVEL – Michaela Mayr GmbH",
+    "ueber": "Die Michaela Mayr GmbH aus Bad Wiessee am Tegernsee veranstaltet unter der Marke YOGA I ART I TRAVEL Yoga-Retreats in Bayern, Österreich, Italien, auf Mallorca und in Asien. Eine erfahrene Lehrkraft begleitet jede Gruppe den ganzen Tag. In der eigenen Gästebefragung des Veranstalters über alle Retreats (September 2024 bis Dezember 2026) würden 97,3 % von 328 Gästen wieder mitreisen; die Yogalehrkräfte bekamen 4,90 von 5 Punkten (382 Antworten).",
+    "eigenesAngebot": false,
+    "web": "michaela-mayr.de"
+  },
+  "essen": "Vollpension als Buffet mit vegetarischen und veganen Optionen, Wasser inklusive; andere Getränke kosten extra",
+  "unterkunft": "Renovierte Zimmer mit Bad und WC in einem Bauernhaus, dazu Gruppenräume und eine kleine Sauna",
+  "anforderung": "Für Einsteiger und Erfahrene, die sich gern bewegen",
+  "bilder": [
+    "partner/mayr-53-415c9c84d008",
+    "partner/mayr-52-a30c7d25c914",
+    "partner/mayr-22-d4b02a1f57df"
+  ]
+});
+// <<< Michaela Mayr GmbH
 // Online-Buchungsgebühr für ALLE Partnerreisen (Stephan 12.12.2026: „Online-Zahlung für alle“).
 // Gast zahlt 12 % online an die Svaha (auf den Reisepreis angerechnet), den Rest direkt an den Anbieter.
 // Neue Partnerreisen bekommen das automatisch, aber erst mit live: true wird es auf der Seite sichtbar.
