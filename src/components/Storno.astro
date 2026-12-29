@@ -1,0 +1,74 @@
+---
+// „Was kostet eine Absage?“: Stufen des Veranstalters mit echten Kalendertagen, darunter seine Angabe im Text.
+// Regeln: src/lib/storno.mjs. Die Seite wird jede Nacht neu gebaut, abgelaufene Stufen fallen dabei weg.
+import type { Reise } from '../data/reisen';
+import { heute } from '../data/reisen';
+import { stornoStufen } from '../lib/storno.mjs';
+import { TAG, TAG_EN } from '../i18n';
+// r liefert Termine und Texte in der Seitensprache, regel kommt aus stornoRegel() mit den deutschen Bedingungen.
+interface Props { r: Reise; regel: any; lang?: 'de' | 'en' }
+const { r, regel, lang = 'de' } = Astro.props;
+const E = lang === 'en';
+const tag = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString(E ? TAG_EN : TAG, { day: 'numeric', month: 'long', year: 'numeric' });
+const angabe: string[] = regel.saetze.map((i: number) => r.bedingungen[i]);
+const termine = regel.stufen ? r.termine.map((t) => ({ von: t.von, bis: t.bis, stufen: stornoStufen(regel, t.von, heute, E) })) : [];
+const t = E
+  ? { h: 'What does cancelling cost?', termin: 'Date', wann: 'You cancel', was: 'What applies', bis: 'by ', danach: 'after that', jetzt: 'from now on', frei: (d: string) => `You can cancel free of charge until ${d}.`, frueh: 'The earlier you cancel, the less it costs.', angabe: 'What the organiser says: ', recht: 'The organiser’s own terms are binding. Travel cancellation insurance can cover the costs, for example if you fall ill.' }
+  : { h: 'Was kostet eine Absage?', termin: 'Termin', wann: 'Du sagst ab', was: 'Dann gilt', bis: 'bis ', danach: 'danach', jetzt: 'ab jetzt', frei: (d: string) => `Du kannst bis ${d} kostenlos absagen.`, frueh: 'Je früher du absagst, desto weniger kostet es.', angabe: 'Angabe des Veranstalters: ', recht: 'Verbindlich sind die Bedingungen des Veranstalters. Eine Reiserücktrittsversicherung kann die Kosten übernehmen, zum Beispiel bei Krankheit.' };
+---
+<section class="storno" id="storno" aria-labelledby="storno-h">
+  <h2 id="storno-h">{t.h}</h2>
+  {termine.length > 1 && (
+    <label class="storno-wahl">{t.termin}
+      <select data-storno-wahl>{termine.map((x, i) => <option value={i}>{tag(x.von)} – {tag(x.bis)}</option>)}</select>
+    </label>
+  )}
+  {termine.map((x, i) => {
+    const frei = x.stufen.findLast((s: any) => s.frei && s.bis);
+    return (
+      <div data-storno-termin={x.von + '/' + x.bis} hidden={i > 0}>
+        {frei ? <p><strong>{t.frei(tag(frei.bis!))}</strong></p> : x.stufen.length > 1 && <p>{t.frueh}</p>}
+        <table>
+          <thead><tr><th scope="col">{t.wann}</th><th scope="col">{t.was}</th></tr></thead>
+          <tbody>
+            {x.stufen.map((s: any, n: number) => (
+              <tr class:list={{ frei: s.frei }}>
+                <th scope="row">{s.bis ? t.bis + tag(s.bis) : n ? t.danach : t.jetzt}</th>
+                <td>{s.was}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  })}
+  {regel.stufen
+    ? <>{regel.gilt && <p class="small">{regel.gilt[E ? 1 : 0]}</p>}<p class="small muted">{t.angabe}{angabe.join(' ')}</p></>
+    : angabe.map((a) => <p>{a}</p>)}
+  <p class="small muted">{t.recht}</p>
+</section>
+
+<script>
+  // Mehrere Termine: eigene Auswahl und Terminwahl in der Buchungsbox zeigen dieselbe Tabelle.
+  const tafeln = [...document.querySelectorAll<HTMLElement>('[data-storno-termin]')];
+  const wahl = document.querySelector<HTMLSelectElement>('[data-storno-wahl]');
+  const zeige = (i: number) => { if (i < 0) return; tafeln.forEach((x, n) => { x.hidden = n !== i; }); if (wahl) wahl.selectedIndex = i; };
+  wahl?.addEventListener('change', () => zeige(wahl.selectedIndex));
+  document.querySelectorAll<HTMLInputElement>('input[name="auswahl"]').forEach((x) => x.addEventListener('change', () => zeige(tafeln.findIndex((y) => y.dataset.stornoTermin === x.value))));
+  document.querySelector<HTMLSelectElement>('#anfrage select[name="termin"]')?.addEventListener('change', (e) => { if (wahl) zeige((e.currentTarget as HTMLSelectElement).selectedIndex); });
+</script>
+
+<style>
+  .storno { scroll-margin-top: 90px; }
+  .storno h2 { margin-top: 1.6em; font-size: 1.55rem; }
+  .storno table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; margin: 12px 0 14px; }
+  .storno th, .storno td { text-align: left; vertical-align: top; padding: 11px 18px; font-weight: 400; }
+  .storno thead th { font-size: .85rem; color: var(--ink-2); padding-bottom: 7px; }
+  .storno tbody th { width: 46%; }
+  .storno tbody th, .storno tbody td { border-top: 1px solid var(--line); }
+  .storno tbody td { font-weight: 600; }
+  .storno .frei td { color: var(--teal); }
+  .storno-wahl { display: grid; gap: 4px; max-width: 340px; font-size: .95rem; font-weight: 600; margin-bottom: 14px; }
+  .storno-wahl select { font: 1rem var(--sans); min-height: 48px; padding: 9px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: #fff; color: var(--ink); }
+  @media (max-width: 480px) { .storno th, .storno td { padding-inline: 13px; } }
+</style>
