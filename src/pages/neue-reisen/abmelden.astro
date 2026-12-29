@@ -1,0 +1,23 @@
+---
+// Ziel des Abmeldelinks in jeder Benachrichtigung.
+import Base from '../../layouts/Base.astro';
+import WeckerLink from '../../components/WeckerLink.astro';
+import { site } from '../../data/site';
+const mail = site.betreiber.email;
+---
+<Base title="Abmelden" noindex>
+  <section class="section"><div class="wrap narrow prose">
+    <p class="eyebrow">Neue Reisen per E-Mail</p>
+    <WeckerLink endpoint={site.endpoints.alarmAb} laden="Einen Moment, wir melden dich ab …">
+      <Fragment slot="ok">
+        <h1>Du bist abgemeldet.</h1>
+        <p>Wir schreiben dir keine weiteren E-Mails zu neuen Reisen. Falls das ein Versehen war, kannst du dich jederzeit <a href="/reisen/#reisewecker">neu eintragen</a>.</p>
+        <p><a class="btn secondary" href="/">Zur Startseite</a></p>
+      </Fragment>
+      <Fragment slot="unbekannt">
+        <h1>Zu diesem Link gibt es keine Eintragung.</h1>
+        <p>Wahrscheinlich bist du schon abgemeldet. Falls du trotzdem noch E-Mails zu neuen Reisen bekommst, schreib uns kurz an <a href={`mailto:${mail}`}>{mail}</a>.</p>
+      </Fragment>
+    </WeckerLink>
+  </div></section>
+</Base>

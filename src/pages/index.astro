@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Orn from '../components/Orn.astro';
+import Reisewecker from '../components/Reisewecker.astro';
 import { reisen, monate } from '../data/reisen';
 import { TAG } from '../i18n';
 import { site } from '../data/site';
@@ -90,6 +91,7 @@ const lead = site.buchungAktiv
     </div>
   </section>
 
+  <section class="section"><div class="wrap"><Reisewecker text="Noch nicht der richtige Zeitpunkt oder nicht das richtige Ziel? Sag uns, was dich interessiert. Wir schreiben dir, sobald eine passende neue Reise dazukommt." /></div></section>
 
   <section class="section">
     <div class="wrap steps-wrap">

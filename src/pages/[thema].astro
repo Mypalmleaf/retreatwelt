@@ -2,9 +2,11 @@
 import { TAG } from '../i18n';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
+import Reisewecker from '../components/Reisewecker.astro';
 import { durationText } from '../lib/duration';
 import { alleReisen, reisen, preisAb, euro, datum } from '../data/reisen';
 import { themen, type Thema } from '../data/themen';
+import { arten } from '../data/site';
 import { brotkrumen, faqSeite, ORG_ID, SITE_ID } from '../lib/seo';
 export function getStaticPaths() {
   return themen.map((t) => ({ params: { thema: t.slug }, props: { t } }));
@@ -19,6 +21,8 @@ const passend = reisen.filter((r) =>
   (!t.filter.art || r.arten.includes(t.filter.art)) &&
   (!t.filter.ziel || r.ziel === t.filter.ziel) &&
   (!t.filter.region || r.region === t.filter.region));
+// „Neue Reisen per E-Mail“: das Thema ist vorausgewählt, das alle Reisen dieser Seite gemeinsam haben.
+const vorwahl = arten.filter((a) => passend.length > 0 && passend.every((r) => r.arten.includes(a)));
 const alle = Object.values(import.meta.glob('./ratgeber/*.md', { eager: true })) as any[];
 const artikel = t.ratgeber
   .map((s) => alle.find((a) => a.url?.endsWith(`/ratgeber/${s}`) || a.url?.endsWith(`/ratgeber/${s}/`)))
@@ -83,6 +87,8 @@ if (faq.length > 0) ld.push(faqSeite(faq));
     <div class={passend.length > 12 ? 'grid' : `grid th-grid n${Math.min(passend.length, 4)}`}>{passend.map((r) => <Card r={r} />)}</div>
     <p class="muted" style="margin-top:20px">Neue Angebote kommen laufend dazu. <a href="/reisen/">Alle Reisen ansehen</a></p>
   </div></section>
+
+  <section class="section"><div class="wrap"><Reisewecker vorwahl={vorwahl} titel="Nichts Passendes dabei?" text="Sag uns, was dich interessiert. Wir schreiben dir, sobald eine passende neue Reise oder ein neuer Termin dazukommt." /></div></section>
 
   {t.passt && (
     <section class="section"><div class="wrap narrow prose">

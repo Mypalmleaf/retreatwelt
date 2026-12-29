@@ -241,6 +241,7 @@ const passt = passtZuDir(r);
           </form>
         </div>
         <p class="kontakt small muted">Fragen? <a href={`mailto:${site.betreiber.email}`}>{site.betreiber.email}</a>{site.telefon && <> · <a href={`tel:${site.telefon.replace(/\s/g, '')}`}>{site.telefon}</a></>}</p>
+        <p class="kontakt small muted">Kein passender Termin? <a href={`/reisen/?thema=${encodeURIComponent(r.arten[0])}#reisewecker`}>Neue Termine per E-Mail</a></p>
       </div>
     </aside>
   </section>

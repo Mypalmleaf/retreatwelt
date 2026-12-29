@@ -1,0 +1,78 @@
+---
+// „Neue Reisen per E-Mail“: E-Mail + Themen → n8n rwReisewecker (n8n/build-rw-reisewecker.mjs), dort Double-Opt-in.
+// Mehrfachauswahl wird per Skript in das versteckte Feld „themen“ geschrieben, weil FormScript nur einen Wert je Feld übernimmt.
+import FormScript from './FormScript.astro';
+import { arten, site } from '../data/site';
+import { reisen } from '../data/reisen';
+interface Props { titel?: string; text?: string; vorwahl?: string[] }
+const {
+  titel = 'Neue Reisen per E-Mail',
+  text = 'Sag uns, was dich interessiert. Wir schreiben dir, sobald eine passende neue Reise oder ein neuer Termin dazukommt.',
+  vorwahl = [],
+} = Astro.props;
+const themen = arten.filter((a) => reisen.some((r) => r.arten.includes(a)));
+---
+<section class="wecker" id="reisewecker" aria-labelledby="wecker-h">
+  <div class="wecker-text">
+    <h2 id="wecker-h">{titel}</h2>
+    <p>{text}</p>
+    <ul class="wecker-punkte">
+      <li>Höchstens eine E-Mail im Monat</li>
+      <li>Nur Reisen, die zu deiner Auswahl passen</li>
+      <li>Kostenlos, abmelden mit einem Klick</li>
+    </ul>
+  </div>
+  <form class="form wecker-form" data-formular="alarm" data-endpoint={site.endpoints.alarm} data-mail={site.betreiber.email} data-ok="Fast geschafft! Wir haben dir eine E-Mail geschickt. Bitte klick dort auf den Link – erst dann bist du eingetragen.">
+    <fieldset class="wecker-themen">
+      <legend>Was interessiert dich?</legend>
+      <div class="chips">
+        {themen.map((t) => <label class="chip"><input type="checkbox" data-thema={t} checked={vorwahl.includes(t)} /> <span>{t}</span></label>)}
+      </div>
+      <p class="hint">Nichts ausgewählt heißt: alle Themen.</p>
+    </fieldset>
+    <input type="hidden" name="themen" value={vorwahl.length ? vorwahl.join(', ') : 'alle'} />
+    <div class="row">
+      <label>Wohin?<select name="region"><option>egal</option><option>Indien und Asien</option><option>Europa</option><option>Deutschland, Österreich, Schweiz</option></select></label>
+      <label>Begleitsprache<select name="sprache"><option>egal</option><option>nur auf Deutsch</option></select></label>
+    </div>
+    <div class="row">
+      <label><span>Vorname <span class="hint">(optional)</span></span><input name="vorname" autocomplete="given-name" maxlength="40" /></label>
+      <label>E-Mail-Adresse<input type="email" name="email" autocomplete="email" required maxlength="190" /></label>
+    </div>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+    <label class="check"><input type="checkbox" name="einwilligung" value="ja" required /> <span>Ja, Retreatwelt darf mir per E-Mail schreiben, wenn passende neue Reisen oder Termine dazukommen, höchstens einmal im Monat. Ich kann mich jederzeit mit einem Klick abmelden. Mehr in der <a href="/datenschutz/#reisewecker">Datenschutzerklärung</a>.</span></label>
+    <button class="btn" type="submit">Eintragen</button>
+    <p class="form-status" hidden></p>
+  </form>
+</section>
+<FormScript />
+<script>
+  document.querySelectorAll<HTMLFormElement>('.wecker-form').forEach((form) => {
+    const feld = form.querySelector<HTMLInputElement>('input[name=themen]')!;
+    const boxen = [...form.querySelectorAll<HTMLInputElement>('input[data-thema]')];
+    const sync = () => { feld.value = boxen.filter((b) => b.checked).map((b) => b.dataset.thema).join(', ') || 'alle'; };
+    // Vorauswahl über ?thema=… (Link von Reiseseiten „Kein passender Termin?“)
+    const vor = new URLSearchParams(location.search).get('thema');
+    boxen.forEach((b) => { if (vor && b.dataset.thema === vor) b.checked = true; b.addEventListener('change', sync); });
+    sync();
+  });
+</script>
+<style>
+  .wecker { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 64px); background: var(--sand); border-radius: var(--r-lg); padding: clamp(24px, 4vw, 48px); scroll-margin-top: 96px; }
+  @media (max-width: 860px) { .wecker { grid-template-columns: 1fr; } }
+  .wecker h2 { margin-bottom: .4em; }
+  .wecker-text p { color: var(--ink-2); }
+  .wecker-punkte { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; }
+  .wecker-punkte li { padding-left: 28px; position: relative; margin: 0; }
+  .wecker-punkte li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+  .wecker-themen { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .wecker-themen legend { font-weight: 600; margin-bottom: 10px; padding: 0; }
+  .wecker-themen .hint { margin: 10px 0 0; font-size: .92rem; color: var(--ink-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; display: inline-flex !important; font-weight: 500 !important; }
+  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chip span { display: inline-block; padding: 10px 16px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: #fff; cursor: pointer; min-height: 44px; line-height: 1.4; }
+  .chip input:checked + span { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .chip input:checked + span::before { content: '✓ '; }
+  .chip input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+</style>

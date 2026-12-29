@@ -1,0 +1,1979 @@
+{
+  "id": "rwReisewecker",
+  "name": "rw-reisewecker – Neue Reisen per E-Mail: eintragen, bestätigen, abmelden (verschickt keine Benachrichtigungen)",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rw-wecker-anmelden",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://retreatwelt.de,https://www.retreatwelt.de"
+        }
+      },
+      "id": "rwwecker-01",
+      "name": "Eintragen",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "rw-wecker-anmelden"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Eingang prüfen. Die Antwort verrät nie, ob eine Adresse schon eingetragen ist.\nconst THEMEN = ['Pilgerreise', 'Yoga-Retreat', 'Meditation & Stille', 'Ayurveda', 'Natur & Schamanismus', 'Mantra & Kirtan'];\nconst REGIONEN = ['egal', 'Indien und Asien', 'Europa', 'Deutschland, Österreich, Schweiz'];\nconst SPRACHEN = ['egal', 'nur auf Deutsch'];\nconst b = ($json.body && typeof $json.body === 'object') ? $json.body : {};\nconst email = String(b.email || '').trim().toLowerCase();\nconst spam = String(b.website || '') !== '';\nconst ok = spam || (b.einwilligung === 'ja' && email.length <= 190\n  && /^[^\\s@<>\"',;:()\\\\]+@[a-z0-9äöüß-]+(\\.[a-z0-9äöüß-]+)*\\.[a-z]{2,}$/.test(email));\n// Der Vorname steht in einer Mail an eine noch unbestätigte Adresse: nur Buchstaben, sonst weglassen (kein Weg für Werbetexte).\nconst roh = String(b.vorname || '').trim();\nconst vorname = /^\\p{L}[\\p{L}\\p{M}'’ -]{0,39}$/u.test(roh) ? roh : '';\nconst gewaehlt = THEMEN.filter((t) => String(b.themen || '').split(',').map((x) => x.trim()).includes(t));\nconst aus = (liste, wert) => (liste.includes(String(wert)) ? String(wert) : 'egal');\nconst seite = /^\\/[a-z0-9/-]{0,120}$/.test(String(b.seite || '')) ? String(b.seite) : '';\nreturn [{ json: { ok, spam, email, vorname, themen: gewaehlt.length ? gewaehlt.join(', ') : 'alle',\n  region: aus(REGIONEN, b.region), sprache: aus(SPRACHEN, b.sprache), seite } }];"
+      },
+      "id": "rwwecker-02",
+      "name": "Prüfen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "rwwecker-03",
+      "name": "Eingabe ok?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"ok\": false}",
+        "options": {
+          "responseCode": 400,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              }
+            ]
+          }
+        }
+      },
+      "id": "rwwecker-04",
+      "name": "Antwort Eingabefehler",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "rw_reisewecker",
+        "columns": {
+          "column": [
+            {
+              "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "vorname",
+              "type": "string"
+            },
+            {
+              "name": "themen",
+              "type": "string"
+            },
+            {
+              "name": "region",
+              "type": "string"
+            },
+            {
+              "name": "sprache",
+              "type": "string"
+            },
+            {
+              "name": "seite",
+              "type": "string"
+            },
+            {
+              "name": "einwilligung",
+              "type": "string"
+            },
+            {
+              "name": "token",
+              "type": "string"
+            },
+            {
+              "name": "ab_token",
+              "type": "string"
+            },
+            {
+              "name": "angemeldet_am",
+              "type": "string"
+            },
+            {
+              "name": "bestaetigt_am",
+              "type": "string"
+            },
+            {
+              "name": "letzte_mail_am",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "rwwecker-05",
+      "name": "Tabelle sicherstellen",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "action": "generate",
+        "encodingType": "hex",
+        "stringLength": 48,
+        "dataPropertyName": "token"
+      },
+      "id": "rwwecker-06",
+      "name": "Token",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "action": "generate",
+        "encodingType": "hex",
+        "stringLength": 48,
+        "dataPropertyName": "ab_token"
+      },
+      "id": "rwwecker-07",
+      "name": "Abmelde-Token",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "rw_reisewecker"
+        },
+        "returnAll": true
+      },
+      "id": "rwwecker-08",
+      "name": "Alle Eintragungen",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// mail = neue Zeile + Bestätigungsmail · still = nichts tun, trotzdem „ok“ antworten · stop = Bremse\nconst EINWILLIGUNG = '2026-12-29'; // Stand des Einwilligungstextes in src/components/Reisewecker.astro\nconst PRO_STUNDE = 30, ABSTAND_MS = 15 * 60e3, MAX_OFFEN = 3;\nconst e = $('Prüfen').first().json;\nconst jetzt = Date.now();\nconst zeilen = $input.all().map((i) => i.json).filter((r) => r.id);\nconst alter = (r) => jetzt - Date.parse(r.angemeldet_am || 0);\nconst offen = zeilen.filter((r) => r.email === e.email && !r.bestaetigt_am);\nlet aktion = 'mail';\nif (e.spam) aktion = 'still';\nelse if (offen.some((r) => alter(r) < ABSTAND_MS) || offen.filter((r) => alter(r) < 7 * 864e5).length >= MAX_OFFEN) aktion = 'still';\nelse if (zeilen.filter((r) => alter(r) < 36e5).length >= PRO_STUNDE) aktion = 'stop';\nif (aktion !== 'mail') return [{ json: { aktion } }];\n\nconst token = $('Token').first().json.token, ab_token = $('Abmelde-Token').first().json.ab_token;\nconst link = 'https://retreatwelt.de/neue-reisen/bestaetigen/?t=' + token;\nconst esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\nconst auswahl = [['Themen', e.themen === 'alle' ? 'alle Themen' : e.themen], ['Ziel', e.region], ['Begleitsprache', e.sprache]];\nconst vor = ['Hallo' + (e.vorname ? ' ' + e.vorname : '') + ',', 'du hast dich auf retreatwelt.de für E-Mails zu neuen Reisen eingetragen. Deine Auswahl:'];\nconst bitte = 'Bitte bestätige deine Adresse mit einem Klick:';\nconst knopf = 'Ja, ich möchte die E-Mails bekommen';\nconst nach = ['Wir schreiben dir höchstens einmal im Monat und nur, wenn etwas Passendes dazukommt. Abmelden kannst du dich jederzeit.',\n  'Warst du das nicht? Dann ignorier diese E-Mail einfach. Ohne Bestätigung tragen wir dich nicht ein und löschen die Eintragung nach 30 Tagen.'];\nconst fuss = 'Retreatwelt · Svaha UG (haftungsbeschränkt) · Im Bissinger Pfad 11 · 71706 Markgröningen\\nImpressum: https://retreatwelt.de/impressum/ · Datenschutz: https://retreatwelt.de/datenschutz/';\nconst text = [...vor, auswahl.map(([l, v]) => l + ': ' + v).join('\\n'), bitte + '\\n' + link, ...nach, 'Herzliche Grüße\\nStephan von Retreatwelt', '-- \\n' + fuss].join('\\n\\n');\nconst p = (t) => '<p style=\"margin:0 0 14px\">' + t + '</p>';\nconst html = '<!DOCTYPE html><html lang=\"de\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"></head><body style=\"margin:0;padding:20px 14px;background:#ffffff\">'\n  + '<div style=\"font-family:Georgia,serif;font-size:16px;line-height:1.55;color:#1d2626;max-width:560px\">'\n  + vor.map((t) => p(esc(t))).join('')\n  + '<table cellpadding=\"4\" style=\"font-size:15px;border-collapse:collapse;margin:0 0 14px\">' + auswahl.map(([l, v]) => '<tr><td style=\"color:#5b6564;vertical-align:top;padding-right:12px\">' + l + '</td><td>' + esc(v) + '</td></tr>').join('') + '</table>'\n  + p(bitte)\n  + '<p style=\"margin:0 0 14px\"><a href=\"' + link + '\" style=\"display:inline-block;background:#24595A;color:#ffffff;text-decoration:none;padding:13px 22px;border-radius:8px;font-family:Arial,sans-serif;font-weight:bold\">' + knopf + '</a></p>'\n  + p('<small style=\"color:#5b6564\">Falls der Knopf nicht geht, öffne diese Adresse:<br><a href=\"' + link + '\" style=\"color:#5b6564;word-break:break-all\">' + link + '</a></small>')\n  + nach.map((t) => p(esc(t))).join('') + p('Herzliche Grüße<br>Stephan von Retreatwelt')\n  + '<p style=\"font-family:Arial,sans-serif;font-size:12px;color:#5b6564;border-top:1px solid #dccfb7;padding-top:10px;margin-top:24px\">' + esc(fuss).replace(/\\n/g, '<br>') + '</p></div></body></html>';\nreturn [{ json: { aktion, betreff: 'Bitte bestätige: neue Reisen per E-Mail', text, html,\n  zeile: { email: e.email, vorname: e.vorname, themen: e.themen, region: e.region, sprache: e.sprache, seite: e.seite, einwilligung: EINWILLIGUNG,\n    token, ab_token, angemeldet_am: new Date(jetzt).toISOString(), bestaetigt_am: '', letzte_mail_am: '' } } }];"
+      },
+      "id": "rwwecker-09",
+      "name": "Entscheiden",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.aktion === 'mail' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "rwwecker-10",
+      "name": "Mail?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "rw_reisewecker"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ $json.zeile.email }}",
+            "vorname": "={{ $json.zeile.vorname }}",
+            "themen": "={{ $json.zeile.themen }}",
+            "region": "={{ $json.zeile.region }}",
+            "sprache": "={{ $json.zeile.sprache }}",
+            "seite": "={{ $json.zeile.seite }}",
+            "einwilligung": "={{ $json.zeile.einwilligung }}",
+            "token": "={{ $json.zeile.token }}",
+            "ab_token": "={{ $json.zeile.ab_token }}",
+            "angemeldet_am": "={{ $json.zeile.angemeldet_am }}",
+            "bestaetigt_am": "={{ $json.zeile.bestaetigt_am }}",
+            "letzte_mail_am": "={{ $json.zeile.letzte_mail_am }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "vorname",
+              "displayName": "vorname",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "themen",
+              "displayName": "themen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "region",
+              "displayName": "region",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sprache",
+              "displayName": "sprache",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "seite",
+              "displayName": "seite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "einwilligung",
+              "displayName": "einwilligung",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ab_token",
+              "displayName": "ab_token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "angemeldet_am",
+              "displayName": "angemeldet_am",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "bestaetigt_am",
+              "displayName": "bestaetigt_am",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "letzte_mail_am",
+              "displayName": "letzte_mail_am",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "rwwecker-11",
+      "name": "Zeile anlegen",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "Retreatwelt <hallo@retreatwelt.de>",
+        "toEmail": "={{ $('Entscheiden').first().json.zeile.email }}",
+        "subject": "={{ $('Entscheiden').first().json.betreff }}",
+        "emailFormat": "both",
+        "text": "={{ $('Entscheiden').first().json.text }}",
+        "html": "={{ $('Entscheiden').first().json.html }}",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "hallo@retreatwelt.de"
+        }
+      },
+      "id": "rwwecker-12",
+      "name": "Bestätigungsmail",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        2200,
+        0
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "rwSmtpHallo",
+          "name": "rw-smtp-hallo"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"ok\": true}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              }
+            ]
+          }
+        }
+      },
+      "id": "rwwecker-13",
+      "name": "Antwort ok",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "rw_reisewecker"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "token",
+              "condition": "eq",
+              "keyValue": "={{ $('Token').first().json.token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "rwwecker-14",
+      "name": "Zeile zurücknehmen",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        180
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.aktion === 'stop' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "rwwecker-15",
+      "name": "Bremse?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1980,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"ok\": false}",
+        "options": {
+          "responseCode": 503,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              }
+            ]
+          }
+        }
+      },
+      "id": "rwwecker-16",
+      "name": "Antwort Störung",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rw-wecker-ok",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://retreatwelt.de,https://www.retreatwelt.de"
+        }
+      },
+      "id": "rwwecker-17",
+      "name": "Bestätigungslink",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        540
+      ],
+      "webhookId": "rw-wecker-ok"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Aus der Seite (JSON) oder per Ein-Klick-Abmeldung des Mailprogramms (?t=…, RFC 8058)\nconst b = ($json.body && typeof $json.body === 'object') ? $json.body : {};\nconst t = String(b.t || ($json.query || {}).t || '');\nreturn [{ json: { t: /^[a-f0-9]{48}$/.test(t) ? t : '' } }];"
+      },
+      "id": "rwwecker-18",
+      "name": "Token lesen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "rw_reisewecker",
+        "columns": {
+          "column": [
+            {
+              "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "vorname",
+              "type": "string"
+            },
+            {
+              "name": "themen",
+              "type": "string"
+            },
+            {
+              "name": "region",
+              "type": "string"
+            },
+            {
+              "name": "sprache",
+              "type": "string"
+            },
+            {
+              "name": "seite",
+              "type": "string"
+            },
+            {
+              "name": "einwilligung",
+              "type": "string"
+            },
+            {
+              "name": "token",
+              "type": "string"
+            },
+            {
+              "name": "ab_token",
+              "type": "string"
+            },
+            {
+              "name": "angemeldet_am",
+              "type": "string"
+            },
+            {
+              "name": "bestaetigt_am",
+              "type": "string"
+            },
+            {
+              "name": "letzte_mail_am",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "rwwecker-19",
+      "name": "Tabelle sicherstellen 2",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        540
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "rw_reisewecker"
+        },
+        "returnAll": true
+      },
+      "id": "rwwecker-20",
+      "name": "Alle Eintragungen 2",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        540
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Neue Bestätigung ersetzt ältere Eintragungen derselben Adresse. Abmelde-Link und Monatsgrenze ziehen mit um.\nconst t = $('Token lesen').first().json.t;\nconst zeilen = $input.all().map((i) => i.json).filter((r) => r.id);\nconst r = t ? zeilen.find((z) => z.token === t) : null;\nif (!r) return [{ json: { ok: false, neu: false } }];\nif (r.bestaetigt_am) return [{ json: { ok: true, neu: false } }];\nconst alt = zeilen.filter((z) => z.email === r.email && z.bestaetigt_am);\nreturn [{ json: { ok: true, neu: true, token: t, email: r.email, ab_token: alt[0]?.ab_token || r.ab_token,\n  bestaetigt_am: new Date().toISOString(), letzte_mail_am: alt.map((z) => z.letzte_mail_am || '').sort().at(-1) || '' } }];"
+      },
+      "id": "rwwecker-21",
+      "name": "Bestätigen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.neu }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "rwwecker-22",
+      "name": "Neu bestätigt?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "rw_reisewecker"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "token",
+              "condition": "eq",
+              "keyValue": "={{ $json.token }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "bestaetigt_am": "={{ $json.bestaetigt_am }}",
+            "ab_token": "={{ $json.ab_token }}",
+            "letzte_mail_am": "={{ $json.letzte_mail_am }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "bestaetigt_am",
+              "displayName": "bestaetigt_am",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ab_token",
+              "displayName": "ab_token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "letzte_mail_am",
+              "displayName": "letzte_mail_am",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "rwwecker-23",
+      "name": "Bestätigung speichern",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "rw_reisewecker"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "condition": "eq",
+              "keyValue": "={{ $('Bestätigen').first().json.email }}"
+            },
+            {
+              "keyName": "token",
+              "condition": "neq",
+              "keyValue": "={{ $('Bestätigen').first().json.token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "rwwecker-24",
+      "name": "Ältere ersetzen",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        540
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: $('Bestätigen').first().json.ok }) }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              }
+            ]
+          }
+        }
+      },
+      "id": "rwwecker-25",
+      "name": "Antwort Bestätigung",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rw-wecker-ab",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://retreatwelt.de,https://www.retreatwelt.de"
+        }
+      },
+      "id": "rwwecker-26",
+      "name": "Abmeldelink",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        900
+      ],
+      "webhookId": "rw-wecker-ab"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Aus der Seite (JSON) oder per Ein-Klick-Abmeldung des Mailprogramms (?t=…, RFC 8058)\nconst b = ($json.body && typeof $json.body === 'object') ? $json.body : {};\nconst t = String(b.t || ($json.query || {}).t || '');\nreturn [{ json: { t: /^[a-f0-9]{48}$/.test(t) ? t : '' } }];"
+      },
+      "id": "rwwecker-27",
+      "name": "Abmelde-Token lesen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "rw_reisewecker",
+        "columns": {
+          "column": [
+            {
+              "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "vorname",
+              "type": "string"
+            },
+            {
+              "name": "themen",
+              "type": "string"
+            },
+            {
+              "name": "region",
+              "type": "string"
+            },
+            {
+              "name": "sprache",
+              "type": "string"
+            },
+            {
+              "name": "seite",
+              "type": "string"
+            },
+            {
+              "name": "einwilligung",
+              "type": "string"
+            },
+            {
+              "name": "token",
+              "type": "string"
+            },
+            {
+              "name": "ab_token",
+              "type": "string"
+            },
+            {
+              "name": "angemeldet_am",
+              "type": "string"
+            },
+            {
+              "name": "bestaetigt_am",
+              "type": "string"
+            },
+            {
+              "name": "letzte_mail_am",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "rwwecker-28",
+      "name": "Tabelle sicherstellen 3",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        900
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "rw_reisewecker"
+        },
+        "returnAll": true
+      },
+      "id": "rwwecker-29",
+      "name": "Alle Eintragungen 3",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        900
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const t = $('Abmelde-Token lesen').first().json.t;\nconst r = t ? $input.all().map((i) => i.json).find((z) => z.id && z.ab_token === t) : null;\nif (!r) return [{ json: { ok: false } }];\nreturn [{ json: { ok: true, email: r.email, einwilligung: r.einwilligung, angemeldet_am: r.angemeldet_am, bestaetigt_am: r.bestaetigt_am, abgemeldet_am: new Date().toISOString() } }];"
+      },
+      "id": "rwwecker-30",
+      "name": "Abmelden",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "rwwecker-31",
+      "name": "Gefunden?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "value": "={{ $json.email }}",
+        "dataPropertyName": "email_hash",
+        "encoding": "hex"
+      },
+      "id": "rwwecker-32",
+      "name": "Prüfwert",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "rw_reisewecker_abmeldungen",
+        "columns": {
+          "column": [
+            {
+              "name": "email_hash",
+              "type": "string"
+            },
+            {
+              "name": "einwilligung",
+              "type": "string"
+            },
+            {
+              "name": "angemeldet_am",
+              "type": "string"
+            },
+            {
+              "name": "bestaetigt_am",
+              "type": "string"
+            },
+            {
+              "name": "abgemeldet_am",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "rwwecker-33",
+      "name": "Nachweistabelle sicherstellen",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        900
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "rw_reisewecker_abmeldungen"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email_hash": "={{ $('Prüfwert').first().json.email_hash }}",
+            "einwilligung": "={{ $('Prüfwert').first().json.einwilligung }}",
+            "angemeldet_am": "={{ $('Prüfwert').first().json.angemeldet_am }}",
+            "bestaetigt_am": "={{ $('Prüfwert').first().json.bestaetigt_am }}",
+            "abgemeldet_am": "={{ $('Prüfwert').first().json.abgemeldet_am }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "email_hash",
+              "displayName": "email_hash",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "einwilligung",
+              "displayName": "einwilligung",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "angemeldet_am",
+              "displayName": "angemeldet_am",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "bestaetigt_am",
+              "displayName": "bestaetigt_am",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "abgemeldet_am",
+              "displayName": "abgemeldet_am",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "rwwecker-34",
+      "name": "Nachweis speichern",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "rw_reisewecker"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "condition": "eq",
+              "keyValue": "={{ $('Abmelden').first().json.email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "rwwecker-35",
+      "name": "Eintragung löschen",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        900
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: $('Abmelden').first().json.ok }) }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              }
+            ]
+          }
+        }
+      },
+      "id": "rwwecker-36",
+      "name": "Antwort Abmeldung",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2200,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 3,
+              "triggerAtMinute": 40
+            }
+          ]
+        }
+      },
+      "id": "rwwecker-37",
+      "name": "Täglich 3:40",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        1260
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "rw_reisewecker",
+        "columns": {
+          "column": [
+            {
+              "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "vorname",
+              "type": "string"
+            },
+            {
+              "name": "themen",
+              "type": "string"
+            },
+            {
+              "name": "region",
+              "type": "string"
+            },
+            {
+              "name": "sprache",
+              "type": "string"
+            },
+            {
+              "name": "seite",
+              "type": "string"
+            },
+            {
+              "name": "einwilligung",
+              "type": "string"
+            },
+            {
+              "name": "token",
+              "type": "string"
+            },
+            {
+              "name": "ab_token",
+              "type": "string"
+            },
+            {
+              "name": "angemeldet_am",
+              "type": "string"
+            },
+            {
+              "name": "bestaetigt_am",
+              "type": "string"
+            },
+            {
+              "name": "letzte_mail_am",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "rwwecker-38",
+      "name": "Tabelle sicherstellen 4",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        1260
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "rw_reisewecker"
+        },
+        "returnAll": true
+      },
+      "id": "rwwecker-39",
+      "name": "Alle Eintragungen 4",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        1260
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Nicht bestätigt nach 30 Tagen → löschen\nreturn $input.all().map((i) => i.json).filter((r) => r.id && !r.bestaetigt_am && Date.now() - Date.parse(r.angemeldet_am) > 30 * 864e5).map((r) => ({ json: { id: r.id } }));"
+      },
+      "id": "rwwecker-40",
+      "name": "Alte offene",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        1260
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "rw_reisewecker"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "rwwecker-41",
+      "name": "Alte offene löschen",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        1260
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "rw_reisewecker_abmeldungen",
+        "columns": {
+          "column": [
+            {
+              "name": "email_hash",
+              "type": "string"
+            },
+            {
+              "name": "einwilligung",
+              "type": "string"
+            },
+            {
+              "name": "angemeldet_am",
+              "type": "string"
+            },
+            {
+              "name": "bestaetigt_am",
+              "type": "string"
+            },
+            {
+              "name": "abgemeldet_am",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "rwwecker-42",
+      "name": "Nachweistabelle sicherstellen 2",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        1440
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "rw_reisewecker_abmeldungen"
+        },
+        "returnAll": true
+      },
+      "id": "rwwecker-43",
+      "name": "Alle Nachweise",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        1440
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Nachweis der Einwilligung nach 3 Jahren → löschen\nreturn $input.all().map((i) => i.json).filter((r) => r.id && Date.now() - Date.parse(r.abgemeldet_am) > 3 * 365.25 * 864e5).map((r) => ({ json: { id: r.id } }));"
+      },
+      "id": "rwwecker-44",
+      "name": "Alte Nachweise",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        1440
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "rw_reisewecker_abmeldungen"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "rwwecker-45",
+      "name": "Alte Nachweise löschen",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        1440
+      ],
+      "alwaysOutputData": true
+    }
+  ],
+  "connections": {
+    "Eintragen": {
+      "main": [
+        [
+          {
+            "node": "Prüfen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prüfen": {
+      "main": [
+        [
+          {
+            "node": "Eingabe ok?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eingabe ok?": {
+      "main": [
+        [
+          {
+            "node": "Tabelle sicherstellen",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Antwort Eingabefehler",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tabelle sicherstellen": {
+      "main": [
+        [
+          {
+            "node": "Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Token": {
+      "main": [
+        [
+          {
+            "node": "Abmelde-Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Abmelde-Token": {
+      "main": [
+        [
+          {
+            "node": "Alle Eintragungen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alle Eintragungen": {
+      "main": [
+        [
+          {
+            "node": "Entscheiden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Entscheiden": {
+      "main": [
+        [
+          {
+            "node": "Mail?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mail?": {
+      "main": [
+        [
+          {
+            "node": "Zeile anlegen",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Bremse?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zeile anlegen": {
+      "main": [
+        [
+          {
+            "node": "Bestätigungsmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bestätigungsmail": {
+      "main": [
+        [
+          {
+            "node": "Antwort ok",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Zeile zurücknehmen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bremse?": {
+      "main": [
+        [
+          {
+            "node": "Antwort Störung",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Antwort ok",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zeile zurücknehmen": {
+      "main": [
+        [
+          {
+            "node": "Antwort Störung",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bestätigungslink": {
+      "main": [
+        [
+          {
+            "node": "Token lesen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Token lesen": {
+      "main": [
+        [
+          {
+            "node": "Tabelle sicherstellen 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tabelle sicherstellen 2": {
+      "main": [
+        [
+          {
+            "node": "Alle Eintragungen 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alle Eintragungen 2": {
+      "main": [
+        [
+          {
+            "node": "Bestätigen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bestätigen": {
+      "main": [
+        [
+          {
+            "node": "Neu bestätigt?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Neu bestätigt?": {
+      "main": [
+        [
+          {
+            "node": "Bestätigung speichern",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Antwort Bestätigung",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bestätigung speichern": {
+      "main": [
+        [
+          {
+            "node": "Ältere ersetzen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ältere ersetzen": {
+      "main": [
+        [
+          {
+            "node": "Antwort Bestätigung",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Abmeldelink": {
+      "main": [
+        [
+          {
+            "node": "Abmelde-Token lesen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Abmelde-Token lesen": {
+      "main": [
+        [
+          {
+            "node": "Tabelle sicherstellen 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tabelle sicherstellen 3": {
+      "main": [
+        [
+          {
+            "node": "Alle Eintragungen 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alle Eintragungen 3": {
+      "main": [
+        [
+          {
+            "node": "Abmelden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Abmelden": {
+      "main": [
+        [
+          {
+            "node": "Gefunden?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gefunden?": {
+      "main": [
+        [
+          {
+            "node": "Prüfwert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Antwort Abmeldung",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prüfwert": {
+      "main": [
+        [
+          {
+            "node": "Nachweistabelle sicherstellen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nachweistabelle sicherstellen": {
+      "main": [
+        [
+          {
+            "node": "Nachweis speichern",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nachweis speichern": {
+      "main": [
+        [
+          {
+            "node": "Eintragung löschen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eintragung löschen": {
+      "main": [
+        [
+          {
+            "node": "Antwort Abmeldung",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Täglich 3:40": {
+      "main": [
+        [
+          {
+            "node": "Tabelle sicherstellen 4",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Nachweistabelle sicherstellen 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tabelle sicherstellen 4": {
+      "main": [
+        [
+          {
+            "node": "Alle Eintragungen 4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alle Eintragungen 4": {
+      "main": [
+        [
+          {
+            "node": "Alte offene",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alte offene": {
+      "main": [
+        [
+          {
+            "node": "Alte offene löschen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nachweistabelle sicherstellen 2": {
+      "main": [
+        [
+          {
+            "node": "Alle Nachweise",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alle Nachweise": {
+      "main": [
+        [
+          {
+            "node": "Alte Nachweise",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alte Nachweise": {
+      "main": [
+        [
+          {
+            "node": "Alte Nachweise löschen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false,
+    "executionTimeout": 60,
+    "timezone": "Europe/Berlin"
+  }
+}
