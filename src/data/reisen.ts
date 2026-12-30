@@ -2130,7 +2130,7 @@ alleReisen.push({
   ],
   "flugInklusive": true,
   "gruppeMax": 12,
-  "hinweis": "Preis pro Person im Doppelzimmer bzw. Zweierzelt, inklusive Flug ab Frankfurt. Einzelzimmer: 420 € Aufpreis für Hotels und Zelt, 75 € nur für das Zelt. Die Termine Ende April, Ende Mai und Ende Juni leitet Jack ab und bis Lhasa, auf Englisch mit guten Deutschkenntnissen. Die übrigen Termine leiten Christian Hertel und Matthias Lienert auf Deutsch.",
+  "hinweis": "Stand 30.12.2026: nur noch 1 Platz am Termin ab 27. August. Preis pro Person im Doppelzimmer bzw. Zweierzelt, inklusive Flug ab Frankfurt. Einzelzimmer: 420 € Aufpreis für Hotels und Zelt, 75 € nur für das Zelt. Die Termine Ende April, Ende Mai und Ende Juni leitet Jack ab und bis Lhasa, auf Englisch mit guten Deutschkenntnissen. Die übrigen Termine leiten Christian Hertel und Matthias Lienert auf Deutsch.",
   "inklusive": [
     "Flüge Frankfurt – Chengdu – Lhasa und zurück, inklusive Steuern und Zuschläge",
     "9 Nächte in Mittelklassehotels, 8 in einfachen Gästehäusern (teils Mehrbettzimmer), 4 im Zweierzelt und 1 im Gemeinschaftszelt",
