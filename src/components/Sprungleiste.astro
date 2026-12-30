@@ -1,0 +1,46 @@
+---
+// Leiste mit den Abschnitten der Reiseseite. Sie bleibt beim Lesen oben stehen; die Hauptnavigation scrollt dafür weg.
+interface Props { ziele: { id: string; name: string }[]; label: string }
+const { ziele, label } = Astro.props;
+---
+<nav class="sprung" aria-label={label}>
+  <div class="wrap"><ul>{ziele.map((z) => <li><a href={`#${z.id}`}>{z.name}</a></li>)}</ul></div>
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('.sprung');
+  const liste = nav?.querySelector<HTMLElement>('ul');
+  if (nav && liste) {
+    const paare = [...nav.querySelectorAll<HTMLAnchorElement>('a')]
+      .map((a) => ({ a, ziel: document.getElementById(a.hash.slice(1)) }))
+      .filter((p): p is { a: HTMLAnchorElement; ziel: HTMLElement } => !!p.ziel);
+    let aktiv: HTMLAnchorElement | undefined;
+    let wartet = false;
+    const pruefe = () => {
+      wartet = false;
+      const linie = nav.offsetHeight + 60;
+      const unten = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      const jetzt = unten ? aktiv : paare.filter((p) => p.ziel.getBoundingClientRect().top <= linie).at(-1)?.a;
+      if (jetzt === aktiv) return;
+      aktiv?.removeAttribute('aria-current');
+      jetzt?.setAttribute('aria-current', 'true');
+      aktiv = jetzt;
+      if (jetzt) liste.scrollTo({ left: jetzt.offsetLeft - (liste.clientWidth - jetzt.offsetWidth) / 2, behavior: 'smooth' });
+    };
+    addEventListener('scroll', () => { if (!wartet) { wartet = true; requestAnimationFrame(pruefe); } }, { passive: true });
+    pruefe();
+  }
+</script>
+
+<style>
+  .sprung { position: sticky; top: 0; z-index: 14; margin-top: 28px; background: var(--bg); border-block: 1px solid var(--line); }
+  ul { position: relative; display: flex; gap: 28px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  ul::-webkit-scrollbar { display: none; }
+  a { display: flex; align-items: center; min-height: 52px; border-bottom: 3px solid transparent; color: var(--ink-2); font-weight: 600; font-size: 1rem; white-space: nowrap; text-decoration: none; }
+  a:hover { color: var(--ink); }
+  a[aria-current] { color: var(--teal); border-color: var(--gold); }
+  a:focus-visible { outline-offset: -4px; box-shadow: inset 0 0 0 3px var(--teal-dark); }
+  :global(body:has(.sprung) .top) { position: relative; }
+  :global(html:has(.sprung)) { scroll-padding-top: 76px; }
+  @media (max-width: 760px) { .sprung { margin-top: 20px; } ul { gap: 22px; } a { min-height: 48px; } }
+</style>

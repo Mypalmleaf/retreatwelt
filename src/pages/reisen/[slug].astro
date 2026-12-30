@@ -5,6 +5,10 @@ import Card from '../../components/Card.astro';
 import { reisen, vergangen, type Reise, euro, datum, preisAb, imZimmer, zeitraum, wochentag, uebersetzungText, modusAktiv } from '../../data/reisen';
 import Flaggen from '../../components/Flaggen.astro';
 import Storno from '../../components/Storno.astro';
+import Galerie from '../../components/Galerie.astro';
+import Sprungleiste from '../../components/Sprungleiste.astro';
+import { aehnliche } from '../../lib/aehnlich';
+import { gaesteurteil } from '../../lib/gaesteurteil';
 import { stornoRegel } from '../../lib/storno.mjs';
 import { site } from '../../data/site';
 import { TAG } from '../../i18n';
@@ -28,7 +32,7 @@ const special = r.termine.some((t) => t.frueh);
 const priceLine = (rate: Pick<typeof t0, 'preisDZ' | 'preisEZ'>) =>
   `${euro(rate.preisDZ)} p. P. ${imZimmer(r)}${r.nurPaare ? ' bei Buchung zu zweit' : ''}` +
   (rate.preisEZ ? ` · Einzelzimmer ${euro(rate.preisEZ)}` : '');
-const andere = reisen.filter((x) => x.slug !== r.slug).sort((a, b) => Number(b.arten.some((x) => r.arten.includes(x))) - Number(a.arten.some((x) => r.arten.includes(x)))).slice(0, 3);
+const andere = aehnliche(r, reisen);
 const echteFotos = r.bilder.some((b) => b.startsWith('reise/'));
 const zeile = {
   anfrage: 'Kostenlos und ohne Verpflichtung',
@@ -60,6 +64,21 @@ import { aufEinenBlick, passtZuDir } from '../../lib/steckbrief';
 const blick = aufEinenBlick(r).filter(([k]) => !['Dauer', 'Begleitung', 'Gruppe'].includes(k));
 const sichtbareTage = 3;
 const passt = passtZuDir(r);
+const urteil = gaesteurteil(r.anbieter.ueber);
+const zeigtTermine = !buchbar || r.termine.length > 1 || special;
+const oben = r.termine.length <= 6 ? 6 : 5; // Termine im Kopf, der Rest steht unter „Termine“
+const ziele = [
+  { id: 'ueberblick', name: 'Überblick' },
+  r.unterkunft && { id: 'zimmer', name: 'Unterkunft' },
+  { id: 'programm', name: 'Programm' },
+  { id: 'leistungen', name: 'Leistungen' },
+  { id: zeigtTermine ? 'termine' : 'preis', name: 'Preise' },
+  { id: storno ? 'storno' : 'buchung', name: 'Absage' },
+  { id: r.leitung?.length ? 'begleitung' : 'anbieter', name: r.leitung?.length ? 'Begleitung' : 'Anbieter' },
+  { id: 'fragen', name: 'Fragen' },
+].filter((z) => !!z);
+// Ohne Termin-Abschnitt steht der Preis im Überblick; die Reihenfolge der Leiste folgt der Seite.
+if (!zeigtTermine) ziele.splice(1, 0, ...ziele.splice(ziele.findIndex((z) => z.id === 'preis'), 1));
 ---
 <Base title={r.titel} description={reiseBeschreibung(r)} bild={r.bilder[0]} jsonld={ld}>
   <div class="top-block">
@@ -67,27 +86,34 @@ const passt = passtZuDir(r);
     <p class="crumbs"><a href="/reisen/">Reisen</a> › {r.ziel} › {r.region}</p>
     <h1>{r.titel}</h1>
     <div class="facts">
-      <div><span class="fl">Termin</span><strong>{zeitraum(t0)}</strong></div>
+      <div><span class="fl">{r.termine.length > 1 ? 'Nächster Termin' : 'Termin'}</span><strong>{zeitraum(t0)}</strong></div>
       <div><span class="fl">Dauer</span><strong>{durationText(r)}</strong></div>
       {r.gruppeMax && <div><span class="fl">Gruppe</span><strong>max. {r.gruppeMax} Personen</strong></div>}
       <div><span class="fl">Sprache</span><strong><Flaggen sprachen={r.sprachen} />{r.sprachen.join(' & ')}</strong>{r.uebersetzung && <span class="small muted ueb">{uebersetzungText(r)}</span>}</div>
       <div><span class="fl">Preis</span><strong class="nowrap">ab <span data-from>{euro(preisAb(r))}</span> p. P.</strong></div>
       <a class="btn" href="#buchen">{buchbar ? 'Termin wählen' : 'Unverbindlich anfragen'}</a>
     </div>
+    {r.termine.length > 1 && (
+      <p class="weitere-termine"><span class="fl">Alle Termine</span>
+        {r.termine.slice(0, oben).map((t, i) => <a href="#buchen" data-termin={i}>{zeitraum(t)}</a>)}
+        {r.termine.length > oben && <a href="#termine">{`+ ${r.termine.length - oben} weitere`}</a>}
+      </p>
+    )}
     <p class="by muted">{r.anbieter.eigenesAngebot ? `${r.anbieter.name} (eigenes Angebot – hinter MyPalmLeaf und ${site.name} steht Stephan Oesterreicher). Veranstalter: ${veranstText}.` : `Veranstalter: ${r.anbieter.name}`}</p>
+    {urteil && <p class="urteil"><strong>{urteil.zahl}</strong><span>{urteil.quelle}</span></p>}
   </section>
 
-  <section class="wrap gallery" aria-label="Fotos">
-    {r.bilder.slice(0, 5).map((b, i) => <img src={`/img/${b}.jpg`} alt={i === 0 ? `${r.titel} – ${r.region}` : `Eindruck ${i + 1} der Reise ${r.titel}`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />)}
-  </section>
+  <Galerie bilder={r.bilder} titel={r.titel} region={r.region} />
   {echteFotos && <p class="wrap foto-note"><span class="label">Echte Fotos von unserer Reise im Januar 2026</span></p>}
   </div>
 
+  <Sprungleiste ziele={ziele} label="Abschnitte dieser Reise" />
+
   <section class="wrap layout">
     <div class="main">
-      <section class="blick" aria-labelledby="blick-h">
+      <section class="blick" id="ueberblick" aria-labelledby="blick-h">
         <h2 id="blick-h">Auf einen Blick</h2>
-        <dl>{blick.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <dl>{blick.map(([k, v]) => <div id={k === 'Unterkunft' ? 'zimmer' : k === 'Preis' ? 'preis' : undefined}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </section>
       <p class="lead">{r.kurz}</p>
       {r.beschreibung.slice(0, 1).map((p) => <p>{p}</p>)}
@@ -108,7 +134,7 @@ const passt = passtZuDir(r);
         {passt.nein.length > 0 && <><p class="passt-nein">Eher nicht das Richtige, wenn …</p><ul class="no">{passt.nein.map((x) => <li>{x}</li>)}</ul></>}
       </section>
 
-      <h2>Reiseverlauf</h2>
+      <h2 id="programm">Reiseverlauf</h2>
       <ol class="days">
         {r.verlauf.slice(0, sichtbareTage).map((t) => <li><span class="d">{t.tag}</span><strong>{t.titel}</strong><span>{t.text}</span></li>)}
       </ol>
@@ -121,14 +147,14 @@ const passt = passtZuDir(r);
         </details>
       )}
 
-      <div class="two">
+      <div class="two" id="leistungen">
         <div><h2>Inklusive</h2><ul class="yes">{r.inklusive.slice(0, 5).map((x) => <li>{x}</li>)}</ul>
           {r.inklusive.length > 5 && <details class="weiter"><summary>Alle {r.inklusive.length} Leistungen zeigen</summary><ul class="yes">{r.inklusive.slice(5).map((x) => <li>{x}</li>)}</ul></details>}</div>
         <div><h2>Nicht inklusive</h2><ul class="no">{r.exklusive.map((x) => <li>{x}</li>)}</ul></div>
       </div>
 
-      {(!buchbar || r.termine.length > 1 || special) && <h2>Termine und Preise</h2>}
-      {(!buchbar || r.termine.length > 1 || special) && <div class="dates">
+      {zeigtTermine && <h2 id="termine">Termine und Preise</h2>}
+      {zeigtTermine && <div class="dates">
         {r.termine.map((t) => (
           <div class="date-row">
             <strong>{wochentag(t.von)} – {wochentag(t.bis)} · {t.dauerTage ?? r.dauerTage} Tage</strong>
@@ -141,7 +167,7 @@ const passt = passtZuDir(r);
 
       {storno && <Storno r={r} regel={storno} />}
 
-      <h2>{storno ? 'Buchung und Bezahlung' : 'Buchung und Storno'}</h2>
+      <h2 id="buchung">{storno ? 'Buchung und Bezahlung' : 'Buchung und Storno'}</h2>
       {buchbar
         ? <ul><li>Du buchst online in zwei kurzen Schritten und bekommst sofort eine Bestätigung per E-Mail.</li>{modus === 'buchen_ohne_vorkasse' && <li>Keine Anzahlung: Du bekommst nach der Reise eine Rechnung.</li>}{modus === 'buchen_mit_gebuehr' && <li>Online zahlst du jetzt eine Anzahlung von {site.provision} % des Reisepreises. {site.name} nimmt sie im Namen von {r.anbieter.name} an; sie ist Teil des Reisepreises, die Reise wird dadurch nicht teurer. Den Rest zahlst du direkt an {r.anbieter.name}{r.buchung?.restzahlungTageVorher ? `, spätestens ${r.buchung.restzahlungTageVorher} Tage vor Reisebeginn` : ''}. Bestätigt der Anbieter deine Buchung nicht innerhalb von 48 Stunden, bekommst du die Anzahlung komplett zurück.</li>}<li>Ein 14-tägiges Widerrufsrecht gibt es {r.ohneUnterkunft ? 'bei Buchungen für einen festen Termin' : 'bei Pauschalreisen'} nicht. Du kannst aber jederzeit vor Reisebeginn zurücktreten – es gelten die Stornobedingungen des Veranstalters.</li>{bedingungen.filter((b) => !b.startsWith('Du fragst')).map((b) => <li>{b}</li>)}{modus === 'buchen_mit_gebuehr' && <li>Die Anzahlung von {site.provision} %, die du online zahlst, wird auf diese Zahlungen an {r.anbieter.name} angerechnet.</li>}</ul>
         : bedingungen.length > 0 && <ul>{bedingungen.map((b) => <li>{b}</li>)}</ul>}
@@ -152,7 +178,7 @@ const passt = passtZuDir(r);
         : <p class="muted small">{r.rechtshinweis ?? `Es gelten die Reisebedingungen des Veranstalters. ${site.name} vermittelt nur den Kontakt und ist nicht Vertragspartner der Reise.`}</p>}
 
       {r.leitung && r.leitung.length > 0 && <>
-        <h2>Deine Begleitung</h2>
+        <h2 id="begleitung">Deine Begleitung</h2>
         {r.leitung.map((l) => (
           <div class="host">
             {l.foto && <img src={`/img/${l.foto}.jpg`} alt={l.fotoAlt ?? l.name} loading="lazy" width="160" height="160" />}
@@ -167,13 +193,13 @@ const passt = passtZuDir(r);
         ))}
       </>}
 
-      <h2>Über den Anbieter</h2>
+      <h2 id="anbieter">Über den Anbieter</h2>
       <div class="host">
         {r.anbieter.eigenesAngebot && !r.leitung && <img src="/img/08-best091.jpg" alt="Stephan Oesterreicher, Reiseleiter" loading="lazy" width="160" height="160" />}
         <p>{r.anbieter.ueber}</p>
       </div>
 
-      <h2>Häufige Fragen</h2>
+      <h2 id="fragen">Häufige Fragen</h2>
       <div class="faq">{faq.map((f) => <details><summary>{f.frage}</summary><p>{f.antwort}</p></details>)}</div>
 
       {passendeRatgeber.length > 0 && (
@@ -251,6 +277,12 @@ const passt = passtZuDir(r);
         {storno && <p class="kontakt small muted">Pläne ändern sich? <a href="#storno">Was kostet eine Absage?</a></p>}
         <p class="kontakt small muted">Kein passender Termin? <a href={`/reisen/?thema=${encodeURIComponent(r.arten[0])}#reisewecker`}>Neue Termine per E-Mail</a></p>
       </div>
+      <div class="kurz">
+        <p class="price">ab <strong data-from>{euro(preisAb(r))}</strong> <span class="muted">p. P. {imZimmer(r)}</span></p>
+        <p class="kurz-termin">{zeitraum(t0)}{r.termine.length > 1 && <> · <a href="#termine">{r.termine.length === 2 ? '1 weiterer Termin' : `${r.termine.length - 1} weitere Termine`}</a></>}</p>
+        <a class="btn block" href="#buchen">{buchbar ? 'Termin wählen' : 'Unverbindlich anfragen'}</a>
+        <p class="zeile">{zeile}</p>
+      </div>
     </aside>
   </section>
 
@@ -273,65 +305,37 @@ const passt = passtZuDir(r);
 </script>
 
 <script>
-  // Mobile Leiste unten ausblenden, solange die Buchungsbox sichtbar ist.
-  const bar = document.querySelector<HTMLElement>('.bar');
-  const box = document.getElementById('buchen');
-  if (bar && box && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => bar.classList.toggle('weg', e.isIntersecting)).observe(box);
-  }
-  // Handy: „Anfragen“ öffnet das Formular als Blatt über der Seite, statt ans Seitenende zu springen.
-  // Ohne JavaScript bleibt der normale Sprung zu #buchen.
-  const handy = matchMedia('(max-width: 919px)');
-  let vorher: HTMLElement | null = null;
-  const zu = () => {
-    if (!box?.classList.contains('sheet')) return;
-    box.classList.remove('sheet'); box.removeAttribute('role'); box.removeAttribute('aria-modal');
-    document.documentElement.classList.remove('noscroll');
-    vorher?.focus({ preventScroll: true });
-  };
-  document.querySelectorAll<HTMLAnchorElement>('a[href="#buchen"]').forEach((a) => a.addEventListener('click', (e) => {
-    if (!box || !handy.matches) return;
-    e.preventDefault();
-    vorher = a;
-    box.classList.add('sheet'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-    document.documentElement.classList.add('noscroll');
-    box.scrollTop = 0;
-    box.querySelector<HTMLElement>('.sheet-zu')?.focus();
-  }));
-  box?.querySelector('.sheet-zu')?.addEventListener('click', zu);
-  document.querySelector('a[href="#storno"]')?.addEventListener('click', zu);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zu(); });
-  handy.addEventListener('change', () => { if (!handy.matches) zu(); });
-
-  // "Unverbindlich fragen" klappt das Anfrageformular auf.
-  document.querySelector('.toggle-anfrage')?.addEventListener('click', () => document.getElementById('anfrage')?.classList.remove('zu'));
-
-  import { setupSelection } from '../../lib/selection';
-  setupSelection();
+  import { setupTripPage } from '../../lib/reiseseite';
+  setupTripPage();
 </script>
 
 <style>
-  .head { padding-top: 32px; }
+  .head { width: 100%; padding-top: 32px; } /* ohne Breite dehnt die Terminzeile den Kopf am Handy */
   .crumbs { font-size: var(--fs-small); color: var(--ink-2); }
   .crumbs a { color: var(--ink-2); }
-  .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 22px; box-shadow: var(--shadow-1); }
+  .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 22px; box-shadow: var(--shadow-1); }
   .facts > div { display: grid; }
   .fl { font-size: .85rem; color: var(--ink-2); }
-  .facts .btn { margin-left: auto; }
+  .facts .btn { margin-left: auto; padding-inline: 24px; }
+  @media (min-width: 920px) { .facts { column-gap: 20px; } .facts strong { font-size: 1.0625rem; } }
   @media (max-width: 760px) { .facts { display: grid; grid-template-columns: 1fr 1fr; } .facts .btn { grid-column: 1 / -1; margin: 0; } }
-  .by { font-size: var(--fs-small); margin-top: 10px; }
-  .gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 210px 210px; gap: 8px; margin-top: 20px; }
-  .gallery img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: var(--r-sm); background: var(--sand); }
-  .gallery img:first-child { grid-row: span 2; }
+  .weitere-termine { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; }
+  .weitere-termine .fl { margin-right: 4px; }
+  .weitere-termine a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 1rem; font-weight: 600; text-decoration: none; }
+  .weitere-termine a:hover { border-color: var(--teal); color: var(--teal); }
   @media (max-width: 760px) {
-    .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; grid-template-rows: none; }
-    .gallery img { flex: 0 0 86%; aspect-ratio: 4/3; height: auto; scroll-snap-align: start; }
+    .weitere-termine { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+    .weitere-termine > * { flex: none; }
   }
+  .urteil { display: grid; gap: 2px; margin: 14px 0 0; padding-left: 16px; border-left: 3px solid var(--gold); }
+  .urteil strong { font: 600 1.2rem/1.35 var(--serif); }
+  .urteil span { color: var(--ink-2); font-size: var(--fs-small); line-height: 1.45; }
+  .by { font-size: var(--fs-small); margin-top: 10px; }
   .foto-note { margin-top: 4px; }
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; padding-block: 32px 56px; }
   @media (max-width: 919px) { .layout { grid-template-columns: 1fr; gap: 24px; } }
   .top-block { display: flex; flex-direction: column; }
-  @media (max-width: 760px) { .top-block .gallery { order: -1; margin: 0; padding: 0; } .top-block .gallery img { border-radius: 0; flex-basis: 92%; } .head { padding-top: 20px; } }
+  @media (max-width: 760px) { .head { padding-top: 20px; } }
   .nowrap { white-space: nowrap; }
   .main h2 { margin-top: 1.6em; font-size: 1.55rem; }
   .lead { font: 400 clamp(1.25rem, 1.1rem + .5vw, 1.4rem)/1.55 var(--serif); color: var(--ink); }
@@ -352,17 +356,28 @@ const passt = passtZuDir(r);
   .host { display: flex; gap: 20px; align-items: flex-start; }
   .host img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; }
 
-  /* kein Scrollbereich im Kasten: der Senden-Knopf war sonst versteckt */
-  .side .box { position: sticky; top: 92px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; box-shadow: var(--shadow-2); }
-  @media (max-width: 919px), (max-height: 1100px) { .side .box { position: static; } }
+  /* Das lange Formular steht fest (mitlaufend war der Senden-Knopf auf niedrigen Bildschirmen versteckt).
+     Ist es vorbeigescrollt, läuft der Kurzkasten mit und öffnet dasselbe Formular als Blatt von rechts. */
+  .side .box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; box-shadow: var(--shadow-2); }
+  .kurz { position: sticky; top: 76px; margin-top: 24px; padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-2); visibility: hidden; opacity: 0; }
+  .kurz.da { visibility: visible; opacity: 1; transition: opacity .2s; }
+  .kurz .zeile { margin: 12px 0 0; text-align: center; font-size: var(--fs-small); }
+  .kurz-termin { margin: 4px 0 16px; }
+  @media (max-width: 919px) { .kurz { display: none; } }
+  @media (min-width: 920px) {
+    .side.sheet { position: fixed; inset: 0; z-index: 40; background: #2a252299; overflow: hidden; }
+    .side.sheet .box { position: absolute; inset: 0 0 0 auto; width: min(480px, 100vw); overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: 0; padding: 0 28px 28px; }
+    .side.sheet .kurz { display: none; }
+    .side.sheet .sheet-kopf { display: flex; position: sticky; top: 0; z-index: 1; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -28px 20px; padding: 12px 28px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  }
   /* Handy-Blatt (siehe Script): Formular über der Seite statt am Seitenende */
   .sheet-kopf { display: none; }
+  .sheet-titel { margin: 0; font: 600 1.05rem/1.3 var(--serif); }
+  .sheet-zu { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-size: 1.1rem; cursor: pointer; }
   @media (max-width: 919px) {
     .side.sheet { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--gutter) calc(24px + env(safe-area-inset-bottom)); }
     .side.sheet .box { border: 0; box-shadow: none; padding: 0; background: transparent; }
     .side.sheet .sheet-kopf { display: flex; position: sticky; top: 0; z-index: 1; align-items: center; justify-content: space-between; gap: 12px; margin: 0 calc(-1 * var(--gutter)) 16px; padding: 10px var(--gutter); background: var(--bg); border-bottom: 1px solid var(--line); }
-    .sheet-titel { margin: 0; font: 600 1.05rem/1.3 var(--serif); }
-    .sheet-zu { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-size: 1.1rem; cursor: pointer; }
   }
   .price { font-size: 1.05rem; margin: 0; }
   .price strong { font: 600 1.7rem var(--serif); }
