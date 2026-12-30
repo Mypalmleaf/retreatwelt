@@ -137,10 +137,18 @@ export const staffeln = [
     danach: voll,
     gilt: ["Dazu kommen 50 € Bearbeitungsgebühr.", "A €50 handling fee is added."],
   },
+  {
+    satz: "Storno (in Textform, z. B. per E-Mail): bis einschließlich 31.01.2027 wird die Anzahlung von 150 € einbehalten, danach bis 8 Wochen vor Beginn 50 %, ab 8 bis 4 Wochen vor Beginn 75 %, ab 4 Wochen vor Beginn oder bei Nichterscheinen 100 % des Gesamtpreises",
+    weitere: ["Wird dein Platz neu vergeben oder stellst du eine Ersatzperson, kann Maria die Stornogebühr ganz oder teilweise erlassen; einen Anspruch darauf gibt es nicht"],
+    stufen: [{ datum: '2027-01-31', was: ['Du verlierst nur die Anzahlung von 150 €', 'You lose only the €150 deposit'] }, t(57, p(50)), t(29, p(75))],
+    danach: voll,
+  },
 ];
 
 // Ohne feste Staffel: Hier steht nur der Satz des Veranstalters.
 export const ohneStaffel = [
+  ["Storno für den Termin im März (in Textform, z. B. per E-Mail): bis 8 Wochen vor Beginn 50 %, ab 8 bis 4 Wochen vor Beginn 75 %, ab 4 Wochen vor Beginn oder bei Nichterscheinen 100 % des Gesamtpreises", "Für den Termin im Herbst nennt dir Maria die Zahlungs- und Stornobedingungen, bevor du dich verbindlich anmeldest"],
+  ["Die Zahlungs- und Stornobedingungen nennt dir Marija, bevor du dich verbindlich anmeldest"],
   ["Bei Rücktritt verlangt der Veranstalter nur die gesetzlich zulässige angemessene Entschädigung (keine feste Stornostaffel)"],
   ["Die Stornobedingungen erfährst du direkt von Annette, bevor du dich verbindlich anmeldest"],
   ["Da es sich um ein internationales Yoga-Angebot mit einer sehr begrenzten Teilnehmerzahl von maximal 10 Personen handelt, bitten wir um Verständnis, dass bei einer Stornierung keine Rückerstattung der bereits geleisteten Zahlungen möglich ist.", "Bei Ersatzperson Erstattung abzüglich 50 € Bearbeitungsgebühr"],
