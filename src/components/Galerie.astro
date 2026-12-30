@@ -1,0 +1,109 @@
+---
+// Fotos im Seitenkopf. Das Raster passt sich der Zahl der Fotos an (keine leere Ecke bei 2 bis 4 Fotos).
+// Ein Klick öffnet die große Ansicht mit allen Fotos; ohne JavaScript öffnet der Link das Bild selbst.
+interface Props { bilder: string[]; titel: string; region: string; lang?: 'de' | 'en' }
+const { bilder, titel, region, lang = 'de' } = Astro.props;
+const E = lang === 'en';
+const alt = (i: number) => i === 0 ? `${titel} – ${region}` : E ? `Impression ${i + 1} of the trip ${titel}` : `Eindruck ${i + 1} der Reise ${titel}`;
+const t = E
+  ? { fotos: 'Photos', alle: `Show all ${bilder.length} photos`, gross: (i: number) => `Enlarge photo ${i + 1} of ${bilder.length}`, zu: 'Close', vor: 'Next photo', zurueck: 'Previous photo' }
+  : { fotos: 'Fotos', alle: `Alle ${bilder.length} Fotos zeigen`, gross: (i: number) => `Foto ${i + 1} von ${bilder.length} vergrößern`, zu: 'Schließen', vor: 'Nächstes Foto', zurueck: 'Voriges Foto' };
+---
+<section class="wrap gallery" id="fotos" aria-label={t.fotos} data-n={Math.min(bilder.length, 5)}>
+  {bilder.map((b, i) => (
+    <a href={`/img/${b}.jpg`} data-foto={i} aria-label={t.gross(i)}>
+      <img src={`/img/${b}.jpg`} alt={alt(i)} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+    </a>
+  ))}
+  {bilder.length > 1 && <button type="button" class="alle" data-foto="0">{t.alle}</button>}
+</section>
+
+<dialog class="gross" aria-label={t.fotos}>
+  <div class="streifen" tabindex="0">
+    {bilder.map((b, i) => <div class="blatt"><img src={`/img/${b}.jpg`} alt={alt(i)} loading="lazy" sizes="100vw" /></div>)}
+  </div>
+  <p class="stand" aria-live="polite"><span data-stand>1</span> / {bilder.length}</p>
+  <button type="button" class="knopf zu" aria-label={t.zu}>✕</button>
+  {bilder.length > 1 && <>
+    <button type="button" class="knopf zurueck" aria-label={t.zurueck}>‹</button>
+    <button type="button" class="knopf vor" aria-label={t.vor}>›</button>
+  </>}
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('dialog.gross');
+  const streifen = dialog?.querySelector<HTMLElement>('.streifen');
+  if (dialog && streifen) {
+    const zahl = streifen.children.length;
+    const stand = dialog.querySelector<HTMLElement>('[data-stand]')!;
+    let i = 0;
+    const zeige = (n: number, sanft = true) => {
+      i = (n + zahl) % zahl;
+      stand.textContent = String(i + 1);
+      streifen.scrollTo({ left: i * streifen.clientWidth, behavior: sanft && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' });
+    };
+    document.querySelectorAll<HTMLElement>('.gallery [data-foto]').forEach((el) => el.addEventListener('click', (e) => {
+      const m = e as MouseEvent;
+      if (m.metaKey || m.ctrlKey || m.shiftKey) return; // neuer Tab bleibt möglich
+      e.preventDefault();
+      dialog.showModal();
+      document.documentElement.classList.add('noscroll');
+      zeige(Number(el.dataset.foto), false);
+      streifen.focus({ preventScroll: true });
+    }));
+    dialog.querySelector('.zu')!.addEventListener('click', () => dialog.close());
+    dialog.querySelector('.vor')?.addEventListener('click', () => zeige(i + 1));
+    dialog.querySelector('.zurueck')?.addEventListener('click', () => zeige(i - 1));
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); zeige(i + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); zeige(i - 1); }
+    });
+    // Klick neben das Foto schließt.
+    streifen.addEventListener('click', (e) => { if (!(e.target instanceof HTMLImageElement)) dialog.close(); });
+    // Wischen: Zähler nachführen.
+    streifen.addEventListener('scrollend', () => {
+      i = Math.round(streifen.scrollLeft / streifen.clientWidth);
+      stand.textContent = String(i + 1);
+    });
+    addEventListener('resize', () => { if (dialog.open) zeige(i, false); });
+    dialog.addEventListener('close', () => document.documentElement.classList.remove('noscroll'));
+  }
+</script>
+
+<style>
+  .gallery { position: relative; width: 100%; display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 210px 210px; gap: 8px; margin-top: 20px; }
+  .gallery a { display: block; min-width: 0; min-height: 0; border-radius: var(--r-sm); overflow: hidden; background: var(--sand); cursor: zoom-in; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; }
+  .gallery a:first-child { grid-row: span 2; }
+  .alle { position: absolute; right: calc(var(--gutter) + 12px); bottom: 12px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--ink); font: 600 .95rem var(--sans); box-shadow: var(--shadow-1); cursor: pointer; }
+  .alle:hover { background: #fff; color: var(--teal); }
+  @media (min-width: 761px) {
+    .gallery a:nth-of-type(n+6) { display: none; }
+    .gallery[data-n="1"] { grid-template-columns: 1fr; }
+    .gallery[data-n="2"] { grid-template-columns: 1fr 1fr; }
+    .gallery[data-n="2"] a { grid-row: span 2; }
+    .gallery[data-n="3"] { grid-template-columns: 2fr 1fr; }
+    .gallery[data-n="4"] a:nth-of-type(2) { grid-column: span 2; }
+  }
+  @media (prefers-reduced-motion: no-preference) { .gallery img { transition: transform .4s; } .gallery a:hover img { transform: scale(1.03); } }
+  @media (max-width: 760px) {
+    .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; order: -1; margin: 0; padding: 0; }
+    .gallery a { flex: 0 0 92%; aspect-ratio: 4/3; scroll-snap-align: start; border-radius: 0; }
+    .gallery[data-n="1"] a { flex-basis: 100%; }
+    .alle { display: none; } /* am Handy wischt man direkt; ein Tipp aufs Foto vergrößert es */
+  }
+
+  .gross { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #14201fF5; color: #fff; overflow: hidden; }
+  .gross::backdrop { background: #14201f; }
+  .streifen { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; outline: none; }
+  .streifen::-webkit-scrollbar { display: none; }
+  .blatt { flex: 0 0 100%; height: 100%; display: grid; place-items: center; padding: 64px clamp(8px, 6vw, 88px); scroll-snap-align: center; scroll-snap-stop: always; }
+  .blatt img { max-width: 100%; max-height: calc(100dvh - 128px); width: auto; height: auto; object-fit: contain; border-radius: var(--r-sm); }
+  .stand { position: absolute; top: 20px; left: 24px; margin: 0; font-weight: 600; }
+  .knopf { position: absolute; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #fff; color: var(--ink); font: 400 1.7rem/1 var(--sans); cursor: pointer; }
+  .knopf:hover { background: var(--sand); }
+  .zu { top: 12px; right: 16px; font-size: 1.1rem; }
+  .zurueck { left: 16px; top: calc(50% - 24px); }
+  .vor { right: 16px; top: calc(50% - 24px); }
+  @media (max-width: 760px) { .zurueck, .vor { top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); } }
+</style>
