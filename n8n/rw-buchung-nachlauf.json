@@ -1,0 +1,536 @@
+{
+ "id": "rwBuchungNachlauf",
+ "name": "rw-buchung-nachlauf – Buchungsmails nachholen, wenn der Gast die Danke-Seite nie erreicht (STRIPE LIVE, nur lesend)",
+ "active": false,
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "minutes",
+       "minutesInterval": 10
+      }
+     ]
+    }
+   },
+   "name": "Alle 10 Minuten",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "// Nur die Dateien der letzten 16 Tage (Lastschrift kann Tage dauern).\nconst tage = [];\nfor (let i = 0; i < 16; i++) tage.push(new Date(Date.now() - i * 864e5).toISOString().slice(2, 10).replace(/-/g, ''));\nreturn [{ json: { dateien: '/home/node/.n8n-files/retreatwelt/{buchung,zahlung,mails,nachlauf}-RW-{' + tage.join(',') + '}-*.json' } }];"
+   },
+   "name": "Zeitraum",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "fileSelector": "={{ $('Zeitraum').first().json.dateien }}",
+    "options": {}
+   },
+   "name": "Dateien lesen 1",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    440,
+    300
+   ],
+   "alwaysOutputData": true,
+   "onError": "continueRegularOutput",
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "operation": "fromJson",
+    "options": {}
+   },
+   "name": "Dateien auslesen 1",
+   "type": "n8n-nodes-base.extractFromFile",
+   "typeVersion": 1,
+   "position": [
+    660,
+    300
+   ],
+   "alwaysOutputData": true,
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "jsCode": "const PFLICHT = ['gast', 'anbieter', 'intern'];\n// Extract-from-File legt den Inhalt je nach Version unter .data ab.\nconst inhalt = (it) => { const j = (it && it.json) || {}; return (j.data && typeof j.data === 'object' && !Array.isArray(j.data)) ? j.data : j; };\nconst buchungen = {};\nfor (const it of $input.all()) {\n  const j = inhalt(it), nr = String(j.buchungsnr || '');\n  if (!/^RW-\\d{6}-[A-Z0-9]{4,8}$/.test(nr)) continue;\n  const b = buchungen[nr] = buchungen[nr] || { nr, mails: {}, versuche: 0, letzter: '', zahlung: '' };\n  if (j.kontakt) { b.session = String(j.stripeSession || ''); b.zeit = j.zeit; b.test = !!j.test; }\n  else if (j.mails) b.mails = j.mails;\n  else if (j.versuche) { b.versuche = j.versuche; b.letzter = j.letzter; }\n  else if (j.stripeSession) b.zahlung = j.zeit;\n}\nconst fehlt = (b) => PFLICHT.filter((k) => !b.mails[k]);\nconst alter = (iso) => Date.now() - Date.parse(iso);\n// Buchungen, bei denen noch mindestens eine der drei Mails fehlt.\nconst PAUSE_MIN = [0, 30, 120, 480]; // Abstand vor Versuch 1 bis 4, danach ist Schluss (die Warnung ist dann raus)\nconst jetzt = new Date();\nconst seltenDran = jetzt.getUTCHours() % 6 === 0 && jetzt.getUTCMinutes() < 10;\nreturn Object.values(buchungen).filter((b) => /^cs_live_[A-Za-z0-9]{10,250}$/.test(b.session || '') && !b.test && fehlt(b).length\n  && b.versuche < PAUSE_MIN.length && (!b.versuche || alter(b.letzter) >= PAUSE_MIN[b.versuche] * 60e3)\n  // Nach 26 Stunden ist die Bezahlseite abgelaufen. Danach nur noch viermal am Tag nachsehen (späte Lastschrift).\n  && (alter(b.zeit) < 26 * 36e5 || seltenDran)\n).map((b) => ({ json: { nr: b.nr, session: b.session } }));"
+   },
+   "name": "Offene Buchungen",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    880,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "url": "=https://api.stripe.com/v1/checkout/sessions/{{ $json.session }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "options": {
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     },
+     "batching": {
+      "batch": {
+       "batchSize": 1,
+       "batchInterval": 500
+      }
+     },
+     "timeout": 12000
+    }
+   },
+   "name": "Bei Stripe nachfragen",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1100,
+    300
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "rwStripeLive",
+     "name": "rw-stripe-live-checkout"
+    }
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "jsCode": "// Nur weiter, was laut Stripe wirklich bezahlt ist.\nconst offene = $('Offene Buchungen').all().map((i) => i.json);\nconst antworten = $input.all().map((i) => i.json);\nif (antworten.length && antworten.every((r) => [401, 403].includes(Number(r.statusCode)))) throw new Error('Stripe lehnt den Schlüssel ab');\nreturn offene.filter((o, i) => {\n  const r = antworten[i] || {}, s = (r.body && typeof r.body === 'object') ? r.body : {};\n  return Number(r.statusCode) === 200 && s.id === o.session && s.status === 'complete' && s.payment_status === 'paid' && s.client_reference_id === o.nr;\n}).map((json) => ({ json }));"
+   },
+   "name": "Bezahlt",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1320,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "amount": 90,
+    "unit": "seconds"
+   },
+   "name": "Dem Gast Vortritt lassen",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    1540,
+    300
+   ],
+   "webhookId": "5e0b7a94-3c1f-4d28-a6b5-91f0c7d2e843"
+  },
+  {
+   "parameters": {
+    "fileSelector": "={{ $('Zeitraum').first().json.dateien }}",
+    "options": {}
+   },
+   "name": "Dateien lesen 2",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    1760,
+    300
+   ],
+   "alwaysOutputData": true,
+   "onError": "continueRegularOutput",
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "operation": "fromJson",
+    "options": {}
+   },
+   "name": "Dateien auslesen 2",
+   "type": "n8n-nodes-base.extractFromFile",
+   "typeVersion": 1,
+   "position": [
+    1980,
+    300
+   ],
+   "alwaysOutputData": true,
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "jsCode": "const PFLICHT = ['gast', 'anbieter', 'intern'];\n// Extract-from-File legt den Inhalt je nach Version unter .data ab.\nconst inhalt = (it) => { const j = (it && it.json) || {}; return (j.data && typeof j.data === 'object' && !Array.isArray(j.data)) ? j.data : j; };\nconst buchungen = {};\nfor (const it of $input.all()) {\n  const j = inhalt(it), nr = String(j.buchungsnr || '');\n  if (!/^RW-\\d{6}-[A-Z0-9]{4,8}$/.test(nr)) continue;\n  const b = buchungen[nr] = buchungen[nr] || { nr, mails: {}, versuche: 0, letzter: '', zahlung: '' };\n  if (j.kontakt) { b.session = String(j.stripeSession || ''); b.zeit = j.zeit; b.test = !!j.test; }\n  else if (j.mails) b.mails = j.mails;\n  else if (j.versuche) { b.versuche = j.versuche; b.letzter = j.letzter; }\n  else if (j.stripeSession) b.zahlung = j.zeit;\n}\nconst fehlt = (b) => PFLICHT.filter((k) => !b.mails[k]);\nconst alter = (iso) => Date.now() - Date.parse(iso);\n// Nach der Wartezeit neu gelesen: Ist der Gast inzwischen auf der Danke-Seite angekommen, macht die Seite den Rest.\nconst FRISCH_MS = 120e3;\nreturn $('Bezahlt').all().map((i) => ({ ...i.json, b: buchungen[i.json.nr] }))\n  .filter(({ b }) => b && fehlt(b).length && !(b.zahlung && alter(b.zahlung) < FRISCH_MS))\n  .map(({ nr, session, b }) => ({ json: { buchungsnr: nr, session, versuche: b.versuche + 1, letzter: new Date().toISOString() } }));"
+   },
+   "name": "Noch offen",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2200,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "toJson",
+    "mode": "each",
+    "options": {
+     "fileName": "=nachlauf-{{ $json.buchungsnr }}.json"
+    }
+   },
+   "name": "Als Datei (Versuch)",
+   "type": "n8n-nodes-base.convertToFile",
+   "typeVersion": 1.1,
+   "position": [
+    2420,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "write",
+    "fileName": "=/home/node/.n8n-files/retreatwelt/{{ $binary.data.fileName }}",
+    "options": {}
+   },
+   "name": "Speichern (Versuch)",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    2640,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "return $('Noch offen').all().map((i) => ({ json: i.json }));"
+   },
+   "name": "Versuche",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2860,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "http://127.0.0.1:5678/webhook/retreatwelt-buchung-live",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ aktion: 'bestaetigen', nr: $json.buchungsnr, session_id: $json.session }) }}",
+    "options": {
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     },
+     "batching": {
+      "batch": {
+       "batchSize": 1,
+       "batchInterval": 500
+      }
+     },
+     "timeout": 40000
+    }
+   },
+   "name": "Buchungsmails auslösen",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    3080,
+    300
+   ],
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "fileSelector": "={{ $('Zeitraum').first().json.dateien }}",
+    "options": {}
+   },
+   "name": "Dateien lesen 3",
+   "type": "n8n-nodes-base.readWriteFile",
+   "typeVersion": 1,
+   "position": [
+    3300,
+    300
+   ],
+   "alwaysOutputData": true,
+   "onError": "continueRegularOutput",
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "operation": "fromJson",
+    "options": {}
+   },
+   "name": "Dateien auslesen 3",
+   "type": "n8n-nodes-base.extractFromFile",
+   "typeVersion": 1,
+   "position": [
+    3520,
+    300
+   ],
+   "alwaysOutputData": true,
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "jsCode": "const PFLICHT = ['gast', 'anbieter', 'intern'];\n// Extract-from-File legt den Inhalt je nach Version unter .data ab.\nconst inhalt = (it) => { const j = (it && it.json) || {}; return (j.data && typeof j.data === 'object' && !Array.isArray(j.data)) ? j.data : j; };\nconst buchungen = {};\nfor (const it of $input.all()) {\n  const j = inhalt(it), nr = String(j.buchungsnr || '');\n  if (!/^RW-\\d{6}-[A-Z0-9]{4,8}$/.test(nr)) continue;\n  const b = buchungen[nr] = buchungen[nr] || { nr, mails: {}, versuche: 0, letzter: '', zahlung: '' };\n  if (j.kontakt) { b.session = String(j.stripeSession || ''); b.zeit = j.zeit; b.test = !!j.test; }\n  else if (j.mails) b.mails = j.mails;\n  else if (j.versuche) { b.versuche = j.versuche; b.letzter = j.letzter; }\n  else if (j.stripeSession) b.zahlung = j.zeit;\n}\nconst fehlt = (b) => PFLICHT.filter((k) => !b.mails[k]);\nconst alter = (iso) => Date.now() - Date.parse(iso);\n// Fehlt nach dem Versuch noch eine Mail? Dann eine kurze Warnung an uns, ohne Gastdaten.\nconst MAX = 4, WER = { gast: 'Gast', anbieter: 'Veranstalter', intern: 'interne Kopie' };\nreturn $('Noch offen').all().map((i) => i.json).map((v) => {\n  const b = buchungen[v.buchungsnr], liste = b ? fehlt(b) : [];\n  if (!liste.length) return null;\n  const letzter = v.versuche >= MAX;\n  return { json: { subject: '[Buchung] ' + v.buchungsnr + ' ist bezahlt, aber Mails fehlen',\n    text: ['Die Buchung ' + v.buchungsnr + ' ist bei Stripe bezahlt. Diese Mails sind nicht raus: ' + liste.map((k) => WER[k]).join(', ') + '.', '',\n      'Versuch ' + v.versuche + ' von ' + MAX + '. ' + (letzter ? 'Es gibt keinen weiteren automatischen Versuch. Bitte jetzt von Hand schreiben.' : 'Der nächste Versuch kommt automatisch.'), '',\n      'Der Veranstalter hat 48 Stunden Zeit zum Bestätigen. Weiß er noch nichts von der Buchung, bitte direkt anschreiben.',\n      'Stripe: https://dashboard.stripe.com/search?query=' + v.buchungsnr].join('\\n') } };\n}).filter(Boolean);"
+   },
+   "name": "Fehlt noch etwas",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3740,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "Retreatwelt Formular <info@nichtsverschenkt.de>",
+    "toEmail": "hallo@retreatwelt.de",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "name": "Warnung an uns",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    3960,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "nvSmtpBrevo",
+     "name": "nv-smtp-brevo"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Alle 10 Minuten": {
+   "main": [
+    [
+     {
+      "node": "Zeitraum",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Zeitraum": {
+   "main": [
+    [
+     {
+      "node": "Dateien lesen 1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Dateien lesen 1": {
+   "main": [
+    [
+     {
+      "node": "Dateien auslesen 1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Dateien auslesen 1": {
+   "main": [
+    [
+     {
+      "node": "Offene Buchungen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Offene Buchungen": {
+   "main": [
+    [
+     {
+      "node": "Bei Stripe nachfragen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Bei Stripe nachfragen": {
+   "main": [
+    [
+     {
+      "node": "Bezahlt",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Bezahlt": {
+   "main": [
+    [
+     {
+      "node": "Dem Gast Vortritt lassen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Dem Gast Vortritt lassen": {
+   "main": [
+    [
+     {
+      "node": "Dateien lesen 2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Dateien lesen 2": {
+   "main": [
+    [
+     {
+      "node": "Dateien auslesen 2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Dateien auslesen 2": {
+   "main": [
+    [
+     {
+      "node": "Noch offen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Noch offen": {
+   "main": [
+    [
+     {
+      "node": "Als Datei (Versuch)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Als Datei (Versuch)": {
+   "main": [
+    [
+     {
+      "node": "Speichern (Versuch)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Speichern (Versuch)": {
+   "main": [
+    [
+     {
+      "node": "Versuche",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Versuche": {
+   "main": [
+    [
+     {
+      "node": "Buchungsmails auslösen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Buchungsmails auslösen": {
+   "main": [
+    [
+     {
+      "node": "Dateien lesen 3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Dateien lesen 3": {
+   "main": [
+    [
+     {
+      "node": "Dateien auslesen 3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Dateien auslesen 3": {
+   "main": [
+    [
+     {
+      "node": "Fehlt noch etwas",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fehlt noch etwas": {
+   "main": [
+    [
+     {
+      "node": "Warnung an uns",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "pinData": {},
+ "settings": {
+  "executionOrder": "v1",
+  "saveDataSuccessExecution": "none",
+  "saveDataErrorExecution": "all",
+  "executionTimeout": 480,
+  "timezone": "Europe/Berlin"
+ }
+}
