@@ -8,7 +8,8 @@ export function GET() {
   const liste = alleReisen
     .filter((r) => r.buchung?.modus === 'buchen_mit_gebuehr')
     .map((r) => {
-      const { termine, ...rules } = bookingData(r);
+      const { termine: alle, ...rules } = bookingData(r);
+      const termine = alle.filter((t) => !t.nurAnfrage);
       // Old workflows match only the start date and silently substitute the regular
       // double rate for unknown rooms. Do not let them charge those departures.
       const legacy = termine.filter((t) =>

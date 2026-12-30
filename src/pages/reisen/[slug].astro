@@ -160,6 +160,7 @@ if (!zeigtTermine) ziele.splice(1, 0, ...ziele.splice(ziele.findIndex((z) => z.i
             <strong>{wochentag(t.von)} – {wochentag(t.bis)} · {t.dauerTage ?? r.dauerTage} Tage</strong>
             {t.frueh && <span>Frühbucherpreis bis {datum(t.frueh.bis)} · {priceLine(t.frueh)}</span>}
             <span>{t.frueh && 'Regulär · '}{priceLine(t)}</span>
+            {buchbar && t.nurAnfrage && <span class="vk">Nur auf Anfrage: {r.anbieter.name} prüft zuerst, ob noch ein Platz frei ist</span>}
             {t.ohneVorkasse && <span class="vk">Keine Vorauszahlung – du zahlst erst nach der Reise</span>}
           </div>
         ))}
@@ -225,7 +226,7 @@ if (!zeigtTermine) ziele.splice(1, 0, ...ziele.splice(ziele.findIndex((z) => z.i
               <legend>Termin wählen</legend>
               {r.termine.map((t, i) => (
                 <label class="date-card"><input type="radio" name="auswahl" value={t.von + '/' + t.bis} checked={i === 0} />
-                  <span><strong>{wochentag(t.von)} – {wochentag(t.bis)}</strong><span class="muted">{t.dauerTage ?? r.dauerTage} Tage · <span class="date-price">ab {euro(t.preisDZ)} p. P.</span></span></span>
+                  <span><strong>{wochentag(t.von)} – {wochentag(t.bis)}</strong><span class="muted">{t.dauerTage ?? r.dauerTage} Tage · <span class="date-price">ab {euro(t.preisDZ)} p. P.</span>{t.nurAnfrage && ' · nur auf Anfrage'}</span></span>
                 </label>
               ))}
               {r.buchung?.buchungsschluss && <p class="hint">Buchbar bis {datum(r.buchung?.buchungsschluss)}</p>}
@@ -245,6 +246,7 @@ if (!zeigtTermine) ziele.splice(1, 0, ...ziele.splice(ziele.findIndex((z) => z.i
             {r.ohneUnterkunft && <p class="hint">Unterkunft buchst und bezahlst du separat.</p>}
             {r.nurPaare && <p class="hint">Ein Doppelzimmer buchst du zu zweit. Für eine Kombination aus Einzel- und Doppelzimmern frag bitte an.</p>}
             <button class="btn block" type="submit" disabled>Jetzt buchen</button>
+            <p class="nur-anfrage hint" hidden>Diesen Termin gibt es nur auf Anfrage. {r.anbieter.name} prüft zuerst, ob noch ein Platz frei ist. Du zahlst jetzt nichts.</p>
             <p class="gruppe hint" hidden>Für Gruppen ab 5 Personen schreib uns bitte – wir machen dir ein Angebot.</p>
             <p class="small center">Noch nicht sicher? <a href="#anfrage" class="toggle-anfrage">Unverbindlich fragen</a></p>
           </form>
