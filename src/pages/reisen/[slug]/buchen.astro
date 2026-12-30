@@ -21,7 +21,7 @@ const laender = ['Deutschland', 'Österreich', 'Schweiz', 'Belgien', 'Dänemark'
   <section class="wrap buchen">
     {!site.endpoints.buchung && <p class="note test">Vorschau / Testmodus: Es wird nichts gebucht und nichts gesendet.</p>}
 
-    <div class="strip" data-reise={JSON.stringify({ slug: r.slug, titel: r.titel, ...bookingData(r), anbieter: r.anbieter.name, modus, endpoint: site.endpoints.buchung, anzProzent: r.buchung?.anzahlungProzent ?? 20, gebProzent: site.provision, TAG })}>
+    <div class="strip" data-reise={JSON.stringify({ slug: r.slug, titel: r.titel, ...bookingData(r), termine: r.termine.filter((t) => !t.nurAnfrage), anbieter: r.anbieter.name, modus, endpoint: site.endpoints.buchung, anzProzent: r.buchung?.anzahlungProzent ?? 20, gebProzent: site.provision, TAG })}>
       <p><strong>{r.titel}</strong><br /><span class="strip-sel muted">–</span> · <strong class="strip-sum">–</strong></p>
       <a href={`/reisen/${r.slug}/#buchen`}>ändern</a>
     </div>

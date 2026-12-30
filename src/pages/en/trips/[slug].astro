@@ -172,6 +172,7 @@ if (!zeigtTermine) ziele.splice(1, 0, ...ziele.splice(ziele.findIndex((z) => z.i
             <strong>{wochentag(t.von)} – {wochentag(t.bis)} · {t.dauerTage ?? r.dauerTage} days</strong>
             {t.frueh && <span>Early rate until {datum(t.frueh.bis)} · {priceLine(t.frueh)}</span>}
             <span>{t.frueh && 'Standard rate · '}{priceLine(t)}</span>
+            {buchbar && t.nurAnfrage && <span class="vk">By enquiry only: {r.anbieter.name} first checks whether a place is still free</span>}
             {t.ohneVorkasse && <span class="vk">No prepayment – you only pay after the trip</span>}
           </div>
         ))}
@@ -238,7 +239,7 @@ if (!zeigtTermine) ziele.splice(1, 0, ...ziele.splice(ziele.findIndex((z) => z.i
               <legend>Choose a date</legend>
               {r.termine.map((t, i) => (
                 <label class="date-card"><input type="radio" name="auswahl" value={t.von + '/' + t.bis} checked={i === 0} />
-                  <span><strong>{wochentag(t.von)} – {wochentag(t.bis)}</strong><span class="muted">{t.dauerTage ?? r.dauerTage} days · <span class="date-price">from {euro(t.preisDZ)} per person</span></span></span>
+                  <span><strong>{wochentag(t.von)} – {wochentag(t.bis)}</strong><span class="muted">{t.dauerTage ?? r.dauerTage} days · <span class="date-price">from {euro(t.preisDZ)} per person</span>{t.nurAnfrage && ' · by enquiry only'}</span></span>
                 </label>
               ))}
               {r.buchung?.buchungsschluss && <p class="hint">Bookable until {datum(r.buchung?.buchungsschluss)}</p>}
@@ -258,6 +259,7 @@ if (!zeigtTermine) ziele.splice(1, 0, ...ziele.splice(ziele.findIndex((z) => z.i
             {r.ohneUnterkunft && <p class="hint">You arrange and pay for accommodation separately.</p>}
             {r.nurPaare && <p class="hint">A double room requires two people travelling together. Please enquire for a mix of rooms.</p>}
             <button class="btn block" type="submit" disabled>Book now</button>
+            <p class="nur-anfrage hint" hidden>This date is by enquiry only. {r.anbieter.name} first checks whether a place is still free. You pay nothing now.</p>
             <p class="gruppe hint" hidden>For groups of 5 or more, please write to us – we will make you an offer.</p>
             <p class="small center">Not sure yet? <a href="#anfrage" class="toggle-anfrage">Ask without obligation</a></p>
           </form>

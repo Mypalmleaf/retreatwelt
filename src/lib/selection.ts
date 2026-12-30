@@ -58,6 +58,7 @@ export function setupSelection() {
   const dates = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="auswahl"]'));
   const opts = form.querySelector<HTMLElement>('.zimmer-opts')!;
   const group = form.querySelector<HTMLElement>('.gruppe')!;
+  const onRequest = form.querySelector<HTMLElement>('.nur-anfrage')!;
   const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
   const sum = form.querySelector<HTMLElement>('.sum')!;
   const persons = form.querySelector<HTMLInputElement>('input[name=p]')!;
@@ -93,7 +94,7 @@ export function setupSelection() {
     const result = t && quote(trip, t.von, t.bis, p, chosenRoom(), now);
     currentSum = result?.sum ?? 0;
     sum.textContent = !result ? '–' : money(result.sum) + (p > 1 ? ' (' + p + ' × ' + money(result.einzel) + ')' : '');
-    submit.disabled = !result;
+    submit.disabled = !result || !!t.nurAnfrage;
     updateDatePrices();
   }
   function render(resetRoom = false) {
@@ -121,11 +122,13 @@ export function setupSelection() {
     if (first && !chosenRoom()) first.checked = true;
     form!.querySelector<HTMLElement>('.zimmer')!.hidden = p > 4;
     group.hidden = p <= 4;
-    submit.hidden = p > 4;
+    // A date by enquiry only: no booking button, the enquiry form opens with this date chosen.
+    onRequest.hidden = !t.nurAnfrage || p > 4;
+    submit.hidden = p > 4 || !!t.nurAnfrage;
     persons.value = String(p);
     form!.querySelector('output')!.textContent = p > 4 ? '5+' : String(p);
     total();
-    if (p > 4) {
+    if (p > 4 || t.nurAnfrage) {
       if (panel.classList.contains('zu')) syncInquiry('all');
       panel.classList.remove('zu');
     }

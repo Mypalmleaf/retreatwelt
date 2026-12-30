@@ -20,6 +20,30 @@ test('Anfrageangebote bleiben außerhalb der Online-Zahlung', () => {
   }
 });
 
+test('Kailash ab 27. August: sichtbar, aber nur auf Anfrage', () => {
+  const trip = trips.find(r => r.slug === 'moskito-tibet-kailash');
+  for (const liste of [trip.termine, trip.termineV2]) {
+    assert.equal(liste.length, 5);
+    assert.ok(!liste.some(t => t.von === '2027-08-27'));
+  }
+  const page = path => readFileSync(new URL('../dist/' + path + '/moskito-tibet-kailash/index.html', import.meta.url), 'utf8');
+  assert.match(page('reisen'), /value="2027-08-27\/2027-09-20"/);
+  assert.ok(page('reisen').includes(' · nur auf Anfrage'));
+  // Englische Seiten haben noch keine Online-Buchung: dort ist jeder Termin eine Anfrage.
+  assert.ok(page('en/trips').includes('value="27.08.2027'));
+  assert.ok(!page('en/trips').includes('name="auswahl"'));
+  const checkout = readFileSync(new URL('../dist/reisen/moskito-tibet-kailash/buchen/index.html', import.meta.url), 'utf8');
+  assert.ok(!checkout.includes('2027-08-27'));
+  // Der Server lehnt den Termin auch bei einer direkten Anfrage ab, die anderen Termine nicht.
+  const code = read('rw-buchung-live.json').nodes.find(n => n.name === 'Prüfen und rechnen').parameters.jsCode;
+  const calculate = new Function('$', '$json', code);
+  const run = (von, bis) => calculate(() => ({ first: () => ({ json: { body: {
+    formular: 'buchung', modus: 'buchen_mit_gebuehr', reise: trip.slug, von, bis, personen: 1, zimmer: 'ez', preisAnzeige: 5900,
+    vorname: 'Test', nachname: 'Gast', email: 'gast@example.invalid', idempotenz: 'test-123456' } } }) }), { statusCode: 200, body: feed })[0].json;
+  assert.deepEqual(run('2027-08-27', '2027-09-20'), { ok: false, grund: 'termin' });
+  assert.equal(run('2027-09-17', '2027-10-11').ok, true);
+});
+
 // npm test baut mit RW_HEUTE=2026-12-29: Nepal (26.12.) und Haus Gries (27.12.) sind da schon abgereist.
 test('Abgereiste Termine stehen weder auf der Seite noch in der Preisliste', () => {
   const heute = '2026-12-29';
