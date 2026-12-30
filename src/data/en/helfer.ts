@@ -16,7 +16,7 @@ export const zeitraum = (t: Termin) => {
 };
 export const wochentag = (iso: string) =>
   new Date(iso + 'T12:00:00').toLocaleDateString(TAG_EN, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-export const imZimmer = (r: Reise) => (r.ohneUnterkunft ? 'without accommodation' : r.eigenesZimmer ? 'in your own room' : 'in a double room');
-export const zimmerKurz = (r: Reise) => (r.ohneUnterkunft ? 'no accommodation' : r.eigenesZimmer ? 'own room' : 'double room');
+export const imZimmer = (r: Reise) => (r.ohneUnterkunft ? 'without accommodation' : r.eigenesZimmer ? 'in your own room' : r.mehrbettPreis ? 'in a shared room' : 'in a double room');
+export const zimmerKurz = (r: Reise) => (r.ohneUnterkunft ? 'no accommodation' : r.eigenesZimmer ? 'own room' : r.mehrbettPreis ? 'shared room' : 'double room');
 export const uebersetzungText = (r: Reise) => (r.uebersetzung ? `${wortEn(r.uebersetzung)} translation on request` : '');
 export const sprachenText = (s: string[]) => s.map(wortEn).join(' and ');

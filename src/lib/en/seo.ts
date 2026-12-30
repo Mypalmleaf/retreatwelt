@@ -73,7 +73,7 @@ export function reiseLd(r: Reise) {
       departureTime: t.von,
       arrivalTime: t.bis,
       offers: t.preisEZ && t.preisEZ !== t.preisDZ
-        ? [angebot(t.preisDZ, r.nurPaare ? 'Double room for two, price per person' : r.eigenesZimmer ? 'Own room, price per person' : 'Double room, price per person', t.von), angebot(t.preisEZ, 'Single room', t.von)]
+        ? [angebot(t.preisDZ, r.nurPaare ? 'Double room for two, price per person' : r.eigenesZimmer ? 'Own room, price per person' : r.mehrbettPreis ? 'Shared room, price per person' : 'Double room, price per person', t.von), angebot(t.preisEZ, 'Single room', t.von)]
         : [angebot(t.preisDZ, r.ohneUnterkunft ? 'Price per person without accommodation' : r.eigenesZimmer ? 'Own room, price per person' : 'Price per person', t.von)],
     })),
   };

@@ -20,13 +20,13 @@ export function reiseFaq(r: Reise): Frage[] {
     frage: `Was kostet die Reise „${r.titel}“?`,
     antwort: (frueh ? 'Reguläre Preise. ' : '') + (ezGleich
       ? `${ab}${euro(Math.min(...r.termine.map((t) => t.preisDZ)))} pro Person${jeTermin}, ${r.ohneUnterkunft ? 'ohne Unterkunft' : r.eigenesZimmer ? 'jede Person hat ein eigenes Zimmer' : r.termine.some((x) => x.preisEZ) ? 'im Einzel- und im Doppelzimmer gleich' : 'im Doppelzimmer'}. Nicht im Preis enthalten: ${liste(r.exklusive)}.`
-      : `${ab}${euro(Math.min(...r.termine.map((t) => t.preisDZ)))} pro Person im Doppelzimmer${r.nurPaare ? ' bei Buchung zu zweit' : ''}, ${ab}${euro(Math.min(...r.termine.filter((t) => t.preisEZ).map((t) => t.preisEZ!)))} im Einzelzimmer${jeTermin}. Nicht im Preis enthalten: ${liste(r.exklusive)}.`),
+      : `${ab}${euro(Math.min(...r.termine.map((t) => t.preisDZ)))} pro Person ${r.mehrbettPreis ? 'im Mehrbettzimmer' : 'im Doppelzimmer'}${r.nurPaare ? ' bei Buchung zu zweit' : ''}, ${ab}${euro(Math.min(...r.termine.filter((t) => t.preisEZ).map((t) => t.preisEZ!)))} im Einzelzimmer${jeTermin}. Nicht im Preis enthalten: ${liste(r.exklusive)}.`),
   });
   if (frueh) f.push({
     frage: 'Welche Frühbucherpreise gibt es?',
     antwort: r.termine.filter((t) => t.frueh).map((t) => {
       const rate = t.frueh!;
-      const zimmer = r.ohneUnterkunft ? 'ohne Unterkunft' : r.eigenesZimmer ? 'im eigenen Zimmer' : 'im Doppelzimmer';
+      const zimmer = r.ohneUnterkunft ? 'ohne Unterkunft' : r.eigenesZimmer ? 'im eigenen Zimmer' : r.mehrbettPreis ? 'im Mehrbettzimmer' : 'im Doppelzimmer';
       return `${datum(t.von)} bis ${datum(t.bis)} – bei Buchung bis ${datum(rate.bis)} zahlst du ${euro(rate.preisDZ)} pro Person ${zimmer}${r.nurPaare ? ' bei Buchung zu zweit' : ''}${rate.preisEZ ? `, im Einzelzimmer ${euro(rate.preisEZ)}` : ''}.`;
     }).join(' '),
   });
