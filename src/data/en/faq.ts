@@ -29,13 +29,13 @@ export function reiseFaq(r: Reise): Frage[] {
     frage: `How much does the trip “${r.titel}” cost?`,
     antwort: (frueh ? 'Standard rates. ' : '') + (ezGleich
       ? `${Ab}${euro(Math.min(...r.termine.map((t) => t.preisDZ)))} per person${jeTermin}, ${r.ohneUnterkunft ? 'without accommodation' : r.eigenesZimmer ? 'everyone has their own room' : r.termine.some((x) => x.preisEZ) ? 'the same in a single or a double room' : 'in a double room'}. Not included in the price: ${liste(r.exklusive)}.`
-      : `${Ab}${euro(Math.min(...r.termine.map((t) => t.preisDZ)))} per person in a double room${r.nurPaare ? ' for two people booking together' : ''}, ${ab}${euro(Math.min(...r.termine.filter((t) => t.preisEZ).map((t) => t.preisEZ!)))} in a single room${jeTermin}. Not included in the price: ${liste(r.exklusive)}.`),
+      : `${Ab}${euro(Math.min(...r.termine.map((t) => t.preisDZ)))} per person ${r.mehrbettPreis ? 'in a shared room' : 'in a double room'}${r.nurPaare ? ' for two people booking together' : ''}, ${ab}${euro(Math.min(...r.termine.filter((t) => t.preisEZ).map((t) => t.preisEZ!)))} in a single room${jeTermin}. Not included in the price: ${liste(r.exklusive)}.`),
   });
   if (frueh) f.push({
     frage: 'Are there early booking rates?',
     antwort: r.termine.filter((t) => t.frueh).map((t) => {
       const rate = t.frueh!;
-      const room = r.ohneUnterkunft ? 'without accommodation' : r.eigenesZimmer ? 'in your own room' : 'sharing a double room';
+      const room = r.ohneUnterkunft ? 'without accommodation' : r.eigenesZimmer ? 'in your own room' : r.mehrbettPreis ? 'in a shared room' : 'sharing a double room';
       return `${datum(t.von)} to ${datum(t.bis)} – book by ${datum(rate.bis)} for ${euro(rate.preisDZ)} per person ${room}${r.nurPaare ? ' when booking together' : ''}${rate.preisEZ ? `, or ${euro(rate.preisEZ)} in a single room` : ''}.`;
     }).join(' '),
   });

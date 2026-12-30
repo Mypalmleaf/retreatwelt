@@ -29,6 +29,7 @@ export type Reise = {
   zzglKurtaxe?: boolean; // Kurtaxe kommt vor Ort dazu – dann nicht „inkl. aller Steuern“ schreiben
   flugInklusive?: boolean; // internationaler Flug im Paket enthalten
   mehrbettAnfrage?: boolean;
+  mehrbettPreis?: boolean; // preisDZ ist der Preis im Mehrbettzimmer (Kolumbien, Nadine Kahle) – nicht „im Doppelzimmer“ schreiben
   sprachen: string[];
   bilder: string[];
   beschreibung: string[];
@@ -6411,6 +6412,110 @@ alleReisen.push({
   ]
 });
 // <<< Michaela Mayr GmbH
+// Live 30.12.2026 (Stephan „Go live“): Kolumbien-Frauenreise, Freigabe Nadine Kahle 29.12., eigene Fotos, nur Anfrage.
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "frauenreise-kolumbien-yoga-karibik",
+  "mehrbettAnfrage": true,
+  "mehrbettPreis": true,
+  "titel": "Frauenreise nach Kolumbien: Yoga, Dschungel und Karibik",
+  "kurz": "Elf Tage in der Sierra Nevada de Santa Marta mit höchstens fünf Frauen: Yoga am Morgen, Baden im Fluss, ein Besuch in einem Kogi-Dorf und viel freie Zeit.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Kolumbien",
+  "region": "Sierra Nevada de Santa Marta, Karibikküste",
+  "dauerTage": 11,
+  "gruppeMax": 5,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "beschreibung": [
+    "Diese Reise ist für Frauen ab 35, die gern in einer sehr kleinen Gruppe unterwegs sind und Erlebnisse mit Zeit für sich verbinden möchten. Der Morgen beginnt mit Yoga, wenn du magst. Danach wechseln sich gemeinsame Ausflüge mit freien Stunden am Fluss, am Strand oder in der Hängematte ab.",
+    "Du wohnst an zwei Orten mitten in der Natur: im Namaste Eco Hostel in Palomino, einem früheren Fischerdorf am Rio Palomino, und in der Teiku Community in El Trompito, einer Gemeinschaft im Dschungel. Beide Unterkünfte sind einfach und liebevoll gestaltet.",
+    "Unterwegs wanderst du durch den Regenwald zu einem Dorf der indigenen Kogi und bekommst dort Einblicke in ihr Handwerk und ihre Geschichten. Du begleitest Fischer aus der Region und machst auf einer Bio-Kakaofarm Schokolade selbst. Dazu kommen eine Kakao-Zeremonie, Ecstatic Dance, ein Sound Bath und Ausflüge zu Wasserfällen und Stränden.",
+    "Nadine begleitet dich während der ganzen Reise und übersetzt, wenn etwas auf Spanisch oder Englisch stattfindet. Vorher lernt sich die Gruppe bei einem Zoom-Call kennen, nach der Rückkehr gibt es ein weiteres Treffen online."
+  ],
+  "verlauf": [
+    {
+      "tag": "Vor der Reise",
+      "titel": "Kennenlernen",
+      "text": "Zoom-Call mit der Gruppe und Packliste."
+    },
+    {
+      "tag": "Erste Station",
+      "titel": "Palomino",
+      "text": "Treffpunkt in Santa Marta, von dort Transfer. Unterkunft im Namaste Eco Hostel; Dorf und Strand erreichst du zu Fuß."
+    },
+    {
+      "tag": "Zweite Station",
+      "titel": "El Trompito",
+      "text": "Unterkunft in der Teiku Community, einer Gemeinschaft im Dschungel in der Nähe von Santa Marta."
+    },
+    {
+      "tag": "Nach der Reise",
+      "titel": "Wiedersehen",
+      "text": "Weiteres Treffen der Gruppe per Zoom."
+    }
+  ],
+  "inklusive": [
+    "10 Übernachtungen in zwei Eco Hostels in der gebuchten Zimmerkategorie",
+    "Vegetarische Vollverpflegung und Snacks unterwegs",
+    "Transfers zwischen den Stationen, ab dem Treffpunkt in Santa Marta",
+    "Yoga am Morgen",
+    "Ausflug in ein Kogi-Dorf mit traditionellem Mittagessen",
+    "Halbtagesausflug mit Fischern aus der Region",
+    "Besuch einer Bio-Kakaofarm",
+    "Kakao-Zeremonie, Ecstatic Dance und Sound Bath",
+    "Ausflüge zu Wasserfällen und Stränden",
+    "Persönliche Begleitung und Übersetzung ins Deutsche",
+    "Zoom-Calls vor und nach der Reise, Packliste"
+  ],
+  "exklusive": [
+    "Flüge nach Santa Marta und zurück",
+    "Rückweg ab El Trompito (Nähe Santa Marta)",
+    "Reiseversicherungen (Auslandskranken- und Reiserücktrittsversicherung)",
+    "Persönliche Ausgaben"
+  ],
+  "termine": [
+    {
+      "von": "2027-03-12",
+      "bis": "2027-03-22",
+      "preisDZ": 2450,
+      "preisEZ": 2950,
+      "frueh": {
+        "bis": "2027-01-10",
+        "preisDZ": 2050,
+        "preisEZ": 2550
+      }
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt bei Nadine",
+    "Anzahlung 30 % innerhalb von 14 Tagen nach der Buchung, der Rest in zwei Raten, vollständig bis 28. Februar 2027",
+    "Rücktritt schriftlich per E-Mail: bis 1. Februar 2027 wird die Anzahlung einbehalten",
+    "Rücktritt ab 2. Februar 2027: voller Preis; der Betrag über der Anzahlung kann erlassen werden, wenn eine andere Teilnehmerin den Platz verbindlich übernimmt",
+    "Mindestens 2, höchstens 5 Teilnehmerinnen"
+  ],
+  "anbieter": {
+    "name": "Nadine Kahle",
+    "ueber": "Nadine Kahle ist Yogalehrerin und reist seit 2022 jedes Jahr nach Kolumbien. Auf dieser Reise zeigt sie ihre Lieblingsorte an der Karibikküste und stellt dir Menschen vor, die ihr dort wichtig sind.",
+    "eigenesAngebot": false
+  },
+  "hinweis": "Preis pro Person mit Unterkunft, Vollverpflegung und Programm, ohne Flüge. Mehrbettzimmer (max. 4 Personen): 2.050 € bis 10. Januar 2027, danach 2.450 €. Einzelzimmer: 2.550 € bis 10. Januar 2027, danach 2.950 €. Doppelzimmer auf Anfrage.",
+  "essen": "Vegetarische Vollverpflegung und Snacks unterwegs",
+  "unterkunft": "Zwei einfache Eco Hostels in der Natur. Einzel- und Doppelzimmer mit eigenem Bad, im Mehrbettzimmer (max. 4 Personen) geteiltes Bad.",
+  "anforderung": "Für Frauen ab 35. Yoga am Morgen ist freiwillig; zum Kogi-Dorf wanderst du durch den Regenwald.",
+  "bilder": [
+    "partner/nadine-kahle-kolumbien-4-36ca189ec17a",
+    "partner/nadine-kahle-kolumbien-2-f3010e5a96ee",
+    "partner/nadine-kahle-kolumbien-3-abec39c0c68a",
+    "partner/nadine-kahle-kolumbien-5-40dfe2041257",
+    "partner/nadine-kahle-kolumbien-1-ec813fde4491"
+  ]
+});
 // Online-Buchungsgebühr für ALLE Partnerreisen (Stephan 12.12.2026: „Online-Zahlung für alle“).
 // Gast zahlt 12 % online an die Svaha (auf den Reisepreis angerechnet), den Rest direkt an den Anbieter.
 // Neue Partnerreisen bekommen das automatisch, aber erst mit live: true wird es auf der Seite sichtbar.
@@ -6447,9 +6552,9 @@ export const reisen: Reise[] = alleReisen
   .sort((a, b) => ersterTermin(a).localeCompare(ersterTermin(b)));
 
 // Zimmerangabe zum Preis: „im Doppelzimmer“ bzw. „im eigenen Zimmer“.
-export const imZimmer = (r: Reise) => (r.ohneUnterkunft ? 'ohne Unterkunft' : r.eigenesZimmer ? 'im eigenen Zimmer' : 'im Doppelzimmer');
+export const imZimmer = (r: Reise) => (r.ohneUnterkunft ? 'ohne Unterkunft' : r.eigenesZimmer ? 'im eigenen Zimmer' : r.mehrbettPreis ? 'im Mehrbettzimmer' : 'im Doppelzimmer');
 // Kurzform für Karte und Terminliste: „im DZ“, „eigenes Zimmer“, „ohne Unterkunft“.
-export const zimmerKurz = (r: Reise) => (r.ohneUnterkunft ? 'ohne Unterkunft' : r.eigenesZimmer ? 'eigenes Zimmer' : 'im DZ');
+export const zimmerKurz = (r: Reise) => (r.ohneUnterkunft ? 'ohne Unterkunft' : r.eigenesZimmer ? 'eigenes Zimmer' : r.mehrbettPreis ? 'im Mehrbettzimmer' : 'im DZ');
 // Sprachen mit Hauptsprache zuerst; Übersetzung als eigener Zusatz (Stephan 12.12.: Sprache je Reise per Flagge zeigen).
 const dativ: Record<string, string> = { Deutsch: 'Deutsche', Englisch: 'Englische', Französisch: 'Französische', Spanisch: 'Spanische', Italienisch: 'Italienische' };
 export const uebersetzungText = (r: Reise) => (r.uebersetzung ? `Übersetzung ins ${dativ[r.uebersetzung] ?? r.uebersetzung} auf Anfrage` : '');
