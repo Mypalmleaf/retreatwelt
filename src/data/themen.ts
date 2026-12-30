@@ -227,6 +227,68 @@ export const themen: Thema[] = [
     ratgeber: ['erstes-retreat', 'allein-ins-retreat', 'retreat-kosten', 'serioeses-retreat-erkennen'],
   },
   {
+    slug: 'retreat-pfingsten',
+    titel: 'Retreat an Pfingsten & Himmelfahrt 2027: Termine',
+    h1: 'Retreats an Himmelfahrt, Pfingsten und Fronleichnam 2027',
+    description: 'Retreats an Himmelfahrt, Pfingsten und Fronleichnam 2027: Yoga, Schweigen und Wandern, vom langen Wochenende bis zur Yogawoche. Mit Preisen und Urlaubstagen.',
+    intro: [
+      'Der Mai 2027 hat drei Feiertage, die sich gut verlängern lassen: Christi Himmelfahrt am Donnerstag, 6. Mai, Pfingsten am 16. und 17. Mai und Fronleichnam am Donnerstag, 27. Mai. Hier findest du Retreats und begleitete Reisen, die an diesen Tagen stattfinden.',
+      'Bei jeder Reise stehen Preis, Leistungen und Begleitsprache. Ob du direkt online buchst oder unverbindlich anfragst, steht ebenfalls dabei.',
+    ],
+    abschnitte: [
+      {
+        h2: 'Himmelfahrt: 6. bis 9. Mai 2027',
+        html: `<p>Mit dem Freitag als Brückentag hast du vier Tage frei.</p>
+<ul class="fact-row">
+<li><strong>Yoga und Ayurveda im Chiemgau</strong><span><a href="/reisen/yoga-ayurveda-gut-steinbach/">Gut Steinbach</a> in Reit im Winkl, 6. bis 8. Mai: acht kurze Yogaeinheiten, zwei Ayurveda-Vorträge, Halbpension und Spa, {ab:yoga-ayurveda-gut-steinbach}.</span></li>
+<li><strong>Schweigen an der Algarve</strong><span>Karuna Retreat Center in Monchique, auf Englisch: <a href="/reisen/cave-of-the-heart-karuna-5-days-silence/">fünf volle Tage</a> vom 5. bis 11. Mai, {ab:cave-of-the-heart-karuna-5-days-silence}, oder <a href="/reisen/cave-of-the-heart-karuna-10-days-silence/">zehn volle Tage</a> bis 16. Mai, {ab:cave-of-the-heart-karuna-10-days-silence}.</span></li>
+<li><strong>Schon in der Woche davor</strong><span><a href="/reisen/yin-yoga-kloster-sant-salvador-mallorca/">Yin Yoga im Kloster auf Mallorca</a>, 2. bis 6. Mai, {ab:yin-yoga-kloster-sant-salvador-mallorca}. <a href="/reisen/haus-gries-kontemplative-exerzitien/">Exerzitien im Schweigen</a> im Frankenwald, 29. April bis 9. Mai, {ab:haus-gries-kontemplative-exerzitien}.</span></li>
+</ul>`,
+      },
+      {
+        h2: 'Pfingsten: 15. bis 17. Mai 2027',
+        html: `<ul class="fact-row">
+<li><strong>Schweigen bei Berlin</strong><span><a href="/reisen/ikebuny-schweigeretreat-fruehsommer/">Rosenwaldhof</a>, 13. bis 17. Mai: Meditation und sanftes Yoga, auch ohne Erfahrung, {ab:ikebuny-schweigeretreat-fruehsommer}. Unterkunft und Essen kommen dazu.</span></li>
+<li><strong>Ayurveda und Yoga Nidra in Andalusien</strong><span><a href="/reisen/raphael-mousa-tiefe-regeneration/">El Chorro</a>, 13. bis 18. Mai: sanftes Yoga, Vorträge und viel freie Zeit in den Bergen, {ab:raphael-mousa-tiefe-regeneration}.</span></li>
+<li><strong>Yogawoche am Meer, auf Deutsch</strong><span><a href="/reisen/annettes-yoga-makarska/">Makarska in Kroatien</a>, 15. bis 22. Mai: kleine Gruppe mit höchstens 8 Personen, Frühstück inklusive, {ab:annettes-yoga-makarska}.</span></li>
+<li><strong>Yogawoche im Süden, auf Englisch</strong><span><a href="/reisen/yoga-meditation-sizilien-syrakus/">Bei Syrakus auf Sizilien</a>, 15. bis 22. Mai, {ab:yoga-meditation-sizilien-syrakus}. <a href="/reisen/meka-retreats-algarve-yogawoche/">An der Algarve</a>, 15. bis 21. Mai, {ab:meka-retreats-algarve-yogawoche}.</span></li>
+</ul>`,
+      },
+      {
+        h2: 'Fronleichnam: 27. bis 30. Mai 2027',
+        html: `<p>Fronleichnam ist gesetzlicher Feiertag in Baden-Württemberg, Bayern, Hessen, Nordrhein-Westfalen, Rheinland-Pfalz und im Saarland, dazu in einzelnen Gemeinden in Sachsen und Thüringen.</p>
+<ul class="fact-row">
+<li><strong>Yoga und Wandern am Spitzingsee</strong><span><a href="/reisen/yoga-wandern-firstalm-spitzingsee/">Obere Firstalm</a>, 27. bis 29. Mai: acht kurze Yogaeinheiten, vier Wanderungen, Frühstück, {ab:yoga-wandern-firstalm-spitzingsee}.</span></li>
+<li><strong>Yoga und Wandern im Allgäu</strong><span><a href="/reisen/yoga-wandern-koepfle-alpe-allgaeu/">Köpfle Alpe</a>, 26. bis 28. Mai: drei Wanderungen, Sauna und Außenwhirlpool, höchstens 9 Personen, {ab:yoga-wandern-koepfle-alpe-allgaeu}.</span></li>
+<li><strong>Basenfasten bei Potsdam</strong><span><a href="/reisen/basenfasten-wandern-caputh-schwielowsee/">Caputh am Schwielowsee</a>, 26. bis 30. Mai: Wanderungen, Wildkräuter und Yoga, {ab:basenfasten-wandern-caputh-schwielowsee} ohne Übernachtung.</span></li>
+</ul>`,
+      },
+      {
+        h2: 'Wie viele Urlaubstage brauchst du?',
+        html: `<p>So viele Tage gehen vom Urlaub ab, wenn du von Montag bis Freitag arbeitest. Zusätzliche Reisetage sind nicht mitgezählt.</p>
+<ul>
+<li><strong>1 Tag:</strong> Gut Steinbach an Himmelfahrt. Obere Firstalm, wenn du an Fronleichnam frei hast.</li>
+<li><strong>2 Tage:</strong> Rosenwaldhof an Pfingsten. Köpfle Alpe und Caputh, wenn du an Fronleichnam frei hast.</li>
+<li><strong>3 Tage:</strong> El Chorro an Pfingsten. Das Kloster auf Mallorca vor Himmelfahrt.</li>
+<li><strong>4 Tage:</strong> die Wochen in Makarska, bei Syrakus und an der Algarve ab 15. Mai. Fünf Tage Schweigen in Monchique.</li>
+</ul>
+<p>Ist Fronleichnam bei dir ein Arbeitstag, brauchst du für die drei Retreats Ende Mai je einen Tag mehr.</p>`,
+      },
+    ],
+    faq: [
+      { frage: 'Wann sind Himmelfahrt, Pfingsten und Fronleichnam 2027?', antwort: 'Christi Himmelfahrt ist am Donnerstag, 6. Mai 2027. Pfingstsonntag ist am 16. Mai, Pfingstmontag am 17. Mai. Fronleichnam fällt auf Donnerstag, 27. Mai 2027.' },
+      { frage: 'Wann sind 2027 Pfingstferien?', antwort: 'In Bayern vom 18. bis 28. Mai 2027, in Baden-Württemberg vom 18. bis 29. Mai 2027. In anderen Bundesländern ist es unterschiedlich, prüf die Termine deines Bundeslands.' },
+      { frage: 'Gibt es an Pfingsten ein Retreat für Anfänger?', antwort: 'Ja. Das Schweigeretreat im Rosenwaldhof ist auch ohne Meditationserfahrung offen. Die Yogawochen bei Syrakus und an der Algarve richten sich an alle Stufen, beide sind auf Englisch.' },
+      { frage: 'Was ist im Preis enthalten?', antwort: 'Das ist verschieden. Beim Rosenwaldhof und in Caputh zahlst du die Unterkunft extra, bei den Yogawochen ist sie dabei. An- und Abreise bezahlst du bei fast allen Reisen selbst. Die genaue Liste steht bei jeder Reise.' },
+    ],
+    bild: 'partner/mayr-43-6e0077a02513', bildAlt: 'Wandergruppe auf einem Bergpfad mit Blick über die Bayerischen Alpen', bildCap: 'Unterwegs in den Bayerischen Alpen · echtes Foto des Veranstalters',
+    ohneTerminliste: true,
+    // Zwei Fenster statt slugs: neue Reisen an diesen Feiertagen erscheinen von selbst.
+    filter: { zeitraeume: [{ von: '2027-05-05', bis: '2027-05-17' }, { von: '2027-05-26', bis: '2027-05-27' }] },
+    preisFrage: 'Was kostet ein Retreat an Himmelfahrt oder Pfingsten 2027?',
+    ratgeber: ['schweigeretreat-wochenende', 'erstes-retreat', 'allein-ins-retreat', 'retreat-kosten'],
+  },
+  {
     slug: 'qigong-retreat',
     titel: 'Qigong-Retreat & Qigong-Reise 2027',
     h1: 'Qigong-Retreats und Qigong-Reisen',

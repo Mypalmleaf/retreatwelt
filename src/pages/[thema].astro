@@ -20,7 +20,10 @@ const passend = reisen.filter((r) =>
   (!t.filter.zeitraeume || r.termine.some(imFenster)) &&
   (!t.filter.art || r.arten.includes(t.filter.art)) &&
   (!t.filter.ziel || r.ziel === t.filter.ziel) &&
-  (!t.filter.region || r.region === t.filter.region));
+  (!t.filter.region || r.region === t.filter.region))
+  // Anlass-Seiten: Karte und Preis zeigen den Termin am Anlass, nicht den ersten des Jahres.
+  .map((r) => t.filter.zeitraeume ? { ...r, termine: r.termine.filter(imFenster) } : r);
+if (t.filter.zeitraeume) passend.sort((a, b) => a.termine[0].von.localeCompare(b.termine[0].von));
 // „Neue Reisen per E-Mail“: das Thema ist vorausgewählt, das alle Reisen dieser Seite gemeinsam haben.
 const vorwahl = arten.filter((a) => passend.length > 0 && passend.every((r) => r.arten.includes(a)));
 const alle = Object.values(import.meta.glob('./ratgeber/*.md', { eager: true })) as any[];
