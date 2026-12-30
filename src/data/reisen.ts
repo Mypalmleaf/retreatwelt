@@ -4104,7 +4104,7 @@ alleReisen.push({
   "bilder": [
     "partner/surya-sardinia-1-e66583231c0f",
     "partner/surya-sardinia-2-af7febb19989",
-    "partner/surya-sardinia-3-ea8cfed30940",
+    "partner/surya-sardinia-6-3a216dddbd7d",
     "partner/surya-sardinia-4-9410c435ff80",
     "partner/surya-sardinia-5-019becf713e4"
   ]
@@ -4224,7 +4224,7 @@ alleReisen.push({
   "bilder": [
     "partner/surya-sardinia-2-af7febb19989",
     "partner/surya-sardinia-1-e66583231c0f",
-    "partner/surya-sardinia-3-ea8cfed30940",
+    "partner/surya-sardinia-6-3a216dddbd7d",
     "partner/surya-sardinia-5-019becf713e4",
     "partner/surya-sardinia-4-9410c435ff80"
   ]
@@ -6515,6 +6515,291 @@ alleReisen.push({
     "partner/nadine-kahle-kolumbien-5-40dfe2041257",
     "partner/nadine-kahle-kolumbien-1-ec813fde4491"
   ]
+});
+// Live 30.12.2026 (Stephan „Go live and send“): Fortunaoliva, Freigabe Maria Gildemeister 30.12., eigene Fotos, nur Anfrage.
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "basenfasten-ruegen-yoga-ostsee",
+  "titel": "Basenfasten auf Rügen: eine Woche am Meer mit Yoga",
+  "kurz": "Sieben Tage im Ostseebad Göhren mit basischer Küche, Yoga und Wanderungen an der Küste. Ihr seid höchstens zehn, Vorkenntnisse brauchst du keine.",
+  "arten": [
+    "Yoga-Retreat",
+    "Meditation & Stille"
+  ],
+  "ziel": "Deutschland",
+  "region": "Rügen, Ostseebad Göhren",
+  "dauerTage": 7,
+  "gruppeMax": 10,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "ohneUnterkunft": true,
+  "bilder": [
+    "partner/fortunaoliva-ruegen-1-481b94e4ef9a",
+    "partner/fortunaoliva-ruegen-2-14be1fa8a741",
+    "partner/fortunaoliva-ruegen-3-f6e0d29a422d",
+    "partner/fortunaoliva-ruegen-4-9ba404203c9f",
+    "partner/fortunaoliva-ruegen-5-b5d7177f13ae"
+  ],
+  "beschreibung": [
+    "Beim Basenfasten verzichtest du nicht auf feste Nahrung, sondern isst fünf Tage lang frisch und basisch. Dazu kommen sanfte Bewegung am Morgen, Yoga und Pilates, Meditation und Wanderungen durch Küste und Wald rund um Göhren. In Workshops und einem Kochkurs lernst du, wie du die basische Küche zu Hause weiterführst.",
+    "Zwischen den Programmpunkten bleibt viel Zeit für dich: für die Sauna, einen Spaziergang am Meer oder ein Buch. Alles ist freiwillig, du kannst jederzeit etwas auslassen. Das familiengeführte Inselhotel liegt wenige Gehminuten vom Strand entfernt."
+  ],
+  "verlauf": [
+    {
+      "tag": "Vorab",
+      "titel": "Online kennenlernen",
+      "text": "Treffen per Zoom zum Kennenlernen und Vorbereiten: am 20.02.2027 für März, am 18.09.2027 für den Herbst, jeweils 10 bis 11:30 Uhr."
+    },
+    {
+      "tag": "Montag",
+      "titel": "Ankommen",
+      "text": "Anreise ab 15 Uhr, um 16:30 Uhr Begrüßung, am Abend Yogilates und Entspannung."
+    },
+    {
+      "tag": "Dienstag bis Samstag",
+      "titel": "Fünf Fastentage",
+      "text": "Morgens sanfte Bewegung, drei gemeinsame basische Mahlzeiten, Mittagsruhe, dazu im Wechsel Workshops, Kochkurs, Wanderungen, Yoga und Meditation."
+    },
+    {
+      "tag": "Sonntag",
+      "titel": "Abschied",
+      "text": "Morgenaktivierung, gemeinsames Frühstück und Abreise."
+    }
+  ],
+  "inklusive": [
+    "Workshops rund um Basenfasten und Ernährung",
+    "Basischer Kochkurs",
+    "Yoga, Pilates und Bewegung am Morgen",
+    "Meditation und Entspannung",
+    "Geführte Küsten- und Waldwanderungen",
+    "Online-Vorbereitung, Begleitunterlagen und Leberwickel",
+    "Persönliche Begleitung in kleiner Gruppe"
+  ],
+  "exklusive": [
+    "Übernachtung mit basischer Vollverpflegung, Sauna und Infrarotsauna (direkt beim Hotel gebucht)",
+    "An- und Abreise",
+    "Massagen"
+  ],
+  "termine": [
+    {
+      "von": "2027-03-01",
+      "bis": "2027-03-07",
+      "preisDZ": 445,
+      "frueh": {
+        "bis": "2027-01-15",
+        "preisDZ": 390
+      }
+    },
+    {
+      "von": "2027-09-27",
+      "bis": "2027-10-03",
+      "preisDZ": 445
+    }
+  ],
+  "bedingungen": [
+    "Das Seminar buchst du bei Maria, das Zimmer getrennt und direkt beim Inselhotel Rügen",
+    "Termin im März: Der Seminarpreis ist innerhalb von 10 Tagen nach der Buchungsbestätigung fällig",
+    "Storno für den Termin im März (in Textform, z. B. per E-Mail): bis 8 Wochen vor Beginn 50 %, ab 8 bis 4 Wochen vor Beginn 75 %, ab 4 Wochen vor Beginn oder bei Nichterscheinen 100 % des Gesamtpreises",
+    "Wird dein Platz neu vergeben oder stellst du eine Ersatzperson, kann Maria die Stornogebühr ganz oder teilweise erlassen; einen Anspruch darauf gibt es nicht",
+    "Für den Termin im Herbst nennt dir Maria die Zahlungs- und Stornobedingungen, bevor du dich verbindlich anmeldest",
+    "Höchstens 10 Teilnehmende"
+  ],
+  "anbieter": {
+    "name": "Fortunaoliva – Maria Gildemeister",
+    "ueber": "Maria Gildemeister ist Krankenschwester, Ernährungsberaterin, Fastenleiterin und Yoga- und Pilatestrainerin. In ihren kleinen Gruppen verbindet sie basische Ernährung mit Bewegung, Natur und Entspannung.",
+    "eigenesAngebot": false,
+    "web": "fortunaoliva.com"
+  },
+  "hinweis": "Seminarpreis pro Person, ohne Zimmer. Frühbucher 390 €: im März bei Anmeldung bis 15.01.2027, solange Plätze frei sind, im Herbst für die ersten vier verbindlichen Anmeldungen. Zimmer mit basischer Vollverpflegung kosten im Einzelzimmer 145 €, im Doppelzimmer 210 € pro Zimmer und Nacht. Im März sind es damit zum Frühbucherpreis ab 1.020 € pro Person im Doppelzimmer.",
+  "essen": "Basische Vollverpflegung (im Zimmerpreis des Hotels enthalten)",
+  "unterkunft": "Inselhotel Rügen in Göhren, familiengeführt, wenige Gehminuten vom Strand. Einzel- oder Doppelzimmer, direkt beim Hotel gebucht.",
+  "anforderung": "Vorkenntnisse brauchst du keine. Alle Programmpunkte sind freiwillig."
+});
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "basenfasten-wandern-caputh-schwielowsee",
+  "titel": "Basenfasten & Wandern in Caputh am Schwielowsee",
+  "kurz": "Fünf Tage mit basischer Küche, Wanderungen, Wildkräutern und Yoga zwischen Seen und Wäldern bei Potsdam. Ohne Übernachtung, Vorkenntnisse brauchst du keine.",
+  "arten": [
+    "Yoga-Retreat"
+  ],
+  "ziel": "Deutschland",
+  "region": "Brandenburg, Schwielowsee bei Potsdam",
+  "dauerTage": 5,
+  "gruppeMax": 14,
+  "sprachen": [
+    "Deutsch"
+  ],
+  "ohneUnterkunft": true,
+  "bilder": [
+    "partner/fortunaoliva-caputh-1-55a0e885f32c",
+    "partner/fortunaoliva-caputh-2-7f340601a663",
+    "partner/fortunaoliva-caputh-3-46d62ea6c185",
+    "partner/fortunaoliva-caputh-4-74e888240387"
+  ],
+  "beschreibung": [
+    "Fünf Tage lang isst du frisch und basisch und bist viel draußen unterwegs. Ihr wandert durch die Seen- und Waldlandschaft rund um Caputh und Ferch, lauft barfuß durch den Barfußpark in Beelitz-Heilstätten und sammelt mit Kräuter-Heidi Wildkräuter, aus denen ihr zusammen ein Abendessen kocht. Yogilates, Yoga und Meditation sorgen für den ruhigen Ausgleich.",
+    "Eine Mahlzeit am Tag genießt ihr gemeinsam, die übrigen bereitest du mit Rezepten und Mahlzeitenplänen selbst zu. So lernst du nebenbei, wie basische Küche in deinen Alltag passt. Das Programm beginnt jeweils mittags."
+  ],
+  "verlauf": [
+    {
+      "tag": "Mittwoch, 19. Mai",
+      "titel": "Vorbereitung",
+      "text": "Vorbereitungstreffen von 18 bis 20:15 Uhr in Caputh, mit Rezepten, Tagesplänen und Abendspaziergang."
+    },
+    {
+      "tag": "Mittwoch, 26. Mai",
+      "titel": "Seen und Wald",
+      "text": "Gemeinsames Essen, Workshop zum Basenfasten und Waldwanderung (etwa 12 km)."
+    },
+    {
+      "tag": "Donnerstag, 27. Mai",
+      "titel": "Barfuß unterwegs",
+      "text": "Basisches Picknick und Nachmittag im Barfußpark Beelitz-Heilstätten."
+    },
+    {
+      "tag": "Freitag, 28. Mai",
+      "titel": "Wildkräuter",
+      "text": "Wanderung durch die Fercher Wälder (etwa 6 km), Kräuterwanderung und gemeinsames Kochen."
+    },
+    {
+      "tag": "Samstag, 29. Mai",
+      "titel": "Caputh und Yogilates",
+      "text": "Gemeinsames Essen, Wanderung zur Aussichtsplattform (etwa 4 km), danach Yogilates und Entspannung."
+    },
+    {
+      "tag": "Sonntag, 30. Mai",
+      "titel": "Fastenbrechen",
+      "text": "Gemeinsames Essen, Workshop zum Fastenbrechen, zum Abschluss Yoga, Atemübungen und Meditation."
+    }
+  ],
+  "inklusive": [
+    "Vorbereitungstreffen und persönliche Begleitung",
+    "Eine gemeinsame basische Mahlzeit pro Tag",
+    "Rezepte und Mahlzeitenpläne für die übrigen Mahlzeiten",
+    "Geführte Wanderungen",
+    "Kräuterwanderung mit Kräuter-Heidi",
+    "Eintritt in den Barfußpark Beelitz-Heilstätten",
+    "Yogilates, Yoga und Workshops",
+    "Begleitunterlagen und Starterpaket mit basischen Produkten"
+  ],
+  "exklusive": [
+    "Übernachtung",
+    "Lebensmittel für die selbst zubereiteten Mahlzeiten",
+    "An- und Abreise und Wege vor Ort"
+  ],
+  "termine": [
+    {
+      "von": "2027-05-26",
+      "bis": "2027-05-30",
+      "preisDZ": 495
+    }
+  ],
+  "bedingungen": [
+    "Anzahlung 150 € bei der Buchung, erst damit ist dein Platz reserviert; Restbetrag bis 31.01.2027, bei Buchung ab 01.02.2027 der gesamte Betrag sofort nach der Buchungsbestätigung",
+    "Storno (in Textform, z. B. per E-Mail): bis einschließlich 31.01.2027 wird die Anzahlung von 150 € einbehalten, danach bis 8 Wochen vor Beginn 50 %, ab 8 bis 4 Wochen vor Beginn 75 %, ab 4 Wochen vor Beginn oder bei Nichterscheinen 100 % des Gesamtpreises",
+    "Wird dein Platz neu vergeben oder stellst du eine Ersatzperson, kann Maria die Stornogebühr ganz oder teilweise erlassen; einen Anspruch darauf gibt es nicht",
+    "Mindestens 7, höchstens 14 Teilnehmende"
+  ],
+  "anbieter": {
+    "name": "Fortunaoliva – Maria Gildemeister",
+    "ueber": "Maria Gildemeister ist Krankenschwester, Ernährungsberaterin, Fastenleiterin und Yoga- und Pilatestrainerin. In ihren kleinen Gruppen verbindet sie basische Ernährung mit Bewegung, Natur und Entspannung.",
+    "eigenesAngebot": false,
+    "web": "fortunaoliva.com"
+  },
+  "hinweis": "Preis pro Person ohne Übernachtung: 455 € für die ersten vier verbindlichen Anmeldungen, danach 495 €.",
+  "essen": "Eine gemeinsame basische Mahlzeit pro Tag, die übrigen bereitest du nach Rezept selbst zu",
+  "unterkunft": "Nicht enthalten. Das Programm beginnt jeweils mittags, du schläfst zu Hause oder in einer eigenen Unterkunft.",
+  "anforderung": "Vorkenntnisse brauchst du keine. Die Wanderungen sind etwa 4 bis 12 km lang."
+});
+// Live 30.12.2026 (Stephan „Go live and send“): Sizilien, Freigabe Marija 29.12., Fotos von ihrer Website (erlaubt), nur Anfrage.
+alleReisen.push({
+  "buchung": {
+    "modus": "anfrage"
+  },
+  "slug": "yoga-meditation-sizilien-syrakus",
+  "titel": "Yoga und Meditation bei Syrakus auf Sizilien",
+  "kurz": "Eine Woche mit Yoga und Meditation morgens und abends in einem ruhigen Landhaus bei Syrakus, dazu Ausflüge nach Pantalica, Ortigia, Catania und Ragusa, wenn du magst.",
+  "arten": [
+    "Yoga-Retreat",
+    "Meditation & Stille"
+  ],
+  "ziel": "Italien",
+  "region": "Sizilien, bei Syrakus",
+  "dauerTage": 8,
+  "gruppeMax": 15,
+  "sprachen": [
+    "Englisch"
+  ],
+  "bilder": [
+    "partner/my-yogic-adventure-sizilien-1-6035ef056c02",
+    "partner/my-yogic-adventure-sizilien-2-7573dfb396d3",
+    "partner/my-yogic-adventure-sizilien-3-1bdd61393103",
+    "partner/my-yogic-adventure-sizilien-4-92d6c633e2f1",
+    "partner/my-yogic-adventure-sizilien-5-947200afc2da"
+  ],
+  "beschreibung": [
+    "Das Thema der Woche heißt „Rising and Falling“: der Rhythmus von Ausdehnen und Zusammenziehen, der sich durch Atem, Körper und Leben zieht. Marija unterrichtet Hatha-Yoga. Dabei geht es um achtsame Bewegung, Körpergefühl und gute Ausrichtung, nicht um perfekte Haltungen. Zu den Stunden gehören auch Pranayama und Meditation. Geübt wird draußen im Garten unter Zitronenbäumen, und die Woche eignet sich für alle Levels.",
+    "Ihr wohnt in einem abgeschiedenen Landhaus mit neun Zimmern, jedes mit eigenem Bad, mit Pool und großem Garten. Das Ionische Meer ist etwa 15 Autominuten entfernt, die Altstadt von Syrakus rund eine halbe Stunde. Die Unterkunft ist einfach und gemütlich.",
+    "Zwischen den Stunden am Morgen und am Abend kannst du mit der Gruppe Ausflüge machen: durch die Felsengräber von Pantalica wandern, Ortigia und den Dom von Syrakus besuchen, durch die Barockgassen von Ragusa Ibla oder über die Märkte von Catania am Fuß des Ätna gehen. Die Fahrten organisiert Marija für die Gruppe, sie kosten extra. Alles ist freiwillig, du kannst auch einfach ausruhen."
+  ],
+  "verlauf": [
+    {
+      "tag": "Morgens",
+      "titel": "Yoga im Garten",
+      "text": "8 bis 9:30 Uhr Yoga, danach Frühstück."
+    },
+    {
+      "tag": "Tagsüber",
+      "titel": "Ausflug oder freie Zeit",
+      "text": "Ab 10:30 Uhr Ausflug mit der Gruppe, Strand oder Zeit für dich am Pool."
+    },
+    {
+      "tag": "Abends",
+      "titel": "Yoga und Abendessen",
+      "text": "18:30 bis 19:30 Uhr Yoga und Meditation, danach gemeinsames Abendessen."
+    }
+  ],
+  "inklusive": [
+    "7 Übernachtungen im Landhaus mit Pool",
+    "Zwei vegetarische Mahlzeiten am Tag (vegan und glutenfrei auf Wunsch)",
+    "Zwei Yoga- und Meditationsstunden am Tag"
+  ],
+  "exklusive": [
+    "Flüge (nächster Flughafen: Catania)",
+    "Ausflüge mit Transport und Eintrittskarten",
+    "Weitere Speisen und Getränke",
+    "Zusätzliche Nächte in Taormina auf Wunsch"
+  ],
+  "termine": [
+    {
+      "von": "2027-05-15",
+      "bis": "2027-05-22",
+      "preisDZ": 900,
+      "preisEZ": 1300
+    }
+  ],
+  "bedingungen": [
+    "Du fragst unverbindlich über Retreatwelt an; Buchung und Zahlung laufen direkt bei Marija",
+    "Die Zahlungs- und Stornobedingungen nennt dir Marija, bevor du dich verbindlich anmeldest",
+    "Transfers ab Catania oder Palermo organisiert Marija auf Wunsch",
+    "Höchstens 15 Teilnehmende"
+  ],
+  "anbieter": {
+    "name": "My Yogic Adventure – Marija",
+    "ueber": "My Yogic Adventure ist ein kleines Projekt der Yogalehrerin Marija. Seit 2016 organisiert sie Yoga- und Meditationsretreats an ruhigen Orten in der Natur, abseits der großen Touristenzentren. Gelernt hat sie bei Lehrerinnen und Lehrern in Indien, Nepal, Sri Lanka, den USA, der Türkei und Serbien.",
+    "eigenesAngebot": false,
+    "web": "myyogicadventure.com"
+  },
+  "hinweis": "Preis pro Person für 7 Nächte mit zwei Mahlzeiten und zwei Yogastunden am Tag: Dreibettzimmer 800 €, Doppelzimmer 900 €, Zweibettzimmer mit getrennten Betten 950 €, Einzelzimmer 1.300 €.",
+  "essen": "Zwei vegetarische Mahlzeiten am Tag, vegan und glutenfrei auf Wunsch",
+  "unterkunft": "Abgeschiedenes Landhaus mit neun Zimmern mit eigenem Bad, Pool und Garten. Einzel-, Doppel-, Zweibett- und Dreibettzimmer.",
+  "anforderung": "Für alle Levels, auch wenn du neu anfängst. Alle Stunden und Ausflüge sind freiwillig."
 });
 // Online-Buchungsgebühr für ALLE Partnerreisen (Stephan 12.12.2026: „Online-Zahlung für alle“).
 // Gast zahlt 12 % online an die Svaha (auf den Reisepreis angerechnet), den Rest direkt an den Anbieter.
