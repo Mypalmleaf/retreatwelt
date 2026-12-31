@@ -402,7 +402,7 @@ alleReisen.push({
   gruppeMax: 6,
   sprachen: ['Englisch', 'Deutsch'],
   eigenesZimmer: true,
-  bilder: ['partner/ferragudo-hotel', 'partner/ferragudo-pool', 'partner/ferragudo-zimmer', 'partner/ferragudo-kueche'],
+  bilder: ['partner/ferragudo-pool', 'partner/ferragudo-hotel', 'partner/ferragudo-zimmer', 'partner/ferragudo-kueche'],
   beschreibung: [
     'Ferragudo ist ein kleines Dorf direkt am Atlantik mit Stränden, Cafés und viel Natur. Du wohnst in der Hotelanlage One2Seven in Strand- und Ortsnähe in deinem eigenen Schlafzimmer, jeden Morgen gibt es ein gesundes Frühstück. Die Gruppe ist auf sechs Frauen begrenzt.',
     'Das gemeinsame Programm findet vormittags von 9 bis 13 Uhr statt: Meditation, Körperwahrnehmung mit Vijnana Yoga, bewusstes Atmen, ein wenig Portugiesisch und Austausch in der Gruppe. Die Nachmittage sind bewusst frei, damit du die Umgebung nach Herzenslust entdecken kannst. Sandra hat Ideen und Vorschläge – aber alles kann, nichts muss: Du entscheidest selbst, was und ob du etwas unternimmst.',
@@ -450,7 +450,7 @@ alleReisen.push({
   dauerTage: 15,
   gruppeMax: 12,
   sprachen: ['Deutsch'],
-  bilder: ['partner/nepal-kloster-himalaya', 'partner/nepal-yoga', 'partner/nepal-bhaktapur', 'partner/nepal-besuch-lama', 'partner/nepal-gruppe-pashupatinath'],
+  bilder: ['partner/nepal-bhaktapur', 'partner/nepal-kloster-himalaya', 'partner/nepal-yoga', 'partner/nepal-besuch-lama', 'partner/nepal-gruppe-pashupatinath'],
   beschreibung: [
     'Die Reise verbindet tägliche Yoga- und Meditationspraxis mit den spirituellen Orten des Kathmandutals: Budhanilkantha, Pashupatinath, die große Stupa von Bodnath mit der abendlichen Kora sowie Patan und Bhaktapur mit Besuchen bei Kunsthandwerkern und einem Thangka-Maler.',
     'Danach geht es nach Pokhara an den Fewa-See, zur Weltfriedens-Stupa und auf Panoramawegen über Sarangkot und Nagdada. Auf einem alten Pilgerpfad Richtung Mustang wanderst du bis Dhampus, wo ein Tag zur freien Verfügung und für die innere Einkehr eingeplant ist.',
@@ -690,7 +690,7 @@ alleReisen.push({
   gruppeMax: 15,
   sprachen: ['Englisch'],
   uebersetzung: 'Deutsch',
-  bilder: ['partner/annette-golden-assuan', 'partner/annette-golden-isis-tor', 'partner/annette-golden-lotus', 'partner/annette-golden-raum'],
+  bilder: ['partner/annette-golden-isis-tor', 'partner/annette-golden-assuan', 'partner/annette-golden-lotus', 'partner/annette-golden-raum'],
   beschreibung: [
     'Sechs Tage lang tauchst du in Assuan, wo der Nil auf die Wüste trifft, in die Mythenwelt des alten Ägypten (Kemet) ein. Im Mittelpunkt steht Isis (Auset) – große Mutter, Herrin der Magie und Hüterin der Geheimnisse – und das Gold als Bild für das innere Licht.',
     'Der Weg dorthin ist Ritualtheater: Mit Körper, Stimme, Bewegung, Masken und Klang gibst du Bildern und Geschichten Gestalt. Schauspielen oder tanzen musst du dafür nicht können. Jeden Morgen teilt ihr eure Träume und deutet sie gemeinsam; sie bestimmen, welche Geschichte entsteht.',
@@ -1206,8 +1206,8 @@ alleReisen.push({
     "Der Rosenwaldhof liegt still am Waldrand südlich von Berlin, direkt an einem Naturschutzgebiet: einfache Zimmer, teils mit eigenem Bad, ein heller Wintergarten, ein großer Garten und Wege in den Wald und zur Havel. Gekocht wird vegetarisch-vegan in Bio-Qualität. Von Berlin bist du in unter einer Stunde mit der Bahn am Bahnhof Götz, von dort fährt ein Shuttle bis vor die Tür."
   ],
   "bilder": [
-    "partner/ikebuny-schweigeretreat-jahresbeginn-1-3e72b1191338",
     "partner/ikebuny-schweigeretreat-jahresbeginn-2-e2646dcfbbfd",
+    "partner/ikebuny-schweigeretreat-jahresbeginn-1-3e72b1191338",
     "partner/ikebuny-schweigeretreat-jahresbeginn-3-3df947e79847",
     "partner/ikebuny-schweigeretreat-jahresbeginn-4-5d6477874865",
     "partner/ikebuny-schweigeretreat-jahresbeginn-5-95d90a539cee"
@@ -1299,8 +1299,8 @@ alleReisen.push({
     "Der Rosenwaldhof liegt still am Waldrand südlich von Berlin, direkt an einem Naturschutzgebiet: einfache Zimmer, teils mit eigenem Bad, ein heller Wintergarten, ein großer Garten und Wege in den Wald und zur Havel. Gekocht wird vegetarisch-vegan in Bio-Qualität. Von Berlin bist du in unter einer Stunde mit der Bahn am Bahnhof Götz, von dort fährt ein Shuttle bis vor die Tür. Im Frühsommer laden Garten, Wald und Havelufer besonders zum stillen Draußensein ein."
   ],
   "bilder": [
-    "partner/ikebuny-schweigeretreat-fruehsommer-1-e2646dcfbbfd",
     "partner/ikebuny-schweigeretreat-fruehsommer-2-3e72b1191338",
+    "partner/ikebuny-schweigeretreat-fruehsommer-1-e2646dcfbbfd",
     "partner/ikebuny-schweigeretreat-fruehsommer-3-3df947e79847",
     "partner/ikebuny-schweigeretreat-fruehsommer-4-5d6477874865",
     "partner/ikebuny-schweigeretreat-fruehsommer-5-95d90a539cee"
@@ -1683,11 +1683,11 @@ alleReisen.push({
     "Vorkenntnisse brauchst du nicht. Alle Einheiten sind für Einsteigerinnen und Einsteiger wie für Geübte gestaltet."
   ],
   "bilder": [
+    "partner/yoga-waves-bowls-la-palma-5-cf55b20753ee",
     "partner/yoga-waves-bowls-la-palma-1-731a1d2aab75",
     "partner/yoga-waves-bowls-la-palma-2-2b4c26a24444",
     "partner/yoga-waves-bowls-la-palma-3-3ba19aa6c013",
-    "partner/yoga-waves-bowls-la-palma-4-bcb144f86015",
-    "partner/yoga-waves-bowls-la-palma-5-cf55b20753ee"
+    "partner/yoga-waves-bowls-la-palma-4-bcb144f86015"
   ],
   "buchung": {
     "modus": "anfrage"
@@ -2291,9 +2291,9 @@ alleReisen.push({
     "Deutsch"
   ],
   "bilder": [
+    "partner/zenklausen-3-2e86cd41024f",
     "partner/zenklausen-1-fdcb9b137b6f",
     "partner/zenklausen-2-cf8e266b5469",
-    "partner/zenklausen-3-2e86cd41024f",
     "partner/zenklausen-4-0d4f1a37aa39",
     "partner/zenklausen-5-732f179c35a4",
     "partner/zenklausen-6-8551b5e91de0"
@@ -2377,8 +2377,8 @@ alleReisen.push({
     "Deutsch"
   ],
   "bilder": [
-    "partner/zenklausen-1-fdcb9b137b6f",
     "partner/zenklausen-2-cf8e266b5469",
+    "partner/zenklausen-1-fdcb9b137b6f",
     "partner/zenklausen-3-2e86cd41024f",
     "partner/zenklausen-4-0d4f1a37aa39",
     "partner/zenklausen-5-732f179c35a4",
@@ -2460,8 +2460,8 @@ alleReisen.push({
     "Deutsch"
   ],
   "bilder": [
-    "partner/johanna-hector-algarve-embodiment-1-db0280ac5813",
     "partner/johanna-hector-algarve-embodiment-2-438493ecb191",
+    "partner/johanna-hector-algarve-embodiment-1-db0280ac5813",
     "partner/johanna-hector-algarve-embodiment-3-648956ec1e53",
     "partner/johanna-hector-algarve-embodiment-4-341f8934ff6d",
     "partner/johanna-hector-algarve-embodiment-5-9d7638e51ab9"
@@ -2543,10 +2543,10 @@ alleReisen.push({
     "Englisch"
   ],
   "bilder": [
+    "partner/cave-of-the-heart-karuna-3-days-silence-4-26db5d3f47cd",
     "partner/cave-of-the-heart-karuna-3-days-silence-1-2ad0e7f0958c",
     "partner/cave-of-the-heart-karuna-3-days-silence-2-8a25e827b71d",
     "partner/cave-of-the-heart-karuna-3-days-silence-3-228136695702",
-    "partner/cave-of-the-heart-karuna-3-days-silence-4-26db5d3f47cd",
     "partner/cave-of-the-heart-karuna-3-days-silence-5-0f7e8c420c03"
   ],
   "beschreibung": [
@@ -2752,9 +2752,9 @@ alleReisen.push({
     "Englisch"
   ],
   "bilder": [
+    "partner/cave-of-the-heart-karuna-10-days-silence-3-228136695702",
     "partner/cave-of-the-heart-karuna-10-days-silence-1-2ad0e7f0958c",
     "partner/cave-of-the-heart-karuna-10-days-silence-2-8a25e827b71d",
-    "partner/cave-of-the-heart-karuna-10-days-silence-3-228136695702",
     "partner/cave-of-the-heart-karuna-10-days-silence-4-26db5d3f47cd",
     "partner/cave-of-the-heart-karuna-10-days-silence-5-0f7e8c420c03"
   ],
@@ -2937,9 +2937,9 @@ alleReisen.push({
     "Englisch"
   ],
   "bilder": [
+    "partner/cave-of-the-heart-retiro-do-bosque-june-3-5ccf57b004d3",
     "partner/cave-of-the-heart-retiro-do-bosque-june-1-6e9344099bb3",
     "partner/cave-of-the-heart-retiro-do-bosque-june-2-6657599b58b5",
-    "partner/cave-of-the-heart-retiro-do-bosque-june-3-5ccf57b004d3",
     "partner/cave-of-the-heart-retiro-do-bosque-june-4-3400210b1edd",
     "partner/cave-of-the-heart-retiro-do-bosque-june-5-b63e148edb0b"
   ],
@@ -3308,10 +3308,10 @@ alleReisen.push({
     "Deutsch"
   ],
   "bilder": [
+    "partner/annettes-yoga-makarska-4-73c6d4bacb05",
     "partner/annettes-yoga-makarska-1-136df3a88464",
     "partner/annettes-yoga-makarska-2-a5472316b0bd",
     "partner/annettes-yoga-makarska-3-d0edc0bfb220",
-    "partner/annettes-yoga-makarska-4-73c6d4bacb05",
     "partner/annettes-yoga-makarska-5-7fa51d0b9bbf"
   ],
   "beschreibung": [
@@ -3732,8 +3732,8 @@ alleReisen.push({
   "essen": "Frühstück inklusive; Abendessen gemeinsam in Restaurants, nicht im Preis enthalten",
   "unterkunft": "Appartement mit Küche und Balkon oder Garten im Agriturismo Il Nido delle Rondini bei Andora",
   "bilder": [
-    "partner/ananda-reisen-ligurien-yoga-natur-1-3043fd035c22",
     "partner/ananda-reisen-ligurien-yoga-natur-2-f7a7d9447d1c",
+    "partner/ananda-reisen-ligurien-yoga-natur-1-3043fd035c22",
     "partner/ananda-reisen-ligurien-yoga-natur-3-e5e7379cf117",
     "partner/ananda-reisen-ligurien-yoga-natur-4-36efa60d62a7",
     "partner/ananda-reisen-ligurien-yoga-natur-5-d2e0971c9085"
@@ -5048,9 +5048,9 @@ alleReisen.push({
   "unterkunft": "Gut Steinbach, ein Relais & Châteaux Hotel mit Spa, Innenpool und Sauna",
   "anforderung": "Für Menschen, die sich für Gesundheit, Bewegung und Entspannung interessieren",
   "bilder": [
-    "partner/mayr-14-39b32709255c",
     "partner/mayr-11-7dd4c94467ff",
-    "partner/mayr-08-2fdf1570e6fd"
+    "partner/mayr-08-2fdf1570e6fd",
+    "partner/mayr-14-39b32709255c"
   ]
 });
 alleReisen.push({
@@ -6511,11 +6511,11 @@ alleReisen.push({
   "unterkunft": "Zwei einfache Eco Hostels in der Natur. Einzel- und Doppelzimmer mit eigenem Bad, im Mehrbettzimmer (max. 4 Personen) geteiltes Bad.",
   "anforderung": "Für Frauen ab 35. Yoga am Morgen ist freiwillig; zum Kogi-Dorf wanderst du durch den Regenwald.",
   "bilder": [
-    "partner/nadine-kahle-kolumbien-4-36ca189ec17a",
     "partner/nadine-kahle-kolumbien-2-f3010e5a96ee",
     "partner/nadine-kahle-kolumbien-3-abec39c0c68a",
     "partner/nadine-kahle-kolumbien-5-40dfe2041257",
-    "partner/nadine-kahle-kolumbien-1-ec813fde4491"
+    "partner/nadine-kahle-kolumbien-1-ec813fde4491",
+    "partner/nadine-kahle-kolumbien-4-36ca189ec17a"
   ]
 });
 // Live 30.12.2026 (Stephan „Go live and send“): Fortunaoliva, Freigabe Maria Gildemeister 30.12., eigene Fotos, nur Anfrage.
