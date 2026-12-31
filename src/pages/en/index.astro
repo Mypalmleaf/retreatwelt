@@ -4,7 +4,7 @@ import Card from '../../components/Card.astro';
 import Orn from '../../components/Orn.astro';
 import { monate } from '../../data/reisen';
 import { reisen } from '../../data/en/reisen';
-import { TAG_EN } from '../../i18n';
+import { TAG_EN, wortEn } from '../../i18n';
 import { site } from '../../data/site';
 import { artikel } from '../../data/en/guides';
 
@@ -12,14 +12,20 @@ import { artikel } from '../../data/en/guides';
 const anzahl = (art: string) => reisen.filter((r) => r.arten.includes(art)).length;
 const reiseText = (n: number) => `${n} ${n === 1 ? 'trip' : 'trips'}`;
 const artLink = (art: string) => `/en/trips/?${new URLSearchParams({ art })}`;
+const NATUR = wortEn('Natur & Schamanismus');
+const natur = anzahl(NATUR);
 const kacheln = [
   { titel: 'Pilgrimages', bild: '13-temples26038', href: '/en/pilgrimages/', sub: reiseText(anzahl('Pilgrimage')), n: anzahl('Pilgrimage') },
-  { titel: 'Silence & meditation', bild: 'atmo/stille-kreuzgang', href: artLink('Meditation & silence'), sub: `${reiseText(anzahl('Meditation & silence'))} · Guides`, n: 1 },
+  { titel: 'Silence & meditation', bild: 'frei/waldweg-licht', href: artLink('Meditation & silence'), sub: reiseText(anzahl('Meditation & silence')), n: anzahl('Meditation & silence') },
   { titel: 'Ayurveda', bild: 'frei/kerala-hausboot', href: artLink('Ayurveda'), sub: reiseText(anzahl('Ayurveda')), n: anzahl('Ayurveda') },
   { titel: 'Yoga', bild: 'frei/mallorca-kueste', href: anzahl('Yoga retreat') > 0 ? artLink('Yoga retreat') : '/en/guides/yoga-retreat-mallorca/', sub: anzahl('Yoga retreat') > 0 ? reiseText(anzahl('Yoga retreat')) : 'Read the guide', n: 1 },
-  { titel: 'Nature & vision quest', bild: 'frei/allgaeu-morgen', href: '/en/guides/vision-quest/', sub: 'Read the guide', n: 1 },
+  natur > 0
+    ? { titel: 'Nature & shamanism', bild: 'frei/allgaeu-morgen', href: artLink(NATUR), sub: reiseText(natur), n: natur }
+    : { titel: 'Nature & vision quest', bild: 'frei/allgaeu-morgen', href: '/en/guides/vision-quest/', sub: 'Read the guide', n: 1 },
 ].filter((k) => k.n > 0);
-// Overview of all trips right on the home page (Stephan 12.12.) – filters as on /en/trips/, just more compact.
+// Home page: topics, search and the next trips. Order = next start date, as promised in the partner terms.
+// No hand-picked selection. All trips are on /en/trips/.
+const naechste = reisen.slice(0, 9);
 const artenMit = [...new Set(reisen.flatMap((r) => r.arten))].map((a) => [a, reisen.filter((r) => r.arten.includes(a)).length] as const).sort((a, b) => b[1] - a[1]);
 const ziele = [...new Set(reisen.map((r) => r.ziel))].sort();
 const alleMonate = [...new Set(reisen.flatMap(monate))].sort();
@@ -37,7 +43,7 @@ const lead = site.buchungAktiv
         <h1>Journeys that lead inwards.</h1>
         <p class="lead">{lead}</p>
         <div class="hero-actions">
-          <a class="btn" href="#reisen">See all trips</a>
+          <a class="btn" href="/en/trips/">See all trips</a>
           <a class="link-arrow" href="/en/retreat-finder/">Which trip suits me?</a>
         </div>
       </div>
@@ -56,28 +62,10 @@ const lead = site.buchungAktiv
     </div>
   </div>
 
-  <section class="section uebersicht" id="reisen">
+  <section class="section themen">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Fixed dates · {reisen.length} trips</p><h2>All trips at a glance</h2><p class="sub">Sorted by start date. Narrow down the selection if you like.</p></div>
-        <a class="link-arrow" href="/en/trips/">More filters</a>
-      </div>
-      <form class="filters" id="filter" aria-label="Filter trips">
-        <label>Type<select name="art"><option value="">All</option>{artenMit.map(([a, n]) => <option value={a}>{a} ({n})</option>)}</select></label>
-        <label>Destination<select name="ziel"><option value="">All</option>{ziele.map((z) => <option>{z}</option>)}</select></label>
-        <label>Month<select name="monat"><option value="">All</option>{alleMonate.map((m) => <option value={m}>{mName(m)}</option>)}</select></label>
-        <label>Language<select name="sprache"><option value="">Any</option><option value="German">in German</option><option value="English">in English</option></select></label>
-      </form>
-      <p class="muted count" id="count" aria-live="polite"></p>
-      <div class="note" id="leer" hidden>There is no trip for this selection at the moment. Try a different filter – new trips are added all the time. Or use the <a href="/en/retreat-finder/">retreat finder</a> to see what comes closest.</div>
-      <div class="grid" id="liste">{reisen.map((r) => <Card r={r} lang="en" />)}</div>
-    </div>
-  </section>
-
-  <section class="section sand">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><h2>What are you looking for right now?</h2><p class="sub">Choose a topic – we will show you suitable trips and honest guides.</p></div>
+        <div><h2>What are you looking for right now?</h2><p class="sub">Choose a topic and see the matching trips with fixed dates.</p></div>
       </div>
       <div class="tiles" data-n={kacheln.length}>
         {kacheln.map((k) => (
@@ -92,6 +80,22 @@ const lead = site.buchungAktiv
     </div>
   </section>
 
+  <section class="section sand uebersicht" id="reisen">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Fixed dates · {reisen.length} trips</p><h2>The next trips</h2><p class="sub">What starts first comes first. Or search all trips.</p></div>
+      </div>
+      <form class="filters" action="/en/trips/" method="get" aria-label="Search trips">
+        <label>Type<select name="art"><option value="">All</option>{artenMit.map(([a, n]) => <option value={a}>{a} ({n})</option>)}</select></label>
+        <label>Destination<select name="ziel"><option value="">All</option>{ziele.map((z) => <option>{z}</option>)}</select></label>
+        <label>Month<select name="monat"><option value="">All</option>{alleMonate.map((m) => <option value={m}>{mName(m)}</option>)}</select></label>
+        <label>Language<select name="sprache"><option value="">Any</option><option value="German">in German</option><option value="English">in English</option></select></label>
+        <button class="btn" type="submit">Search trips</button>
+      </form>
+      <div class="grid" id="liste">{naechste.map((r) => <Card r={r} lang="en" />)}</div>
+      <p class="center"><a class="btn secondary" href="/en/trips/">See all {reisen.length} trips</a></p>
+    </div>
+  </section>
 
   <section class="section">
     <div class="wrap steps-wrap">
@@ -156,27 +160,6 @@ const lead = site.buchungAktiv
   </section>
 </Base>
 
-<script>
-  const form = document.getElementById('filter') as HTMLFormElement;
-  const cards = [...document.querySelectorAll<HTMLElement>('#liste .card')];
-  const count = document.getElementById('count')!;
-  const leer = document.getElementById('leer')!;
-  function apply() {
-    const f = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
-    let n = 0;
-    for (const c of cards) {
-      const d = c.dataset;
-      const show = (!f.art || d.arten!.split('|').includes(f.art)) && (!f.ziel || d.ziel === f.ziel)
-        && (!f.monat || d.monate!.split('|').includes(f.monat)) && (!f.sprache || d.sprachen!.split('|').includes(f.sprache));
-      c.hidden = !show; if (show) n++;
-    }
-    count.textContent = n === 1 ? '1 trip' : `${n} trips`;
-    leer.hidden = n > 0;
-  }
-  form.addEventListener('change', apply);
-  apply();
-</script>
-
 <style>
   .hero { padding-top: clamp(24px, 4vw, 56px); }
   .hero-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-left: max(var(--gutter), calc((100vw - 1160px) / 2 + var(--gutter))); }
@@ -222,14 +205,12 @@ const lead = site.buchungAktiv
   .tile-t, .tile-s { position: relative; z-index: 1; }
   .tile-t { font: 500 1.6rem/1.15 var(--serif); }
   .tile-s { font-size: 1rem; opacity: .95; margin-top: 4px; }
+  @media (max-width: 480px) { .tile { padding: 16px; } .tile-t { font-size: 1.25rem; } }
 
-  .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
+  .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; align-items: end; gap: 12px; margin-bottom: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
   .filters label { display: grid; gap: 4px; font-size: .95rem; font-weight: 600; color: var(--muted); min-width: 0; }
   .filters select { font: 1rem var(--sans); min-height: 48px; padding: 9px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: #fff; color: var(--ink); min-width: 0; width: 100%; }
-  @media (max-width: 720px) { .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .count { margin: 12px 0 18px; font-size: .92rem; }
-  #leer { margin: 8px 0 20px; }
-  .uebersicht :global(.card[hidden]) { display: none; }
+  @media (max-width: 720px) { .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .filters .btn { grid-column: 1 / -1; } }
 
   .steps-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
   @media (max-width: 860px) { .steps-wrap { grid-template-columns: 1fr; } }
