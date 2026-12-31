@@ -462,4 +462,171 @@ export const themen: Thema[] = [
     preisFrage: 'Was kostet ein Yoga-Retreat in Portugal?',
     ratgeber: ['erstes-retreat', 'schweigeretreat-wochenende', 'allein-ins-retreat', 'retreat-kosten'],
   },
+  {
+    slug: 'yoga-retreat-italien',
+    titel: 'Yoga-Retreat Italien 2027: Südtirol, Gardasee, Sardinien',
+    h1: 'Yoga-Retreats in Italien',
+    description: 'Yoga-Retreat in Italien 2027: Südtirol, Gardasee, Ligurien, Sardinien oder Sizilien. Mit Terminen, Preisen, Sprache und Angaben zum Weg ans Meer.',
+    intro: [
+      'Italien heißt hier sehr Verschiedenes: ein Gasthof oder Hotel in Südtirol, ein früheres Kloster am Gardasee, Appartements in Ligurien, eine Villa auf Sardinien oder ein Landhaus auf Sizilien.',
+      'Die meisten dieser Retreats fragst du erst an. Ob eine Reise auch online buchbar ist, siehst du bei der Reise selbst. Dort stehen auch die genauen Termine.',
+    ],
+    abschnitte: [
+      {
+        h2: 'Berge, See oder Insel?',
+        html: `<ul class="fact-row">
+<li><strong>Südtirol</strong><span>Der Saalerwirt bei St. Lorenzen hat Naturspa, Sauna und Pool, das Essen ist Halbpension. Im Februar mit freiwilligen Skitagen, {ab:yoga-winter-saalerwirt-suedtirol}. Im Juli und Herbst mit einer langen Wanderung, {ab:yoga-wandern-saalerwirt-suedtirol}. Oberhalb von Brixen übst du im Oktober im Hotel Fischer, {ab:yoga-retreat-brixen-suedtirol} ohne Unterkunft und Verpflegung.</span></li>
+<li><strong>Gardasee</strong><span>Vier Tage in einem historischen Klosterhotel in Arco mit Außenpool und Spa, dazu zwei Ausflüge. Termine im April, Juni und September, Frühstück inklusive, {ab:yoga-kloster-arco-gardasee}.</span></li>
+<li><strong>Ligurien</strong><span>Eine Herbstwoche im Agriturismo bei Andora: morgens Yoga, danach Wandern, Baden oder freie Zeit. Frühstück ist dabei, abends zahlst du im Restaurant selbst, {ab:ananda-reisen-ligurien-yoga-natur}.</span></li>
+<li><strong>Sardinien</strong><span>Kleine Villa zwischen Cagliari und Villasimius, höchstens 10 Personen, vegetarischer Brunch und einige Abendessen. Fünf Tage {ab:surya-sardinia-mini-retreat}, sieben Tage {ab:surya-sardinia-summer-retreat}. Yoga und Unterkunft werden getrennt gebucht, der Preis hier rechnet beides zusammen.</span></li>
+<li><strong>Sizilien</strong><span>Acht Tage in einem Landhaus mit Pool bei Syrakus, im Mai. Zwei vegetarische Mahlzeiten am Tag, Ausflüge kosten extra, {ab:yoga-meditation-sizilien-syrakus}.</span></li>
+</ul>`,
+      },
+      {
+        h2: 'Wie nah ist das Meer?',
+        html: `<p>Auf <strong>Sizilien</strong> fährst du vom Landhaus etwa 15 Minuten mit dem Auto zum Ionischen Meer. Auf <strong>Sardinien</strong> siehst du das Meer von der Dachterrasse, für die Strände empfehlen die Gastgeber einen Mietwagen oder Roller. In <strong>Ligurien</strong> gehört Baden zu den Möglichkeiten am Tag. Wie weit es vom Haus ans Wasser ist, fragst du am besten beim Veranstalter nach.</p>
+<p>Südtirol und der Gardasee sind die Wahl für Berge oder See, nicht fürs Meer.</p>`,
+      },
+      {
+        h2: 'September oder Oktober in Italien',
+        html: `<p>Für den <strong>September</strong> stehen Termine am Gardasee und auf Sardinien an. Ende September beginnen außerdem die Woche in Ligurien und das Wanderretreat im Saalerwirt, beide reichen in den Oktober. Mitte <strong>Oktober</strong> folgt das Retreat oberhalb von Brixen.</p>
+<p>Wenn du früher im Jahr fahren willst: Am Gardasee gibt es Termine im April und Juni, auf Sizilien im Mai und auf Sardinien ab Juni.</p>`,
+      },
+    ],
+    passt: {
+      ja: [
+        'Du möchtest Yoga in Italien mit etwas Zweitem verbinden, etwa Wandern, Spa, Ausflügen oder Baden.',
+        'Dir ist eine kleinere Gruppe lieber als ein großer Kurs.',
+        'Du planst deine Anreise selbst.',
+      ],
+      nein: [
+        'Du suchst ein Paket mit Flug. Die Anreise ist in den Preisen nicht enthalten.',
+        'Du erwartest Vollpension. Welche Mahlzeiten dabei sind, ist von Haus zu Haus verschieden.',
+      ],
+    },
+    faq: [
+      { frage: 'Warum ist ein Angebot in Südtirol deutlich günstiger?', antwort: 'Beim Retreat oberhalb von Brixen gilt der Preis ohne Unterkunft und Verpflegung, er deckt das Yogaprogramm ab. Das Zimmer mit Halbpension buchst du direkt beim Hotel Fischer und zahlst es zusätzlich. Vergleiche deshalb die Gesamtkosten.' },
+      { frage: 'In welcher Sprache werden die Retreats geleitet?', antwort: 'In Südtirol, am Gardasee und in Ligurien auf Deutsch. Auf Sardinien auf Deutsch und Englisch. Die Woche bei Syrakus auf Sizilien ist auf Englisch.' },
+      { frage: 'Wie komme ich hin?', antwort: 'Du reist selbst an. Nach Brixen geht es auch mit dem Zug über München. Für Sizilien ist Catania der nächste Flughafen. Auf Sardinien helfen die Gastgeber bei einem Transfer ab Cagliari, den du extra zahlst. In Ligurien ist eine Abholung am Bahnhof Alassio gegen Aufpreis möglich.' },
+      { frage: 'Zahlt die Krankenkasse etwas dazu?', antwort: 'Für das Retreat am Gardasee und die beiden im Saalerwirt gibt der Veranstalter an, dass der Yogakurs als Präventionskurs zertifiziert ist. Ob deine Kasse etwas erstattet, klärst du vor der Buchung mit ihr, auch weil der Kurs im Ausland stattfindet.' },
+    ],
+    bild: 'partner/mayr-46-f1739679084d', bildAlt: 'Häuser und Kapelle auf einer Wiese vor bewaldeten Bergen in Südtirol', bildCap: 'Saalen in Südtirol · echtes Foto des Veranstalters',
+    ohneTerminliste: true,
+    filter: { art: 'Yoga-Retreat', ziel: 'Italien' },
+    preisFrage: 'Was kostet ein Yoga-Retreat in Italien?',
+    ratgeber: ['retreat-kosten', 'erstes-retreat', 'allein-ins-retreat', 'retreat-krankenkasse'],
+  },
+  {
+    slug: 'yoga-retreat-spanien',
+    titel: 'Yoga-Retreat Spanien 2027: Mallorca und Andalusien',
+    h1: 'Yoga-Retreats in Spanien',
+    description: 'Yoga-Retreat in Spanien auf Deutsch: Mallorca oder Andalusien, 2027 auch im Oktober und November. Mit Preisen, Verpflegung, Sprache und Anreise.',
+    intro: [
+      'Auf Mallorca übst du im Kloster, auf einer Finca oder in einem Resort mit Gärten. In Andalusien wohnst du in den Bergen von El Chorro oder in der Nähe des Strandes bei Tarifa.',
+      'Viele dieser Retreats werden auf Deutsch geleitet. Was im Preis steckt, vor allem beim Essen, unterscheidet sich deutlich. Darum lohnt sich der Vergleich.',
+    ],
+    abschnitte: [
+      {
+        h2: 'Mallorca oder Andalusien?',
+        html: `<ul class="fact-row">
+<li><strong>Kloster Sant Salvador, Mallorca</strong><span>Schlichte Klosterzimmer auf dem Berg bei Felanitx, sanftes Yoga und Meditation. Höchstens 10 Personen, vegetarische Vollpension, {ab:yin-yoga-kloster-sant-salvador-mallorca}.</span></li>
+<li><strong>Finca bei Cala Ratjada, Mallorca</strong><span>Aerial Yoga im Tuch, die Gruppe hat die Finca mit Pool für sich. Im Juni mit Handpan {ab:aerial-yoga-handpan-mallorca}, im Oktober {ab:aerial-yoga-finca-mallorca}. Ein Teil des Preises ist eine Essenspauschale, die du vor Ort zahlst.</span></li>
+<li><strong>Cal Reiet, Mallorca</strong><span>Jivamukti Yoga mit stillem Vormittag, höchstens 16 Personen, vegetarisch-vegane Vollpension, {ab:jivamukti-yoga-retreat-mallorca}. Abgerechnet wird in Schweizer Franken, der Eurobetrag kann schwanken.</span></li>
+<li><strong>El Chorro, Andalusien</strong><span>Sechs Tage mit Yoga, Yoga Nidra und Vorträgen zu Ayurveda. Ayurvedischer Brunch und veganes Abendessen, {ab:raphael-mousa-tiefe-regeneration}.</span></li>
+<li><strong>Tarifa, Andalusien</strong><span>Yoga, Qigong und vier Wanderungen, die Unterkunft liegt 800 Meter vom Strand Valdevaqueros. Nur das Frühstück ist dabei, {ab:yogitrip-tarifa-yoga-wandern}.</span></li>
+</ul>
+<p>Zur Insel selbst, zu Reisezeit und Regionen, liest du mehr im Ratgeber <a href="/ratgeber/yogareise-mallorca/">Yogareise nach Mallorca</a>.</p>`,
+      },
+      {
+        h2: 'Termine: Frühling, Oktober oder November?',
+        html: `<p>Im Frühling und Frühsommer gibt es Termine auf Mallorca, im Mai auch in El Chorro.</p>
+<p>Im <strong>Oktober</strong> kannst du zwischen der Finca und dem Kloster wählen. Ende Oktober beginnt außerdem das Jivamukti-Retreat, das bis Anfang November geht. Mitte <strong>November</strong> startet die Woche in Tarifa, dort gibt es auch einen Termin über den Jahreswechsel.</p>`,
+      },
+      {
+        h2: 'Wie kommst du hin?',
+        html: `<p>Flug und Transfer planst und zahlst du in der Regel selbst. Nach Cal Reiet fährst du vom Flughafen Palma etwa 45 Minuten mit Mietauto oder Taxi. El Chorro ist rund 45 Minuten von Málaga entfernt und auch mit dem Zug erreichbar. Nach Tarifa reist du über Málaga an, einen Sammeltransfer gibt es auf Anfrage. Für die übrigen Häuser fragst du den Veranstalter nach dem besten Weg.</p>`,
+      },
+    ],
+    passt: {
+      ja: [
+        'Du suchst ein Yoga-Retreat in Spanien, bei dem du Deutsch sprechen kannst.',
+        'Du möchtest im Frühling oder Herbst für einige Tage in den Süden.',
+        'Neben den Yogastunden willst du freie Zeit am Pool, zu Fuß oder am Meer.',
+      ],
+      nein: [
+        'Du möchtest online buchen. Diese Retreats fragst du derzeit erst an.',
+        'Du willst sicher direkt am Wasser wohnen. Eine Lage direkt am Strand wird bei diesen Häusern nicht genannt.',
+      ],
+    },
+    faq: [
+      { frage: 'Gibt es Yoga-Retreats in Spanien auf Deutsch?', antwort: 'Ja. Das Kloster Sant Salvador, die beiden Aerial-Retreats bei Cala Ratjada, die Tage in El Chorro und die Woche in Tarifa sind auf Deutsch. Beim Jivamukti-Retreat sind die Yogaklassen auf Englisch, mit einigen Erklärungen auf Deutsch. Zwischen den Klassen wird Deutsch gesprochen.' },
+      { frage: 'Ist das Essen im Preis enthalten?', antwort: 'Das ist verschieden. Vollpension gibt es im Kloster und in Cal Reiet. Auf der Finca ist das Essen als Pauschale eingerechnet, die du vor Ort zahlst. In El Chorro gibt es Brunch und Abendessen, in Tarifa nur Frühstück.' },
+      { frage: 'Brauche ich Erfahrung mit Yoga?', antwort: 'Im Kloster und beim Aerial Yoga sind Anfänger angesprochen. Für das Jivamukti-Retreat wird etwas Erfahrung empfohlen. Zu El Chorro und Tarifa fragst du im Zweifel nach. Bei gesundheitlichen Einschränkungen kläre Aerial Yoga vorher mit dem Veranstalter.' },
+      { frage: 'Was kommt zum Preis noch dazu?', antwort: 'In der Regel Flug und Transfer. Bei den Retreats im Kloster und auf der Finca kommt außerdem die Kurtaxe dazu, den Betrag nennt dir der Veranstalter.' },
+    ],
+    bild: 'partner/mayr-24-53f708bb94de', bildAlt: 'Vier Menschen üben Yoga auf der Terrasse des Klosters Sant Salvador', bildCap: 'Kloster Sant Salvador auf Mallorca · echtes Foto des Veranstalters',
+    ohneTerminliste: true,
+    filter: { art: 'Yoga-Retreat', ziel: 'Spanien' },
+    preisFrage: 'Was kostet ein Yoga-Retreat in Spanien?',
+    ratgeber: ['yogareise-mallorca', 'erstes-retreat', 'allein-ins-retreat', 'retreat-kosten'],
+  },
+  {
+    slug: 'yoga-am-meer',
+    titel: 'Yoga am Meer: Retreats in Kroatien, Portugal und mehr',
+    h1: 'Yoga am Meer',
+    description: 'Yoga am Meer in Europa: Retreats in Kroatien, Griechenland, Portugal oder an der Ostsee. Du siehst, wie nah der Strand ist, mit Terminen und Preisen.',
+    intro: [
+      'Am Meer kann vieles bedeuten: ein Haus direkt in der Bucht, ein Strand ein paar Gehminuten entfernt oder eine Villa mit Meerblick, von der du zum Baden fährst.',
+      'Deshalb steht hier zu jedem Ort, was über den Weg zum Wasser bekannt ist. Alle Ziele liegen in Europa, von der Ostsee bis zur Algarve.',
+    ],
+    abschnitte: [
+      {
+        h2: 'Kroatien, Ostsee, Ägäis oder Atlantik?',
+        html: `<ul class="fact-row">
+<li><strong>Kroatien</strong><span>Auf Hvar ein Yogahaus in einer Bucht, höchstens 6 Personen, im August, {ab:yoga-retreat-hvar-kroatien}. In Makarska eine Pension in kleiner Gruppe, im Mai, {ab:annettes-yoga-makarska}.</span></li>
+<li><strong>Ostsee</strong><span>Basenfasten mit Yoga in Göhren auf Rügen, im März und im Herbst. Seminar {ab:basenfasten-ruegen-yoga-ostsee} ohne Unterkunft, das Zimmer mit basischer Verpflegung buchst du beim Hotel.</span></li>
+<li><strong>Griechenland</strong><span>Eine Septemberwoche auf der kleinen Insel Iraklia, {ab:yoga-retreat-iraklia-kykladen} ohne Unterkunft und Brunch.</span></li>
+<li><strong>Sardinien und Tarifa</strong><span>Sardinische Villa mit Meerblick von der Dachterrasse, Termine von Juni bis September, {ab:surya-sardinia-mini-retreat,surya-sardinia-summer-retreat}. In Tarifa Yoga und Wandern im November und zum Jahreswechsel, {ab:yogitrip-tarifa-yoga-wandern}.</span></li>
+<li><strong>Portugal</strong><span>An der Algarve eine Frauenwoche in Ferragudo {ab:frauenwoche-ferragudo-algarve}, eine englischsprachige Yogawoche bei Vila do Bispo {ab:meka-retreats-algarve-yogawoche} und fünf Nächte Yoga und Embodiment im Monte Velho {ab:johanna-hector-algarve-embodiment}.</span></li>
+</ul>`,
+      },
+      {
+        h2: 'Wie weit ist es wirklich zum Wasser?',
+        html: `<ul>
+<li><strong>Direkt am Meer:</strong> das Yogahaus auf Hvar. Geübt wird auf einer Terrasse mit Blick aufs Wasser.</li>
+<li><strong>Zu Fuß:</strong> in Makarska von der Pension aus, auf Rügen in wenigen Gehminuten, auf Iraklia in rund 10 Minuten zum nächsten Strand. In Tarifa sind es 800 Meter.</li>
+<li><strong>Nah am Strand, ohne Meterangabe:</strong> die Hotelanlage in Ferragudo und die Villa bei Vila do Bispo.</li>
+<li><strong>Besser mit Fahrzeug:</strong> auf Sardinien empfehlen die Gastgeber Mietwagen oder Roller für die Strände.</li>
+<li><strong>Vorher nachfragen:</strong> Das Monte Velho liegt auf einem Hügel mit Blick auf den Atlantik. Wie du von dort zum Strand kommst, sagt dir die Veranstalterin.</li>
+</ul>`,
+      },
+      {
+        h2: 'Auf Deutsch oder auf Englisch?',
+        html: `<p>Die Yogawoche von Meka Retreats bei Vila do Bispo läuft auf Englisch. Auf Sardinien wird auf Deutsch und Englisch geleitet, auf Hvar auf Deutsch und auf Wunsch auch auf Englisch. Die anderen Reisen auf dieser Seite sind deutschsprachig.</p>`,
+      },
+    ],
+    passt: {
+      ja: [
+        'Du möchtest zwischen den Yogaeinheiten ans Wasser gehen oder aufs Meer schauen.',
+        'Du bist bereit, den Ort danach auszusuchen, wie du zum Strand kommst.',
+        'Du reist gern selbst an.',
+      ],
+      nein: [
+        'Du willst bei jeder Reise direkt vor der Tür baden. Das trifft nur auf wenige zu.',
+        'Du suchst ein Komplettpaket mit Flug. Flüge sind nicht enthalten, und auch die Mahlzeiten oft nur teilweise.',
+      ],
+    },
+    faq: [
+      { frage: 'Bei welchen Preisen fehlt die Unterkunft?', antwort: 'Auf Rügen und auf Iraklia. Dort zahlst du mit dem angezeigten Preis das Seminar oder das Yogaprogramm. Das Zimmer buchst und bezahlst du zusätzlich direkt beim Hotel oder bei der Unterkunft.' },
+      { frage: 'Gibt es Yoga am Meer in Deutschland?', antwort: 'Ja, auf dieser Seite das Basenfasten mit Yoga und Pilates in Göhren auf Rügen. Die Küche dort ist basisch, alle Programmpunkte sind freiwillig.' },
+      { frage: 'Kann ich auch im Herbst oder Winter ans Meer?', antwort: 'Ja. Im Herbst gibt es Termine auf Sardinien, Iraklia und Rügen, in Ferragudo und in Tarifa, zum Jahreswechsel ebenfalls in Tarifa. Zum Wetter und zum Baden fragst du am besten den Veranstalter.' },
+      { frage: 'Sind die Retreats für Anfänger geeignet?', antwort: 'Hvar, Iraklia und die Woche von Meka Retreats sind für alle Stufen offen, und für das Basenfasten auf Rügen brauchst du keine Vorkenntnisse. Auf Sardinien ist etwas Vorerfahrung von Vorteil, das Mindestalter ist 16 Jahre. Bei den übrigen Reisen fragst du im Zweifel nach.' },
+      { frage: 'Kann ich online buchen?', antwort: 'Nur bei einem Teil der Reisen. Die anderen fragst du unverbindlich an. Was bei einer Reise möglich ist, steht auf ihrer Seite.' },
+    ],
+    bild: 'partner/bella-spiaggia-strand-meditation', bildAlt: 'Gruppe meditiert im Abendlicht auf einem Kiesstrand', bildCap: 'Meditation am Strand auf Hvar · echtes Foto der Veranstalterin',
+    ohneTerminliste: true,
+    filter: { slugs: ['yoga-retreat-hvar-kroatien', 'annettes-yoga-makarska', 'yoga-retreat-iraklia-kykladen', 'surya-sardinia-mini-retreat', 'surya-sardinia-summer-retreat', 'yogitrip-tarifa-yoga-wandern', 'meka-retreats-algarve-yogawoche', 'johanna-hector-algarve-embodiment', 'frauenwoche-ferragudo-algarve', 'basenfasten-ruegen-yoga-ostsee'] },
+    preisFrage: 'Was kostet ein Yoga-Retreat am Meer?',
+    ratgeber: ['erstes-retreat', 'allein-ins-retreat', 'retreat-kosten', 'serioeses-retreat-erkennen'],
+  },
 ];
