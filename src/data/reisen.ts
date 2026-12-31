@@ -400,7 +400,7 @@ alleReisen.push({
   region: 'Algarve',
   dauerTage: 8,
   gruppeMax: 6,
-  sprachen: ['Deutsch'],
+  sprachen: ['Englisch', 'Deutsch'],
   eigenesZimmer: true,
   bilder: ['partner/ferragudo-hotel', 'partner/ferragudo-pool', 'partner/ferragudo-zimmer', 'partner/ferragudo-kueche'],
   beschreibung: [
@@ -433,7 +433,7 @@ alleReisen.push({
   ],
   essen: 'Tägliches gesundes Frühstück',
   unterkunft: 'Eigenes Schlafzimmer in einem von zwei Häusern der Hotelanlage (je 3 Zimmer, 2 Bäder, Wohnzimmer und Küche zum Teilen); alle Balkone mit Pool- oder Meerblick, kein Aufpreis',
-  leitung: [{ name: 'Sandra Bärenfeldt', rolle: 'Leitet die Frauenwoche', bio: 'Sandra stammt aus Berlin und lebt seit über 30 Jahren an der Algarve. Sie unterrichtet Vijnana Yoga und bietet Strandyoga, Privatstunden und kleine Retreats in Ferragudo an.', sprachen: ['Deutsch'], foto: 'partner/sandra-baerenfeldt', fotoAlt: 'Sandra Bärenfeldt, Yogalehrerin' }],
+  leitung: [{ name: 'Sandra Bärenfeldt', rolle: 'Leitet die Frauenwoche', bio: 'Sandra stammt aus Berlin und lebt seit über 30 Jahren an der Algarve. Sie unterrichtet Vijnana Yoga und bietet Strandyoga, Privatstunden und kleine Retreats in Ferragudo an.', sprachen: ['Englisch', 'Deutsch'], foto: 'partner/sandra-baerenfeldt', fotoAlt: 'Sandra Bärenfeldt, Yogalehrerin' }],
   anbieter: { name: 'All life is Yoga', ueber: 'Sandra Bärenfeldt unterrichtet Vijnana Yoga in Lagoa an der Algarve und lädt mehrmals im Jahr zu kleinen Frauen-Auszeiten in Ferragudo ein.', eigenesAngebot: false, web: 'all-life-is-yoga.com' },
 });
 
