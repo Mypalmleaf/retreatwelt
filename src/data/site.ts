@@ -17,7 +17,7 @@ export const site = {
     land: 'Deutschland',
     vertreten: 'Stephan Oesterreicher (Geschäftsführer)',
     register: 'Amtsgericht Stuttgart, HRB 808874',
-    ustid: '', // noch keine USt-IdNr. (Stand 10.12.2026)
+    ustid: 'DE479402435', // gültig seit 15.12.2026
     email: 'hallo@retreatwelt.de', // Porkbun-Weiterleitung → info@svaha-digital.de
   },
   // Veranstalter der eigenen Reisen (Marke MyPalmLeaf), je nach Reisebeginn.
